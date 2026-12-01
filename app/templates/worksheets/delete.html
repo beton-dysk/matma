@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Usuń zestaw – matma{% endblock %}
+{% block head %}{% include "worksheets/_style.html" %}{% endblock %}
+
+{% block content %}
+<h1>Usunąć zestaw: {{ worksheet.title }}?</h1>
+<p>Tej operacji nie można cofnąć. Zapisane rozwiązania ucznia pozostaną w jego historii.</p>
+<div class="actions">
+  <form method="post" action="/zestawy/{{ worksheet.id }}/usun">
+    <button type="submit">Usuń na zawsze</button>
+  </form>
+  <a href="/zestawy/{{ worksheet.id }}" role="button" class="secondary outline">Anuluj</a>
+</div>
+{% endblock %}

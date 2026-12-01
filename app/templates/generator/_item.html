@@ -1,0 +1,22 @@
+{# One preview problem. Only its generation key is sent back; the server regenerates it. #}
+{% import "worksheets/_problem.html" as show %}
+{% set problem = item.problem %}
+<li class="preview-item">
+  <input type="hidden" name="key" value="{{ item.key }}" form="save-form">
+  {{ show.body(problem) }}
+  <p class="muted">
+    {{ item.title }} · {{ format_labels[problem.format] }} · trudność {{ problem.difficulty }}/5
+    {% for tag_id in problem.tags %}<span class="badge">{{ tag_catalog[tag_id].label }}</span> {% endfor %}
+  </p>
+  <details>
+    <summary>Odpowiedź</summary>
+    <p>{{ show.answer(problem) }}</p>
+  </details>
+  <div class="actions">
+    <button type="button" class="secondary outline" title="Wylosuj inne zadanie" aria-label="Wylosuj inne zadanie"
+            hx-post="/generator/podglad/odswiez" hx-vals='{{ {"key": item.key}|tojson }}'
+            hx-target="closest li" hx-swap="outerHTML">🔄</button>
+    <button type="button" class="contrast outline" title="Usuń z zestawu" aria-label="Usuń z zestawu"
+            onclick="this.closest('li').remove()">✕</button>
+  </div>
+</li>

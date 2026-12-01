@@ -1,0 +1,25 @@
+{# The tag chips and difficulty of one template. Auto-required tags are disabled, so only the
+   tutor's own choices are submitted; the server adds the required tags again. #}
+{% set slug = template.id|replace(".", "-") %}
+<div class="chips" id="chips-{{ slug }}">
+  <p class="stars">
+    Trudność:
+    <span role="img" aria-label="{{ difficulty }} z 5">{{ "★" * difficulty }}{{ "☆" * (5 - difficulty) }}</span>
+  </p>
+  {% for tag_id, state in states.items() %}
+  {% set tag = tag_catalog[tag_id] %}
+  <label class="chip{{ ' selected' if state.selected }}{{ ' disabled' if not state.enabled }}"
+         title="{{ tag.description }}">
+    <span>
+      <input type="checkbox" id="tag-{{ slug }}-{{ tag_id }}" name="tags:{{ template.id }}" value="{{ tag_id }}"
+             autocomplete="off"{{ ' checked' if state.selected }}{{ ' disabled' if not state.enabled }}
+             hx-get="/generator/tagi?szablon={{ template.id|urlencode }}" hx-trigger="change"
+             hx-include="#chips-{{ slug }}" hx-target="#chips-{{ slug }}" hx-swap="outerHTML">
+      {{ tag.label }}
+    </span>
+    {% if state.reason_pl %}<small>{{ state.reason_pl }}</small>{% endif %}
+  </label>
+  {% else %}
+  <p class="muted">To zadanie nie ma tagów do wyboru.</p>
+  {% endfor %}
+</div>
