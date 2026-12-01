@@ -204,6 +204,15 @@ def test_right_value_in_the_wrong_form(client, connection, student):
     assert attempts(connection)[0]["correct"] == 0
 
 
+@pytest.mark.parametrize("places, words", [(1, "1 miejsca"), (2, "2 miejsc")])
+def test_rounding_is_requested_in_correct_polish(client, connection, student, places, words):
+    snapshot = handmade("number", "sqrt(2)")
+    snapshot["answer"]["round_to"] = places
+    sheet = make_sheet(connection, student, snapshot)
+    page = client.get(f"/u/token-a/zestaw/{sheet}/A/0").text
+    assert words in " ".join(page.split())
+
+
 def test_interval_flow(client, connection, student):
     sheet = make_sheet(connection, student, handmade("interval", "(-oo; 2]"))
     assert "Dobrze!" in follow(client, submit(client, sheet, odpowiedz="(−∞; 2⟩"))

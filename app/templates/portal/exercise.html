@@ -125,7 +125,8 @@
          hx-swap="innerHTML" hx-sync="this:replace"
          {% endif %}>
   {% if problem.answer.round_to is not none %}
-  <p class="muted">Zaokrąglij wynik do {{ problem.answer.round_to }} miejsc po przecinku.</p>
+  <p class="muted">Zaokrąglij wynik do {{ problem.answer.round_to }}
+    {{ "miejsca" if problem.answer.round_to == 1 else "miejsc" }} po przecinku.</p>
   {% endif %}
   <div id="preview" class="preview" aria-live="polite"></div>
   {% include "portal/_keypad.html" %}
