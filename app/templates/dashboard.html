@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Panel – matma{% endblock %}
+
+{% block content %}
+<h1>Cześć!</h1>
+<p>Od czego zaczynamy?</p>
+<div class="cards">
+  <article>
+    <h2><a href="/uczniowie">Uczniowie</a></h2>
+    <p>Profile uczniów, lista umiejętności i wyniki.</p>
+  </article>
+  <article>
+    <h2><a href="/generator">Generator</a></h2>
+    <p>Nowe zadania dobrane tematem i tagami.</p>
+  </article>
+  <article>
+    <h2><a href="/zestawy">Zestawy</a></h2>
+    <p>Zapisane zestawy zadań i wydruki.</p>
+  </article>
+  <article>
+    <h2><a href="/pomoc">Pomoc</a></h2>
+    <p>Jak korzystać z aplikacji.</p>
+  </article>
+</div>
+{% endblock %}
