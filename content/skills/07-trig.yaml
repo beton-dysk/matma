@@ -1,0 +1,122 @@
+area: trig
+title: "Trygonometria"
+section: "VII"
+skills:
+  - id: trig.right.ratios
+    name: "Sinus, cosinus i tangens kąta ostrego"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.pythagoras, sp.proportions.direct]
+  - id: trig.right.special_angles
+    name: "Wartości funkcji trygonometrycznych kątów 30°, 45° i 60°"
+    scope: basic
+    stage: secondary
+    requires: [trig.right.ratios, real.roots.rationalize]
+  - id: trig.right.solving
+    name: "Rozwiązywanie trójkątów prostokątnych"
+    scope: basic
+    stage: secondary
+    requires: [trig.right.special_angles]
+  - id: trig.right.applications
+    name: "Zadania praktyczne z trygonometrią"
+    scope: basic
+    stage: secondary
+    requires: [trig.right.solving]
+  - id: trig.angles.obtuse
+    name: "Funkcje trygonometryczne kątów od 0° do 180°"
+    scope: basic
+    stage: secondary
+    requires: [trig.right.special_angles, sp.geometry.coordinates]
+  - id: trig.identities.pythagorean
+    name: "Jedynka trygonometryczna"
+    scope: basic
+    stage: secondary
+    requires: [trig.right.ratios, real.roots.extract_factor]
+  - id: trig.identities.tangent
+    name: "Tangens jako iloraz sinusa i cosinusa"
+    scope: basic
+    stage: secondary
+    requires: [trig.right.ratios, sp.fractions.operations]
+  - id: trig.identities.simplify
+    name: "Upraszczanie wyrażeń i dowodzenie tożsamości trygonometrycznych"
+    scope: basic
+    stage: secondary
+    requires: [trig.identities.pythagorean, trig.identities.tangent, expr.short_mult.square]
+  - id: trig.laws.cosine
+    name: "Twierdzenie cosinusów"
+    scope: basic
+    stage: secondary
+    requires: [trig.angles.obtuse, eq.quadratic.formula]
+  - id: trig.laws.area
+    name: "Pole trójkąta z sinusem kąta"
+    scope: basic
+    stage: secondary
+    requires: [trig.angles.obtuse, sp.geometry.area_perimeter]
+  # review: moved to the extended level by the 2024 amendment according to most sources; one official-looking page lists it in basic VII.3
+  - id: trig.laws.sine
+    name: "Twierdzenie sinusów"
+    scope: extended
+    stage: secondary
+    requires: [trig.angles.obtuse]
+  - id: trig.laws.solving
+    name: "Rozwiązywanie dowolnych trójkątów"
+    scope: extended
+    stage: secondary
+    requires: [trig.laws.sine, trig.laws.cosine]
+  - id: trig.radians.measure
+    name: "Miara łukowa kąta"
+    scope: extended
+    stage: secondary
+    requires: [sp.geometry.circle]
+  - id: trig.general.any_angle
+    name: "Funkcje trygonometryczne dowolnego kąta"
+    scope: extended
+    stage: secondary
+    requires: [trig.radians.measure, trig.angles.obtuse]
+  - id: trig.general.reduction
+    name: "Wzory redukcyjne"
+    scope: extended
+    stage: secondary
+    requires: [trig.general.any_angle]
+  - id: trig.graphs.basic
+    name: "Wykresy funkcji trygonometrycznych i okresowość"
+    scope: extended
+    stage: secondary
+    requires: [trig.general.any_angle, func.graph.reading]
+  - id: trig.graphs.transform
+    name: "Przekształcenia wykresów funkcji trygonometrycznych"
+    scope: extended
+    stage: secondary
+    requires: [trig.graphs.basic, func.transform.translation, func.transform.reflection]
+  - id: trig.formulas.sum
+    name: "Funkcje trygonometryczne sumy i różnicy kątów"
+    scope: extended
+    stage: secondary
+    requires: [trig.general.reduction, trig.identities.simplify]
+  - id: trig.formulas.double
+    name: "Funkcje trygonometryczne kąta podwojonego"
+    scope: extended
+    stage: secondary
+    requires: [trig.formulas.sum]
+  # review: not a named curriculum item in the 2024 text; confirm it belongs here
+  - id: trig.formulas.sum_to_product
+    name: "Sumy i różnice funkcji trygonometrycznych"
+    scope: extended
+    stage: secondary
+    requires: [trig.formulas.sum]
+  - id: trig.equations.basic
+    name: "Podstawowe równania trygonometryczne"
+    scope: extended
+    stage: secondary
+    requires: [trig.graphs.basic, trig.general.reduction]
+  - id: trig.equations.advanced
+    name: "Równania trygonometryczne sprowadzalne do podstawowych"
+    scope: extended
+    stage: secondary
+    requires: [trig.equations.basic, trig.formulas.double, eq.quadratic.formula]
+  # review: not a named curriculum item in the 2024 text; confirm it belongs here
+  - id: trig.equations.inequalities
+    name: "Nierówności trygonometryczne"
+    scope: extended
+    stage: secondary
+    requires: [trig.equations.basic]

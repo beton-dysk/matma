@@ -1,0 +1,229 @@
+# Secondary-school skills of the basic level, in textbook order.
+id: basic
+title: "Zakres podstawowy"
+chapters:
+  - id: real-numbers
+    title: "Zbiory liczbowe. Liczby rzeczywiste"
+    skills:
+      - real.numbers.classify
+      - real.numbers.arithmetic
+      - real.numbers.periodic_decimal
+      - real.numbers.compare
+      - real.sets.operations
+      - real.sets.intervals
+      - real.sets.interval_operations
+      - real.powers.integer_exponent
+      - real.powers.rational_exponent
+      - real.powers.real_exponent
+      - real.powers.monotonicity
+      - real.roots.operations
+      - real.roots.extract_factor
+      - real.roots.odd_degree
+      - real.roots.short_mult
+      - real.roots.rationalize
+      - real.roots.rationalize_conjugate
+      - real.notation.scientific
+      - real.abs.definition
+      - real.abs.expressions
+      - real.abs.equations
+      - real.log.definition
+      - real.log.properties
+      - real.percent.calculations
+      - real.percent.points
+      - real.percent.compound
+      - real.approx.errors
+      - real.divisibility.remainders
+      - real.divisibility.proofs
+  - id: algebraic-expressions
+    title: "Wyrażenia algebraiczne"
+    skills:
+      - expr.expand.brackets
+      - expr.expand.polynomials
+      - expr.factor.common_factor
+      - expr.factor.short_mult
+      - expr.short_mult.square
+      - expr.short_mult.difference_of_squares
+      - expr.short_mult.proofs
+      - expr.formulas.transform
+  - id: equations-inequalities
+    title: "Równania i nierówności liniowe"
+    skills:
+      - eq.transform.equivalent
+      - eq.linear.solutions
+      - eq.linear.inequality
+      - eq.linear.compound
+      - eq.linear.word_problems
+  - id: functions
+    title: "Funkcje i ich własności"
+    skills:
+      - func.basics.concept
+      - func.basics.values
+      - func.basics.domain
+      - func.basics.piecewise
+      - func.graph.reading
+      - func.graph.properties
+      - func.graph.applications
+      - func.transform.translation
+  - id: linear-function
+    title: "Funkcja liniowa"
+    skills:
+      - func.linear.graph
+      - func.linear.coefficients
+      - func.linear.formula
+      - func.linear.properties
+      - func.linear.applications
+  - id: linear-systems
+    title: "Układy równań liniowych"
+    skills:
+      - sys.linear.substitution
+      - sys.linear.elimination
+      - sys.linear.classification
+      - sys.linear.geometric
+      - sys.linear.word_problems
+      - sys.linear.percent_problems
+  - id: quadratic-function
+    title: "Funkcja kwadratowa. Równania i nierówności kwadratowe"
+    skills:
+      - eq.quadratic.zero_product
+      - eq.quadratic.incomplete
+      - eq.quadratic.formula
+      - eq.quadratic.inequality
+      - eq.quadratic.word_problems
+      - func.quadratic.graph
+      - func.quadratic.canonical
+      - func.quadratic.factored
+      - func.quadratic.formula
+      - func.quadratic.properties
+      - func.quadratic.extrema
+      - func.quadratic.applications
+      - func.quadratic.optimization
+  - id: polynomials
+    title: "Wielomiany"
+    skills:
+      - eq.polynomial.factored
+  - id: rational-expressions
+    title: "Wyrażenia i funkcje wymierne"
+    skills:
+      - expr.rational.domain
+      - expr.rational.simplify
+      - expr.rational.multiply_divide
+      - eq.transform.proportion
+      - func.rational.inverse
+  - id: exponential-logarithmic
+    title: "Funkcja wykładnicza i logarytmiczna"
+    skills:
+      - func.exponential.graph
+      - func.logarithmic.graph
+      - func.exponential.applications
+  - id: trigonometry
+    title: "Trygonometria"
+    skills:
+      - trig.right.ratios
+      - trig.right.special_angles
+      - trig.right.solving
+      - trig.right.applications
+      - trig.angles.obtuse
+      - trig.identities.pythagorean
+      - trig.identities.tangent
+      - trig.identities.simplify
+      - trig.laws.cosine
+      - trig.laws.area
+  - id: plane-geometry
+    title: "Planimetria"
+    skills:
+      - plan.angles.relations
+      - plan.triangle.inequality
+      - plan.triangle.classification
+      - plan.triangle.special
+      - plan.triangle.congruence
+      - plan.triangle.centers
+      - plan.triangle.bisector
+      - plan.circle.elements
+      - plan.circle.tangent
+      - plan.circle.mutual_position
+      - plan.circle.angles
+      - plan.circle.arc_sector
+      - plan.circle.incircle_circumcircle
+      - plan.quadrilateral.parallelograms
+      - plan.quadrilateral.trapezoids
+      - plan.polygon.regular
+      - plan.similarity.thales
+      - plan.similarity.criteria
+      - plan.similarity.areas
+      - plan.area.triangle
+      - plan.area.quadrilateral
+      - plan.applications.trig
+      - plan.proofs.geometric
+  - id: analytic-geometry
+    title: "Geometria analityczna"
+    skills:
+      - coord.line.equations
+      - coord.line.through_points
+      - coord.line.parallel
+      - coord.line.perpendicular
+      - coord.line.intersection
+      - coord.segment.length
+      - coord.segment.midpoint
+      - coord.segment.bisector
+      - coord.figures.polygons
+      - coord.figures.properties
+      - coord.circle.equation
+      - coord.symmetry.axial
+      - coord.symmetry.central
+  - id: sequences
+    title: "Ciągi"
+    skills:
+      - seq.basics.general_term
+      - seq.basics.recursive
+      - seq.basics.monotonicity
+      - seq.arithmetic.recognize
+      - seq.arithmetic.general_term
+      - seq.arithmetic.sum
+      - seq.arithmetic.mean
+      - seq.geometric.recognize
+      - seq.geometric.general_term
+      - seq.geometric.sum
+      - seq.geometric.mean
+      - seq.mixed.problems
+      - seq.mixed.applications
+  - id: solid-geometry
+    title: "Stereometria"
+    skills:
+      - stereo.space.lines
+      - stereo.space.line_plane
+      - stereo.space.dihedral
+      - stereo.prism.diagonals
+      - stereo.prism.angles
+      - stereo.prism.volume_area
+      - stereo.pyramid.segments
+      - stereo.pyramid.angles
+      - stereo.pyramid.volume_area
+      - stereo.cylinder.measures
+      - stereo.cone.measures
+      - stereo.cone.angles
+      - stereo.sphere.measures
+      - stereo.solids.similar
+  - id: combinatorics
+    title: "Kombinatoryka"
+    skills:
+      - comb.counting.listing
+      - comb.rules.product
+      - comb.rules.sum
+      - comb.rules.combined
+      - comb.rules.digits
+  - id: probability
+    title: "Rachunek prawdopodobieństwa"
+    skills:
+      - prob.events.space
+      - prob.classical.definition
+      - prob.classical.two_stage
+      - prob.properties.complement
+      - prob.properties.union
+  - id: statistics
+    title: "Statystyka"
+    skills:
+      - prob.stats.mean
+      - prob.stats.weighted_mean
+      - prob.stats.median
+      - prob.stats.mode
+      - prob.stats.problems

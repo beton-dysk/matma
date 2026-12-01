@@ -1,0 +1,60 @@
+area: sys
+title: "Układy równań"
+section: "IV"
+skills:
+  - id: sys.linear.substitution
+    name: "Układy równań liniowych metodą podstawiania"
+    scope: basic
+    stage: secondary
+    requires: [eq.transform.equivalent]
+  - id: sys.linear.elimination
+    name: "Układy równań liniowych metodą przeciwnych współczynników"
+    scope: basic
+    stage: secondary
+    requires: [eq.transform.equivalent]
+  - id: sys.linear.classification
+    name: "Układy oznaczone, nieoznaczone i sprzeczne"
+    scope: basic
+    stage: secondary
+    requires: [sys.linear.substitution, sys.linear.elimination, eq.linear.solutions]
+  - id: sys.linear.geometric
+    name: "Interpretacja geometryczna układu równań liniowych"
+    scope: basic
+    stage: secondary
+    requires: [sys.linear.classification, func.linear.graph]
+  - id: sys.linear.word_problems
+    name: "Zadania tekstowe z układami równań"
+    scope: basic
+    stage: secondary
+    requires: [sys.linear.substitution, sys.linear.elimination, sp.equations.word_problems]
+  - id: sys.linear.percent_problems
+    name: "Zadania o procentach i stężeniach z układami równań"
+    scope: basic
+    stage: secondary
+    requires: [sys.linear.word_problems, sp.percent.problems]
+  # review: parameters are listed for equations and inequalities (III), not for systems
+  - id: sys.parameter.linear
+    name: "Układy równań liniowych z parametrem"
+    scope: extended
+    stage: secondary
+    requires: [sys.linear.classification, eq.parameter.linear]
+  - id: sys.quadratic.linear_quadratic
+    name: "Układ równania liniowego i równania drugiego stopnia"
+    scope: extended
+    stage: secondary
+    requires: [sys.linear.substitution, eq.quadratic.formula]
+  - id: sys.quadratic.two_quadratic
+    name: "Układy dwóch równań drugiego stopnia"
+    scope: extended
+    stage: secondary
+    requires: [sys.quadratic.linear_quadratic, sys.linear.elimination]
+  - id: sys.quadratic.geometric
+    name: "Interpretacja geometryczna układów z równaniem drugiego stopnia"
+    scope: extended
+    stage: secondary
+    requires: [sys.quadratic.linear_quadratic, func.quadratic.graph, coord.circle.equation]
+  - id: sys.quadratic.word_problems
+    name: "Zadania tekstowe prowadzące do układów z równaniem drugiego stopnia"
+    scope: extended
+    stage: secondary
+    requires: [sys.quadratic.linear_quadratic, sys.linear.word_problems]

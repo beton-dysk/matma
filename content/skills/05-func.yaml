@@ -1,0 +1,151 @@
+area: func
+title: "Funkcje"
+section: "V"
+skills:
+  - id: func.basics.concept
+    name: "Pojęcie funkcji i sposoby jej opisywania"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.coordinates, sp.data.charts]
+  - id: func.basics.values
+    name: "Obliczanie wartości funkcji i wyznaczanie argumentów"
+    scope: basic
+    stage: secondary
+    requires: [func.basics.concept, sp.algebra.substitution, sp.equations.linear]
+  - id: func.basics.domain
+    name: "Wyznaczanie dziedziny funkcji"
+    scope: basic
+    stage: secondary
+    requires: [func.basics.values, expr.rational.domain, eq.linear.inequality]
+  - id: func.basics.piecewise
+    name: "Funkcje określone różnymi wzorami na przedziałach"
+    scope: basic
+    stage: secondary
+    requires: [func.basics.values, real.sets.intervals]
+  - id: func.graph.reading
+    name: "Odczytywanie z wykresu dziedziny, zbioru wartości i miejsc zerowych"
+    scope: basic
+    stage: secondary
+    requires: [func.basics.concept, real.sets.intervals]
+  - id: func.graph.properties
+    name: "Monotoniczność, znak oraz wartości najmniejsza i największa z wykresu"
+    scope: basic
+    stage: secondary
+    requires: [func.graph.reading]
+  - id: func.graph.applications
+    name: "Interpretowanie wykresów i tabel w zadaniach praktycznych"
+    scope: basic
+    stage: secondary
+    requires: [func.graph.reading]
+  - id: func.transform.translation
+    name: "Przesunięcia wykresu wzdłuż osi układu współrzędnych"
+    scope: basic
+    stage: secondary
+    requires: [func.graph.reading]
+  - id: func.transform.reflection
+    name: "Symetrie wykresu funkcji względem osi układu współrzędnych"
+    scope: extended
+    stage: secondary
+    requires: [func.graph.reading]
+  # review: graph of |f(x)| is not listed in the 2024 core curriculum
+  - id: func.transform.absolute
+    name: "Wykres wartości bezwzględnej funkcji"
+    scope: extended
+    stage: secondary
+    requires: [func.transform.reflection, real.abs.definition]
+  - id: func.transform.composition
+    name: "Złożenia funkcji"
+    scope: extended
+    stage: secondary
+    requires: [func.basics.values, func.basics.domain]
+  - id: func.proofs.monotonicity
+    name: "Dowodzenie monotoniczności funkcji"
+    scope: extended
+    stage: secondary
+    requires: [func.graph.properties, expr.factor.short_mult]
+  - id: func.linear.graph
+    name: "Wykres funkcji liniowej"
+    scope: basic
+    stage: secondary
+    requires: [func.basics.values]
+  - id: func.linear.coefficients
+    name: "Interpretacja współczynników funkcji liniowej"
+    scope: basic
+    stage: secondary
+    requires: [func.linear.graph]
+  - id: func.linear.formula
+    name: "Wyznaczanie wzoru funkcji liniowej"
+    scope: basic
+    stage: secondary
+    requires: [func.linear.coefficients, sys.linear.elimination]
+  - id: func.linear.properties
+    name: "Miejsce zerowe, monotoniczność i znak funkcji liniowej"
+    scope: basic
+    stage: secondary
+    requires: [func.linear.coefficients, eq.linear.inequality]
+  - id: func.linear.applications
+    name: "Funkcja liniowa w zastosowaniach"
+    scope: basic
+    stage: secondary
+    requires: [func.linear.formula, func.linear.properties]
+  - id: func.quadratic.graph
+    name: "Wykres funkcji kwadratowej"
+    scope: basic
+    stage: secondary
+    requires: [func.basics.values, func.transform.translation]
+  - id: func.quadratic.canonical
+    name: "Postać kanoniczna i wierzchołek paraboli"
+    scope: basic
+    stage: secondary
+    requires: [func.quadratic.graph, expr.short_mult.square]
+  - id: func.quadratic.factored
+    name: "Postać iloczynowa i miejsca zerowe funkcji kwadratowej"
+    scope: basic
+    stage: secondary
+    requires: [func.quadratic.graph, eq.quadratic.formula]
+  - id: func.quadratic.formula
+    name: "Wyznaczanie wzoru funkcji kwadratowej"
+    scope: basic
+    stage: secondary
+    requires: [func.quadratic.canonical, func.quadratic.factored]
+  - id: func.quadratic.properties
+    name: "Zbiór wartości i monotoniczność funkcji kwadratowej"
+    scope: basic
+    stage: secondary
+    requires: [func.quadratic.canonical, func.graph.properties]
+  - id: func.quadratic.extrema
+    name: "Najmniejsza i największa wartość funkcji kwadratowej w przedziale domkniętym"
+    scope: basic
+    stage: secondary
+    requires: [func.quadratic.properties]
+  - id: func.quadratic.applications
+    name: "Funkcja kwadratowa w zagadnieniach geometrycznych i praktycznych"
+    scope: basic
+    stage: secondary
+    requires: [func.quadratic.formula]
+  # review: core curriculum XIII (basic); kept in func because area calc is extended-only
+  - id: func.quadratic.optimization
+    name: "Zadania optymalizacyjne z funkcją kwadratową"
+    scope: basic
+    stage: secondary
+    requires: [func.quadratic.extrema, eq.quadratic.word_problems]
+  - id: func.rational.inverse
+    name: "Proporcjonalność odwrotna i jej wykres"
+    scope: basic
+    stage: secondary
+    requires: [func.basics.values, sp.proportions.direct]
+  - id: func.exponential.graph
+    name: "Funkcja wykładnicza i jej wykres"
+    scope: basic
+    stage: secondary
+    requires: [func.basics.values, real.powers.monotonicity]
+  - id: func.logarithmic.graph
+    name: "Funkcja logarytmiczna i jej wykres"
+    scope: basic
+    stage: secondary
+    requires: [func.exponential.graph, real.log.definition]
+  - id: func.exponential.applications
+    name: "Zastosowania funkcji wykładniczej i logarytmicznej"
+    scope: basic
+    stage: secondary
+    requires: [func.logarithmic.graph, real.percent.compound]

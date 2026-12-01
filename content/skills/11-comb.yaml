@@ -1,0 +1,59 @@
+area: comb
+title: "Kombinatoryka"
+section: "XI"
+skills:
+  - id: comb.counting.listing
+    name: "Zliczanie obiektów w prostych sytuacjach"
+    scope: basic
+    stage: secondary
+    requires: [sp.integers.order_of_operations]
+  - id: comb.rules.product
+    name: "Reguła mnożenia"
+    scope: basic
+    stage: secondary
+    requires: [comb.counting.listing]
+  - id: comb.rules.sum
+    name: "Reguła dodawania"
+    scope: basic
+    stage: secondary
+    requires: [comb.counting.listing]
+  - id: comb.rules.combined
+    name: "Łączne stosowanie reguły mnożenia i dodawania"
+    scope: basic
+    stage: secondary
+    requires: [comb.rules.product, comb.rules.sum]
+  - id: comb.rules.digits
+    name: "Zliczanie liczb o zadanych własnościach"
+    scope: basic
+    stage: secondary
+    requires: [comb.rules.combined, sp.divisibility.rules]
+  - id: comb.factorial.operations
+    name: "Silnia i działania na silniach"
+    scope: extended
+    stage: secondary
+    requires: [comb.rules.product, expr.factor.common_factor]
+  - id: comb.selection.permutations
+    name: "Permutacje"
+    scope: extended
+    stage: secondary
+    requires: [comb.factorial.operations]
+  - id: comb.selection.variations
+    name: "Wariacje bez powtórzeń i z powtórzeniami"
+    scope: extended
+    stage: secondary
+    requires: [comb.factorial.operations]
+  - id: comb.selection.combinations
+    name: "Kombinacje"
+    scope: extended
+    stage: secondary
+    requires: [comb.selection.permutations, comb.selection.variations]
+  - id: comb.binomial.symbol
+    name: "Symbol Newtona i jego własności"
+    scope: extended
+    stage: secondary
+    requires: [comb.selection.combinations]
+  - id: comb.problems.mixed
+    name: "Złożone zadania kombinatoryczne"
+    scope: extended
+    stage: secondary
+    requires: [comb.selection.combinations, comb.rules.digits]

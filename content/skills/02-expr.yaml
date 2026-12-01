@@ -1,0 +1,104 @@
+area: expr
+title: "Wyrażenia algebraiczne"
+section: "II"
+skills:
+  - id: expr.expand.brackets
+    name: "Mnożenie sum algebraicznych (usuwanie nawiasów)"
+    scope: basic
+    stage: secondary
+    requires: [sp.algebra.like_terms]
+  - id: expr.expand.polynomials
+    name: "Dodawanie, odejmowanie i mnożenie wielomianów"
+    scope: basic
+    stage: secondary
+    requires: [expr.expand.brackets, sp.powers.laws]
+  - id: expr.factor.common_factor
+    name: "Wyłączanie wspólnego czynnika przed nawias"
+    scope: basic
+    stage: secondary
+    requires: [expr.expand.brackets, sp.divisibility.gcd_lcm]
+  - id: expr.factor.short_mult
+    name: "Rozkład na czynniki za pomocą wzorów skróconego mnożenia"
+    scope: basic
+    stage: secondary
+    requires: [expr.factor.common_factor, expr.short_mult.square, expr.short_mult.difference_of_squares]
+  - id: expr.factor.grouping
+    name: "Rozkład na czynniki metodą grupowania wyrazów"
+    scope: extended
+    stage: secondary
+    requires: [expr.factor.common_factor]
+  - id: expr.short_mult.square
+    name: "Kwadrat sumy i kwadrat różnicy"
+    scope: basic
+    stage: secondary
+    requires: [expr.expand.brackets]
+  - id: expr.short_mult.difference_of_squares
+    name: "Różnica kwadratów"
+    scope: basic
+    stage: secondary
+    requires: [expr.expand.brackets]
+  - id: expr.short_mult.proofs
+    name: "Dowodzenie tożsamości i prostych nierówności algebraicznych"
+    scope: basic
+    stage: secondary
+    requires: [expr.short_mult.square, expr.short_mult.difference_of_squares]
+  - id: expr.short_mult.cube
+    name: "Sześcian sumy i różnicy oraz suma i różnica sześcianów"
+    scope: extended
+    stage: secondary
+    requires: [expr.short_mult.square]
+  - id: expr.short_mult.power_difference
+    name: "Wzór na różnicę n-tych potęg"
+    scope: extended
+    stage: secondary
+    requires: [expr.short_mult.cube]
+  - id: expr.formulas.transform
+    name: "Przekształcanie wzorów i wyznaczanie zmiennej"
+    scope: basic
+    stage: secondary
+    requires: [sp.equations.linear]
+  - id: expr.binomial.pascal
+    name: "Trójkąt Pascala i rozwinięcie potęgi dwumianu"
+    scope: extended
+    stage: secondary
+    requires: [expr.short_mult.cube]
+  - id: expr.polynomial.division
+    name: "Dzielenie wielomianu przez dwumian x − a"
+    scope: extended
+    stage: secondary
+    requires: [expr.expand.polynomials]
+  - id: expr.polynomial.remainder_theorem
+    name: "Reszta z dzielenia wielomianu i twierdzenie Bézouta"
+    scope: extended
+    stage: secondary
+    requires: [expr.polynomial.division]
+  - id: expr.polynomial.integer_roots
+    name: "Pierwiastki całkowite i wymierne wielomianu"
+    scope: extended
+    stage: secondary
+    requires: [expr.polynomial.remainder_theorem, sp.divisibility.primes]
+  - id: expr.polynomial.factorization
+    name: "Rozkład wielomianu na czynniki"
+    scope: extended
+    stage: secondary
+    requires: [expr.factor.grouping, expr.factor.short_mult, expr.polynomial.integer_roots]
+  - id: expr.rational.domain
+    name: "Dziedzina wyrażenia wymiernego"
+    scope: basic
+    stage: secondary
+    requires: [sp.equations.linear, expr.factor.common_factor]
+  - id: expr.rational.simplify
+    name: "Skracanie wyrażeń wymiernych"
+    scope: basic
+    stage: secondary
+    requires: [expr.rational.domain, expr.factor.short_mult, sp.fractions.reducing]
+  - id: expr.rational.multiply_divide
+    name: "Mnożenie i dzielenie wyrażeń wymiernych"
+    scope: basic
+    stage: secondary
+    requires: [expr.rational.simplify, sp.fractions.multiply_divide]
+  - id: expr.rational.add_subtract
+    name: "Dodawanie i odejmowanie wyrażeń wymiernych"
+    scope: extended
+    stage: secondary
+    requires: [expr.rational.multiply_divide, sp.fractions.common_denominator]

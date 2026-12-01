@@ -1,0 +1,90 @@
+area: calc
+title: "Optymalizacja i rachunek różniczkowy"
+section: "XIII"
+skills:
+  - id: calc.limits.function
+    name: "Granica funkcji w punkcie"
+    scope: extended
+    stage: secondary
+    requires: [func.basics.domain, seq.limit.calculation]
+  - id: calc.limits.one_sided
+    name: "Granice jednostronne"
+    scope: extended
+    stage: secondary
+    requires: [calc.limits.function]
+  - id: calc.limits.infinity
+    name: "Granice w nieskończoności i asymptoty"
+    scope: extended
+    stage: secondary
+    requires: [calc.limits.one_sided, func.rational.inverse]
+  - id: calc.continuity.definition
+    name: "Ciągłość funkcji"
+    scope: extended
+    stage: secondary
+    requires: [calc.limits.one_sided, func.basics.piecewise]
+  - id: calc.continuity.darboux
+    name: "Własność Darboux"
+    scope: extended
+    stage: secondary
+    requires: [calc.continuity.definition]
+  - id: calc.derivative.definition
+    name: "Definicja pochodnej funkcji"
+    scope: extended
+    stage: secondary
+    requires: [calc.limits.function]
+  - id: calc.derivative.interpretation
+    name: "Geometryczna i fizyczna interpretacja pochodnej"
+    scope: extended
+    stage: secondary
+    requires: [calc.derivative.definition, func.linear.coefficients]
+  - id: calc.derivative.power_rules
+    name: "Pochodna potęgi, sumy i różnicy"
+    scope: extended
+    stage: secondary
+    requires: [calc.derivative.definition, real.powers.rational_exponent]
+  - id: calc.derivative.product_quotient
+    name: "Pochodna iloczynu i ilorazu"
+    scope: extended
+    stage: secondary
+    requires: [calc.derivative.power_rules, expr.rational.simplify]
+  - id: calc.derivative.chain
+    name: "Pochodna funkcji złożonej"
+    scope: extended
+    stage: secondary
+    requires: [calc.derivative.power_rules, func.transform.composition]
+  - id: calc.derivative.tangent_line
+    name: "Równanie stycznej do wykresu funkcji"
+    scope: extended
+    stage: secondary
+    requires: [calc.derivative.interpretation, calc.derivative.power_rules, coord.line.equations]
+  - id: calc.analysis.monotonicity
+    name: "Badanie monotoniczności za pomocą pochodnej"
+    scope: extended
+    stage: secondary
+    requires: [calc.derivative.power_rules, eq.polynomial.inequalities]
+  - id: calc.analysis.extrema
+    name: "Ekstrema lokalne funkcji"
+    scope: extended
+    stage: secondary
+    requires: [calc.analysis.monotonicity]
+  - id: calc.analysis.closed_interval
+    name: "Najmniejsza i największa wartość funkcji w przedziale"
+    scope: extended
+    stage: secondary
+    requires: [calc.analysis.extrema, real.sets.intervals]
+  # review: not a named curriculum item in the 2024 text; confirm it belongs here
+  - id: calc.analysis.graph
+    name: "Badanie przebiegu zmienności funkcji"
+    scope: extended
+    stage: secondary
+    requires: [calc.analysis.extrema, calc.limits.infinity]
+  - id: calc.optimization.algebraic
+    name: "Zadania optymalizacyjne z liczbami i funkcjami"
+    scope: extended
+    stage: secondary
+    requires: [calc.analysis.closed_interval, func.quadratic.optimization]
+  - id: calc.optimization.geometric
+    name: "Zadania optymalizacyjne z geometrii"
+    scope: extended
+    stage: secondary
+    requires: [calc.optimization.algebraic, stereo.prism.volume_area, plan.area.triangle]

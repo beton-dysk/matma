@@ -1,0 +1,95 @@
+area: stereo
+title: "Stereometria"
+section: "X"
+skills:
+  - id: stereo.space.lines
+    name: "Wzajemne położenie prostych w przestrzeni"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.angles]
+  - id: stereo.space.line_plane
+    name: "Kąt między prostą a płaszczyzną"
+    scope: basic
+    stage: secondary
+    requires: [stereo.space.lines, trig.right.ratios]
+  - id: stereo.space.dihedral
+    name: "Kąt dwuścienny"
+    scope: basic
+    stage: secondary
+    requires: [stereo.space.line_plane]
+  - id: stereo.space.perpendicular
+    name: "Prostopadłość prostej i płaszczyzny oraz trzy proste prostopadłe"
+    scope: extended
+    stage: secondary
+    requires: [stereo.space.line_plane]
+  - id: stereo.prism.diagonals
+    name: "Przekątne graniastosłupów"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.pythagoras, real.roots.extract_factor, stereo.space.lines]
+  - id: stereo.prism.angles
+    name: "Kąty w graniastosłupach"
+    scope: basic
+    stage: secondary
+    requires: [stereo.prism.diagonals, stereo.space.line_plane, trig.right.solving]
+  - id: stereo.prism.volume_area
+    name: "Objętość i pole powierzchni graniastosłupa"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.volumes, plan.area.triangle]
+  - id: stereo.pyramid.segments
+    name: "Wysokości i krawędzie ostrosłupów"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.pythagoras, plan.triangle.special, plan.polygon.regular]
+  - id: stereo.pyramid.angles
+    name: "Kąty w ostrosłupach"
+    scope: basic
+    stage: secondary
+    requires: [stereo.pyramid.segments, stereo.space.dihedral, trig.right.solving]
+  - id: stereo.pyramid.volume_area
+    name: "Objętość i pole powierzchni ostrosłupa"
+    scope: basic
+    stage: secondary
+    requires: [stereo.pyramid.segments, sp.geometry.volumes, plan.area.triangle]
+  - id: stereo.cylinder.measures
+    name: "Objętość i pole powierzchni walca"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.circle, sp.geometry.volumes]
+  - id: stereo.cone.measures
+    name: "Objętość i pole powierzchni stożka"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.circle, sp.geometry.pythagoras, sp.geometry.volumes]
+  - id: stereo.cone.angles
+    name: "Kąty w walcu i stożku"
+    scope: basic
+    stage: secondary
+    requires: [stereo.cone.measures, stereo.cylinder.measures, trig.right.solving]
+  - id: stereo.sphere.measures
+    name: "Objętość i pole powierzchni kuli"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.circle, real.roots.odd_degree]
+  - id: stereo.solids.similar
+    name: "Objętości brył podobnych"
+    scope: basic
+    stage: secondary
+    requires: [plan.similarity.areas, stereo.prism.volume_area]
+  # review: not a named curriculum item in the 2024 text; confirm it belongs here
+  - id: stereo.solids.combined
+    name: "Bryły wpisane i opisane"
+    scope: extended
+    stage: secondary
+    requires: [stereo.sphere.measures, stereo.cone.angles]
+  - id: stereo.section.cube
+    name: "Przekroje sześcianu"
+    scope: extended
+    stage: secondary
+    requires: [stereo.space.perpendicular, plan.area.quadrilateral]
+  - id: stereo.section.pyramid
+    name: "Przekroje ostrosłupów prawidłowych"
+    scope: extended
+    stage: secondary
+    requires: [stereo.section.cube, stereo.pyramid.angles]

@@ -1,0 +1,255 @@
+# Primary-school review, then core curriculum sections in order (basic level).
+# Checked in December 2026 against the 2024 core curriculum (Dz.U. 2024 poz. 1019)
+# as reproduced online; verify marked items against the official CKE documents.
+id: matura-basic
+title: "Matura podstawowa"
+chapters:
+  - id: primary-school-review
+    title: "Powtórka ze szkoły podstawowej"
+    skills:
+      - sp.numbers.number_line
+      - sp.integers.signs
+      - sp.integers.order_of_operations
+      - sp.divisibility.rules
+      - sp.divisibility.primes
+      - sp.divisibility.gcd_lcm
+      - sp.fractions.reducing
+      - sp.fractions.mixed_numbers
+      - sp.fractions.common_denominator
+      - sp.fractions.add_subtract
+      - sp.fractions.multiply_divide
+      - sp.fractions.operations
+      - sp.decimals.conversion
+      - sp.decimals.operations
+      - sp.decimals.rounding
+      - sp.proportions.direct
+      - sp.percent.basics
+      - sp.percent.problems
+      - sp.powers.natural_exponent
+      - sp.powers.laws
+      - sp.roots.basics
+      - sp.algebra.substitution
+      - sp.algebra.like_terms
+      - sp.equations.linear
+      - sp.equations.word_problems
+      - sp.geometry.angles
+      - sp.geometry.triangles
+      - sp.geometry.pythagoras
+      - sp.geometry.quadrilaterals
+      - sp.geometry.area_perimeter
+      - sp.geometry.circle
+      - sp.geometry.volumes
+      - sp.geometry.coordinates
+      - sp.units.conversion
+      - sp.data.charts
+  - id: real-numbers
+    title: "Liczby rzeczywiste"
+    skills:
+      - real.numbers.classify
+      - real.numbers.arithmetic
+      - real.numbers.periodic_decimal
+      - real.numbers.compare
+      - real.sets.operations  # review: set operations are not a separate item of the 2024 core curriculum
+      - real.sets.intervals
+      - real.sets.interval_operations  # review: only marking intervals on the number line is listed explicitly
+      - real.powers.integer_exponent
+      - real.powers.rational_exponent
+      - real.powers.real_exponent
+      - real.powers.monotonicity
+      - real.roots.operations
+      - real.roots.extract_factor
+      - real.roots.odd_degree
+      - real.roots.short_mult
+      - real.roots.rationalize
+      - real.roots.rationalize_conjugate
+      - real.notation.scientific  # review: not a named item of the 2024 core curriculum
+      - real.abs.definition
+      - real.abs.expressions  # review: the explicit item covers interpretation and simple equations
+      - real.abs.equations
+      - real.log.definition
+      - real.log.properties
+      - real.percent.calculations
+      - real.percent.points  # review: not a named item of the 2024 core curriculum
+      - real.percent.compound
+      - real.approx.errors  # review: not a named item of the 2024 core curriculum
+      - real.divisibility.remainders
+      - real.divisibility.proofs
+  - id: algebraic-expressions
+    title: "Wyrażenia algebraiczne"
+    skills:
+      - expr.expand.brackets
+      - expr.expand.polynomials
+      - expr.factor.common_factor
+      - expr.factor.short_mult
+      - expr.short_mult.square
+      - expr.short_mult.difference_of_squares
+      - expr.short_mult.proofs
+      - expr.formulas.transform
+      - expr.rational.domain  # review: supports II (multiplying and dividing rational expressions)
+      - expr.rational.simplify
+      - expr.rational.multiply_divide  # review: listed in II (basic), but some 2027 guides call rational expressions extended-only
+  - id: equations-inequalities
+    title: "Równania i nierówności"
+    skills:
+      - eq.transform.equivalent
+      - eq.transform.proportion  # review: only given as an example in III.1; rational equations are extended
+      - eq.linear.solutions
+      - eq.linear.inequality
+      - eq.linear.compound  # review: not a named item of the 2024 core curriculum
+      - eq.linear.word_problems
+      - eq.quadratic.zero_product
+      - eq.quadratic.incomplete
+      - eq.quadratic.formula
+      - eq.quadratic.inequality
+      - eq.quadratic.word_problems
+      - eq.polynomial.factored
+  - id: systems-of-equations
+    title: "Układy równań"
+    skills:
+      - sys.linear.substitution
+      - sys.linear.elimination
+      - sys.linear.classification
+      - sys.linear.geometric
+      - sys.linear.word_problems
+      - sys.linear.percent_problems
+  - id: functions
+    title: "Funkcje"
+    skills:
+      - func.basics.concept
+      - func.basics.values
+      - func.basics.domain
+      - func.basics.piecewise
+      - func.graph.reading
+      - func.graph.properties
+      - func.graph.applications
+      - func.transform.translation
+      - func.linear.graph
+      - func.linear.coefficients
+      - func.linear.formula
+      - func.linear.properties
+      - func.linear.applications
+      - func.quadratic.graph
+      - func.quadratic.canonical
+      - func.quadratic.factored
+      - func.quadratic.formula
+      - func.quadratic.properties
+      - func.quadratic.extrema
+      - func.quadratic.applications
+      - func.rational.inverse
+      - func.exponential.graph
+      - func.logarithmic.graph
+      - func.exponential.applications
+  - id: sequences
+    title: "Ciągi"
+    skills:
+      - seq.basics.general_term
+      - seq.basics.recursive
+      - seq.basics.monotonicity
+      - seq.arithmetic.recognize
+      - seq.arithmetic.general_term
+      - seq.arithmetic.sum
+      - seq.arithmetic.mean
+      - seq.geometric.recognize
+      - seq.geometric.general_term
+      - seq.geometric.sum
+      - seq.geometric.mean
+      - seq.mixed.problems
+      - seq.mixed.applications
+  - id: trigonometry
+    title: "Trygonometria"
+    skills:
+      - trig.right.ratios
+      - trig.right.special_angles
+      - trig.right.solving
+      - trig.right.applications
+      - trig.angles.obtuse
+      - trig.identities.pythagorean
+      - trig.identities.tangent
+      - trig.identities.simplify
+      # review: trig.laws.sine is left out as extended (2024 amendment); sources disagree
+      - trig.laws.cosine
+      - trig.laws.area
+  - id: plane-geometry
+    title: "Planimetria"
+    skills:
+      - plan.angles.relations
+      - plan.triangle.inequality
+      - plan.triangle.classification
+      - plan.triangle.special
+      - plan.triangle.congruence
+      - plan.triangle.centers
+      - plan.triangle.bisector  # review: listed only among the required proofs
+      - plan.circle.elements
+      - plan.circle.tangent
+      - plan.circle.mutual_position  # review: not a named item of section VIII
+      - plan.circle.angles
+      - plan.circle.arc_sector
+      - plan.circle.incircle_circumcircle
+      - plan.quadrilateral.parallelograms
+      - plan.quadrilateral.trapezoids
+      - plan.polygon.regular
+      - plan.similarity.thales
+      - plan.similarity.criteria
+      - plan.similarity.areas
+      - plan.area.triangle
+      - plan.area.quadrilateral
+      - plan.applications.trig
+      - plan.proofs.geometric
+  - id: analytic-geometry
+    title: "Geometria analityczna na płaszczyźnie kartezjańskiej"
+    skills:
+      - coord.line.equations
+      - coord.line.through_points
+      - coord.line.parallel
+      - coord.line.perpendicular
+      - coord.line.intersection
+      - coord.segment.length
+      - coord.segment.midpoint
+      - coord.segment.bisector
+      - coord.figures.polygons
+      - coord.figures.properties
+      - coord.circle.equation
+      - coord.symmetry.axial
+      - coord.symmetry.central
+  - id: solid-geometry
+    title: "Stereometria"
+    skills:
+      - stereo.space.lines
+      - stereo.space.line_plane
+      - stereo.space.dihedral
+      - stereo.prism.diagonals
+      - stereo.prism.angles
+      - stereo.prism.volume_area
+      - stereo.pyramid.segments
+      - stereo.pyramid.angles
+      - stereo.pyramid.volume_area
+      - stereo.cylinder.measures
+      - stereo.cone.measures
+      - stereo.cone.angles
+      - stereo.sphere.measures
+      - stereo.solids.similar
+  - id: combinatorics
+    title: "Kombinatoryka"
+    skills:
+      - comb.counting.listing
+      - comb.rules.product
+      - comb.rules.sum
+      - comb.rules.combined
+      - comb.rules.digits
+  - id: probability-statistics
+    title: "Rachunek prawdopodobieństwa i statystyka"
+    skills:
+      - prob.events.space
+      - prob.classical.definition
+      - prob.classical.two_stage
+      - prob.properties.complement  # review: not a named item of section XII
+      - prob.properties.union  # review: not a named item of section XII
+      - prob.stats.mean
+      - prob.stats.weighted_mean
+      - prob.stats.median
+      - prob.stats.mode
+      - prob.stats.problems
+  - id: optimization
+    title: "Optymalizacja"
+    skills:
+      - func.quadratic.optimization

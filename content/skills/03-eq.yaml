@@ -1,0 +1,114 @@
+area: eq
+title: "Równania i nierówności"
+section: "III"
+skills:
+  - id: eq.transform.equivalent
+    name: "Równoważne przekształcanie równań i nierówności"
+    scope: basic
+    stage: secondary
+    requires: [sp.equations.linear]
+  - id: eq.transform.proportion
+    name: "Równania w postaci proporcji z niewiadomą w mianowniku"
+    scope: basic
+    stage: secondary
+    requires: [eq.transform.equivalent, expr.rational.domain, eq.quadratic.formula]
+  - id: eq.linear.solutions
+    name: "Równania i nierówności sprzeczne oraz tożsamościowe"
+    scope: basic
+    stage: secondary
+    requires: [eq.transform.equivalent, expr.expand.brackets]
+  - id: eq.linear.inequality
+    name: "Nierówności liniowe z jedną niewiadomą"
+    scope: basic
+    stage: secondary
+    requires: [eq.transform.equivalent, real.sets.intervals]
+  - id: eq.linear.compound
+    name: "Koniunkcja i alternatywa nierówności liniowych"
+    scope: basic
+    stage: secondary
+    requires: [eq.linear.inequality, real.sets.interval_operations]
+  - id: eq.linear.word_problems
+    name: "Zadania tekstowe z równaniami i nierównościami liniowymi"
+    scope: basic
+    stage: secondary
+    requires: [sp.equations.word_problems, eq.linear.inequality]
+  - id: eq.quadratic.zero_product
+    name: "Równania w postaci iloczynowej (iloczyn równy zero)"
+    scope: basic
+    stage: secondary
+    requires: [sp.equations.linear]
+  - id: eq.quadratic.incomplete
+    name: "Równania kwadratowe niezupełne"
+    scope: basic
+    stage: secondary
+    requires: [eq.quadratic.zero_product, expr.factor.common_factor, expr.short_mult.difference_of_squares, real.roots.extract_factor]
+  - id: eq.quadratic.formula
+    name: "Rozwiązywanie równań kwadratowych za pomocą wyróżnika"
+    scope: basic
+    stage: secondary
+    requires: [eq.quadratic.incomplete]
+  - id: eq.quadratic.inequality
+    name: "Nierówności kwadratowe"
+    scope: basic
+    stage: secondary
+    requires: [eq.quadratic.formula, real.sets.interval_operations]
+  - id: eq.quadratic.word_problems
+    name: "Zadania tekstowe prowadzące do równań i nierówności kwadratowych"
+    scope: basic
+    stage: secondary
+    requires: [eq.quadratic.inequality, eq.linear.word_problems]
+  - id: eq.polynomial.factored
+    name: "Równania wielomianowe zapisane w postaci iloczynowej"
+    scope: basic
+    stage: secondary
+    requires: [eq.quadratic.zero_product, eq.quadratic.formula]
+  - id: eq.polynomial.equations
+    name: "Równania wielomianowe rozwiązywane przez rozkład na czynniki"
+    scope: extended
+    stage: secondary
+    requires: [eq.polynomial.factored, expr.polynomial.factorization]
+  - id: eq.polynomial.biquadratic
+    name: "Równania dwukwadratowe i metoda podstawienia"
+    scope: extended
+    stage: secondary
+    requires: [eq.quadratic.formula]
+  - id: eq.polynomial.inequalities
+    name: "Nierówności wielomianowe"
+    scope: extended
+    stage: secondary
+    requires: [eq.polynomial.equations, eq.quadratic.inequality]
+  - id: eq.rational.equations
+    name: "Równania wymierne"
+    scope: extended
+    stage: secondary
+    requires: [eq.transform.proportion, eq.polynomial.factored, expr.rational.add_subtract]
+  - id: eq.rational.inequalities
+    name: "Nierówności wymierne"
+    scope: extended
+    stage: secondary
+    requires: [eq.rational.equations, eq.polynomial.inequalities]
+  - id: eq.rational.word_problems
+    name: "Zadania tekstowe z równaniami wymiernymi: droga i praca"
+    scope: extended
+    stage: secondary
+    requires: [eq.rational.equations, sp.units.conversion]
+  - id: eq.vieta.formulas
+    name: "Wzory Viète'a"
+    scope: extended
+    stage: secondary
+    requires: [eq.quadratic.formula]
+  - id: eq.vieta.expressions
+    name: "Wyrażenia z pierwiastkami trójmianu obliczane ze wzorów Viète'a"
+    scope: extended
+    stage: secondary
+    requires: [eq.vieta.formulas, expr.short_mult.square]
+  - id: eq.parameter.linear
+    name: "Równania i nierówności liniowe z parametrem"
+    scope: extended
+    stage: secondary
+    requires: [eq.linear.solutions, eq.linear.inequality]
+  - id: eq.parameter.quadratic
+    name: "Równania i nierówności kwadratowe z parametrem"
+    scope: extended
+    stage: secondary
+    requires: [eq.vieta.expressions, eq.quadratic.inequality, eq.parameter.linear]
