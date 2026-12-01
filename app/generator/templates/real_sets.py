@@ -552,10 +552,11 @@ def interval_operations(ctx: Ctx) -> Draft:
     )
     surds = [end for end in ends if end.atoms(sympy.Pow)]
     if surds:
-        approximations = ", ".join(
-            rf"{render.latex(end)} \approx {render.decimal(answers.round_half_up(end, 2))}" for end in surds
+        # Separate formulas: a comma between them would read like a decimal comma.
+        approximations = "; ".join(
+            rf"${render.latex(end)} \approx {render.decimal(answers.round_half_up(end, 2))}$" for end in surds
         )
-        solution.append(f"Aby uporządkować końce przedziałów, oszacuj pierwiastki: ${approximations}$.")
+        solution.append(f"Aby uporządkować końce przedziałów, oszacuj pierwiastki: {approximations}.")
     sets_text = f"${render.latex(a)}$ i ${render.latex(b)}$" if operation != "A'" else f"${render.latex(a)}$"
     solution += [
         f"Zaznacz na osi liczbowej: {sets_text}.",

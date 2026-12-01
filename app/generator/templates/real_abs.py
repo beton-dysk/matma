@@ -131,24 +131,31 @@ def _numeric(ctx: Ctx) -> Draft:
     )
 
 
-def _breakpoint(ctx: Ctx) -> sympy.Expr:
-    if ctx.has("roots") and ctx.rng.random() < 0.6:
+def _breakpoints(ctx: Ctx) -> tuple[sympy.Expr, sympy.Expr]:
+    """Two points where the signs change, showing the selected number tags."""
+
+    def surd() -> sympy.Expr:
         return ctx.surd(max_coefficient=3, radicands=(2, 3, 5, 7))
-    return _rational(ctx)
+
+    first = surd() if ctx.has("roots") else _rational(ctx)
+    if ctx.has("frac"):
+        second = ctx.fraction(max_denominator=6, max_abs=5)
+    elif ctx.has("roots") and ctx.rng.random() < 0.4:
+        second = surd()
+    else:
+        second = _rational(ctx)
+    return first, second
 
 
 def _symbolic(ctx: Ctx) -> Draft:
     """Simplify `|x - a| +- |x - b|` for x in a range where both signs are fixed."""
     rng = ctx.rng
-    a, b = _breakpoint(ctx), _breakpoint(ctx)
+    a, b = _breakpoints(ctx)
     if a == b:
         ctx.reject("equal breakpoints")
     if compare.sign(b - a) < 0:
         a, b = b, a
-    shown = [a, b]
-    if ctx.has("roots") and not any(v.atoms(sympy.Pow) for v in shown):
-        ctx.reject("no root")
-    _check_tags(ctx, shown, shown)
+    _check_tags(ctx, [a, b], [a, b])
     region = rng.choice(("between", "between", "left", "right"))
     if region == "between":
         condition = rf"x \in {render.interval(a, b)}"

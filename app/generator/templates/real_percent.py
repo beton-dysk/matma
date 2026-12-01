@@ -138,12 +138,13 @@ def _original(ctx: Ctx, show) -> _Percent:
     factor = 1 + percent / 100 if raised else 1 - percent / 100
     final = original * factor
     item = rng.choice(("rower", "laptop", "plecak", "telefon"))
-    change = "podwyżce" if raised else "obniżce"
+    # The noun after "po" (locative) and after "przed" (instrumental).
+    after, before = ("podwyżce", "podwyżką") if raised else ("obniżce", "obniżką")
     p, f = show(percent), show(final)
     show(original)
     sign = "+" if raised else "-"
     return _Percent(
-        f"Po {change} o ${p}\\%$ {item} kosztuje ${f}$ zł. Ile złotych kosztował przed {change}?",
+        f"Po {after} o ${p}\\%$ {item} kosztuje ${f}$ zł. Ile złotych kosztował przed {before}?",
         original,
         [
             f"Nowa cena to ${100}\\% {sign} {p}\\%$ ceny początkowej, czyli ${show(factor * 100)}\\%$.",
