@@ -1,0 +1,155 @@
+{# One exercise per screen. Hints and the solution are only in the page once the student may
+   see them (a self-check shows the model solution on request). #}
+{% extends "base_student.html" %}
+
+{% block title %}{{ title }} – matma{% endblock %}
+{% block head %}{% include "portal/_style.html" %}{% endblock %}
+
+{% macro hidden() %}
+{% for name, value in exercise.fields.items() %}
+<input type="hidden" name="{{ name }}" value="{{ value }}">
+{% endfor %}
+{% endmacro %}
+
+{% macro solution() %}
+{% for step in problem.solution %}
+<p>{{ step }}</p>
+{% else %}
+<p>Brak rozwiązania.</p>
+{% endfor %}
+{% if problem.format == "choice" and problem.choices %}
+  {% for choice in problem.choices if choice.correct %}
+<p>Poprawna odpowiedź: <strong>{{ choice.label }}</strong></p>
+  {% endfor %}
+{% elif problem.format == "true_false" and problem.statements %}
+<p>Poprawne oceny:
+  {% for statement in problem.statements %}{{ loop.index }} – <strong>{{ "P" if statement.value else "F" }}</strong>{{ ", " if not loop.last }}{% endfor %}
+</p>
+{% endif %}
+{% endmacro %}
+
+{% block content %}
+<div class="topbar">
+  <a href="{{ home }}">← Start</a>
+  <span class="muted">{{ worksheet.title if worksheet else "Trening" }}</span>
+</div>
+
+{% if worksheet %}
+<nav class="dots" aria-label="Zadania w zestawie">
+  {% for url in urls %}
+  <a href="{{ url }}"{% if loop.index0 == exercise.index %} aria-current="page"{% endif %}
+     {%- if loop.index0 in progress %} class="{{ 'ok' if progress[loop.index0] else 'wrong' }}"
+     title="{{ 'dobrze' if progress[loop.index0] else 'błąd' }}"{% endif %}>{{ loop.index }}</a>
+  {% endfor %}
+</nav>
+<h2>Zadanie {{ exercise.index + 1 }} z {{ urls|length }}</h2>
+{% else %}
+<h2>{{ title }}</h2>
+{% endif %}
+<p class="muted">Trudność:
+  <span role="img" aria-label="{{ problem.difficulty }} z 5">{{ "★" * problem.difficulty }}{{ "☆" * (5 - problem.difficulty) }}</span>
+</p>
+
+<div class="statement">{{ problem.statement }}</div>
+
+{% if feedback %}
+<article id="wynik" class="verdict {{ feedback.verdict }}" role="status">
+  <p><strong>{{ feedback.message }}</strong></p>
+  <p>Twoja odpowiedź:
+    {% if feedback.latex %}${{ feedback.latex }}${% else %}<code>{{ feedback.answer }}</code>{% endif %}
+  </p>
+  {% if feedback.mistake %}<p>Prawdopodobny błąd: {{ feedback.mistake }}.</p>{% endif %}
+  <details>
+    <summary>Pełne rozwiązanie</summary>
+    {{ solution() }}
+  </details>
+  <a href="{{ similar_url }}" role="button" class="secondary wide">Podobne zadanie</a>
+  {% if not worksheet %}
+  <a href="{{ home }}/trening" role="button" class="wide">Następne zadanie</a>
+  {% endif %}
+</article>
+{% endif %}
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+{% if mode == "self_check" %}
+<details{% if typed %} open{% endif %}>
+  <summary role="button" class="secondary">Pokaż rozwiązanie wzorcowe</summary>
+  {{ solution() }}
+  <form method="post" action="{{ home }}/sprawdz" class="pager">
+    {{ hidden() }}
+    <button type="submit" name="ocena" value="dobrze">Zrobiłem dobrze</button>
+    <button type="submit" name="ocena" value="blad" class="secondary">Miałem błąd</button>
+  </form>
+</details>
+{% else %}
+{% if feedback %}
+<details{% if error %} open{% endif %}>
+<summary>Spróbuj jeszcze raz</summary>
+{% endif %}
+<form method="post" action="{{ home }}/sprawdz">
+  {{ hidden() }}
+  {% if mode == "choice" %}
+  <div class="options">
+    {% for label in labels %}
+    <label>
+      <input type="radio" name="odpowiedz" value="{{ label }}"{% if typed.get("odpowiedz") == label %} checked{% endif %} required>
+      <span><strong>{{ label }}.</strong>{% if label in choices %} ${{ choices[label] }}${% endif %}</span>
+    </label>
+    {% endfor %}
+  </div>
+  {% elif mode == "true_false" %}
+  <div class="statements">
+    {% for statement in problem.statements %}
+    {% set name = "s%d"|format(loop.index0) %}
+    <fieldset>
+      <p>{{ loop.index }}. {{ statement.text }}</p>
+      {% for value, word in [("P", "prawda"), ("F", "fałsz")] %}
+      <label title="{{ word }}">
+        <input type="radio" name="{{ name }}" value="{{ value }}"{% if typed.get(name) == value %} checked{% endif %} required>
+        {{ value }}
+      </label>
+      {% endfor %}
+    </fieldset>
+    {% endfor %}
+  </div>
+  {% else %}
+  {% set kind = problem.answer.kind %}
+  <label for="answer">Twoja odpowiedź</label>
+  <input type="hidden" name="kind" value="{{ kind }}">
+  <input type="text" id="answer" name="odpowiedz" value="{{ typed.get('odpowiedz', '') }}"
+         maxlength="{{ parser_limit }}" autocomplete="off" autocapitalize="off" autocorrect="off"
+         spellcheck="false" required
+         {% if kind in ("number", "expression", "set", "interval") %}
+         hx-post="{{ home }}/podglad" hx-trigger="input changed delay:400ms" hx-target="#preview"
+         hx-swap="innerHTML" hx-sync="this:replace"
+         {% endif %}>
+  {% if problem.answer.round_to is not none %}
+  <p class="muted">Zaokrąglij wynik do {{ problem.answer.round_to }}
+    {{ "miejsca" if problem.answer.round_to == 1 else "miejsc" }} po przecinku.</p>
+  {% endif %}
+  <div id="preview" class="preview" aria-live="polite"></div>
+  {% include "portal/_keypad.html" %}
+  {% endif %}
+  <button type="submit">Sprawdź</button>
+</form>
+{% if feedback %}</details>{% endif %}
+{% endif %}
+
+{% if hint_count %}
+{% include "portal/_hints.html" %}
+{% endif %}
+
+{% if worksheet %}
+<div class="pager">
+  {% if exercise.index > 0 %}
+  <a href="{{ urls[exercise.index - 1] }}" role="button" class="secondary outline">← Poprzednie</a>
+  {% else %}<span></span>{% endif %}
+  {% if exercise.index + 1 < urls|length %}
+  <a href="{{ urls[exercise.index + 1] }}" role="button" class="secondary outline">Następne →</a>
+  {% else %}
+  <a href="{{ home }}" role="button" class="secondary outline">Koniec zestawu</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

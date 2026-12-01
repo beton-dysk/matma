@@ -1,0 +1,71 @@
+{% extends "students/page.html" %}
+
+{% block tab_content %}
+<h2>Sugestie statusów</h2>
+{% for item in suggestions %}
+{% set skill = content.skills[item.skill_id] %}
+<article data-suggestion="{{ item.skill_id }}:{{ item.suggested }}">
+  <p>
+    <strong>{{ skill.name }}</strong><br>
+    {{ item.correct }} z {{ item.total }} ostatnich prób poprawnych.
+    Teraz: {{ icons[item.status] }} {{ labels[item.status] }} →
+    propozycja: {{ icons[item.suggested] }} {{ labels[item.suggested] }}
+  </p>
+  <div class="actions">
+    {% for action, text, style in [("przyjmij", "Przyjmij", ""), ("odrzuc", "Odrzuć", "secondary outline")] %}
+    <form method="post" action="/uczniowie/{{ student.id }}/sugestie/{{ item.skill_id }}/{{ action }}">
+      <input type="hidden" name="status" value="{{ item.suggested }}">
+      <button type="submit" class="{{ style }}">{{ text }}</button>
+    </form>
+    {% endfor %}
+  </div>
+</article>
+{% else %}
+<p>Brak sugestii.</p>
+{% endfor %}
+
+<h2>Skuteczność w ostatnich {{ days }} dniach</h2>
+{% if accuracy %}
+<div class="overflow-auto">
+  <table>
+    <thead>
+      <tr><th>Umiejętność</th><th>Poprawne</th><th>Skuteczność</th></tr>
+    </thead>
+    <tbody>
+      {% for item in accuracy %}
+      <tr data-accuracy="{{ item.skill_id }}">
+        <td>{{ content.skills[item.skill_id].name }}</td>
+        <td>{{ item.correct }}/{{ item.total }}</td>
+        <td>{{ item.percent }}%</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p>Brak rozwiązanych zadań w tym okresie.</p>
+{% endif %}
+
+<h2>Ostatnie próby</h2>
+{% if attempts %}
+{% for item in attempts %}
+<article>
+  <p>
+    <span role="img" aria-label="{{ 'dobrze' if item.row.correct else 'błąd' }}">{{ "✅" if item.row.correct else "❌" }}</span>
+    <strong>{{ item.title }}</strong>
+    <span class="muted">
+      {{ datetime(item.row.at) }} ·
+      {% if item.row.item_index is none %}trening{% else %}zestaw, zadanie {{ item.row.item_index + 1 }}{% endif %}
+    </span>
+  </p>
+  <p>{{ item.statement }}</p>
+  <p class="muted">
+    Odpowiedź: <code>{{ item.row.answer_raw }}</code> · podpowiedzi: {{ item.row.hints_used }}
+    {% if item.mistake %}· prawdopodobny błąd: {{ item.mistake }}{% endif %}
+  </p>
+</article>
+{% endfor %}
+{% else %}
+<p>Uczeń nie rozwiązał jeszcze żadnego zadania.</p>
+{% endif %}
+{% endblock %}

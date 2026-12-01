@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Pomoc – matma{% endblock %}
+
+{% block content %}
+<h1>Pomoc</h1>
+<ul aria-label="Spis treści">
+  <li><a href="#start">Szybki start</a></li>
+  <li><a href="#statusy">Statusy i luki</a></li>
+  <li><a href="#generator">Generator i tagi</a></li>
+  <li><a href="#zestawy">Zestawy i wydruki</a></li>
+  <li><a href="#portal">Portal ucznia i wyniki</a></li>
+  <li><a href="#prywatnosc">Linki i prywatność</a></li>
+  <li><a href="#slowniczek">Słowniczek</a></li>
+</ul>
+
+<section id="start">
+  <h2>Szybki start</h2>
+  <ol>
+    <li>W zakładce <a href="/uczniowie">Uczniowie</a> dodaj ucznia: imię lub pseudonim, szkołę, zakres,
+      ścieżki nauki i bieżący dział.</li>
+    <li>Na stronie ucznia oznacz statusy umiejętności. Nie musisz oznaczać wszystkich od razu.</li>
+    <li>W <a href="/generator">Generatorze</a> wybierz ucznia i dział, zaznacz rodzaje zadań, ustaw tagi
+      i kliknij „Generuj”. Przejrzyj podgląd i zapisz zestaw.</li>
+    <li>Wydrukuj zestaw albo przypisz go uczniowi, aby rozwiązał go w przeglądarce.</li>
+    <li>Wyślij uczniowi jego link ze strony ucznia.</li>
+    <li>Zaglądaj do zakładki „Wyniki” i decyduj, które sugestie statusów przyjąć.</li>
+  </ol>
+</section>
+
+<section id="statusy">
+  <h2>Statusy i luki</h2>
+  <table>
+    <thead><tr><th>Symbol</th><th>Status</th><th>Kiedy go używać</th></tr></thead>
+    <tbody>
+      {% for key, meaning in [
+           ("unknown", "Jeszcze nie sprawdzaliście tej umiejętności (stan domyślny)."),
+           ("gap", "Uczeń nie umie: to luka, którą trzeba nadrobić."),
+           ("learning", "Uczeń właśnie to ćwiczy."),
+           ("ok", "Uczeń to umie.")] %}
+      <tr><td>{{ icons[key] }}</td><td>{{ labels[key] }}</td><td>{{ meaning }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p>Przycisk statusu przełącza kolejno wszystkie cztery stany. Z listy obok możesz ustawić status od
+    razu, a w polu notatki zapisać uwagi. Każda zmiana trafia do zakładki „Historia”.</p>
+  <ul>
+    <li><strong>Luki u podstaw</strong>: braki uporządkowane według tego, ile umiejętności ze ścieżek
+      ucznia od nich zależy. Zacznij od góry listy.</li>
+    <li><strong>Co dalej</strong>: umiejętności, których uczeń jeszcze nie umie, a ma już opanowane
+      wszystko, co jest do nich potrzebne. Bieżący dział jest na początku.</li>
+  </ul>
+</section>
+
+<section id="generator">
+  <h2>Generator i tagi</h2>
+  <p><strong>Tag</strong> wplata w zadanie wcześniejszą umiejętność. Może zmienić:</p>
+  <ul>
+    <li>liczby w zadaniu (np. ułamki albo pierwiastki),</li>
+    <li>zapis, tak aby trzeba było użyć danej umiejętności (np. wyciągnąć czynnik przed nawias),</li>
+    <li>wymaganą postać odpowiedzi (np. bez niewymierności w mianowniku).</li>
+  </ul>
+  <p>Przykład: to samo zadanie „Wartość wyrażenia z potęgami” z różnymi tagami.</p>
+  {% for example in examples %}
+  <article>
+    <p><strong>{{ example.caption }}</strong> · trudność
+      <span role="img" aria-label="{{ example.difficulty }} z 5">{{ "★" * example.difficulty }}{{ "☆" * (5 - example.difficulty) }}</span>
+    </p>
+    <p>{{ example.statement }}</p>
+  </article>
+  {% endfor %}
+  <p>Gwiazdki pokazują trudność: bazową trudność zadania powiększoną o wagi wybranych tagów (od 1 do 5).
+    Niektóre tagi wymagają innych (zostaną dodane automatycznie) albo się wykluczają.</p>
+  <ul>
+    <li><strong>Losuj tagi</strong>: losowy zestaw tagów o trudności bliskiej wybranej.</li>
+    <li><strong>Dobierz pod ucznia</strong>: wybiera głównie tagi z umiejętności, które uczeń ćwiczy
+      (🟡), i pomija te z lukami (❌). Zaznacz „ćwicz luki”, jeśli chcesz ćwiczyć właśnie braki.</li>
+    <li><strong>Forma</strong>: zadanie otwarte, ABCD, prawda/fałsz lub dowód, zależnie od rodzaju
+      zadania.</li>
+  </ul>
+  <details>
+    <summary>Wszystkie tagi</summary>
+    <ul>
+      {% for tag in tags %}
+      <li><strong>{{ tag.label }}</strong> (waga {{ tag.weight }}): {{ tag.description }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+</section>
+
+<section id="zestawy">
+  <h2>Zestawy i wydruki</h2>
+  <ul>
+    <li>Zapisany zestaw nie zmienia się: zadania są takie jak w chwili zapisu.</li>
+    <li><strong>Wersja B</strong> to te same rodzaje zadań i tagi z nowymi liczbami. Po utworzeniu nie
+      zmienia się.</li>
+    <li>W sekcji „Drukowanie” wybierz wersję i ilość miejsca na rozwiązanie. Klucz odpowiedzi i pełne
+      rozwiązania drukują się na osobnych stronach. Strona jest przygotowana pod kartkę A4, a
+      drukujesz ją z menu przeglądarki.</li>
+    <li>Przypisz zestaw uczniowi, aby pojawił się w jego portalu. „Duplikuj” tworzy kopię, np. dla
+      innego ucznia.</li>
+  </ul>
+</section>
+
+<section id="portal">
+  <h2>Portal ucznia i wyniki</h2>
+  <p>Pod swoim linkiem uczeń widzi przypisane zestawy, trening i ostatnie wyniki. Rozwiązuje po jednym
+    zadaniu: wpisuje odpowiedź (z klawiaturą symboli i podglądem), wybiera A–D lub P/F, a przy
+    zadaniach na dowód sam porównuje się z rozwiązaniem wzorcowym. Po sprawdzeniu widzi ocenę, pełne
+    rozwiązanie i może poprosić o podobne zadanie. Podpowiedzi odsłania pojedynczo, a ich liczba
+    zapisuje się przy próbie.</p>
+  <ul>
+    <li>Odpowiedź o dobrej wartości, ale w złej postaci (np. z niewymiernością w mianowniku) nie liczy
+      się jako poprawna.</li>
+    <li>Odpowiedź, której nie da się odczytać, nie jest zapisywana jako próba.</li>
+    <li>Sprawdzarka porównuje wartości, więc przepisanie wyrażenia z treści zadania też może zostać
+      uznane. Przeglądaj odpowiedzi w zakładce „Wyniki”.</li>
+    <li><strong>Trening</strong> wybiera zadania z bieżącego działu: zwykle z umiejętności ćwiczonych
+      lub niesprawdzonych, czasem powtórkę opanowanych. Trudność zaczyna się od
+      {{ training.START_DIFFICULTY }}, rośnie po {{ training.RAISE_AFTER }} poprawnych odpowiedziach z
+      rzędu i spada po {{ training.LOWER_AFTER }} błędnych.</li>
+  </ul>
+  <h3>Wyniki i sugestie</h3>
+  <p>Zakładka „Wyniki” pokazuje skuteczność w każdej umiejętności z ostatnich
+    {{ results.ACCURACY_DAYS }} dni oraz ostatnie próby. Aplikacja proponuje zmianę statusu, ale
+    <strong>decyzja zawsze należy do Ciebie</strong>:</p>
+  <ul>
+    <li>{{ icons.ok }}: co najmniej {{ results.OK_MIN_CORRECT }} z {{ results.WINDOW }} ostatnich prób
+      poprawnych,</li>
+    <li>{{ icons.gap }}: najwyżej {{ results.GAP_MAX_CORRECT }} z {{ results.WINDOW }} ostatnich prób
+      poprawnych (potrzeba {{ results.WINDOW }} prób).</li>
+  </ul>
+  <p>Odrzucona sugestia wróci dopiero wtedy, gdy próby wykonane po odrzuceniu znów spełnią ten
+    warunek.</p>
+</section>
+
+<section id="prywatnosc">
+  <h2>Linki i prywatność</h2>
+  <ul>
+    <li>Zapisuj tylko <strong>imię lub pseudonim</strong>, bez nazwisk i innych danych osobowych.</li>
+    <li>Każdy uczeń ma własny, tajny link. Kto go ma, widzi dane tego ucznia (i tylko jego), więc
+      wysyłaj go wyłącznie uczniowi lub rodzicowi.</li>
+    <li>Na stronie ucznia możesz <strong>wyłączyć link</strong> albo wygenerować nowy; stary od razu
+      przestaje działać. Link zarchiwizowanego ucznia też nie działa.</li>
+    <li><strong>Eksport (JSON)</strong> pobiera dane jednego ucznia; na liście uczniów pobierzesz
+      wszystkie dane. Eksport nie zawiera linków.</li>
+    <li><strong>Usuń</strong> kasuje na zawsze wszystkie dane ucznia, także przypisane mu zestawy i
+      rozwiązania.</li>
+  </ul>
+</section>
+
+<section id="slowniczek">
+  <h2>Słowniczek</h2>
+  <dl>
+    {% for term, meaning in [
+         ("Umiejętność", "Najmniejszy element programu, który można umieć lub nie, np. usuwanie niewymierności."),
+         ("Ścieżka", "Program nauki ułożony w działy: zakres podstawowy, rozszerzony lub matura."),
+         ("Dział", "Rozdział ścieżki; „bieżący dział” to ten, nad którym teraz pracujecie."),
+         ("Luka", "Umiejętność ze statusem „nie umie”."),
+         ("Tag", "Dodatek do zadania, który wymaga wcześniejszej umiejętności."),
+         ("Zestaw", "Zapisana lista zadań do druku lub do rozwiązania w portalu."),
+         ("Próba", "Jedno sprawdzenie odpowiedzi ucznia."),
+         ("Trening", "Zadania dobierane na bieżąco w portalu ucznia."),
+         ("Sugestia", "Proponowana zmiana statusu na podstawie ostatnich prób.")] %}
+    <dt><strong>{{ term }}</strong></dt>
+    <dd>{{ meaning }}</dd>
+    {% endfor %}
+  </dl>
+</section>
+{% endblock %}

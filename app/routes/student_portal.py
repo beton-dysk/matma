@@ -1,21 +1,533 @@
-"""Student portal behind a private link (placeholder)."""
+"""Student portal behind a private link: worksheets, training and automatic checking.
+
+The browser never sends problems or answers back. An exercise is identified either by a worksheet
+item (worksheet id, variant, index) of this student, read from the stored snapshot, or by a
+generation key that is validated and regenerated here. Every database query is limited to the
+student who owns the link token.
+"""
+from __future__ import annotations
+
+import json
+import random
 import sqlite3
+import threading
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
+from typing import Annotated
+from urllib.parse import urlencode
 
-from fastapi import APIRouter, Depends, Request
-from fastapi.responses import HTMLResponse
+from fastapi import APIRouter, Depends, Form, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from fastapi.routing import APIRoute
+from starlette.datastructures import FormData
 
-from app.auth import student_by_token
+from app import content as curriculum
+from app.auth import LoginThrottle, student_by_token
 from app.db import get_db
-from app.templating import render_placeholder, templates
+from app.generator import checker, core, mistakes, parser
+from app.routes.students import format_datetime
+from app.services import skills, training, worksheets
+from app.templating import templates
 
-router = APIRouter()
+CHECKS_PER_MINUTE = 30
+PREVIEWS_PER_MINUTE = 200
+KEY_LIMIT = 200
+HINT_STATE_LIMIT = 10_000
+RECENT_LIMIT = 8
+PREVIEW_KINDS = ("number", "expression", "set", "interval")
+SELF_ASSESSMENT = {"dobrze": "Zrobiłem dobrze", "blad": "Miałem błąd"}
+THROTTLED = "Za dużo sprawdzeń. Odczekaj minutę i spróbuj ponownie."
+
+
+class PortalNotFound(Exception):
+    """Anything a student may not see, or that does not exist."""
+
+
+class PortalRoute(APIRoute):
+    """Answer unknown links and malformed requests with the Polish 404 page."""
+
+    def get_route_handler(self) -> Callable:
+        handler = super().get_route_handler()
+
+        async def handle(request: Request) -> Response:
+            try:
+                return await handler(request)
+            except (PortalNotFound, RequestValidationError):
+                return templates.TemplateResponse(request, "not_found.html", status_code=404)
+
+        return handle
+
+
+router = APIRouter(route_class=PortalRoute)
+
+
+class PortalState:
+    """In-memory throttles and revealed hints (the app runs as a single process)."""
+
+    def __init__(self) -> None:
+        self.checks = LoginThrottle(limit=CHECKS_PER_MINUTE, window=60)
+        self.previews = LoginThrottle(limit=PREVIEWS_PER_MINUTE, window=60)
+        self._hints: dict[tuple, int] = {}
+        self._lock = threading.Lock()
+
+    def hints_used(self, key: tuple) -> int:
+        with self._lock:
+            return self._hints.get(key, 0)
+
+    def reveal_hint(self, key: tuple, available: int) -> int:
+        with self._lock:
+            count = min(self._hints.pop(key, 0) + 1, available)
+            if len(self._hints) >= HINT_STATE_LIMIT:
+                del self._hints[next(iter(self._hints))]
+            self._hints[key] = count
+            return count
+
+
+_STATE_LOCK = threading.Lock()
+
+
+def _state(request: Request) -> PortalState:
+    with _STATE_LOCK:
+        if not hasattr(request.app.state, "portal"):
+            request.app.state.portal = PortalState()
+        return request.app.state.portal
+
+
+Db = Annotated[sqlite3.Connection, Depends(get_db)]
+
+
+def find_student(token: str, db: Db) -> sqlite3.Row:
+    student = student_by_token(db, token)
+    if student is None:
+        raise PortalNotFound
+    return student
+
+
+Student = Annotated[sqlite3.Row, Depends(find_student)]
+
+
+async def _form_data(request: Request) -> FormData:
+    return await request.form()
+
+
+Fields = Annotated[FormData, Depends(_form_data)]
+
+
+# --- exercises -------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Exercise:
+    """A problem the student may work on: a worksheet item or a generated one (``key``)."""
+
+    problem: dict
+    key: str = ""
+    worksheet: worksheets.Worksheet | None = None
+    variant: str = "A"
+    index: int = 0
+
+    @property
+    def identity(self) -> tuple:
+        if self.worksheet is None:
+            return ("key", self.key)
+        return ("item", self.worksheet.id, self.variant, self.index)
+
+    @property
+    def fields(self) -> dict[str, str]:
+        """The hidden form fields (and query parameters) that identify the exercise."""
+        if self.worksheet is None:
+            return {"klucz": self.key}
+        return {"zestaw": str(self.worksheet.id), "wariant": self.variant, "nr": str(self.index)}
+
+    def url(self, token: str, **query) -> str:
+        if self.worksheet is None:
+            path = f"/u/{token}/zadanie"
+            query = {"klucz": self.key, **query}
+        else:
+            path = f"/u/{token}/zestaw/{self.worksheet.id}/{self.variant}/{self.index}"
+        return f"{path}?{urlencode(query)}" if query else path
+
+
+def _number(text: str) -> int:
+    if not (text.isascii() and text.isdigit() and len(text) <= 18):
+        raise PortalNotFound
+    return int(text)
+
+
+def _own_worksheet(db: sqlite3.Connection, student: sqlite3.Row,
+                   worksheet_id: str) -> worksheets.Worksheet:
+    worksheet = worksheets.load(db, _number(worksheet_id))
+    if worksheet is None or worksheet.student_id != student["id"]:
+        raise PortalNotFound
+    return worksheet
+
+
+def _item_exercise(db: sqlite3.Connection, student: sqlite3.Row, worksheet_id: str,
+                   variant: str, index: str) -> Exercise:
+    worksheet = _own_worksheet(db, student, worksheet_id)
+    items = worksheet.variant(variant) if variant in worksheets.VARIANTS else None
+    number = _number(index)
+    if items is None or number >= len(items):
+        raise PortalNotFound
+    return Exercise(items[number], worksheet=worksheet, variant=variant, index=number)
+
+
+def _key_exercise(key: str) -> Exercise:
+    if len(key) > KEY_LIMIT:
+        raise PortalNotFound
+    try:
+        problem = worksheets.problem_from_key(key)
+    except worksheets.WorksheetError:
+        raise PortalNotFound from None
+    return Exercise(problem, key=worksheets.generation_key(problem))
+
+
+def _exercise(db: sqlite3.Connection, student: sqlite3.Row,
+              fields: Mapping[str, str]) -> Exercise:
+    if "zestaw" in fields:
+        return _item_exercise(db, student, str(fields["zestaw"]),
+                              str(fields.get("wariant", "")), str(fields.get("nr", "")))
+    return _key_exercise(str(fields.get("klucz", "")))
+
+
+def input_mode(problem: Mapping) -> str:
+    """How the student answers: text, choice, true_false or self_check."""
+    kind = problem["answer"]["kind"]
+    if problem["format"] == "self_check" or kind == "self_check":
+        return "self_check"
+    if (problem["format"] == "choice" and problem.get("choices")) or kind == "choice":
+        return "choice"
+    if problem["format"] == "true_false" and problem.get("statements"):
+        return "true_false"
+    return "text"
+
+
+def _title(problem: Mapping) -> str:
+    try:
+        return core.get_template(problem["template_id"]).title
+    except KeyError:
+        return "Zadanie"
+
+
+# --- checking --------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Outcome:
+    """A readable answer, ready to be stored as an attempt."""
+
+    raw: str
+    correct: bool  # a right value in the wrong form does not count
+    mistake_id: str | None = None
+
+
+class Unreadable(ValueError):
+    """An answer that cannot be checked; nothing is stored. The message is in Polish."""
+
+
+def _chosen_mistake(problem: Mapping, mode: str, raw: str) -> str | None:
+    """The mistake behind a chosen distractor, or behind a false statement judged true."""
+    if mode == "choice":
+        label = parser.parse_answer("choice", raw)
+        return next((c["mistake_id"] for c in problem.get("choices") or ()
+                     if c["label"] == label and not c["correct"]), None)
+    if mode == "true_false":
+        values = parser.parse_answer("true_false", raw)
+        return next((s["mistake_id"] for s, value in zip(problem["statements"], values)
+                     if value != s["value"] and s["mistake_id"]), None)
+    return None
+
+
+def _assess(problem: Mapping, fields: FormData) -> Outcome:
+    mode = input_mode(problem)
+    if mode == "self_check":
+        grade = str(fields.get("ocena", ""))
+        if grade not in SELF_ASSESSMENT:
+            raise Unreadable("Zaznacz, jak Ci poszło.")
+        return Outcome(SELF_ASSESSMENT[grade], grade == "dobrze")
+    if mode == "true_false":
+        values = [str(fields.get(f"s{i}", "")) for i in range(len(problem["statements"]))]
+        if any(value not in ("P", "F") for value in values):
+            raise Unreadable("Oceń wszystkie zdania (P lub F).")
+        raw = ";".join(values)
+    else:
+        raw = str(fields.get("odpowiedz", "")).strip()
+        if mode == "choice" and not raw:
+            raise Unreadable("Wybierz odpowiedź.")
+    result = checker.check_problem(core.Problem.from_dict(problem), raw)
+    if not result.valid_input:
+        raise Unreadable(result.message_pl)
+    correct = bool(result.correct) and result.form_ok
+    return Outcome(raw, correct, None if correct else _chosen_mistake(problem, mode, raw))
+
+
+def _feedback(exercise: Exercise, attempt: sqlite3.Row) -> dict:
+    """What the student sees after a check, rebuilt from the stored attempt."""
+    parsed_latex = None
+    if input_mode(exercise.problem) == "self_check":
+        verdict = "ok" if attempt["correct"] else "wrong"
+        message = "Świetnie!" if attempt["correct"] else "Przeanalizuj rozwiązanie i spróbuj znowu."
+    else:
+        result = checker.check_problem(
+            core.Problem.from_dict(exercise.problem), attempt["answer_raw"]
+        )
+        if attempt["correct"]:
+            verdict = "ok"
+        else:
+            verdict = "form" if result.correct or not result.form_ok else "wrong"
+        message = result.message_pl
+        if input_mode(exercise.problem) == "text":
+            parsed_latex = result.parsed_latex
+    core.load_templates()  # the templates register their mistakes
+    mistake = mistakes.MISTAKES.get(attempt["mistake_id"])
+    return {
+        "verdict": verdict,
+        "message": message,
+        "answer": attempt["answer_raw"],
+        "latex": parsed_latex,
+        "mistake": mistake.label_pl if mistake else None,
+    }
+
+
+def _own_attempt(db: sqlite3.Connection, student: sqlite3.Row, exercise: Exercise,
+                 attempt_id: str) -> sqlite3.Row:
+    row = db.execute(
+        "SELECT * FROM attempt WHERE id = ? AND student_id = ?",
+        (_number(attempt_id), student["id"]),
+    ).fetchone()
+    if row is None:
+        raise PortalNotFound
+    if exercise.worksheet is None:
+        matches = (row["item_index"] is None
+                   and worksheets.generation_key(json.loads(row["problem"])) == exercise.key)
+    else:
+        matches = (row["worksheet_id"], row["variant"], row["item_index"]) == (
+            exercise.worksheet.id, exercise.variant, exercise.index
+        )
+    if not matches:
+        raise PortalNotFound
+    return row
+
+
+def _progress(db: sqlite3.Connection, student_id: int,
+              worksheet: worksheets.Worksheet, variant: str = "A") -> dict[int, bool]:
+    """Answered item indexes of a worksheet -> whether any attempt was correct."""
+    count = len(worksheet.variant(variant) or ())
+    rows = db.execute(
+        "SELECT item_index, MAX(correct) FROM attempt WHERE student_id = ? AND worksheet_id = ? "
+        "AND variant = ? GROUP BY item_index",
+        (student_id, worksheet.id, variant),
+    )
+    return {row[0]: bool(row[1]) for row in rows if row[0] is not None and row[0] < count}
+
+
+# --- pages -----------------------------------------------------------------------------------
+
+
+def _render(request: Request, page: str, student: sqlite3.Row, status_code: int = 200,
+            **context) -> HTMLResponse:
+    words = student["name"].split()
+    context.update(
+        student=student,
+        first_name=words[0] if words else "",
+        token=student["link_token"],
+        home=f"/u/{student['link_token']}",
+    )
+    return templates.TemplateResponse(
+        request, f"portal/{page}", context, status_code=status_code
+    )
+
+
+def _exercise_page(request: Request, db: sqlite3.Connection, student: sqlite3.Row,
+                   exercise: Exercise, *, status_code: int = 200, error: str = "",
+                   feedback: dict | None = None,
+                   typed: Mapping[str, str] | None = None) -> HTMLResponse:
+    token = student["link_token"]
+    problem = exercise.problem
+    shown = _state(request).hints_used((student["id"], *exercise.identity))
+    context: dict = {}
+    if worksheet := exercise.worksheet:
+        progress = _progress(db, student["id"], worksheet, exercise.variant)
+        urls = [
+            Exercise({}, worksheet=worksheet, variant=exercise.variant, index=i).url(token)
+            for i in range(len(worksheet.variant(exercise.variant)))
+        ]
+        context.update(worksheet=worksheet, progress=progress, urls=urls)
+    mode = input_mode(problem)
+    return _render(
+        request, "exercise.html", student, status_code, exercise=exercise, problem=problem,
+        title=_title(problem), mode=mode, error=error, feedback=feedback, typed=typed or {},
+        labels=[c["label"] for c in problem.get("choices") or ()] or list(mistakes.LABELS),
+        choices={c["label"]: c["latex"] for c in problem.get("choices") or ()},
+        hints=problem["hints"][:shown], hint_count=len(problem["hints"]),
+        similar_url=f"/u/{token}/podobne?{urlencode(exercise.fields)}",
+        parser_limit=parser.MAX_LENGTH, **context,
+    )
 
 
 @router.get("/u/{token}", response_class=HTMLResponse)
-def portal(request: Request, token: str, db: sqlite3.Connection = Depends(get_db)):
-    student = student_by_token(db, token)
-    if student is None:
-        return templates.TemplateResponse(request, "not_found.html", status_code=404)
-    return render_placeholder(
-        request, "Twoje zadania", layout="base_student.html", greeting=f"Cześć, {student['name']}!"
+@router.get("/u/{token}/", response_class=HTMLResponse)
+def home(request: Request, db: Db, student: Student):
+    ids = db.execute(
+        "SELECT id FROM worksheet WHERE student_id = ? ORDER BY created_at DESC, id DESC",
+        (student["id"],),
+    ).fetchall()
+    assigned = []
+    for row in ids:
+        worksheet = worksheets.load(db, row["id"])
+        if worksheet is None:
+            continue
+        progress = _progress(db, student["id"], worksheet)
+        assigned.append({
+            "id": worksheet.id,
+            "title": worksheet.title,
+            "total": len(worksheet.items),
+            "answered": len(progress),
+            "correct": sum(progress.values()),
+        })
+    recent = [
+        {
+            "title": _title(json.loads(row["problem"])),
+            "correct": row["correct"],
+            "at": format_datetime(row["at"]),
+        }
+        for row in db.execute(
+            "SELECT problem, correct, at FROM attempt WHERE student_id = ? "
+            "ORDER BY at DESC, id DESC LIMIT ?",
+            (student["id"], RECENT_LIMIT),
+        )
+    ]
+    return _render(request, "home.html", student, assigned=assigned, recent=recent)
+
+
+@router.get("/u/{token}/zestaw/{worksheet_id}")
+def open_worksheet(db: Db, student: Student, worksheet_id: str):
+    """Continue with the first unanswered item (the first item when all are answered)."""
+    worksheet = _own_worksheet(db, student, worksheet_id)
+    progress = _progress(db, student["id"], worksheet)
+    index = next((i for i in range(len(worksheet.items)) if i not in progress), 0)
+    exercise = _item_exercise(db, student, worksheet_id, "A", str(index))
+    return RedirectResponse(exercise.url(student["link_token"]), status_code=303)
+
+
+@router.get("/u/{token}/zestaw/{worksheet_id}/{variant}/{index}", response_class=HTMLResponse)
+def worksheet_item(request: Request, db: Db, student: Student, worksheet_id: str, variant: str,
+                   index: str, wynik: str = ""):
+    exercise = _item_exercise(db, student, worksheet_id, variant, index)
+    feedback = None
+    if wynik:
+        feedback = _feedback(exercise, _own_attempt(db, student, exercise, wynik))
+    return _exercise_page(request, db, student, exercise, feedback=feedback)
+
+
+@router.get("/u/{token}/zadanie", response_class=HTMLResponse)
+def generated(request: Request, db: Db, student: Student, klucz: str = "", wynik: str = ""):
+    exercise = _key_exercise(klucz)
+    feedback = None
+    if wynik:
+        feedback = _feedback(exercise, _own_attempt(db, student, exercise, wynik))
+    return _exercise_page(request, db, student, exercise, feedback=feedback)
+
+
+def _new_exercise(student: sqlite3.Row, problem: dict) -> RedirectResponse:
+    exercise = Exercise(problem, key=worksheets.generation_key(problem))
+    return RedirectResponse(exercise.url(student["link_token"]), status_code=303)
+
+
+@router.get("/u/{token}/trening", response_class=HTMLResponse)
+def train(request: Request, db: Db, student: Student):
+    problem = training.next_exercise(
+        db, curriculum.load_content(), student, random.SystemRandom()
     )
+    if problem is None:
+        return _render(request, "message.html", student,
+                       message="Na razie nie ma zadań do treningu.")
+    return _new_exercise(student, problem)
+
+
+@router.get("/u/{token}/podobne", response_class=HTMLResponse)
+def similar(request: Request, db: Db, student: Student):
+    """The same template, tags and format with a new seed."""
+    old = _exercise(db, student, request.query_params).problem
+    try:
+        problem = worksheets.new_problem(
+            old["template_id"], old["tags"], old["format"], random.SystemRandom(),
+            avoid={worksheets.signature(old)},
+        )
+    except worksheets.WorksheetError:
+        return _render(request, "message.html", student,
+                       message="Nie udało się przygotować podobnego zadania.")
+    return _new_exercise(student, problem)
+
+
+@router.post("/u/{token}/sprawdz", response_class=HTMLResponse)
+def check(request: Request, db: Db, student: Student, fields: Fields):
+    allowed = _state(request).checks.acquire(student["link_token"])
+    exercise = _exercise(db, student, fields)
+    typed = {key: str(value) for key, value in fields.items()}
+    if not allowed:
+        return _exercise_page(request, db, student, exercise, status_code=429,
+                              error=THROTTLED, typed=typed)
+    try:
+        outcome = _assess(exercise.problem, fields)
+    except Unreadable as problem:
+        return _exercise_page(request, db, student, exercise, status_code=422,
+                              error=str(problem), typed=typed)
+    is_item = exercise.worksheet is not None
+    hints = _state(request).hints_used((student["id"], *exercise.identity))
+    with db:
+        attempt_id = db.execute(
+            "INSERT INTO attempt (student_id, worksheet_id, variant, item_index, problem, "
+            "answer_raw, correct, mistake_id, hints_used, at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                student["id"],
+                exercise.worksheet.id if is_item else None,
+                exercise.variant if is_item else None,
+                exercise.index if is_item else None,
+                json.dumps(exercise.problem, ensure_ascii=False),
+                outcome.raw,
+                int(outcome.correct),
+                outcome.mistake_id,
+                hints,
+                skills.utc_now(),
+            ),
+        ).lastrowid
+    url = exercise.url(student["link_token"], wynik=attempt_id)
+    return RedirectResponse(f"{url}#wynik", status_code=303)
+
+
+# --- htmx fragments --------------------------------------------------------------------------
+
+
+@router.post("/u/{token}/podpowiedz", response_class=HTMLResponse)
+def hint(request: Request, db: Db, student: Student, fields: Fields):
+    """Reveal one more hint; the server counts them."""
+    exercise = _exercise(db, student, fields)
+    hints = exercise.problem["hints"]
+    shown = _state(request).reveal_hint((student["id"], *exercise.identity), len(hints))
+    return _render(request, "_hints.html", student, exercise=exercise, hints=hints[:shown],
+                   hint_count=len(hints))
+
+
+@router.post("/u/{token}/podglad", response_class=HTMLResponse)
+def preview(request: Request, student: Student, kind: str = Form(""),
+            odpowiedz: str = Form("")):
+    """How the safe parser reads the text typed so far."""
+    if kind not in PREVIEW_KINDS:
+        raise PortalNotFound
+    latex = error = ""
+    if odpowiedz.strip() and _state(request).previews.acquire(student["link_token"]):
+        try:
+            latex = parser.to_latex(parser.parse_input(kind, odpowiedz).value)
+        except parser.ParseError as failure:
+            error = failure.message_pl
+        except Exception:  # rendering odd input must not become a server error
+            error = "Nie można wyświetlić podglądu."
+    return _render(request, "_preview.html", student, latex=latex, error=error)
+
+
+@router.get("/u/{token}/{rest:path}", response_class=HTMLResponse)
+def unknown_page(student: Student, rest: str):
+    raise PortalNotFound

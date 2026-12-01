@@ -1,0 +1,6 @@
+{# htmx fragment: how the typed answer is read. #}
+{% if latex %}
+<p>Rozumiem to tak: ${{ latex }}$</p>
+{% elif error %}
+<p class="muted">{{ error }}</p>
+{% endif %}

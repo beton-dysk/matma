@@ -1,0 +1,38 @@
+{% extends "base_student.html" %}
+
+{% block title %}Twoje zadania – matma{% endblock %}
+{% block head %}{% include "portal/_style.html" %}{% endblock %}
+
+{% block content %}
+<h1>Cześć, {{ first_name }}!</h1>
+
+<a href="{{ home }}/trening" role="button" class="wide">Trening</a>
+<p class="muted">Kolejne zadania dobrane do tego, nad czym teraz pracujesz.</p>
+
+<h2>Twoje zestawy</h2>
+{% for item in assigned %}
+<article>
+  <h3><a href="{{ home }}/zestaw/{{ item.id }}">{{ item.title }}</a></h3>
+  <progress value="{{ item.answered }}" max="{{ item.total or 1 }}" aria-label="Postęp"></progress>
+  <p class="muted">Rozwiązane: {{ item.answered }}/{{ item.total }} · poprawne: {{ item.correct }}</p>
+</article>
+{% else %}
+<p>Nie masz jeszcze żadnych zestawów.</p>
+{% endfor %}
+
+<h2>Ostatnie wyniki</h2>
+{% if recent %}
+<table>
+  <tbody>
+    {% for row in recent %}
+    <tr>
+      <td><span role="img" aria-label="{{ 'dobrze' if row.correct else 'błąd' }}">{{ "✅" if row.correct else "❌" }}</span></td>
+      <td>{{ row.title }}<br><span class="muted">{{ row.at }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Jeszcze nic tu nie ma. Rozwiąż pierwsze zadanie!</p>
+{% endif %}
+{% endblock %}
