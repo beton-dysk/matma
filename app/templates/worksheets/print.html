@@ -1,0 +1,62 @@
+{# The A4 print view: no navigation. The answer key and solutions are rendered only on request. #}
+{% import "worksheets/_problem.html" as show %}
+<!doctype html>
+<html lang="pl" class="print-view" data-theme="light">
+<head>
+  {% include "_assets.html" %}
+  <link rel="stylesheet" href="/static/print.css">
+  <title>{{ worksheet.title }} – wersja {{ variant }}</title>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <a href="/zestawy/{{ worksheet.id }}">← Wróć do zestawu</a>
+    <button type="button" onclick="window.print()">Drukuj</button>
+  </div>
+  <main class="sheet">
+    <header class="sheet-header">
+      <h1>{{ worksheet.title }}</h1>
+      <p class="sheet-meta">
+        <span>Data: {{ date(worksheet.created_at) }}</span>
+        <span>Wersja {{ variant }}</span>
+        {% if first_name %}<span>Uczeń: {{ first_name }}</span>{% endif %}
+      </p>
+      <p class="sheet-name">Imię i nazwisko: ……………………………………………</p>
+    </header>
+
+    <ol class="sheet-problems">
+      {% for problem in items %}
+      <li class="sheet-problem">
+        {{ show.body(problem) }}
+        <div class="workspace workspace-{{ space }}"></div>
+      </li>
+      {% endfor %}
+    </ol>
+
+    {% if key %}
+    <section class="page-break answer-key">
+      <h2>Klucz odpowiedzi – wersja {{ variant }}</h2>
+      <ol>
+        {% for problem in items %}
+        <li>{{ show.answer(problem) }}</li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    {% if solutions %}
+    <section class="page-break full-solutions">
+      <h2>Rozwiązania – wersja {{ variant }}</h2>
+      <ol>
+        {% for problem in items %}
+        <li class="sheet-solution">
+          <div class="statement">{{ problem.statement }}</div>
+          {{ show.solution(problem) }}
+          <p>Odpowiedź: {{ show.answer(problem) }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Zestawy – matma{% endblock %}
+{% block head %}{% include "worksheets/_style.html" %}{% endblock %}
+
+{% block content %}
+<h1>Zestawy</h1>
+
+<div class="actions">
+  <a href="/generator" role="button">Nowy zestaw</a>
+</div>
+
+{% if rows %}
+<div class="overflow-auto">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Tytuł</th>
+        <th scope="col">Data</th>
+        <th scope="col">Uczeń</th>
+        <th scope="col">Zadania</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td><a href="/zestawy/{{ row.id }}">{{ row.title }}</a></td>
+        <td>{{ date(row.created_at) }}</td>
+        <td>
+          {% if row.student_name %}<a href="/uczniowie/{{ row.student_id }}">{{ row.student_name }}</a>
+          {% else %}—{% endif %}
+        </td>
+        <td>{{ row.item_count }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p>Nie ma jeszcze żadnych zestawów.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{# The preview of generated problems and the save form (htmx fragment). #}
+<h2>Podgląd</h2>
+{% if error %}
+<p class="error" role="alert">{{ error }}</p>
+{% else %}
+<ol class="problems">
+  {% for item in items %}
+  {% include "generator/_item.html" %}
+  {% endfor %}
+</ol>
+
+<form id="save-form" method="post" action="/generator/zapisz">
+  <div class="grid">
+    <label>
+      Tytuł zestawu
+      <input type="text" name="title" value="{{ default_title }}" maxlength="{{ title_limit }}" required>
+    </label>
+    <label>
+      Uczeń (opcjonalnie)
+      <select name="uczen">
+        <option value="">— bez ucznia —</option>
+        {% for row in students %}
+        <option value="{{ row.id }}"{% if student and row.id == student.id %} selected{% endif %}>{{ row.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+  <button type="submit">Zapisz zestaw</button>
+</form>
+{% endif %}

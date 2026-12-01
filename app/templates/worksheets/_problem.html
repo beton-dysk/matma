@@ -1,0 +1,44 @@
+{# Macros that show a problem snapshot (Problem.to_dict). Math is rendered by KaTeX. #}
+
+{% macro body(problem) %}
+<div class="statement">{{ problem.statement }}</div>
+{% if problem.choices %}
+<div class="options">
+  {% for choice in problem.choices %}
+  <div><strong>{{ choice.label }}.</strong> ${{ choice.latex }}$</div>
+  {% endfor %}
+</div>
+{% endif %}
+{% if problem.statements %}
+<table class="statements-table">
+  <thead>
+    <tr><th scope="col">Zdanie</th><th scope="col" class="mark">P</th><th scope="col" class="mark">F</th></tr>
+  </thead>
+  <tbody>
+    {% for statement in problem.statements %}
+    <tr><td>{{ loop.index }}. {{ statement.text }}</td><td class="mark">P</td><td class="mark">F</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endmacro %}
+
+{% macro answer(problem) %}
+{%- if problem.choices -%}
+  {%- for choice in problem.choices if choice.correct %}<strong>{{ choice.label }}</strong>: ${{ choice.latex }}${% endfor -%}
+{%- elif problem.statements -%}
+  {%- for statement in problem.statements %}{{ loop.index }} – <strong>{{ "P" if statement.value else "F" }}</strong>{{ ", " if not loop.last }}{% endfor -%}
+{%- elif problem.answer.latex -%}
+  {% if problem.answer.round_to is not none %}≈ {% endif %}${{ problem.answer.latex }}$
+{%- else -%}
+  zadanie na dowód (zobacz rozwiązanie)
+{%- endif -%}
+{% endmacro %}
+
+{% macro solution(problem) %}
+{% for step in problem.solution %}
+<p>{{ step }}</p>
+{% else %}
+<p>Brak rozwiązania.</p>
+{% endfor %}
+{% endmacro %}

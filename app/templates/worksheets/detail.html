@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% import "worksheets/_problem.html" as show %}
+
+{% block title %}{{ worksheet.title }} – matma{% endblock %}
+{% block head %}{% include "worksheets/_style.html" %}{% endblock %}
+
+{% block content %}
+<p><a href="/zestawy">← Zestawy</a></p>
+<h1>{{ worksheet.title }}</h1>
+<p>
+  {{ date(worksheet.created_at) }}
+  · {{ items|length }} {{ plural(items|length, "zadanie", "zadania", "zadań") }}
+  · wersja {{ variant }}
+  {% if student %}· uczeń: <a href="/uczniowie/{{ student.id }}">{{ student.name }}</a>{% endif %}
+</p>
+
+<div class="actions">
+  {% if worksheet.items_b is none %}
+  <form method="post" action="/zestawy/{{ worksheet.id }}/wersja-b">
+    <button type="submit">Wersja B</button>
+  </form>
+  {% else %}
+  <a href="/zestawy/{{ worksheet.id }}?wariant={{ 'A' if variant == 'B' else 'B' }}{{ '&odpowiedzi=1' if answers }}"
+     role="button">Pokaż wersję {{ 'A' if variant == 'B' else 'B' }}</a>
+  {% endif %}
+  <a href="/zestawy/{{ worksheet.id }}?wariant={{ variant }}{{ '&odpowiedzi=1' if not answers }}"
+     role="button" class="secondary">{{ "Ukryj odpowiedzi" if answers else "Pokaż odpowiedzi" }}</a>
+  <form method="post" action="/zestawy/{{ worksheet.id }}/duplikuj">
+    <button type="submit" class="secondary outline">Duplikuj</button>
+  </form>
+  <a href="/zestawy/{{ worksheet.id }}/usun" role="button" class="contrast outline">Usuń</a>
+</div>
+
+<article>
+  <h2>Drukowanie</h2>
+  <form method="get" action="/zestawy/{{ worksheet.id }}/druk">
+    <div class="grid">
+      <label>
+        Wersja
+        <select name="wariant">
+          <option value="A"{% if variant == "A" %} selected{% endif %}>A</option>
+          <option value="B"{% if variant == "B" %} selected{% endif %}>B</option>
+        </select>
+      </label>
+      <label>
+        Miejsce na rozwiązanie
+        <select name="miejsce">
+          {% for value, label in spaces.items() %}
+          <option value="{{ value }}"{% if value == "medium" %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <label><input type="checkbox" name="klucz" value="1"> klucz odpowiedzi (osobna strona)</label>
+    <label><input type="checkbox" name="rozwiazania" value="1"> pełne rozwiązania (osobna strona)</label>
+    <button type="submit">Podgląd wydruku</button>
+  </form>
+</article>
+
+<form method="post" action="/zestawy/{{ worksheet.id }}/uczen" class="actions">
+  <label for="uczen">Uczeń</label>
+  <select id="uczen" name="uczen">
+    <option value="">— bez ucznia —</option>
+    {% for row in students %}
+    <option value="{{ row.id }}"{% if row.id == worksheet.student_id %} selected{% endif %}>{{ row.name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="secondary">Przypisz</button>
+</form>
+
+<ol class="problems">
+  {% for problem in items %}
+  <li>
+    {{ show.body(problem) }}
+    {% if answers %}
+    <p class="answer">Odpowiedź: {{ show.answer(problem) }}</p>
+    <details>
+      <summary>Rozwiązanie</summary>
+      {{ show.solution(problem) }}
+    </details>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% endblock %}
