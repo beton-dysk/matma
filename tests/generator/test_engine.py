@@ -101,6 +101,7 @@ def test_invalid_template_metadata(register):
         {"formats": ("essay",)},
         {"id": POWERS},
         {"chapter_skills": []},
+        {"answer_kind": "true_false", "formats": ("choice",)},
     ):
         with pytest.raises(ValueError):
             register(lambda ctx: draft(1), **options)

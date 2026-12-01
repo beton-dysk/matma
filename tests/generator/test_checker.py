@@ -87,6 +87,12 @@ def test_expressions():
     assert not check(answer, "(x+1)^1000").correct
 
 
+def test_expressions_are_compared_on_their_real_domain():
+    answer = answers.expression(log(x) + log(x - 1))
+    assert check(answer, "ln(x^2-x)").correct
+    assert not check(answer, "ln(x^2+x)").correct
+
+
 @pytest.mark.parametrize(
     ("value", "raw", "correct"),
     [
@@ -180,7 +186,9 @@ def test_build_choices():
     assert [c.mistake_id for c in first if c.latex == "-4"] in (["sign_error"], ["near_miss"])
 
 
-@pytest.mark.parametrize("correct", [S.Zero, Integer(1), Interval.open(1, 2), S.EmptySet, FiniteSet(1, 2), x + 1])
+@pytest.mark.parametrize(
+    "correct", [S.Zero, Integer(1), Interval.open(1, 2), S.EmptySet, S.Reals, FiniteSet(1, 2), x + 1]
+)
 def test_build_choices_falls_back_to_near_misses(correct):
     choices = build_choices(correct, [], random.Random(2))
     assert len({c.latex for c in choices}) == 4

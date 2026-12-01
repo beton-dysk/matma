@@ -138,7 +138,7 @@ Use `implied_tags` for what the topic always involves: rationalizing a denominat
 ## Formats
 
 - `open`: nothing extra.
-- `choice`: provide `mistakes`, a list of `Candidate(value, mistake_id, latex=None)` that model real errors. The engine builds four options with exactly one correct, drops duplicates (compared by exact value) and fills gaps with near misses. Generic models are available in `mistakes.py` (`sign_error`, `reciprocal`, `off_by_factor`, `added_exponents`, `square_of_sum`, `inequality_not_flipped`, ...). Register template-specific mistakes at module level with `mistakes.register(id, label_pl, *skill_ids)`.
+- `choice`: provide `mistakes`, a list of `Candidate(value, mistake_id, latex=None)` that model real errors. The engine builds four options with exactly one correct, drops duplicates (compared by exact value) and fills gaps with near misses. It needs a mathematical answer, so it is not available for the `choice`, `true_false` and `self_check` answer kinds. Generic models are available in `mistakes.py` (`sign_error`, `reciprocal`, `off_by_factor`, `added_exponents`, `square_of_sum`, `inequality_not_flipped`, ...). Register template-specific mistakes at module level with `mistakes.register(id, label_pl, *skill_ids)`.
 - `true_false`: provide `true_statements` and `false_statements` as `Statement(text, value, mistake_id)`. The engine picks three and mixes them, so provide at least two or three of each.
 - `self_check`: only the statement, hints and solution are used.
 

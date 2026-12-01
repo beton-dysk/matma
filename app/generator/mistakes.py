@@ -152,6 +152,9 @@ def near_misses(correct) -> Iterable[Candidate]:
         while True:
             yield Candidate(_shifted(correct, step), NEAR_MISS.id)
             yield Candidate(_shifted(correct, -step), NEAR_MISS.id)
+            # Shifting leaves the whole line unchanged, so offer half-lines as well.
+            yield Candidate(sympy.Interval(S.NegativeInfinity, step), NEAR_MISS.id)
+            yield Candidate(sympy.Interval(step, S.Infinity), NEAR_MISS.id)
             step += 1
     for model in (sign_error(correct), reciprocal(correct)):
         if model is not None:

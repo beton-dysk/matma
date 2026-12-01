@@ -206,6 +206,8 @@ def _validate(item: Template) -> None:
         problems.append(f"unknown answer kind {item.answer_kind!r}")
     if not item.formats or any(f not in FORMATS for f in item.formats):
         problems.append(f"formats must be a non-empty subset of {FORMATS}")
+    if "choice" in item.formats and item.answer_kind in ("choice", "true_false", "self_check"):
+        problems.append(f"the choice format cannot be built from a {item.answer_kind!r} answer")
     if item.scope not in SCOPES:
         problems.append(f"scope must be one of {SCOPES}")
     used = [*item.tags, *item.implied_tags, *(t for pair in item.conflicts for t in pair)]

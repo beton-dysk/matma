@@ -16,7 +16,12 @@ ZERO_TOLERANCE = Float("1e-60", PRECISION)
 # Relative tolerance for comparing two expressions at sample points.
 SAMPLE_TOLERANCE = Float("1e-30", 60)
 SAMPLE_POINTS = tuple(
-    Rational(p, q) for p, q in ((1, 3), (7, 5), (-11, 7), (23, 9), (-2, 13), (41, 11), (-37, 10), (3, 17))
+    Rational(p, q)
+    for p, q in (
+        (1, 3), (7, 5), (-11, 7), (23, 9), (-2, 13), (41, 11), (-37, 10), (3, 17),
+        # farther out, for expressions defined only away from zero
+        (61, 6), (-131, 9), (127, 7), (1009, 13),
+    )
 )
 MIN_SAMPLES = 3
 # Larger differences are decided numerically: simplifying them could take very long.
@@ -114,6 +119,8 @@ def expressions_equal(a: sympy.Expr, b: sympy.Expr) -> bool:
         right = _complex_value(b, {X: point}, 60)
         if left is None or right is None:
             continue
+        if abs(left[1]) > ZERO_TOLERANCE or abs(right[1]) > ZERO_TOLERANCE:
+            continue  # outside the real domain, e.g. a logarithm of a negative number
         scale = max(1, abs(left[0]), abs(left[1]))
         if any(abs(u - v) > SAMPLE_TOLERANCE * scale for u, v in zip(left, right)):
             return False
