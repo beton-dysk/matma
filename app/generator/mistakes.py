@@ -48,6 +48,161 @@ INEQUALITY_NOT_FLIPPED = register(
 )
 NEAR_MISS = register("near_miss", "błąd rachunkowy")
 
+# Rational exponents and roots.
+BASE_TIMES_RATIONAL_EXPONENT = register(
+    "base_times_rational_exponent",
+    "pomnożenie podstawy przez wykładnik wymierny",
+    "real.powers.rational_exponent",
+)
+ROOT_WITHOUT_POWER = register(
+    "root_without_power", "wyciągnięcie pierwiastka bez podniesienia do potęgi", "real.powers.rational_exponent"
+)
+SWAPPED_INDEX_AND_POWER = register(
+    "swapped_index_and_power",
+    "zamiana miejscami stopnia pierwiastka i wykładnika potęgi",
+    "real.powers.rational_exponent",
+)
+IGNORED_NEGATIVE_EXPONENT = register(
+    "ignored_negative_exponent", "pominięcie minusa w wykładniku", "real.powers.integer_exponent"
+)
+NEGATIVE_EXPONENT_AS_SIGN = register(
+    "negative_exponent_as_sign", "potraktowanie wykładnika ujemnego jako znaku liczby", "real.powers.integer_exponent"
+)
+ODD_ROOT_SIGN_LOST = register(
+    "odd_root_sign_lost", "zgubienie minusa przy pierwiastku nieparzystego stopnia", "real.roots.odd_degree"
+)
+ADDED_RADICANDS = register(
+    "added_radicands", "dodawanie i odejmowanie liczb pod pierwiastkami", "real.roots.operations"
+)
+FACTOR_NOT_ROOTED = register(
+    "factor_not_rooted",
+    "wyłączenie czynnika przed pierwiastek bez spierwiastkowania go",
+    "real.roots.extract_factor",
+)
+FACTOR_NOT_SQUARED = register(
+    "factor_not_squared",
+    "włączenie czynnika pod pierwiastek bez podniesienia go do kwadratu",
+    "real.roots.extract_factor",
+)
+FACTOR_ADDED_UNDER_ROOT = register(
+    "factor_added_under_root",
+    "dodanie czynnika zamiast pomnożenia przy włączaniu go pod pierwiastek",
+    "real.roots.extract_factor",
+)
+WRONG_NUMBER_SQUARED = register(
+    "wrong_number_squared",
+    "podniesienie do kwadratu liczby spod pierwiastka zamiast czynnika",
+    "real.roots.extract_factor",
+)
+BRACKET_SIGN = register("bracket_sign", "błąd przy opuszczaniu nawiasu", "expr.expand.brackets")
+COEFFICIENT_NOT_SQUARED = register(
+    "coefficient_not_squared",
+    "niepodniesienie współczynnika przy pierwiastku do kwadratu",
+    "real.roots.short_mult",
+)
+MISSING_DOUBLE_PRODUCT = register(
+    "missing_double_product", "pominięcie liczby 2 w wyrazie 2ab", "expr.short_mult.square"
+)
+CONJUGATE_PRODUCT_AS_SUM = register(
+    "conjugate_product_as_sum",
+    "suma zamiast różnicy kwadratów w iloczynie (a+b)(a−b)",
+    "expr.short_mult.difference_of_squares",
+)
+CONJUGATES_AS_SQUARE = register(
+    "conjugates_as_square",
+    "potraktowanie iloczynu (a+b)(a−b) jak kwadratu różnicy",
+    "expr.short_mult.difference_of_squares",
+)
+ROOT_LOST_RATIONALIZING = register(
+    "root_lost_rationalizing", "błąd przy usuwaniu niewymierności z mianownika", "real.roots.rationalize"
+)
+CUBE_WITHOUT_MIXED_TERMS = register(
+    "cube_without_mixed_terms", "pominięcie wyrazów mieszanych w sześcianie sumy lub różnicy", "expr.short_mult.cube"
+)
+CUBE_MISSING_TRIPLE = register(
+    "cube_missing_triple", "pominięcie liczby 3 we wzorze na sześcian", "expr.short_mult.cube"
+)
+CUBE_SIGN = register("cube_sign", "błąd znaku we wzorze na sześcian", "expr.short_mult.cube")
+CUBES_AS_CUBE_OF_BINOMIAL = register(
+    "cubes_as_cube_of_binomial",
+    "pomylenie sumy lub różnicy sześcianów z sześcianem sumy lub różnicy",
+    "expr.short_mult.cube",
+)
+CUBE_IDENTITY_SIGN = register(
+    "cube_identity_sign", "pomylenie wzorów na sumę i różnicę sześcianów", "expr.short_mult.cube"
+)
+SECOND_TERM_NOT_CUBED = register(
+    "second_term_not_cubed", "niepodniesienie drugiego wyrazu do trzeciej potęgi", "expr.short_mult.cube"
+)
+ROOT_CUBED_WRONGLY = register(
+    "root_cubed_wrongly", "błędne podniesienie pierwiastka do trzeciej potęgi", "real.roots.operations"
+)
+
+# Comparing numbers.
+COMPARED_BASES = register("compared_bases", "porównanie samych podstaw potęg", "real.powers.monotonicity")
+COMPARED_EXPONENTS = register(
+    "compared_exponents", "porównanie samych wykładników potęg", "real.powers.monotonicity"
+)
+NEGATIVE_EXPONENT_ORDER = register(
+    "negative_exponent_order", "nieodwrócenie kolejności przy wykładniku ujemnym", "real.powers.monotonicity"
+)
+RADICAND_ONLY_COMPARED = register(
+    "radicand_only_compared", "porównanie samych liczb pod pierwiastkami", "real.numbers.compare"
+)
+ROOT_COEFFICIENT_COMPARED = register(
+    "root_coefficient_compared", "porównanie samych liczb stojących przed pierwiastkami", "real.numbers.compare"
+)
+WRONG_COMPARISON = register("wrong_comparison", "błędne oszacowanie porównywanych liczb", "real.numbers.compare")
+
+# Scientific notation.
+EXPONENT_OPERATION_SWAPPED = register(
+    "exponent_operation_swapped",
+    "pomylenie dodawania i odejmowania wykładników potęg liczby 10",
+    "real.powers.integer_exponent",
+)
+ORDER_OF_MAGNITUDE = register(
+    "order_of_magnitude", "błąd o rząd wielkości w notacji wykładniczej", "real.notation.scientific"
+)
+SCIENTIFIC_EXPONENT_SIGN = register(
+    "scientific_exponent_sign", "zły znak wykładnika w notacji wykładniczej", "real.notation.scientific"
+)
+MANTISSAS_ADDED = register(
+    "mantissas_added", "błędne działanie na liczbach stojących przed potęgami 10", "real.notation.scientific"
+)
+PERCENT_IGNORED = register("percent_ignored", "pominięcie obliczenia procentu", "sp.percent.basics")
+
+# Logarithms.
+LOG_AS_QUOTIENT = register(
+    "log_as_quotient", "podzielenie liczby logarytmowanej przez podstawę", "real.log.definition"
+)
+LOG_SWAPPED = register("log_swapped", "zamiana podstawy z liczbą logarytmowaną", "real.log.definition")
+LOG_ROOT_BASE_IGNORED = register(
+    "log_root_base_ignored", "pominięcie pierwiastka w podstawie logarytmu", "real.log.definition"
+)
+LOG_ARGUMENT_AS_VALUE = register(
+    "log_argument_as_value", "podanie liczby logarytmowanej zamiast logarytmu", "real.log.definition"
+)
+LOG_OF_SUM = register(
+    "log_of_sum", "dodanie lub odjęcie liczb logarytmowanych zamiast mnożenia lub dzielenia", "real.log.properties"
+)
+LOG_PRODUCT_QUOTIENT_SWAPPED = register(
+    "log_product_quotient_swapped", "pomylenie wzorów na logarytm iloczynu i ilorazu", "real.log.properties"
+)
+LOG_COEFFICIENT_MISUSED = register(
+    "log_coefficient_misused", "błędne użycie liczby stojącej przed logarytmem", "real.log.properties"
+)
+CHANGE_OF_BASE_INVERTED = register(
+    "change_of_base_inverted", "odwrócenie ułamka przy zmianie podstawy logarytmu", "real.log.change_of_base"
+)
+CHANGE_OF_BASE_ARGUMENTS = register(
+    "change_of_base_arguments",
+    "dzielenie liczb logarytmowanych zamiast logarytmów",
+    "real.log.change_of_base",
+)
+LOG_PRODUCT_ADDED = register(
+    "log_product_added", "dodanie logarytmów zamiast ich pomnożenia", "real.log.change_of_base"
+)
+
 
 @dataclass(frozen=True)
 class Candidate:
