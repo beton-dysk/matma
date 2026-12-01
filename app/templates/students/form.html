@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% set heading = "Edytuj ucznia" if student else "Dodaj ucznia" %}
+{% block title %}{{ heading }} – matma{% endblock %}
+{% block head %}{% include "students/_style.html" %}{% endblock %}
+
+{% block content %}
+<h1>{{ heading }}</h1>
+
+{% if errors %}
+<article class="error" role="alert">
+  <ul>
+    {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+  </ul>
+</article>
+{% endif %}
+
+<form method="post" action="{{ '/uczniowie/%d/edytuj' % student.id if student else '/uczniowie/nowy' }}">
+  <label>
+    Imię lub pseudonim
+    <input type="text" name="name" value="{{ values.name }}" maxlength="{{ name_limit }}" required
+           autocomplete="off" aria-describedby="name-hint">
+    <small id="name-hint">bez nazwisk</small>
+  </label>
+
+  <div class="grid">
+    <label>
+      Szkoła
+      <select name="school">
+        {% for key, label in schools.items() %}
+        <option value="{{ key }}"{% if values.school == key %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Klasa
+      <select name="grade">
+        <option value="">—</option>
+        {% for grade in grades %}
+        <option value="{{ grade }}"{% if values.grade == grade %} selected{% endif %}>{{ grade }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Zakres
+      <select name="scope">
+        {% for key, label in scopes.items() %}
+        <option value="{{ key }}"{% if values.scope == key %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+  </div>
+
+  <fieldset id="paths-field">
+    <legend>Ścieżki nauki</legend>
+    {% for path in content.paths.values() %}
+    <label>
+      <input type="checkbox" name="paths" value="{{ path.id }}"{% if path.id in values.paths %} checked{% endif %}>
+      {{ path.title }}
+    </label>
+    {% endfor %}
+  </fieldset>
+
+  <label>
+    Bieżący dział
+    <select name="current_chapter" hx-get="/uczniowie/rozdzialy" hx-trigger="change from:#paths-field"
+            hx-include="#paths-field, this" hx-target="this" hx-swap="innerHTML">
+      {% include "students/_chapter_options.html" %}
+    </select>
+  </label>
+
+  <label>
+    Notatki
+    <textarea name="notes" rows="4" maxlength="{{ notes_limit }}">{{ values.notes }}</textarea>
+  </label>
+
+  <button type="submit">Zapisz</button>
+</form>
+<p><a href="{{ '/uczniowie/%d' % student.id if student else '/uczniowie' }}">Anuluj</a></p>
+{% endblock %}

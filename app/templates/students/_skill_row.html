@@ -1,0 +1,24 @@
+{# One checklist row. Needs: student, skill_id, state, selected (path), show_extended, note_limit. #}
+{% set skill = content.skills[skill_id] %}
+{% set base = "/uczniowie/%d/umiejetnosci/%s"|format(student.id, skill_id) %}
+{% set query = "?sciezka=" ~ (selected.id if selected else "") ~ ("&rozszerzone=1" if show_extended else "") %}
+<div class="skill" data-skill="{{ skill_id }}" hx-sync="this:queue all">
+  <button type="button" class="status secondary outline" hx-post="{{ base }}/nastepny{{ query }}"
+          hx-target="closest .skill" hx-swap="outerHTML"
+          title="{{ labels[state.status] }}"
+          aria-label="{{ skill.name }}: {{ labels[state.status] }}. Zmień status">{{ icons[state.status] }}</button>
+  <div>
+    {{ skill.name }}
+    <span class="badge">{{ scopes[skill.scope] }}</span>
+    {% if state.updated_at %}<br><span class="muted">zmiana: {{ date(state.updated_at) }}</span>{% endif %}
+  </div>
+  <select name="status" hx-post="{{ base }}/status{{ query }}" hx-trigger="change"
+          hx-target="closest .skill" hx-swap="outerHTML" aria-label="Ustaw status: {{ skill.name }}">
+    {% for key, label in labels.items() %}
+    <option value="{{ key }}"{% if state.status == key %} selected{% endif %}>{{ icons[key] }} {{ label }}</option>
+    {% endfor %}
+  </select>
+  <input type="text" name="note" value="{{ state.note }}" maxlength="{{ note_limit }}" autocomplete="off"
+         placeholder="Notatka…" aria-label="Notatka: {{ skill.name }}"
+         hx-post="{{ base }}/notatka" hx-trigger="change" hx-swap="none">
+</div>

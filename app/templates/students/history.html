@@ -1,0 +1,30 @@
+{% extends "students/page.html" %}
+
+{% block tab_content %}
+{% if events %}
+<div class="overflow-auto">
+  <table>
+    <thead>
+      <tr><th>Kiedy</th><th>Umiejętność</th><th>Zmiana</th><th>Źródło</th></tr>
+    </thead>
+    <tbody>
+      {% for event in events %}
+      {% set skill = content.skills.get(event.skill_id) %}
+      <tr>
+        <td>{{ datetime(event.at) }}</td>
+        <td>{{ skill.name if skill else event.skill_id }}</td>
+        <td style="white-space: nowrap">
+          <span title="{{ labels.get(event.old_status, '') }}">{{ icons.get(event.old_status, "—") }}</span>
+          →
+          <span title="{{ labels[event.new_status] }}">{{ icons[event.new_status] }}</span>
+        </td>
+        <td>{{ sources[event.source] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p>Historia jest jeszcze pusta.</p>
+{% endif %}
+{% endblock %}

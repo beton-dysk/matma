@@ -1,0 +1,20 @@
+{% extends "students/page.html" %}
+
+{% block tab_content %}
+<p>Nieopanowane umiejętności, do których uczeń ma już wszystkie podstawy. Bieżący dział jest na początku.</p>
+{% if items %}
+<ul>
+  {% for item in items %}
+  <li data-skill="{{ item.skill_id }}">
+    {{ icons[statuses.get(item.skill_id, "unknown")] }} {{ content.skills[item.skill_id].name }}
+    <span class="badge">{{ scopes[content.skills[item.skill_id].scope] }}</span>
+    <br>
+    <span class="muted">{{ item.chapter.title }}{% if item.current %} · bieżący dział{% endif %}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Na razie nie ma czego zaproponować. Oznacz opanowane umiejętności (także te ze szkoły podstawowej),
+  a pojawią się tu kolejne.</p>
+{% endif %}
+{% endblock %}

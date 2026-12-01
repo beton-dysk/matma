@@ -1,0 +1,27 @@
+{% extends "students/page.html" %}
+
+{% block tab_content %}
+<p>Luki uporządkowane według tego, ile umiejętności ze ścieżek ucznia od nich zależy.</p>
+{% for gap in gaps %}
+<article data-skill="{{ gap.skill_id }}">
+  <strong>{{ icons.gap }} {{ content.skills[gap.skill_id].name }}</strong>
+  <span class="badge">{{ scopes[content.skills[gap.skill_id].scope] }}</span>
+  {% set count = gap.blocked|length %}
+  {% set summary = "blokuje %d %s"|format(count, plural(count, "umiejętność", "umiejętności", "umiejętności")) %}
+  {% if count %}
+  <details>
+    <summary>{{ summary }}</summary>
+    <ul>
+      {% for skill_id in gap.blocked %}
+      <li>{{ icons[statuses.get(skill_id, "unknown")] }} {{ content.skills[skill_id].name }}</li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% else %}
+  <p class="muted">{{ summary }}</p>
+  {% endif %}
+</article>
+{% else %}
+<p>Nie zaznaczono żadnych luk.</p>
+{% endfor %}
+{% endblock %}
