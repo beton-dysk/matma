@@ -1,0 +1,130 @@
+# Tag catalog of the exercise generator (format: docs/architecture.md).
+# Tag ids are referenced by stored problems; conflicts work in both directions.
+
+neg:
+  label: "liczby ujemne"
+  description: "W zadaniu pojawiają się liczby ujemne."
+  skills: [sp.integers.signs]
+  weight: 1
+  requires: []
+  conflicts: []
+
+frac:
+  label: "ułamki zwykłe"
+  description: "Liczby w zadaniu są ułamkami zwykłymi."
+  skills: [sp.fractions.operations]
+  weight: 1
+  requires: []
+  conflicts: [dec]
+
+dec:
+  label: "ułamki dziesiętne"
+  description: "Liczby w zadaniu są ułamkami dziesiętnymi."
+  skills: [sp.decimals.operations]
+  weight: 1
+  requires: []
+  conflicts: [frac, roots]
+
+common_denom:
+  label: "wspólny mianownik"
+  description: "Trzeba sprowadzić ułamki do wspólnego mianownika."
+  skills: [sp.fractions.common_denominator]
+  weight: 1
+  requires: []
+  conflicts: []
+
+pow_neg:
+  label: "potęgi o wykładniku ujemnym"
+  description: "Pojawiają się potęgi o wykładniku ujemnym."
+  skills: [real.powers.integer_exponent]
+  weight: 1
+  requires: []
+  conflicts: []
+
+pow_frac:
+  label: "potęgi o wykładniku wymiernym"
+  description: "Pojawiają się potęgi o wykładniku wymiernym."
+  skills: [real.powers.rational_exponent]
+  weight: 2
+  requires: [roots]
+  conflicts: []
+
+roots:
+  label: "pierwiastki"
+  description: "W zadaniu występują pierwiastki."
+  skills: [real.roots.operations, real.roots.extract_factor]
+  weight: 1
+  requires: []
+  conflicts: [dec]
+
+rationalize:
+  label: "niewymierność w mianowniku"
+  description: "Trzeba usunąć niewymierność z mianownika."
+  skills: [real.roots.rationalize]
+  weight: 2
+  requires: [roots]
+  conflicts: []
+
+conjugate:
+  label: "niewymierność ze sprzężeniem"
+  description: "Do usunięcia niewymierności potrzebne jest sprzężenie mianownika."
+  skills: [real.roots.rationalize_conjugate]
+  weight: 2
+  requires: [rationalize]
+  conflicts: []
+
+factor_out:
+  label: "wyciąganie przed nawias"
+  description: "Trzeba wyłączyć wspólny czynnik przed nawias."
+  skills: [expr.factor.common_factor]
+  weight: 1
+  requires: []
+  conflicts: []
+
+brackets:
+  label: "nawiasy do opuszczenia"
+  description: "Trzeba poprawnie opuścić nawiasy."
+  skills: [expr.expand.brackets]
+  weight: 1
+  requires: []
+  conflicts: []
+
+short_mult:
+  label: "wzory skróconego mnożenia"
+  description: "Przydają się wzory skróconego mnożenia."
+  skills: [expr.short_mult.square]
+  weight: 2
+  requires: []
+  conflicts: []
+
+sci:
+  label: "notacja wykładnicza"
+  description: "Liczby są zapisane w notacji wykładniczej."
+  skills: [real.notation.scientific]
+  weight: 1
+  requires: []
+  conflicts: []
+
+percent:
+  label: "procenty"
+  description: "W zadaniu występują procenty."
+  skills: [sp.percent.basics]
+  weight: 1
+  requires: []
+  conflicts: []
+
+abs:
+  label: "wartość bezwzględna"
+  description: "W zadaniu występuje wartość bezwzględna."
+  skills: [real.abs.definition]
+  weight: 1
+  requires: []
+  conflicts: []
+
+log:
+  label: "logarytmy"
+  description: "W zadaniu występują logarytmy."
+  skills: [real.log.definition]
+  weight: 2
+  requires: []
+  conflicts: []
