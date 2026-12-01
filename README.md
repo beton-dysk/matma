@@ -1,6 +1,6 @@
-# {{APP_NAME}}
+# matma
 
-{{DESCRIPTION}}
+Math tutoring: tag-based exercise generator and per-student skill tracking
 
 Created from **beton-dysk/nas-app-template**: a static Nginx site wired into the homelab conventions.
 - Traefik + TSDProxy labels, with names scoped by `${APP_NAME}`.
