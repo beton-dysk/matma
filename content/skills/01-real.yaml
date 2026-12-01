@@ -1,0 +1,164 @@
+area: real
+title: "Liczby rzeczywiste"
+section: "I"
+skills:
+  - id: real.numbers.classify
+    name: "Rozpoznawanie liczb naturalnych, całkowitych, wymiernych i niewymiernych"
+    scope: basic
+    stage: secondary
+    requires: [sp.integers.signs, sp.decimals.conversion]
+  - id: real.numbers.arithmetic
+    name: "Obliczanie wartości wyrażeń w zbiorze liczb rzeczywistych"
+    scope: basic
+    stage: secondary
+    requires: [sp.fractions.operations, sp.decimals.operations]
+  - id: real.numbers.periodic_decimal
+    name: "Rozwinięcia dziesiętne okresowe i ich zamiana na ułamek zwykły"
+    scope: basic
+    stage: secondary
+    requires: [sp.decimals.conversion, sp.equations.linear]
+  - id: real.numbers.compare
+    name: "Porównywanie i szacowanie liczb rzeczywistych"
+    scope: basic
+    stage: secondary
+    requires: [real.numbers.classify, real.roots.operations]
+  - id: real.sets.operations
+    name: "Działania na zbiorach: suma, iloczyn i różnica"
+    scope: basic
+    stage: secondary
+    requires: [real.numbers.classify]
+  - id: real.sets.intervals
+    name: "Przedziały liczbowe i zaznaczanie ich na osi"
+    scope: basic
+    stage: secondary
+    requires: [sp.numbers.number_line]
+  - id: real.sets.interval_operations
+    name: "Działania na przedziałach liczbowych"
+    scope: basic
+    stage: secondary
+    requires: [real.sets.operations, real.sets.intervals]
+  - id: real.powers.integer_exponent
+    name: "Potęgi o wykładniku całkowitym"
+    scope: basic
+    stage: secondary
+    requires: [sp.powers.laws, sp.fractions.operations]
+  - id: real.powers.rational_exponent
+    name: "Potęgi o wykładniku wymiernym"
+    scope: basic
+    stage: secondary
+    requires: [real.powers.integer_exponent, real.roots.operations]
+  - id: real.powers.real_exponent
+    name: "Prawa działań na potęgach o wykładniku rzeczywistym"
+    scope: basic
+    stage: secondary
+    requires: [real.powers.rational_exponent]
+  - id: real.powers.monotonicity
+    name: "Monotoniczność potęgowania i porównywanie potęg"
+    scope: basic
+    stage: secondary
+    requires: [real.powers.rational_exponent, real.numbers.compare]
+  - id: real.roots.operations
+    name: "Działania na pierwiastkach"
+    scope: basic
+    stage: secondary
+    requires: [sp.roots.basics]
+  - id: real.roots.extract_factor
+    name: "Wyłączanie czynnika przed znak pierwiastka"
+    scope: basic
+    stage: secondary
+    requires: [real.roots.operations, sp.divisibility.primes]
+  - id: real.roots.odd_degree
+    name: "Pierwiastki dowolnego stopnia, także nieparzystego z liczb ujemnych"
+    scope: basic
+    stage: secondary
+    requires: [real.roots.operations, sp.integers.signs]
+  - id: real.roots.short_mult
+    name: "Wzory skróconego mnożenia w działaniach na pierwiastkach"
+    scope: basic
+    stage: secondary
+    requires: [real.roots.extract_factor, expr.short_mult.square, expr.short_mult.difference_of_squares]
+  - id: real.roots.rationalize
+    name: "Usuwanie niewymierności z mianownika"
+    scope: basic
+    stage: secondary
+    requires: [real.roots.extract_factor, sp.fractions.reducing]
+  - id: real.roots.rationalize_conjugate
+    name: "Usuwanie niewymierności z mianownika przez sprzężenie"
+    scope: basic
+    stage: secondary
+    requires: [real.roots.rationalize, expr.short_mult.difference_of_squares]
+  - id: real.notation.scientific
+    name: "Notacja wykładnicza"
+    scope: basic
+    stage: secondary
+    requires: [real.powers.integer_exponent, sp.decimals.operations]
+  - id: real.abs.definition
+    name: "Wartość bezwzględna: definicja i interpretacja geometryczna"
+    scope: basic
+    stage: secondary
+    requires: [sp.integers.signs, sp.numbers.number_line]
+  - id: real.abs.expressions
+    name: "Obliczanie i upraszczanie wyrażeń z wartością bezwzględną"
+    scope: basic
+    stage: secondary
+    requires: [real.abs.definition, real.numbers.compare]
+  - id: real.abs.equations
+    name: "Proste równania z wartością bezwzględną"
+    scope: basic
+    stage: secondary
+    requires: [real.abs.definition, sp.equations.linear]
+  - id: real.abs.inequalities
+    name: "Nierówności z wartością bezwzględną"
+    scope: extended
+    stage: secondary
+    requires: [real.abs.equations, real.sets.intervals, eq.linear.inequality]
+  - id: real.abs.sum_equations
+    name: "Równania i nierówności z sumą wartości bezwzględnych"
+    scope: extended
+    stage: secondary
+    requires: [real.abs.inequalities, real.sets.interval_operations]
+  - id: real.log.definition
+    name: "Definicja logarytmu"
+    scope: basic
+    stage: secondary
+    requires: [real.powers.rational_exponent]
+  - id: real.log.properties
+    name: "Logarytm iloczynu, ilorazu i potęgi"
+    scope: basic
+    stage: secondary
+    requires: [real.log.definition]
+  - id: real.log.change_of_base
+    name: "Zmiana podstawy logarytmu"
+    scope: extended
+    stage: secondary
+    requires: [real.log.properties]
+  - id: real.percent.calculations
+    name: "Obliczenia procentowe w praktyce: ceny, podatki i stężenia"
+    scope: basic
+    stage: secondary
+    requires: [sp.percent.problems]
+  - id: real.percent.points
+    name: "Punkty procentowe"
+    scope: basic
+    stage: secondary
+    requires: [sp.percent.basics]
+  - id: real.percent.compound
+    name: "Procent składany, lokaty i kredyty"
+    scope: basic
+    stage: secondary
+    requires: [sp.percent.problems, real.powers.integer_exponent]
+  - id: real.approx.errors
+    name: "Przybliżenia oraz błąd bezwzględny i względny"
+    scope: basic
+    stage: secondary
+    requires: [sp.decimals.rounding, sp.percent.basics]
+  - id: real.divisibility.remainders
+    name: "Reszty z dzielenia liczb całkowitych"
+    scope: basic
+    stage: secondary
+    requires: [sp.divisibility.rules]
+  - id: real.divisibility.proofs
+    name: "Dowody dotyczące podzielności liczb całkowitych"
+    scope: basic
+    stage: secondary
+    requires: [real.divisibility.remainders, sp.divisibility.primes, expr.factor.common_factor, expr.short_mult.square]

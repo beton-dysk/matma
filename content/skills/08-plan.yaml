@@ -1,0 +1,134 @@
+area: plan
+title: "Planimetria"
+section: "VIII"
+skills:
+  - id: plan.angles.relations
+    name: "Kąty w figurach i przy prostych równoległych"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.angles, sp.geometry.triangles]
+  - id: plan.triangle.inequality
+    name: "Nierówność trójkąta oraz zależność między bokami i kątami"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.triangles, eq.linear.inequality]
+  - id: plan.triangle.classification
+    name: "Rozpoznawanie trójkątów ostrokątnych, prostokątnych i rozwartokątnych"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.pythagoras, trig.laws.cosine]
+  - id: plan.triangle.special
+    name: "Trójkąt równoboczny i trójkąty o kątach 30°, 45° i 60°"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.pythagoras, real.roots.rationalize]
+  - id: plan.triangle.congruence
+    name: "Cechy przystawania trójkątów"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.triangles]
+  - id: plan.triangle.centers
+    name: "Punkty szczególne trójkąta"
+    scope: basic
+    stage: secondary
+    requires: [plan.triangle.congruence]
+  - id: plan.triangle.bisector
+    name: "Twierdzenie o dwusiecznej kąta w trójkącie"
+    scope: basic
+    stage: secondary
+    requires: [plan.similarity.criteria]
+  - id: plan.circle.elements
+    name: "Promienie, średnice i cięciwy okręgu"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.pythagoras, sp.geometry.circle]
+  - id: plan.circle.tangent
+    name: "Styczna do okręgu i odcinki styczne"
+    scope: basic
+    stage: secondary
+    requires: [plan.circle.elements]
+  - id: plan.circle.mutual_position
+    name: "Wzajemne położenie prostej i okręgu oraz dwóch okręgów"
+    scope: basic
+    stage: secondary
+    requires: [plan.circle.elements]
+  - id: plan.circle.angles
+    name: "Kąty wpisane i środkowe"
+    scope: basic
+    stage: secondary
+    requires: [plan.circle.elements, plan.angles.relations]
+  - id: plan.circle.arc_sector
+    name: "Długość łuku i pole wycinka koła"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.circle, sp.proportions.direct]
+  - id: plan.circle.incircle_circumcircle
+    name: "Okrąg wpisany w trójkąt i opisany na trójkącie"
+    scope: basic
+    stage: secondary
+    requires: [plan.triangle.centers, plan.circle.tangent]
+  - id: plan.quadrilateral.parallelograms
+    name: "Własności równoległoboków, rombów i prostokątów"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.quadrilaterals, plan.triangle.congruence]
+  - id: plan.quadrilateral.trapezoids
+    name: "Własności trapezów"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.quadrilaterals, plan.angles.relations]
+  - id: plan.quadrilateral.inscribed
+    name: "Czworokąty wpisane w okrąg"
+    scope: extended
+    stage: secondary
+    requires: [plan.circle.angles]
+  - id: plan.quadrilateral.circumscribed
+    name: "Czworokąty opisane na okręgu"
+    scope: extended
+    stage: secondary
+    requires: [plan.circle.tangent]
+  - id: plan.polygon.regular
+    name: "Wielokąty foremne"
+    scope: basic
+    stage: secondary
+    requires: [plan.triangle.special, plan.angles.relations]
+  - id: plan.similarity.thales
+    name: "Twierdzenie Talesa"
+    scope: basic
+    stage: secondary
+    requires: [sp.proportions.direct, plan.angles.relations]
+  - id: plan.similarity.thales_converse
+    name: "Twierdzenie odwrotne do twierdzenia Talesa"
+    scope: extended
+    stage: secondary
+    requires: [plan.similarity.thales]
+  - id: plan.similarity.criteria
+    name: "Cechy podobieństwa trójkątów"
+    scope: basic
+    stage: secondary
+    requires: [plan.similarity.thales]
+  - id: plan.similarity.areas
+    name: "Obwody i pola figur podobnych"
+    scope: basic
+    stage: secondary
+    requires: [plan.similarity.criteria, sp.geometry.area_perimeter]
+  - id: plan.area.triangle
+    name: "Pole trójkąta różnymi sposobami"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.area_perimeter, trig.laws.area]
+  - id: plan.area.quadrilateral
+    name: "Pola czworokątów z użyciem trygonometrii"
+    scope: basic
+    stage: secondary
+    requires: [plan.area.triangle, plan.quadrilateral.parallelograms, trig.right.solving]
+  - id: plan.applications.trig
+    name: "Wyznaczanie długości odcinków i pól z użyciem trygonometrii"
+    scope: basic
+    stage: secondary
+    requires: [trig.right.solving, trig.laws.cosine, plan.circle.elements]
+  - id: plan.proofs.geometric
+    name: "Dowody geometryczne"
+    scope: basic
+    stage: secondary
+    requires: [plan.triangle.congruence, plan.similarity.criteria, plan.circle.angles]

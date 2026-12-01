@@ -1,0 +1,85 @@
+area: prob
+title: "Rachunek prawdopodobieństwa i statystyka"
+section: "XII"
+skills:
+  - id: prob.events.space
+    name: "Zdarzenia elementarne i zdarzenia losowe"
+    scope: basic
+    stage: secondary
+    requires: [real.sets.operations, comb.rules.product]
+  - id: prob.classical.definition
+    name: "Prawdopodobieństwo w modelu klasycznym"
+    scope: basic
+    stage: secondary
+    requires: [prob.events.space, sp.fractions.reducing]
+  - id: prob.classical.two_stage
+    name: "Doświadczenia wieloetapowe: tabele i drzewa"
+    scope: basic
+    stage: secondary
+    requires: [prob.classical.definition, comb.rules.combined]
+  - id: prob.properties.complement
+    name: "Prawdopodobieństwo zdarzenia przeciwnego"
+    scope: basic
+    stage: secondary
+    requires: [prob.classical.definition]
+  - id: prob.properties.union
+    name: "Prawdopodobieństwo sumy zdarzeń"
+    scope: basic
+    stage: secondary
+    requires: [prob.classical.definition, real.sets.operations]
+  - id: prob.classical.combinatorics
+    name: "Prawdopodobieństwo z użyciem wzorów kombinatorycznych"
+    scope: extended
+    stage: secondary
+    requires: [prob.classical.definition, comb.selection.combinations]
+  - id: prob.conditional.definition
+    name: "Prawdopodobieństwo warunkowe"
+    scope: extended
+    stage: secondary
+    requires: [prob.properties.union]
+  # review: not a named curriculum item in the 2024 text; confirm it belongs here
+  - id: prob.conditional.independence
+    name: "Niezależność zdarzeń"
+    scope: extended
+    stage: secondary
+    requires: [prob.conditional.definition]
+  - id: prob.conditional.total
+    name: "Prawdopodobieństwo całkowite"
+    scope: extended
+    stage: secondary
+    requires: [prob.conditional.definition, prob.classical.two_stage]
+  - id: prob.conditional.bayes
+    name: "Wzór Bayesa"
+    scope: extended
+    stage: secondary
+    requires: [prob.conditional.total]
+  - id: prob.bernoulli.scheme
+    name: "Schemat Bernoulliego"
+    scope: extended
+    stage: secondary
+    requires: [prob.conditional.independence, comb.binomial.symbol, real.powers.integer_exponent]
+  - id: prob.stats.mean
+    name: "Średnia arytmetyczna"
+    scope: basic
+    stage: secondary
+    requires: [sp.decimals.operations, sp.data.charts]
+  - id: prob.stats.weighted_mean
+    name: "Średnia ważona"
+    scope: basic
+    stage: secondary
+    requires: [prob.stats.mean]
+  - id: prob.stats.median
+    name: "Mediana"
+    scope: basic
+    stage: secondary
+    requires: [sp.data.charts, sp.numbers.number_line]
+  - id: prob.stats.mode
+    name: "Dominanta"
+    scope: basic
+    stage: secondary
+    requires: [sp.data.charts]
+  - id: prob.stats.problems
+    name: "Zadania ze statystyki z niewiadomymi danymi"
+    scope: basic
+    stage: secondary
+    requires: [prob.stats.weighted_mean, prob.stats.median, prob.stats.mode, eq.transform.equivalent]

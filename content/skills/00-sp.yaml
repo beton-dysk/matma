@@ -1,0 +1,179 @@
+area: sp
+title: "Podstawy ze szkoły podstawowej"
+section: "SP"
+skills:
+  - id: sp.numbers.number_line
+    name: "Oś liczbowa i porównywanie liczb"
+    scope: basic
+    stage: primary
+    requires: []
+  - id: sp.integers.signs
+    name: "Działania na liczbach całkowitych i reguły znaków"
+    scope: basic
+    stage: primary
+    requires: [sp.numbers.number_line]
+  - id: sp.integers.order_of_operations
+    name: "Kolejność wykonywania działań"
+    scope: basic
+    stage: primary
+    requires: [sp.integers.signs]
+  - id: sp.divisibility.rules
+    name: "Cechy podzielności i dzielenie z resztą"
+    scope: basic
+    stage: primary
+    requires: [sp.integers.order_of_operations]
+  - id: sp.divisibility.primes
+    name: "Liczby pierwsze i rozkład na czynniki pierwsze"
+    scope: basic
+    stage: primary
+    requires: [sp.divisibility.rules]
+  - id: sp.divisibility.gcd_lcm
+    name: "Największy wspólny dzielnik i najmniejsza wspólna wielokrotność"
+    scope: basic
+    stage: primary
+    requires: [sp.divisibility.primes]
+  - id: sp.fractions.reducing
+    name: "Skracanie i rozszerzanie ułamków zwykłych"
+    scope: basic
+    stage: primary
+    requires: [sp.divisibility.rules]
+  - id: sp.fractions.mixed_numbers
+    name: "Liczby mieszane i ułamki niewłaściwe"
+    scope: basic
+    stage: primary
+    requires: [sp.fractions.reducing]
+  - id: sp.fractions.common_denominator
+    name: "Sprowadzanie ułamków do wspólnego mianownika"
+    scope: basic
+    stage: primary
+    requires: [sp.fractions.reducing, sp.divisibility.gcd_lcm]
+  - id: sp.fractions.add_subtract
+    name: "Dodawanie i odejmowanie ułamków zwykłych"
+    scope: basic
+    stage: primary
+    requires: [sp.fractions.common_denominator, sp.fractions.mixed_numbers]
+  - id: sp.fractions.multiply_divide
+    name: "Mnożenie i dzielenie ułamków zwykłych"
+    scope: basic
+    stage: primary
+    requires: [sp.fractions.reducing, sp.fractions.mixed_numbers]
+  - id: sp.fractions.operations
+    name: "Działania łączne na ułamkach zwykłych"
+    scope: basic
+    stage: primary
+    requires: [sp.fractions.add_subtract, sp.fractions.multiply_divide, sp.integers.order_of_operations]
+  - id: sp.decimals.conversion
+    name: "Zamiana ułamków zwykłych na dziesiętne i odwrotnie"
+    scope: basic
+    stage: primary
+    requires: [sp.fractions.reducing]
+  - id: sp.decimals.operations
+    name: "Działania na ułamkach dziesiętnych"
+    scope: basic
+    stage: primary
+    requires: [sp.integers.order_of_operations, sp.numbers.number_line]
+  - id: sp.decimals.rounding
+    name: "Zaokrąglanie liczb i szacowanie wyników"
+    scope: basic
+    stage: primary
+    requires: [sp.numbers.number_line]
+  - id: sp.proportions.direct
+    name: "Stosunek, proporcje i wielkości wprost proporcjonalne"
+    scope: basic
+    stage: primary
+    requires: [sp.fractions.multiply_divide]
+  - id: sp.percent.basics
+    name: "Procent jako ułamek i obliczanie procentu liczby"
+    scope: basic
+    stage: primary
+    requires: [sp.fractions.multiply_divide, sp.decimals.conversion]
+  - id: sp.percent.problems
+    name: "Zadania procentowe: podwyżki, obniżki i szukanie całości"
+    scope: basic
+    stage: primary
+    requires: [sp.percent.basics, sp.decimals.operations]
+  - id: sp.powers.natural_exponent
+    name: "Potęgi o wykładniku naturalnym"
+    scope: basic
+    stage: primary
+    requires: [sp.integers.signs]
+  - id: sp.powers.laws
+    name: "Prawa działań na potęgach o wykładniku naturalnym"
+    scope: basic
+    stage: primary
+    requires: [sp.powers.natural_exponent]
+  - id: sp.roots.basics
+    name: "Pierwiastki kwadratowe i sześcienne – podstawy"
+    scope: basic
+    stage: primary
+    requires: [sp.powers.natural_exponent]
+  - id: sp.algebra.substitution
+    name: "Zapisywanie wyrażeń algebraicznych i obliczanie ich wartości"
+    scope: basic
+    stage: primary
+    requires: [sp.integers.order_of_operations]
+  - id: sp.algebra.like_terms
+    name: "Redukcja wyrazów podobnych"
+    scope: basic
+    stage: primary
+    requires: [sp.algebra.substitution, sp.integers.signs]
+  - id: sp.equations.linear
+    name: "Równania liniowe z jedną niewiadomą"
+    scope: basic
+    stage: primary
+    requires: [sp.algebra.like_terms]
+  - id: sp.equations.word_problems
+    name: "Zadania tekstowe prowadzące do równań"
+    scope: basic
+    stage: primary
+    requires: [sp.equations.linear]
+  - id: sp.geometry.angles
+    name: "Rodzaje i własności kątów"
+    scope: basic
+    stage: primary
+    requires: []
+  - id: sp.geometry.triangles
+    name: "Własności trójkątów i suma ich kątów"
+    scope: basic
+    stage: primary
+    requires: [sp.geometry.angles]
+  - id: sp.geometry.pythagoras
+    name: "Twierdzenie Pitagorasa"
+    scope: basic
+    stage: primary
+    requires: [sp.geometry.triangles, sp.roots.basics]
+  - id: sp.geometry.quadrilaterals
+    name: "Rozpoznawanie czworokątów i ich własności"
+    scope: basic
+    stage: primary
+    requires: [sp.geometry.angles]
+  - id: sp.geometry.area_perimeter
+    name: "Pola i obwody wielokątów"
+    scope: basic
+    stage: primary
+    requires: [sp.geometry.triangles, sp.geometry.quadrilaterals, sp.fractions.multiply_divide]
+  - id: sp.geometry.circle
+    name: "Długość okręgu i pole koła"
+    scope: basic
+    stage: primary
+    requires: [sp.powers.natural_exponent, sp.decimals.operations]
+  - id: sp.geometry.volumes
+    name: "Objętości i pola powierzchni prostych brył"
+    scope: basic
+    stage: primary
+    requires: [sp.geometry.area_perimeter]
+  - id: sp.geometry.coordinates
+    name: "Układ współrzędnych na płaszczyźnie"
+    scope: basic
+    stage: primary
+    requires: [sp.numbers.number_line]
+  - id: sp.units.conversion
+    name: "Zamiana jednostek długości, pola, objętości, masy i czasu"
+    scope: basic
+    stage: primary
+    requires: [sp.decimals.operations]
+  - id: sp.data.charts
+    name: "Odczytywanie danych z tabel, diagramów i wykresów"
+    scope: basic
+    stage: primary
+    requires: [sp.numbers.number_line]

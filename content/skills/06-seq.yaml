@@ -1,0 +1,99 @@
+area: seq
+title: "Ciągi"
+section: "VI"
+skills:
+  - id: seq.basics.general_term
+    name: "Wyrazy ciągu określonego wzorem ogólnym"
+    scope: basic
+    stage: secondary
+    requires: [func.basics.values]
+  - id: seq.basics.recursive
+    name: "Ciągi określone rekurencyjnie"
+    scope: basic
+    stage: secondary
+    requires: [seq.basics.general_term]
+  - id: seq.basics.monotonicity
+    name: "Monotoniczność ciągu"
+    scope: basic
+    stage: secondary
+    requires: [seq.basics.general_term, eq.linear.inequality]
+  - id: seq.arithmetic.recognize
+    name: "Rozpoznawanie ciągu arytmetycznego"
+    scope: basic
+    stage: secondary
+    requires: [seq.basics.general_term, expr.expand.brackets]
+  - id: seq.arithmetic.general_term
+    name: "Wyraz ogólny ciągu arytmetycznego"
+    scope: basic
+    stage: secondary
+    requires: [seq.arithmetic.recognize, sys.linear.elimination]
+  - id: seq.arithmetic.sum
+    name: "Suma początkowych wyrazów ciągu arytmetycznego"
+    scope: basic
+    stage: secondary
+    requires: [seq.arithmetic.general_term]
+  - id: seq.arithmetic.mean
+    name: "Związek trzech kolejnych wyrazów ciągu arytmetycznego"
+    scope: basic
+    stage: secondary
+    requires: [seq.arithmetic.recognize]
+  - id: seq.geometric.recognize
+    name: "Rozpoznawanie ciągu geometrycznego"
+    scope: basic
+    stage: secondary
+    requires: [seq.basics.general_term, sp.fractions.operations]
+  - id: seq.geometric.general_term
+    name: "Wyraz ogólny ciągu geometrycznego"
+    scope: basic
+    stage: secondary
+    requires: [seq.geometric.recognize, real.powers.integer_exponent]
+  - id: seq.geometric.sum
+    name: "Suma początkowych wyrazów ciągu geometrycznego"
+    scope: basic
+    stage: secondary
+    requires: [seq.geometric.general_term]
+  - id: seq.geometric.mean
+    name: "Związek trzech kolejnych wyrazów ciągu geometrycznego"
+    scope: basic
+    stage: secondary
+    requires: [seq.geometric.recognize, eq.quadratic.formula]
+  - id: seq.mixed.problems
+    name: "Zadania łączące ciąg arytmetyczny i geometryczny"
+    scope: basic
+    stage: secondary
+    requires: [seq.arithmetic.mean, seq.geometric.mean, sys.linear.substitution]
+  - id: seq.mixed.applications
+    name: "Zastosowania ciągów w zadaniach praktycznych"
+    scope: basic
+    stage: secondary
+    requires: [seq.arithmetic.sum, seq.geometric.sum, real.percent.compound]
+  - id: seq.limit.concept
+    name: "Pojęcie granicy ciągu"
+    scope: extended
+    stage: secondary
+    requires: [seq.basics.general_term]
+  - id: seq.limit.calculation
+    name: "Obliczanie granic ciągów"
+    scope: extended
+    stage: secondary
+    requires: [seq.limit.concept, real.powers.integer_exponent, expr.factor.common_factor]
+  - id: seq.limit.infinite
+    name: "Granice niewłaściwe ciągów"
+    scope: extended
+    stage: secondary
+    requires: [seq.limit.calculation]
+  - id: seq.limit.squeeze
+    name: "Twierdzenie o trzech ciągach"
+    scope: extended
+    stage: secondary
+    requires: [seq.limit.calculation, eq.linear.inequality]
+  - id: seq.series.convergence
+    name: "Zbieżność szeregu geometrycznego"
+    scope: extended
+    stage: secondary
+    requires: [seq.geometric.sum, seq.limit.calculation, real.abs.inequalities]
+  - id: seq.series.sum
+    name: "Suma szeregu geometrycznego i jej zastosowania"
+    scope: extended
+    stage: secondary
+    requires: [seq.series.convergence]

@@ -1,0 +1,111 @@
+area: coord
+title: "Geometria analityczna na płaszczyźnie kartezjańskiej"
+section: "IX"
+skills:
+  - id: coord.line.equations
+    name: "Równanie kierunkowe i ogólne prostej"
+    scope: basic
+    stage: secondary
+    requires: [func.linear.formula]
+  - id: coord.line.through_points
+    name: "Równanie prostej przechodzącej przez dwa punkty"
+    scope: basic
+    stage: secondary
+    requires: [coord.line.equations, sys.linear.elimination]
+  - id: coord.line.parallel
+    name: "Proste równoległe"
+    scope: basic
+    stage: secondary
+    requires: [coord.line.equations]
+  - id: coord.line.perpendicular
+    name: "Proste prostopadłe"
+    scope: basic
+    stage: secondary
+    requires: [coord.line.equations, sp.fractions.operations]
+  - id: coord.line.intersection
+    name: "Wzajemne położenie prostych i ich punkt wspólny"
+    scope: basic
+    stage: secondary
+    requires: [coord.line.equations, sys.linear.classification]
+  # review: not a named curriculum item in the 2024 text; confirm it belongs here
+  - id: coord.line.point_distance
+    name: "Odległość punktu od prostej"
+    scope: extended
+    stage: secondary
+    requires: [coord.line.equations, real.abs.definition, real.roots.rationalize]
+  - id: coord.segment.length
+    name: "Odległość dwóch punktów i długość odcinka"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.pythagoras, sp.geometry.coordinates, real.roots.extract_factor]
+  - id: coord.segment.midpoint
+    name: "Środek odcinka"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.coordinates, sp.integers.signs]
+  - id: coord.segment.bisector
+    name: "Symetralna odcinka"
+    scope: basic
+    stage: secondary
+    requires: [coord.segment.midpoint, coord.line.perpendicular]
+  - id: coord.figures.polygons
+    name: "Obwody i pola wielokątów w układzie współrzędnych"
+    scope: basic
+    stage: secondary
+    requires: [coord.segment.length, coord.line.intersection, plan.area.triangle]
+  - id: coord.figures.properties
+    name: "Zadania o wielokątach w układzie współrzędnych"
+    scope: basic
+    stage: secondary
+    requires: [coord.figures.polygons, coord.segment.bisector, coord.line.through_points]
+  - id: coord.circle.equation
+    name: "Równanie okręgu"
+    scope: basic
+    stage: secondary
+    requires: [coord.segment.length, expr.short_mult.square]
+  # review: not a named curriculum item in the 2024 text; confirm it belongs here
+  - id: coord.circle.general_form
+    name: "Przekształcanie ogólnego równania okręgu"
+    scope: extended
+    stage: secondary
+    requires: [coord.circle.equation]
+  - id: coord.circle.line
+    name: "Punkty wspólne prostej i okręgu"
+    scope: extended
+    stage: secondary
+    requires: [coord.circle.equation, sys.quadratic.linear_quadratic]
+  - id: coord.circle.tangent
+    name: "Styczna do okręgu w układzie współrzędnych"
+    scope: extended
+    stage: secondary
+    requires: [coord.circle.line, coord.line.perpendicular, coord.line.point_distance]
+  - id: coord.circle.two_circles
+    name: "Punkty wspólne i wzajemne położenie dwóch okręgów"
+    scope: extended
+    stage: secondary
+    requires: [coord.circle.equation, sys.quadratic.two_quadratic]
+  - id: coord.symmetry.axial
+    name: "Symetria osiowa względem osi układu współrzędnych"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.coordinates, coord.circle.equation]
+  - id: coord.symmetry.central
+    name: "Symetria środkowa względem początku układu współrzędnych"
+    scope: basic
+    stage: secondary
+    requires: [sp.geometry.coordinates, coord.circle.equation]
+  - id: coord.vector.coordinates
+    name: "Współrzędne i długość wektora"
+    scope: extended
+    stage: secondary
+    requires: [coord.segment.length]
+  - id: coord.vector.operations
+    name: "Dodawanie wektorów i mnożenie wektora przez liczbę"
+    scope: extended
+    stage: secondary
+    requires: [coord.vector.coordinates]
+  - id: coord.vector.applications
+    name: "Zastosowania wektorów w geometrii"
+    scope: extended
+    stage: secondary
+    requires: [coord.vector.operations, coord.segment.midpoint]
