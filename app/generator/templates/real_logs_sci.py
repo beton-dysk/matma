@@ -94,8 +94,9 @@ def _write_number(ctx: Ctx) -> Draft:
         subject = f"liczbę ${render.decimal(value)}$"
         shown = value
     direction = "w lewo" if exponent > 0 else "w prawo"
+    places = "miejsca" if abs(exponent) < 5 else "miejsc"  # exponents here are from 3 to 8
     solution += [
-        f"Przesuń przecinek o ${abs(exponent)}$ miejsc {direction}, aby otrzymać liczbę z przedziału "
+        f"Przesuń przecinek o ${abs(exponent)}$ {places} {direction}, aby otrzymać liczbę z przedziału "
         rf"$\langle 1;\ 10)$: $a = {render.decimal(mantissa)}$.",
         f"Zatem ${render.decimal(value)} = {_scientific(mantissa, exponent)}$.",
     ]
