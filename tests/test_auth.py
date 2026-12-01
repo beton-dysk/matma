@@ -28,15 +28,6 @@ def test_htmx_requests_get_hx_redirect(client, path):
     assert response.headers["HX-Redirect"] == "/login"
 
 
-@pytest.mark.parametrize(
-    "path", [p for p in TUTOR_PAGES[1:] if p not in ("/uczniowie", "/generator", "/zestawy")]
-)
-def test_placeholder_pages_after_login(tutor, path):
-    response = tutor.get(path)
-    assert response.status_code == 200
-    assert "Wkrótce" in response.text
-
-
 def test_wrong_password_fails(client):
     response = login(client, "wrong")
     assert response.status_code == 401

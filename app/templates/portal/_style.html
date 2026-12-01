@@ -1,0 +1,31 @@
+<style>
+  main.container { max-width: 40rem; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  .muted { color: var(--pico-muted-color); font-size: 0.85rem; }
+  .wide { display: block; width: 100%; text-align: center; }
+  .dots { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.35rem; margin-bottom: var(--pico-spacing); }
+  .dots a { min-width: 2.75rem; padding: 0.45rem 0.4rem; text-align: center; text-decoration: none;
+            border: 1px solid var(--pico-muted-border-color); border-radius: var(--pico-border-radius); }
+  .dots a.ok { background: rgba(40, 160, 70, 0.2); }
+  .dots a.wrong { background: rgba(200, 50, 50, 0.2); }
+  .dots a[aria-current="page"] { border: 3px solid var(--pico-primary); font-weight: bold; }
+  .statement { font-size: 1.15rem; overflow-x: auto; }
+  .options label, .statements fieldset { display: flex; align-items: center; gap: 0.75rem; }
+  .options label { padding: 0.75rem; border: 1px solid var(--pico-muted-border-color);
+                   border-radius: var(--pico-border-radius); }
+  .options input, .statements input { margin: 0; }
+  .statements fieldset { flex-wrap: wrap; }
+  .statements p { flex: 1 1 100%; margin: 0; }
+  .statements label { padding: 0.6rem 1.25rem; border: 1px solid var(--pico-muted-border-color);
+                      border-radius: var(--pico-border-radius); }
+  .keypad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35rem; margin-bottom: var(--pico-spacing); }
+  .keypad button { margin: 0; padding: 0.6rem 0; font-size: 1.2rem; }
+  .preview { min-height: 2.5rem; overflow-x: auto; }
+  .preview p { margin-bottom: 0.5rem; }
+  .verdict { border-left: 6px solid; }
+  .verdict.ok { border-color: #2a9d46; }
+  .verdict.form { border-color: #d99a00; }
+  .verdict.wrong { border-color: #c83232; }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pager [role="button"] { text-align: center; }
+</style>

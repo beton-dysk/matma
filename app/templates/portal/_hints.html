@@ -1,0 +1,14 @@
+{# Revealed hints and the button for the next one (also swapped in by htmx). #}
+<section id="hints" aria-live="polite">
+  {% for text in hints %}
+  <p><strong>Podpowiedź {{ loop.index }}:</strong> {{ text }}</p>
+  {% endfor %}
+  {% if hints|length < hint_count %}
+  <form hx-post="/u/{{ token }}/podpowiedz" hx-target="#hints" hx-swap="outerHTML">
+    {% for name, value in exercise.fields.items() %}
+    <input type="hidden" name="{{ name }}" value="{{ value }}">
+    {% endfor %}
+    <button type="submit" class="secondary outline">Podpowiedź ({{ hints|length + 1 }} z {{ hint_count }})</button>
+  </form>
+  {% endif %}
+</section>

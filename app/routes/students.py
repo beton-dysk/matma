@@ -13,7 +13,8 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Resp
 from app import content as curriculum
 from app.auth import new_link_token, require_tutor
 from app.db import get_db
-from app.services import skills
+from app.generator import core, mistakes
+from app.services import results, skills
 from app.templating import templates
 
 router = APIRouter(dependencies=[Depends(require_tutor)])
@@ -370,6 +371,58 @@ def upcoming(request: Request, db: Db, student: Student):
 def history(request: Request, db: Db, student: Student):
     return _student_page(request, student, "history",
                          events=skills.get_events(db, student["id"]))
+
+
+# --- results and suggestions -----------------------------------------------------------------
+
+
+def _attempt_view(row: sqlite3.Row) -> dict:
+    problem = json.loads(row["problem"])
+    try:
+        title = core.get_template(problem["template_id"]).title
+    except KeyError:
+        title = problem["template_id"]
+    mistake = mistakes.MISTAKES.get(row["mistake_id"])
+    return {
+        "row": row,
+        "title": title,
+        "statement": problem["statement"],
+        "mistake": mistake.label_pl if mistake else None,
+    }
+
+
+@router.get("/uczniowie/{student_id}/wyniki", response_class=HTMLResponse)
+def results_tab(request: Request, db: Db, student: Student):
+    known = curriculum.load_content().skills
+    core.load_templates()  # the templates register their mistakes
+    return _student_page(
+        request, student, "results",
+        suggestions=results.suggestions(db, student["id"], known),
+        accuracy=results.accuracy(db, student["id"], known),
+        attempts=[_attempt_view(row) for row in results.recent_attempts(db, student["id"])],
+        days=results.ACCURACY_DAYS,
+    )
+
+
+def suggested_status(status: str = Form("")) -> str:
+    if status not in results.SUGGESTED:
+        raise HTTPException(status_code=422, detail="Nieznana sugestia.")
+    return status
+
+
+SuggestedStatus = Annotated[str, Depends(suggested_status)]
+
+
+@router.post("/uczniowie/{student_id}/sugestie/{skill_id}/przyjmij")
+def accept_suggestion(db: Db, student: Student, skill_id: SkillId, status: SuggestedStatus):
+    results.accept(db, student["id"], skill_id, status)
+    return _redirect(f"/uczniowie/{student['id']}/wyniki")
+
+
+@router.post("/uczniowie/{student_id}/sugestie/{skill_id}/odrzuc")
+def dismiss_suggestion(db: Db, student: Student, skill_id: SkillId, status: SuggestedStatus):
+    results.dismiss(db, student["id"], skill_id, status)
+    return _redirect(f"/uczniowie/{student['id']}/wyniki")
 
 
 # --- checklist actions (htmx) ----------------------------------------------------------------

@@ -64,7 +64,8 @@
 
 <nav class="tabs" aria-label="Widoki ucznia">
   {% for key, suffix, label in [("skills", "", "Umiejętności"), ("gaps", "/luki", "Luki u podstaw"),
-                                ("next", "/dalej", "Co dalej"), ("history", "/historia", "Historia")] %}
+                                ("next", "/dalej", "Co dalej"), ("results", "/wyniki", "Wyniki"),
+                                ("history", "/historia", "Historia")] %}
   <a href="/uczniowie/{{ student.id }}{{ suffix }}"{% if tab == key %} aria-current="page"{% endif %}>{{ label }}</a>
   {% endfor %}
 </nav>

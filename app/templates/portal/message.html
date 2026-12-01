@@ -1,0 +1,9 @@
+{% extends "base_student.html" %}
+
+{% block title %}matma{% endblock %}
+{% block head %}{% include "portal/_style.html" %}{% endblock %}
+
+{% block content %}
+<p>{{ message }}</p>
+<a href="{{ home }}" role="button" class="wide">Wróć na start</a>
+{% endblock %}
