@@ -203,6 +203,83 @@ LOG_PRODUCT_ADDED = register(
     "log_product_added", "dodanie logarytmów zamiast ich pomnożenia", "real.log.change_of_base"
 )
 
+# Number sets, periodic decimals and intervals.
+ROOT_ALWAYS_IRRATIONAL = register(
+    "root_always_irrational", "uznanie każdego pierwiastka za liczbę niewymierną", "real.numbers.classify"
+)
+PERIODIC_AS_IRRATIONAL = register(
+    "periodic_as_irrational", "uznanie rozwinięcia okresowego za liczbę niewymierną", "real.numbers.classify"
+)
+WRONG_NUMBER_SET = register("wrong_number_set", "błędne przyporządkowanie liczby do zbioru", "real.numbers.classify")
+PERIOD_AS_TERMINATING = register(
+    "period_as_terminating", "potraktowanie rozwinięcia okresowego jak skończonego", "real.numbers.periodic_decimal"
+)
+PREPERIOD_IGNORED = register(
+    "preperiod_ignored", "pominięcie cyfr przed okresem przy zamianie na ułamek", "real.numbers.periodic_decimal"
+)
+WRONG_SET_OPERATION = register("wrong_set_operation", "pomylenie działań na zbiorach", "real.sets.operations")
+DIFFERENCE_REVERSED = register(
+    "difference_reversed", "zamiana kolejności zbiorów w różnicy", "real.sets.operations"
+)
+ENDPOINT_BRACKETS = register(
+    "endpoint_brackets", "błędne domknięcie lub otwarcie końca przedziału", "real.sets.intervals"
+)
+
+# Absolute value.
+ABS_SIGN_KEPT = register(
+    "abs_sign_kept", "opuszczenie wartości bezwzględnej bez zmiany znaku", "real.abs.definition"
+)
+ABS_TERMWISE = register(
+    "abs_termwise", "wartość bezwzględna różnicy policzona jako suma wartości", "real.abs.definition"
+)
+ABS_ONE_SOLUTION = register("abs_one_solution", "pominięcie jednego z dwóch przypadków", "real.abs.equations")
+ABS_CENTER_SIGN = register("abs_center_sign", "zły znak liczby wewnątrz wartości bezwzględnej", "real.abs.definition")
+ABS_RELATION_SWAPPED = register(
+    "abs_relation_swapped", "pomylenie nierówności „mniejsze” i „większe” z wartością bezwzględną", "real.abs.definition"
+)
+ABS_FACTOR_FORGOTTEN = register(
+    "abs_factor_forgotten", "niepodzielenie przez współczynnik przy x", "real.abs.equations", "expr.factor.common_factor"
+)
+
+# Percents, compound interest and approximations.
+PERCENT_OF_WRONG_BASE = register(
+    "percent_of_wrong_base", "obliczenie procentu od niewłaściwej liczby", "real.percent.calculations"
+)
+PERCENTS_ADDED = register(
+    "percents_added", "dodanie procentów kolejnych zmian", "real.percent.calculations"
+)
+POINTS_VS_PERCENT = register(
+    "points_vs_percent", "pomylenie punktów procentowych z procentami", "real.percent.points"
+)
+SIMPLE_INSTEAD_OF_COMPOUND = register(
+    "simple_instead_of_compound", "procent prosty zamiast składanego", "real.percent.compound"
+)
+WRONG_PERIOD_COUNT = register(
+    "wrong_period_count", "zła liczba okresów kapitalizacji", "real.percent.compound"
+)
+PERIOD_RATE_NOT_DIVIDED = register(
+    "period_rate_not_divided", "niepodzielenie rocznego oprocentowania na okresy", "real.percent.compound"
+)
+TAX_WRONG = register("tax_wrong", "błędne uwzględnienie podatku od odsetek", "real.percent.compound")
+BALANCE_INSTEAD_OF_INTEREST = register(
+    "balance_instead_of_interest", "pomylenie kwoty na koncie z odsetkami", "real.percent.compound"
+)
+ERROR_WRONG_REFERENCE = register(
+    "error_wrong_reference", "błąd względny odniesiony do przybliżenia", "real.approx.errors"
+)
+ERROR_TYPES_SWAPPED = register(
+    "error_types_swapped", "pomylenie błędu bezwzględnego ze względnym", "real.approx.errors"
+)
+
+# Divisibility.
+EXPONENT_REDUCED_WRONGLY = register(
+    "exponent_reduced_wrongly", "błędne wykorzystanie powtarzalności reszt", "real.divisibility.remainders"
+)
+REMAINDER_NOT_REDUCED = register(
+    "remainder_not_reduced", "błędne działanie na resztach", "real.divisibility.remainders"
+)
+GCD_LCM_SWAPPED = register("gcd_lcm_swapped", "pomylenie NWD z NWW", "sp.divisibility.primes")
+
 
 @dataclass(frozen=True)
 class Candidate:
