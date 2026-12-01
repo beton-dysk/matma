@@ -1,0 +1,21 @@
+{# The parts of a checklist row that change with the status. With "oob" they update the page in place. #}
+
+{% macro element_key(skill_id) %}{{ skill_id|replace(".", "-") }}{% endmacro %}
+
+{% macro status_icon(skill_id, state, oob=false) %}
+<span id="icon-{{ element_key(skill_id) }}" role="img" title="{{ labels[state.status] }}"
+      aria-label="{{ content.skills[skill_id].name }}: {{ labels[state.status] }}. Zmień status"
+      {% if oob %}hx-swap-oob="true"{% endif %}>{{ icons[state.status] }}</span>
+{% endmacro %}
+
+{% macro changed(skill_id, state, oob=false) %}
+<span class="muted changed" id="date-{{ element_key(skill_id) }}"{% if oob %} hx-swap-oob="true"{% endif %}>
+  {%- if state.updated_at %}zmiana: {{ date(state.updated_at) }}{% endif -%}
+</span>
+{% endmacro %}
+
+{% macro status_options(state) %}
+{% for key, label in labels.items() %}
+<option value="{{ key }}"{% if state.status == key %} selected{% endif %}>{{ icons[key] }} {{ label }}</option>
+{% endfor %}
+{% endmacro %}

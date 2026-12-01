@@ -155,6 +155,14 @@ def test_create_list_and_edit(tutor, connection):
     assert "Opanowane: 0/5" in tutor.get("/uczniowie").text
 
 
+def test_list_uses_polish_alphabet_order(tutor):
+    for name in ("Zosia", "Łukasz", "Śmiały", "Ala", "Marek", "Sara", "Ludwik"):
+        add_student(tutor, name=name)
+    page = tutor.get("/uczniowie").text
+    expected = ["Ala", "Ludwik", "Łukasz", "Marek", "Sara", "Śmiały", "Zosia"]
+    assert sorted(expected, key=page.index) == expected
+
+
 @pytest.mark.parametrize("changes, message", [
     ({"name": "   "}, "Podaj imię lub pseudonim."),
     ({"name": "x" * 61}, "Imię może mieć najwyżej 60 znaków."),
@@ -248,10 +256,15 @@ def test_status_cycle_logs_events(tutor, connection):
         response = tutor.post(skill_url(student_id, "a.one.root", "nastepny") + "?sciezka=main",
                               headers={"HX-Request": "true"})
         assert response.status_code == 200
-        assert 'data-skill="a.one.root"' in response.text
-        assert 'id="progress-first"' in response.text
-        assert 'hx-swap-oob="true"' in response.text
-        seen.append(skills.get_status(connection, student_id, "a.one.root"))
+        # Only parts of the row are updated, so queued htmx requests keep their elements.
+        for element_id in ("icon-a-one-root", "date-a-one-root", "select-a-one-root",
+                           "progress-first"):
+            assert f'id="{element_id}"' in response.text
+        assert response.text.count("hx-swap-oob=") == 4
+        assert "hx-post" not in response.text
+        status = skills.get_status(connection, student_id, "a.one.root")
+        assert f'value="{status}" selected' in response.text
+        seen.append(status)
     assert seen == ["gap", "learning", "ok", "unknown"]
     assert events(connection, student_id) == [
         ("a.one.root", "unknown", "gap", "tutor"),

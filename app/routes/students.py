@@ -46,6 +46,15 @@ def format_datetime(value: str) -> str:
     return datetime.fromisoformat(value).astimezone(LOCAL_ZONE).strftime("%d.%m.%Y %H:%M") + zone
 
 
+POLISH_ALPHABET = "aąbcćdeęfghijklłmnńoópqrsśtuvwxyzźż"
+# Letters move to a private-use range in alphabet order; digits and spaces stay before them.
+_POLISH_ORDER = str.maketrans({letter: chr(0xE000 + i) for i, letter in enumerate(POLISH_ALPHABET)})
+
+
+def polish_sort_key(text: str) -> str:
+    return text.casefold().translate(_POLISH_ORDER)
+
+
 def plural(count: int, one: str, few: str, many: str) -> str:
     """The Polish noun form that goes with ``count``."""
     if count == 1:
@@ -99,7 +108,7 @@ def index(request: Request, db: Db, archiwum: bool = False):
     condition = "IS NOT NULL" if archiwum else "IS NULL"
     rows = db.execute(f"SELECT * FROM student WHERE archived_at {condition}").fetchall()
     students = []
-    for row in sorted(rows, key=lambda r: (r["name"].casefold(), r["id"])):
+    for row in sorted(rows, key=lambda r: (polish_sort_key(r["name"]), r["id"])):
         states = skills.get_states(db, row["id"])
         path_ids = skills.student_path_ids(row)
         in_scope = skills.path_skills(content, path_ids, row["scope"] == "extended")
@@ -375,9 +384,9 @@ def known_skill(skill_id: str) -> str:
 SkillId = Annotated[str, Depends(known_skill)]
 
 
-def _skill_row(request: Request, db: sqlite3.Connection, student: sqlite3.Row, skill_id: str,
-               sciezka: str, rozszerzone: bool) -> HTMLResponse:
-    """The updated row plus, out of band, the counters of its chapter."""
+def _row_update(request: Request, db: sqlite3.Connection, student: sqlite3.Row, skill_id: str,
+                sciezka: str, rozszerzone: bool) -> HTMLResponse:
+    """Out-of-band updates of a checklist row and of the counters of its chapter."""
     content = curriculum.load_content()
     progress = None
     if path := content.paths.get(sciezka):
@@ -390,9 +399,8 @@ def _skill_row(request: Request, db: sqlite3.Connection, student: sqlite3.Row, s
             None,
         )
     return _render(
-        request, "_row_response.html", student=student, skill_id=skill_id,
+        request, "_row_response.html", skill_id=skill_id,
         state=skills.get_state(db, student["id"], skill_id), progress=progress,
-        selected=path, show_extended=rozszerzone, note_limit=SKILL_NOTE_LIMIT,
     )
 
 
@@ -401,7 +409,7 @@ def _skill_row(request: Request, db: sqlite3.Connection, student: sqlite3.Row, s
 def cycle(request: Request, db: Db, student: Student, skill_id: SkillId, sciezka: str = "",
           rozszerzone: bool = False):
     skills.cycle_status(db, student["id"], skill_id)
-    return _skill_row(request, db, student, skill_id, sciezka, rozszerzone)
+    return _row_update(request, db, student, skill_id, sciezka, rozszerzone)
 
 
 @router.post("/uczniowie/{student_id}/umiejetnosci/{skill_id}/status",
@@ -411,7 +419,7 @@ def set_directly(request: Request, db: Db, student: Student, skill_id: SkillId,
     if status not in skills.STATUSES:
         raise HTTPException(status_code=422, detail="Nieznany status.")
     skills.set_status(db, student["id"], skill_id, status)
-    return _skill_row(request, db, student, skill_id, sciezka, rozszerzone)
+    return _row_update(request, db, student, skill_id, sciezka, rozszerzone)
 
 
 @router.post("/uczniowie/{student_id}/umiejetnosci/{skill_id}/notatka")
