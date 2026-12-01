@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  {% include "_assets.html" %}
+  <title>{% block title %}matma{% endblock %}</title>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="container">
+    <nav class="main-nav">
+      <ul>
+        <li><a href="/"><strong>matma</strong></a></li>
+      </ul>
+      <ul>
+        <li><a href="/uczniowie">Uczniowie</a></li>
+        <li><a href="/generator">Generator</a></li>
+        <li><a href="/zestawy">Zestawy</a></li>
+        <li><a href="/pomoc">Pomoc</a></li>
+        <li>
+          <form method="post" action="/logout">
+            <button type="submit" class="secondary outline">Wyloguj</button>
+          </form>
+        </li>
+      </ul>
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

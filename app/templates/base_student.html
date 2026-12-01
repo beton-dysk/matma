@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  {% include "_assets.html" %}
+  <title>{% block title %}matma{% endblock %}</title>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

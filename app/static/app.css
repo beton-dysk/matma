@@ -1,0 +1,67 @@
+/* Small tweaks on top of Pico CSS. */
+
+.main-nav {
+  flex-wrap: wrap;
+}
+
+.main-nav ul {
+  flex-wrap: wrap;
+}
+
+.main-nav form,
+.main-nav button {
+  margin: 0;
+}
+
+.main-nav button {
+  padding: 0.35rem 0.75rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--pico-spacing);
+}
+
+.cards article {
+  margin: 0;
+}
+
+.login {
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+.error {
+  color: var(--pico-del-color);
+}
+
+/* Long display formulas scroll instead of widening the page on phones. */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  nav,
+  button,
+  [role="button"],
+  input[type="submit"],
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .katex-display {
+    overflow: visible;
+  }
+}

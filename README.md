@@ -1,24 +1,68 @@
 # matma
 
-Math tutoring: tag-based exercise generator and per-student skill tracking
+Math tutoring: tag-based exercise generator and per-student skill tracking.
 
-Created from **beton-dysk/nas-app-template**: a static Nginx site wired into the homelab conventions.
-- Traefik + TSDProxy labels, with names scoped by `${APP_NAME}`.
-- Deploys to the QNAP webhook on every merge to `main`.
-- PR previews at `<app>-pr<N>.osabosa.pl`.
-- lab agent tooling.
+A web app for one tutor teaching Polish secondary school students (liceum and technikum, matura podstawowa). The user interface is Polish.
 
-## Create a new project from this template
+## What it does
 
-Use `/lab:new-project <name> "<description>"` in Claude Code, or `lab new-project` from the stacks repository. It creates the repository from this template and replaces the APP_NAME / DESCRIPTION placeholders. Then it deploys to `https://<name>.osabosa.pl`.
+- Generates exercises from code templates, with *tags* that weave earlier skills into a new topic.
+- Tracks what each student can do on a checklist over a prerequisite skill graph.
+- Gives every student a private link for practice with automatic answer checking.
+
+The current version is the skeleton: tutor login, the dashboard, the database schema and placeholder pages.
+
+## Roadmap
+
+- [ ] **Skills**: curriculum content, students, checklist and gap analysis.
+- [ ] **Generator**: exercise engine, templates, tags and the generator screen.
+- [ ] **Worksheets**: saved sets, A/B variants and printing.
+- [ ] **Student portal**: practice behind a private link, answer checking and results.
+
+The design and the contracts between the parts are in [`docs/architecture.md`](docs/architecture.md).
+
+## Local run
+
+Requires [uv](https://docs.astral.sh/uv/); it installs Python 3.13 when needed.
+
+```sh
+DATA_DIR=.data TUTOR_PASSWORD=dev COOKIE_SECURE=0 uv run uvicorn app.main:app --reload
+```
+
+Open <http://localhost:8000> and log in with `dev`. In PowerShell, set the variables first (`$env:DATA_DIR = ".data"` and so on), then run the `uv run ...` part.
+
+## Configuration
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `TUTOR_PASSWORD` | empty | Tutor password. When empty, login is disabled. |
+| `DATA_DIR` | `/data` | Directory for `matma.db` and `secret_key`. |
+| `COOKIE_SECURE` | `1` | Set `0` to log in over plain http (local development only). |
+| `APP_NAME` | `matma` | Instance name; also names containers and routes on the NAS. |
+
+## Tests
+
+```sh
+uv run pytest -q
+```
+
+CI runs the same command through `[test] cmd` in `lab.toml`.
+
+## Deployment
+
+- A merge to `main` deploys to `https://matma.<domain>` and the tailnet through `.github/workflows/deploy.yml` and the QNAP webhook (`WEBHOOK_SECRET` secret).
+- **Set the repository secret `TUTOR_PASSWORD`** before the first login: `gh secret set TUTOR_PASSWORD`. Use a long, unique password, then redeploy.
+- A PR labelled `preview` gets a temporary copy at `matma-pr<N>.<domain>` with its own empty data directory. It only receives `PREVIEW_*` secrets, so set `PREVIEW_TUTOR_PASSWORD` to log in there.
+- Data lives on the NAS in `/share/Container/stacks/ops/<app name>/data` (owner `1000:100`). Back up that directory. Deleting `secret_key` and restarting logs every session out.
+- The container starts as root only to fix the ownership of the data directory, then runs as `1000:100`. It publishes no host ports.
 
 ## Files
 
-| File | Purpose |
+| Path | Purpose |
 |---|---|
-| `Dockerfile`, `index.html` | The app: replace them with the real service. `.dockerignore` keeps repository files out of the image. |
-| `docker-compose.yml` | Service definition with the standard labels; never add `ports:`. |
+| `app/` | The application: `main.py`, `auth.py`, `db.py`, `routes/`, `services/`, `templates/`, `static/`. |
+| `content/` | Curriculum data (skills, paths, tags). |
+| `migrations/` | SQLite schema. |
+| `docker/`, `Dockerfile`, `docker-compose.yml` | Image and service definition with the standard labels; never add `ports:`. |
 | `lab.toml`, `CLAUDE.md` | Agent tooling configuration and project rules. |
-| `.github/workflows/deploy.yml` | `main` → QNAP webhook (`/hooks/deploy-project`). Needs the `WEBHOOK_SECRET` secret. |
-| `.github/workflows/validate.yml` | PR check: homelab policies (`.github/lab/labcheck.py`) and `[test] cmd`. |
-| `.github/workflows/preview.yml` | Label a PR `preview` to deploy `<app>-pr<N>.osabosa.pl`; removed when the PR closes. |
+| `.github/workflows/` | `validate` (PR checks and tests), `preview` and `deploy`. |
