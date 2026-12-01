@@ -1,0 +1,5 @@
+<span class="muted" id="progress-{{ progress.chapter.id }}"{% if oob %} hx-swap-oob="true"{% endif %}>
+  {{ icons.ok }} {{ progress.counts.ok }}/{{ progress.total }}
+  {% if progress.counts.gap %}· {{ icons.gap }} {{ progress.counts.gap }}{% endif %}
+  {% if progress.counts.learning %}· {{ icons.learning }} {{ progress.counts.learning }}{% endif %}
+</span>

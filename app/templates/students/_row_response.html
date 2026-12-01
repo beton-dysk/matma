@@ -1,0 +1,11 @@
+{# Out-of-band updates after a status change: the row's changing parts and the chapter counters. #}
+{% import "students/_skill_parts.html" as parts with context %}
+{{ parts.status_icon(skill_id, state, oob=true) }}
+{{ parts.changed(skill_id, state, oob=true) }}
+<select id="select-{{ parts.element_key(skill_id) }}" hx-swap-oob="innerHTML">
+  {{ parts.status_options(state) }}
+</select>
+{% if progress %}
+{% set oob = true %}
+{% include "students/_progress.html" %}
+{% endif %}

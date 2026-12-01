@@ -1,0 +1,73 @@
+{# The student page: header, student link and tabs. Each tab template fills "tab_content". #}
+{% extends "base.html" %}
+
+{% block title %}{{ student.name }} – matma{% endblock %}
+{% block head %}{% include "students/_style.html" %}{% endblock %}
+
+{% block content %}
+<p><a href="/uczniowie">← Uczniowie</a></p>
+<h1>{{ student.name }}</h1>
+<p>
+  {{ schools[student.school] }}{% if student.grade %}, klasa {{ student.grade }}{% endif %}
+  · zakres {{ scopes[student.scope] }}
+  {% if current_chapter %}<br>Bieżący dział: {{ current_chapter.title }}{% endif %}
+</p>
+{% if student.notes %}<p style="white-space: pre-line">{{ student.notes }}</p>{% endif %}
+{% if student.archived_at %}<p><mark>Uczeń zarchiwizowany {{ date(student.archived_at) }}.</mark></p>{% endif %}
+
+<div class="actions">
+  <a href="/uczniowie/{{ student.id }}/edytuj" role="button" class="secondary">Edytuj</a>
+  <form method="post"
+        action="/uczniowie/{{ student.id }}/{{ 'przywroc' if student.archived_at else 'archiwizuj' }}">
+    <button type="submit" class="secondary outline">
+      {{ "Przywróć" if student.archived_at else "Archiwizuj" }}
+    </button>
+  </form>
+  <a href="/uczniowie/{{ student.id }}/eksport.json" role="button" class="secondary outline" download>
+    Eksport (JSON)
+  </a>
+  <a href="/uczniowie/{{ student.id }}/usun" role="button" class="contrast outline">Usuń</a>
+</div>
+
+<article>
+  <h2>Link dla ucznia</h2>
+  {% if link %}
+  {% if student.archived_at %}<p>Link nie działa, dopóki uczeń jest zarchiwizowany.</p>{% endif %}
+  <div class="student-link">
+    <input type="text" id="student-link" value="{{ link }}" readonly onfocus="this.select()"
+           aria-label="Link dla ucznia">
+    <button type="button"
+            onclick="var field = document.getElementById('student-link'), button = this;
+                     field.select();
+                     (navigator.clipboard ? navigator.clipboard.writeText(field.value)
+                       : Promise.resolve(document.execCommand('copy')))
+                       .then(function () { button.textContent = 'Skopiowano'; });">Kopiuj</button>
+  </div>
+  <div class="actions" style="margin-top: var(--pico-spacing)">
+    <form method="post" action="/uczniowie/{{ student.id }}/link"
+          onsubmit="return confirm('Wygenerować nowy link? Poprzedni przestanie działać.')">
+      <button type="submit" class="secondary outline">Wygeneruj nowy link</button>
+    </form>
+    <form method="post" action="/uczniowie/{{ student.id }}/link/wylacz">
+      <button type="submit" class="secondary outline">Wyłącz link</button>
+    </form>
+  </div>
+  {% else %}
+  <p>Link jest wyłączony.</p>
+  <div class="actions">
+    <form method="post" action="/uczniowie/{{ student.id }}/link">
+      <button type="submit">Wygeneruj link</button>
+    </form>
+  </div>
+  {% endif %}
+</article>
+
+<nav class="tabs" aria-label="Widoki ucznia">
+  {% for key, suffix, label in [("skills", "", "Umiejętności"), ("gaps", "/luki", "Luki u podstaw"),
+                                ("next", "/dalej", "Co dalej"), ("history", "/historia", "Historia")] %}
+  <a href="/uczniowie/{{ student.id }}{{ suffix }}"{% if tab == key %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+
+{% block tab_content %}{% endblock %}
+{% endblock %}

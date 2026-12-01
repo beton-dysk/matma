@@ -1,0 +1,24 @@
+{# One checklist row. Needs: student, skill_id, state, selected (path), show_extended, note_limit.
+   htmx drops queued requests of elements that left the page, so the row and its controls are never
+   replaced: status responses only update their contents (_row_response.html). #}
+{% import "students/_skill_parts.html" as parts with context %}
+{% set skill = content.skills[skill_id] %}
+{% set base = "/uczniowie/%d/umiejetnosci/%s"|format(student.id, skill_id) %}
+{% set query = "?sciezka=" ~ selected.id ~ ("&rozszerzone=1" if show_extended else "") %}
+<div class="skill" data-skill="{{ skill_id }}" hx-sync="this:queue all">
+  <button type="button" class="status secondary outline" hx-post="{{ base }}/nastepny{{ query }}"
+          hx-swap="none" hx-disabled-elt="next select">{{ parts.status_icon(skill_id, state) }}</button>
+  <div>
+    {{ skill.name }}
+    <span class="badge">{{ scopes[skill.scope] }}</span>
+    <br>{{ parts.changed(skill_id, state) }}
+  </div>
+  <select id="select-{{ parts.element_key(skill_id) }}" name="status" hx-post="{{ base }}/status{{ query }}"
+          hx-trigger="change" hx-swap="none" hx-disabled-elt="this"
+          aria-label="Ustaw status: {{ skill.name }}">
+    {{ parts.status_options(state) }}
+  </select>
+  <input type="text" name="note" value="{{ state.note }}" maxlength="{{ note_limit }}" autocomplete="off"
+         placeholder="Notatka…" aria-label="Notatka: {{ skill.name }}"
+         hx-post="{{ base }}/notatka" hx-trigger="change" hx-swap="none">
+</div>

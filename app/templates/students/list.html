@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Uczniowie – matma{% endblock %}
+{% block head %}{% include "students/_style.html" %}{% endblock %}
+
+{% block content %}
+<h1>{{ "Zarchiwizowani uczniowie" if archived else "Uczniowie" }}</h1>
+
+<div class="actions">
+  <a href="/uczniowie/nowy" role="button">Dodaj ucznia</a>
+  {% if archived %}
+  <a href="/uczniowie" role="button" class="secondary outline">Pokaż aktywnych</a>
+  {% else %}
+  <a href="/uczniowie?archiwum=1" role="button" class="secondary outline">Pokaż zarchiwizowanych</a>
+  {% endif %}
+  <a href="/eksport.json" role="button" class="secondary outline" download>Eksportuj wszystko (JSON)</a>
+</div>
+
+{% for student in students %}
+<article class="student-card">
+  <h2><a href="/uczniowie/{{ student.row.id }}">{{ student.row.name }}</a></h2>
+  <p>
+    {{ schools[student.row.school] }}{% if student.row.grade %}, klasa {{ student.row.grade }}{% endif %}
+    · zakres {{ scopes[student.row.scope] }}
+  </p>
+  <progress value="{{ student.ok }}" max="{{ student.total or 1 }}"
+            aria-label="Opanowane umiejętności"></progress>
+  <p class="muted">
+    Opanowane: {{ student.ok }}/{{ student.total }}
+    · {{ student.gaps }} {{ plural(student.gaps, "luka", "luki", "luk") }}
+  </p>
+</article>
+{% else %}
+<p>{{ "Brak zarchiwizowanych uczniów." if archived else "Nie ma jeszcze żadnych uczniów." }}</p>
+{% endfor %}
+{% endblock %}

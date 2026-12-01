@@ -1,0 +1,47 @@
+{% extends "students/page.html" %}
+
+{% block tab_content %}
+{% if selected %}
+<form method="get" action="/uczniowie/{{ student.id }}">
+  <label>
+    Ścieżka
+    <select name="sciezka" onchange="this.form.requestSubmit()">
+      {% for path in paths %}
+      <option value="{{ path.id }}"{% if path.id == selected.id %} selected{% endif %}>{{ path.title }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    <input type="checkbox" name="nieopanowane" value="1"{% if unmastered %} checked{% endif %}
+           onchange="this.form.requestSubmit()">
+    tylko nieopanowane
+  </label>
+  {% if student.scope == "basic" %}
+  <label>
+    <input type="checkbox" name="rozszerzone" value="1"{% if show_extended %} checked{% endif %}
+           onchange="this.form.requestSubmit()">
+    pokaż rozszerzone
+  </label>
+  {% endif %}
+  <noscript><button type="submit">Pokaż</button></noscript>
+</form>
+
+{% for progress, shown in chapters %}
+<details{% if progress.chapter.id == open_chapter %} open{% endif %}>
+  <summary>
+    {{ progress.chapter.title }}
+    {% include "students/_progress.html" %}
+  </summary>
+  {% for skill_id in shown %}
+  {% set state = states.get(skill_id, default_state) %}
+  {% include "students/_skill_row.html" %}
+  {% endfor %}
+</details>
+{% else %}
+<p>Brak umiejętności do pokazania.</p>
+{% endfor %}
+{% else %}
+<p>Uczeń nie ma wybranej ścieżki nauki.
+  <a href="/uczniowie/{{ student.id }}/edytuj">Wybierz ją w profilu.</a></p>
+{% endif %}
+{% endblock %}

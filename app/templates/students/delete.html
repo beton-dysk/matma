@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Usuń ucznia – matma{% endblock %}
+{% block head %}{% include "students/_style.html" %}{% endblock %}
+
+{% block content %}
+<h1>Usunąć ucznia: {{ student.name }}?</h1>
+<article>
+  <p>Ta operacja usuwa <strong>wszystkie dane ucznia</strong> i nie można jej cofnąć:</p>
+  <ul>
+    <li>profil, notatki i link dla ucznia,</li>
+    <li>statusy umiejętności: {{ counts.skill_status }},</li>
+    <li>wpisy w historii: {{ counts.skill_event }},</li>
+    <li>zestawy zadań przypisane do ucznia: {{ counts.worksheet }},</li>
+    <li>rozwiązania zadań: {{ counts.attempt }}.</li>
+  </ul>
+  <p>
+    Możesz najpierw
+    <a href="/uczniowie/{{ student.id }}/eksport.json" download>pobrać dane (JSON)</a>
+    albo tylko zarchiwizować ucznia.
+  </p>
+</article>
+<div class="actions">
+  <form method="post" action="/uczniowie/{{ student.id }}/usun">
+    <button type="submit">Usuń na zawsze</button>
+  </form>
+  <a href="/uczniowie/{{ student.id }}" role="button" class="secondary outline">Anuluj</a>
+</div>
+{% endblock %}

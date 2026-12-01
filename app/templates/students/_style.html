@@ -1,0 +1,24 @@
+<style>
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: var(--pico-spacing); }
+  .actions form, .actions button, .actions [role="button"] { margin: 0; width: auto; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: var(--pico-spacing); }
+  .tabs a { padding: 0.6rem 0.9rem; border-bottom: 3px solid transparent; text-decoration: none; }
+  .tabs a[aria-current="page"] { border-bottom-color: var(--pico-primary); font-weight: bold; }
+  .badge { display: inline-block; padding: 0 0.4rem; border: 1px solid var(--pico-muted-border-color);
+           border-radius: var(--pico-border-radius); font-size: 0.75rem; color: var(--pico-muted-color); }
+  .muted { color: var(--pico-muted-color); font-size: 0.85rem; }
+  .student-card { margin-bottom: var(--pico-spacing); }
+  .student-card progress { margin-bottom: 0.25rem; }
+  .skill { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.25rem 0.75rem;
+           padding: 0.6rem 0; border-top: 1px solid var(--pico-muted-border-color); }
+  .skill .status { width: 3.25rem; height: 3.25rem; padding: 0; margin: 0; font-size: 1.4rem; line-height: 1; }
+  .skill select { width: auto; margin: 0; }
+  .skill input[name="note"] { grid-column: 1 / -1; margin: 0; font-size: 0.9rem; height: auto; padding: 0.4rem 0.6rem; }
+  @media (max-width: 32rem) {
+    .skill { grid-template-columns: auto 1fr; }
+    .skill select { grid-column: 1 / -1; width: 100%; }
+  }
+  .student-link { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .student-link input { flex: 1 1 16rem; margin: 0; }
+  .student-link button { width: auto; margin: 0; }
+</style>

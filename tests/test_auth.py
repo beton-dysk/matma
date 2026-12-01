@@ -28,7 +28,7 @@ def test_htmx_requests_get_hx_redirect(client, path):
     assert response.headers["HX-Redirect"] == "/login"
 
 
-@pytest.mark.parametrize("path", TUTOR_PAGES[1:])
+@pytest.mark.parametrize("path", [p for p in TUTOR_PAGES[1:] if p != "/uczniowie"])
 def test_placeholder_pages_after_login(tutor, path):
     response = tutor.get(path)
     assert response.status_code == 200

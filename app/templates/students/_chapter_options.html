@@ -1,0 +1,12 @@
+<option value="">— nie wybrano —</option>
+{% set found = namespace(selected=false) %}
+{% for path in chosen %}
+<optgroup label="{{ path.title }}">
+  {% for chapter in path.chapters %}
+  {# The same chapter id may appear in several paths: mark only the first one. #}
+  {% set is_selected = chapter.id == values.current_chapter and not found.selected %}
+  {% if is_selected %}{% set found.selected = true %}{% endif %}
+  <option value="{{ chapter.id }}"{% if is_selected %} selected{% endif %}>{{ chapter.title }}</option>
+  {% endfor %}
+</optgroup>
+{% endfor %}
