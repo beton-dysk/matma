@@ -5,7 +5,18 @@ domain = "osabosa.pl"
 tailnet = "taild79f3.ts.net"
 
 # Changes touching these paths always wait for a human review before merging.
-protected = [".github/**", ".claude/**", "CLAUDE.md", "lab.toml", ".gitignore", ".gitattributes"]
+# While the app is pre-production, high risk means leaking secrets or data, or reaching the server.
+protected = [
+  ".github/**", ".claude/**", "CLAUDE.md", "lab.toml", ".gitignore", ".gitattributes",
+  # Login, link tokens and settings.
+  "app/auth.py", "app/config.py",
+  # Image and container setup.
+  "Dockerfile", "docker/**", "docker-compose.yml", ".dockerignore",
+]
+
+[risk]
+# Diff size alone should not hold a pre-production PR. Revisit once the app stores real data.
+max_lines = 10000
 
 [smoke]
 # Paths probed on https://<app>.<domain> after each deploy.
