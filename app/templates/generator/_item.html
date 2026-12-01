@@ -12,10 +12,11 @@
     <summary>Odpowiedź</summary>
     <p>{{ show.answer(problem) }}</p>
   </details>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
   <div class="actions">
     <button type="button" class="secondary outline" title="Wylosuj inne zadanie" aria-label="Wylosuj inne zadanie"
-            hx-post="/generator/podglad/odswiez" hx-vals='{{ {"key": item.key}|tojson }}'
-            hx-target="closest li" hx-swap="outerHTML">🔄</button>
+            hx-post="/generator/podglad/odswiez" hx-vals='{{ {"current": item.key}|tojson }}'
+            hx-include="#preview input[name='key']" hx-target="closest li" hx-swap="outerHTML">🔄</button>
     <button type="button" class="contrast outline" title="Usuń z zestawu" aria-label="Usuń z zestawu"
             onclick="this.closest('li').remove()">✕</button>
   </div>

@@ -172,8 +172,8 @@ def _entry(fields: FormData, template_id: str) -> worksheets.Entry:
     count = str(fields.get(f"count:{template_id}", DEFAULT_COUNT))
     if not (count.isascii() and count.isdigit() and len(count) <= 3
             and 1 <= int(count) <= worksheets.MAX_PER_TEMPLATE):
-        raise worksheets.InvalidRequest(
-            f"Liczba zadań musi być od 1 do {worksheets.MAX_PER_TEMPLATE}."
+        raise worksheets.WorksheetError(
+            f"{template.title}: liczba zadań musi być od 1 do {worksheets.MAX_PER_TEMPLATE}."
         )
     return worksheets.Entry(template_id, tags, fmt, int(count))
 
@@ -181,20 +181,21 @@ def _entry(fields: FormData, template_id: str) -> worksheets.Entry:
 @router.post("/generator/podglad", response_class=HTMLResponse)
 def preview(request: Request, db: Db, fields: Fields):
     student = find_student(db, str(fields.get("uczen", "")))
-    with _bad_request():
-        entries = [_entry(fields, t) for t in dict.fromkeys(fields.getlist("szablon"))]
     error, items = "", []
-    if not entries:
-        error = "Zaznacz co najmniej jeden rodzaj zadania."
-    elif sum(entry.count for entry in entries) > worksheets.MAX_ITEMS:
-        error = f"Zestaw może mieć najwyżej {worksheets.MAX_ITEMS} zadań."
-    else:
-        try:
-            snapshots = worksheets.generate_set(entries, random.SystemRandom())
-            items = [_problem_view(snapshot) for snapshot in snapshots]
-        except worksheets.GenerationFailed as failure:
-            error = str(failure)
-    # htmx swaps successful responses only, so problems with the request are shown with 200.
+    try:
+        with _bad_request():
+            entries = [_entry(fields, t) for t in dict.fromkeys(fields.getlist("szablon"))]
+        if not entries:
+            raise worksheets.WorksheetError("Zaznacz co najmniej jeden rodzaj zadania.")
+        if sum(entry.count for entry in entries) > worksheets.MAX_ITEMS:
+            raise worksheets.WorksheetError(
+                f"Zestaw może mieć najwyżej {worksheets.MAX_ITEMS} zadań."
+            )
+        snapshots = worksheets.generate_set(entries, random.SystemRandom())
+        items = [_problem_view(snapshot) for snapshot in snapshots]
+    except worksheets.WorksheetError as failure:
+        # htmx swaps successful responses only, so what the tutor can fix is shown with 200.
+        error = str(failure)
     return _render(
         request, "_preview.html", error=error, items=items, student=student,
         students=student_choices(db, student["id"] if student else None),
@@ -204,18 +205,30 @@ def preview(request: Request, db: Db, fields: Fields):
 
 
 @router.post("/generator/podglad/odswiez", response_class=HTMLResponse)
-def refresh(request: Request, key: str = Form("")):
-    """Replace one preview item: a new seed with the same settings (htmx fragment)."""
+def refresh(request: Request, current: str = Form(""), key: list[str] = Form([])):
+    """Replace one preview item: a new seed with the same settings (htmx fragment).
+
+    ``current`` is the item to replace. ``key`` lists every item of the preview, so that the
+    new problem repeats none of them.
+    """
+    if len(key) > worksheets.MAX_ITEMS:
+        raise HTTPException(status_code=400, detail="Zestaw jest za długi.")
+    error = ""
     with _bad_request():
         try:
-            old = worksheets.problem_from_key(key)
-            new = worksheets.new_problem(
-                old["template_id"], old["tags"], old["format"], random.SystemRandom(),
-                avoid={worksheets.signature(old)},
-            )
+            old = worksheets.problem_from_key(current)
         except worksheets.GenerationFailed as failure:
             raise HTTPException(status_code=422, detail=str(failure)) from failure
-    return _render(request, "_item.html", item=_problem_view(new))
+        try:
+            shown = [old, *(worksheets.problem_from_key(k) for k in key if k != current)]
+            problem = worksheets.new_problem(
+                old["template_id"], old["tags"], old["format"], random.SystemRandom(),
+                avoid={worksheets.signature(item) for item in shown},
+            )
+        except worksheets.GenerationFailed as failure:
+            # Keep the item on the screen and say why it did not change.
+            error, problem = str(failure), old
+    return _render(request, "_item.html", item=_problem_view(problem), error=error)
 
 
 @router.post("/generator/zapisz", response_class=HTMLResponse)

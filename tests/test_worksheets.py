@@ -57,7 +57,7 @@ def test_save_and_load_return_identical_snapshots(connection):
 def test_regenerating_one_item_changes_only_that_item(tutor, connection):
     items = make_items()
     keys = [worksheets.generation_key(item) for item in items]
-    response = tutor.post("/generator/podglad/odswiez", data={"key": keys[1]})
+    response = tutor.post("/generator/podglad/odswiez", data={"current": keys[1], "key": keys})
     new_key = response.text.split('name="key" value="')[1].split('"')[0]
     changed = [keys[0], new_key, keys[2]]
     saved = tutor.post("/generator/zapisz", data={"title": "Zestaw", "key": changed})

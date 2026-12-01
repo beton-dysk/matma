@@ -41,7 +41,8 @@
 </form>
 
 {% if cards %}
-<form id="generator-form" hx-post="/generator/podglad" hx-target="#preview" hx-swap="innerHTML">
+{# novalidate: htmx would drop an invalid form silently; the server explains what is wrong. #}
+<form id="generator-form" hx-post="/generator/podglad" hx-target="#preview" hx-swap="innerHTML" novalidate>
   <div id="student-options">
     <input type="hidden" name="uczen" value="{{ student.id if student else '' }}">
     {% if student %}

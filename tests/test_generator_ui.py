@@ -240,8 +240,14 @@ def test_preview_limits_the_set_size(tutor):
         "szablon": [POWERS, ROOTS, ], f"count:{POWERS}": "20", f"count:{ROOTS}": "20",
     })
     assert len(keys_of(response.text)) == 40
-    response = preview(tutor, **{f"count:{POWERS}": "21"})
-    assert response.status_code == 400
+
+
+@pytest.mark.parametrize("count", ["", "0", "21", "x"])
+def test_preview_explains_a_wrong_count(tutor, count):
+    response = preview(tutor, **{f"count:{POWERS}": count})
+    assert response.status_code == 200
+    assert "liczba zadań musi być od 1 do 20" in response.text
+    assert not keys_of(response.text)
 
 
 @pytest.mark.parametrize("fields", [
@@ -249,17 +255,35 @@ def test_preview_limits_the_set_size(tutor):
     {f"tags:{POWERS}": "nope"},
     {f"tags:{POWERS}": "conjugate"},
     {f"format:{POWERS}": "true_false"},
-    {f"count:{POWERS}": "0"},
-    {f"count:{POWERS}": "x"},
     {"uczen": "99"},
 ])
 def test_preview_rejects_invalid_requests(tutor, fields):
     assert preview(tutor, **fields).status_code == 400
 
 
+def test_refresh_avoids_every_previewed_problem(tutor, monkeypatch):
+    keys = keys_of(preview(tutor).text)
+    seen = {}
+
+    def fail(*args, avoid, **kwargs):
+        seen["avoid"] = avoid
+        raise worksheets.GenerationFailed("Nie udało się.")
+
+    monkeypatch.setattr(worksheets, "new_problem", fail)
+    response = tutor.post(
+        "/generator/podglad/odswiez", data={"current": keys[1], "key": keys}, headers=HTMX
+    )
+    expected = {worksheets.signature(worksheets.problem_from_key(k)) for k in keys}
+    assert seen["avoid"] == expected
+    # The item stays, with an explanation.
+    assert response.status_code == 200
+    assert keys_of(response.text) == [keys[1]]
+    assert "Nie udało się." in response.text
+
+
 def test_refresh_changes_the_seed_only(tutor):
     old = keys_of(preview(tutor, **{f"tags:{POWERS}": "neg"}).text)[0]
-    response = tutor.post("/generator/podglad/odswiez", data={"key": old}, headers=HTMX)
+    response = tutor.post("/generator/podglad/odswiez", data={"current": old}, headers=HTMX)
     assert response.status_code == 200
     (new,) = keys_of(response.text)
     old_parts, new_parts = old.split("|"), new.split("|")
@@ -281,7 +305,8 @@ BAD_KEYS = [
 
 @pytest.mark.parametrize("key", BAD_KEYS)
 def test_invalid_keys_are_rejected(tutor, connection, key):
-    assert tutor.post("/generator/podglad/odswiez", data={"key": key}).status_code == 400
+    response = tutor.post("/generator/podglad/odswiez", data={"current": key})
+    assert response.status_code == 400
     if key:
         response = tutor.post("/generator/zapisz", data={"title": "X", "key": key})
         assert response.status_code == 400
