@@ -43,6 +43,7 @@ class CkeTask:
     answer: object
     key: tuple[str, ...]
     solve_rate: float | None
+    in_scope: bool = True  # False: the topic is outside the current (formula 2023) matura requirements
 
     @property
     def ref(self) -> str:
@@ -55,6 +56,7 @@ class Exam:
     title: str
     sources: tuple[str, ...]
     tasks: tuple[CkeTask, ...]
+    formula: int = 2023  # matura formula the sheet belongs to: 2015 or 2023
 
 
 @dataclass(frozen=True)
@@ -189,6 +191,7 @@ def _parse_exam(data: dict, where: str) -> Exam:
         title=str(data["title"]),
         sources=tuple(data["sources"]),
         tasks=tasks,
+        formula=int(data.get("formula", 2023)),
     )
 
 
@@ -213,6 +216,7 @@ def _parse_task(exam: str, entry: dict, where: str) -> CkeTask:
         answer=entry["answer"],
         key=tuple(str(step) for step in entry["key"]),
         solve_rate=entry.get("solve_rate"),
+        in_scope=bool(entry.get("in_scope", True)),
     )
 
 
