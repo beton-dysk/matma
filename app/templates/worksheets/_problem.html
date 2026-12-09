@@ -2,6 +2,7 @@
 
 {% macro body(problem) %}
 <div class="statement">{{ problem.statement }}</div>
+{% if problem.figure %}<figure class="figure">{{ problem.figure|safe }}</figure>{% endif %}
 {% if problem.choices %}
 <div class="options">
   {% for choice in problem.choices %}

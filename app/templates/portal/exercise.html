@@ -51,6 +51,7 @@
 </p>
 
 <div class="statement">{{ problem.statement }}</div>
+{% if problem.figure %}<figure class="figure">{{ problem.figure|safe }}</figure>{% endif %}
 
 {% if feedback %}
 <article id="wynik" class="verdict {{ feedback.verdict }}" role="status">

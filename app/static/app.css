@@ -65,3 +65,7 @@
     overflow: visible;
   }
 }
+
+/* Figures: inline SVG from app/generator/figures.py */
+.figure { margin: 0.75rem 0; }
+.figure svg { display: block; max-width: 100%; height: auto; color: #111; background: #fff; }

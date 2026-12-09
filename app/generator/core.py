@@ -110,6 +110,7 @@ class Draft:
     mistakes: list[Candidate | None] = field(default_factory=list)  # for the choice format
     true_statements: list[Statement] = field(default_factory=list)  # for true_false
     false_statements: list[Statement] = field(default_factory=list)
+    figure: str | None = None  # an SVG string built with `app.generator.figures`
 
 
 @dataclass(frozen=True)
@@ -165,6 +166,7 @@ class Problem:
     solution: tuple[str, ...]
     difficulty: int
     engine_version: int = ENGINE_VERSION
+    figure: str | None = None  # SVG built by app.generator.figures, never from user input
 
     def to_dict(self) -> dict:
         return {
@@ -185,6 +187,7 @@ class Problem:
             "solution": list(self.solution),
             "difficulty": self.difficulty,
             "engine_version": self.engine_version,
+            "figure": self.figure,
         }
 
     @classmethod
@@ -211,6 +214,7 @@ class Problem:
             solution=tuple(data["solution"]),
             difficulty=data["difficulty"],
             engine_version=data["engine_version"],
+            figure=data.get("figure"),
         )
 
 
@@ -385,6 +389,7 @@ def _assemble(item: Family, ctx: Ctx, seed: int, draft: Draft) -> Problem:
         hints=tuple(draft.hints),
         solution=tuple(draft.solution),
         difficulty=item.difficulty_of(ctx.variant),
+        figure=draft.figure,
     )
 
 
