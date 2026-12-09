@@ -1,6 +1,7 @@
 import json
 import random
 import re
+from collections import Counter
 from datetime import UTC, datetime, timedelta
 from html import unescape
 from urllib.parse import parse_qs, urlencode, urlsplit
@@ -11,6 +12,7 @@ from app import content as curriculum
 from app.generator import answers, core, mistakes
 from app.generator.mistakes import Statement
 from app.routes.student_portal import CHECKS_PER_MINUTE
+from app.services import profile as bayes
 from app.services import results, skills, training, worksheets
 
 FAMILY = "real.powers_roots_laws"
@@ -418,9 +420,9 @@ def test_training_difficulty_adapts_to_attempts(connection, student, monkeypatch
     targets = []
     original = training.pick_family
 
-    def spy(families, statuses, rng, level):
+    def spy(families, found, rng, level):
         targets.append(level)
-        return original(families, statuses, rng, level)
+        return original(families, found, rng, level)
 
     monkeypatch.setattr(training, "pick_family", spy)
     content = curriculum.load_content()
@@ -463,23 +465,64 @@ def test_training_leaves_out_extended_families(connection, monkeypatch):
     }
 
 
-def test_training_mixes_practice_and_review():
-    pool = [core.get_family(FAMILY), core.get_family(OTHER)]
-    statuses = {SKILL: "learning", "real.log.properties": "ok", "real.log.definition": "ok"}
+def profile_of(**mastery):
+    """A profile with the given mastery per skill id (``__`` stands for a dot) and no evidence."""
+    found = {k.replace("__", "."): bayes.SkillProfile(k.replace("__", "."), v, 0, 0, 0.0)
+             for k, v in mastery.items()}
+    return bayes.Profile(found, [], [], 0)
+
+
+def picks(pool, found, level=2, times=600):
     rng = random.Random(0)
-    picked = [training.pick_family(pool, statuses, rng).id for _ in range(1000)]
-    assert 650 < picked.count(FAMILY) < 750
-    # with nothing to review, practice takes every turn
-    assert {training.pick_family(pool, {}, rng).id for _ in range(50)} == {p.id for p in pool}
+    return Counter(training.pick_family(pool, found, rng, level).id for _ in range(times))
+
+
+def two_families(first="real.test_first", second="real.test_second"):
+    """Two families on one skill each (and no sub skills), so that their skills are independent."""
+    base = core.get_family(FAMILY)
+    return [
+        core.Family(**{**vars(base), "id": f"real.test_{name}", "main_skills": (skill,),
+                       "sub_skills": (), "formats": ("open",)})
+        for name, skill in (("first", "real.numbers.compare"), ("second", "real.log.definition"))
+    ]
+
+
+def profile_with(mastery, improve=()):
+    return bayes.Profile({s: bayes.SkillProfile(s, p, 3, 1, 0.0) for s, p in mastery.items()},
+                         [], list(improve), 0)
+
+
+def test_training_aims_at_the_target_success_probability():
+    first, second = pool = two_families()
+    # the marginal of the first skill gives an expected success of exactly 0.7
+    on_target = (0.7 - bayes.GUESS_OPEN) / (1 - bayes.SLIP - bayes.GUESS_OPEN)
+    mastery = {first.main_skills[0]: on_target, second.main_skills[0]: 0.99}
+    assert abs(training.family_success(first, mastery) - 0.7) < 1e-9
+    counts = picks(pool, profile_with(mastery))
+    assert counts[first.id] > counts[second.id] > 0  # the one on target wins, the other still gets turns
+
+
+def test_training_prefers_families_with_skills_to_improve():
+    first, second = pool = two_families()
+    mastery = {first.main_skills[0]: 0.7, second.main_skills[0]: 0.7}
+    improve = bayes.Improve(second.main_skills[0], 0.4, 2.0, 1.2, "main", (), False)
+    plain = picks(pool, profile_with(mastery))
+    flagged = picks(pool, profile_with(mastery, [improve]))
+    assert flagged[second.id] > plain[second.id] * 1.3
+    # a sub skill counts as well
+    sub = core.Family(**{**vars(first), "id": "real.test_sub", "sub_skills": (second.main_skills[0],)})
+    pair = [first, sub]
+    assert (picks(pair, profile_with(mastery, [improve]))[sub.id]
+            > picks(pair, profile_with(mastery))[sub.id] * 1.3)
 
 
 def test_training_prefers_the_families_closest_to_the_level():
     base = core.get_family(FAMILY)
     easy = core.Family(**{**vars(base), "id": "real.test_easy", "difficulty": 1})
     hard = core.Family(**{**vars(base), "id": "real.test_hard", "difficulty": 5})
-    rng = random.Random(1)
-    assert {training.pick_family([easy, hard], {}, rng, 1).id for _ in range(20)} == {"real.test_easy"}
-    assert {training.pick_family([easy, hard], {}, rng, 5).id for _ in range(20)} == {"real.test_hard"}
+    found = profile_of()
+    assert picks([easy, hard], found, 1)["real.test_easy"] > 400
+    assert picks([easy, hard], found, 5)["real.test_hard"] > 400
 
 
 def test_training_falls_back_when_the_chapter_has_no_templates(connection):
@@ -492,41 +535,49 @@ def test_training_falls_back_when_the_chapter_has_no_templates(connection):
 
 
 def open_suggestions(connection, student_id):
-    found = results.suggestions(connection, student_id, {SKILL})
+    found = results.suggestions(connection, student_id, curriculum.load_content(), {SKILL})
     return [item.suggested for item in found]
 
 
+def single_skill():
+    """A snapshot that only exercises SKILL (generated families bring sub skills along)."""
+    snapshot = generated()
+    snapshot.update(main_skills=[SKILL], sub_skills=[], skills=[SKILL])
+    return snapshot
+
+
+def add_results(connection, student_id, right, wrong, at=None):
+    for correct in [True] * right + [False] * wrong:
+        add_attempt(connection, student_id, correct, at, single_skill())
+
+
 @pytest.mark.parametrize("right, wrong, expected", [
-    (8, 0, ["ok"]), (7, 0, []), (8, 2, ["ok"]), (7, 3, []), (3, 7, ["gap"]), (0, 10, ["gap"]),
-    (4, 6, []), (0, 9, []),
+    (3, 0, ["ok"]), (2, 0, []), (8, 0, ["ok"]), (8, 2, ["ok"]), (0, 4, ["gap"]),
+    (0, 3, []), (0, 10, ["gap"]), (1, 5, ["gap"]), (0, 0, []),
 ])
 def test_suggestion_rules(connection, student, right, wrong, expected):
-    for correct in [True] * right + [False] * wrong:
-        add_attempt(connection, student, correct)
+    add_results(connection, student, right, wrong)
     assert open_suggestions(connection, student) == expected
 
 
-def test_only_the_last_ten_attempts_count(connection, student):
-    for minute in range(10):
-        add_attempt(connection, student, False, moment(minutes=minute - 60))
-    for minute in range(8):
-        add_attempt(connection, student, True, moment(minutes=minute - 30))
+def test_old_failures_fade_after_a_streak(connection, student):
+    add_results(connection, student, 0, 6, moment(minutes=-60))
+    assert open_suggestions(connection, student) == ["gap"]
+    add_results(connection, student, 4, 0, moment(minutes=-30))
     assert open_suggestions(connection, student) == ["ok"]
 
 
 def test_no_suggestion_for_the_current_status(connection, student):
-    for _ in range(10):
-        add_attempt(connection, student, True)
+    add_results(connection, student, 10, 0)
     skills.set_status(connection, student, SKILL, "ok")
     assert open_suggestions(connection, student) == []
 
 
 def test_accepting_a_suggestion(tutor, connection, student):
-    for _ in range(8):
-        add_attempt(connection, student, True)
+    add_results(connection, student, 8, 0)
     base = f"/uczniowie/{student}/sugestie/{SKILL}"
     page = tutor.get(f"/uczniowie/{student}/wyniki").text
-    assert f"{SKILL}:ok" in page and "8/8" in page and "100%" in page
+    assert f"{SKILL}:ok" in page and "po 8 próbach" in page
     assert tutor.post(f"{base}/przyjmij", data={"status": "learning"}).status_code == 422
     # a suggestion that does not hold changes nothing
     tutor.post(f"{base}/przyjmij", data={"status": "gap"})
@@ -539,16 +590,15 @@ def test_accepting_a_suggestion(tutor, connection, student):
 
 
 def test_dismissed_suggestion_returns_only_after_newer_attempts(tutor, connection, student):
-    for _ in range(10):
-        add_attempt(connection, student, False, moment(hours=-1))
+    add_results(connection, student, 0, 6, moment(hours=-1))
     base = f"/uczniowie/{student}/sugestie/{SKILL}"
     assert tutor.post(f"{base}/odrzuc", data={"status": "gap"}).status_code == 303
     assert skills.get_status(connection, student, SKILL) == "unknown"
     assert open_suggestions(connection, student) == []
-    for minute in range(9):
-        add_attempt(connection, student, False, moment(minutes=minute + 1))
+    for minute in range(results.NEW_AFTER_DISMISSAL - 1):
+        add_results(connection, student, 0, 1, moment(minutes=minute + 1))
     assert open_suggestions(connection, student) == []
-    add_attempt(connection, student, False, moment(minutes=20))
+    add_results(connection, student, 0, 1, moment(minutes=20))
     assert open_suggestions(connection, student) == ["gap"]
 
 

@@ -1,0 +1,45 @@
+{% extends "base_student.html" %}
+
+{% block title %}Twoje mocne i słabe strony – matma{% endblock %}
+{% block head %}{% include "portal/_style.html" %}{% endblock %}
+
+{% block content %}
+<p><a href="{{ home }}">← Twoje zadania</a></p>
+<h1>Twoje mocne i słabe strony</h1>
+
+{% if not practised %}
+<p>Rozwiąż kilka zadań, a pokażemy tutaj, co idzie Ci najlepiej i nad czym warto popracować.</p>
+<a href="{{ home }}/trening" role="button" class="wide">Trening</a>
+{% else %}
+<h2>Idzie Ci dobrze</h2>
+{% if strong %}
+<ul id="strong">
+  {% for item in strong %}<li>{{ content.skills[item.skill_id].name }}</li>{% endfor %}
+</ul>
+{% else %}
+<p>Jeszcze za wcześnie, żeby to ocenić. Ćwicz dalej!</p>
+{% endif %}
+
+<h2>Warto popracować</h2>
+{% if weak %}
+<ul id="weak">
+  {% for item in weak %}<li>{{ content.skills[item.skill_id].name }}</li>{% endfor %}
+</ul>
+{% else %}
+<p>Na razie nic nie wymaga szczególnej uwagi.</p>
+{% endif %}
+
+{% if categories %}
+<h2>Działy</h2>
+{% for category in categories %}
+<p>
+  {{ category.title }}
+  <progress value="{{ (category.mastery * 100)|round|int }}" max="100" aria-label="{{ category.title }}"></progress>
+</p>
+{% endfor %}
+{% endif %}
+
+<a href="{{ home }}/trening" role="button" class="wide">Trening</a>
+<p class="muted">Trening sam wybiera zadania z tych słabszych miejsc.</p>
+{% endif %}
+{% endblock %}

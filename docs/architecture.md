@@ -73,7 +73,7 @@ Writing a family: `docs/families.md`.
 - **Answer-first**: pick a nice answer, then build the exercise backwards.
 - **Verification**: the builder returns *claims* (SymPy expressions that must equal zero, or pairs that must be equal) and the engine verifies them. On a failed claim or a niceness rejection it retries with the next seed (seed+1, ...), deterministically.
 - **Determinism**: `(family_id, variant, seed, format, engine_version)` always gives the same Problem. `ENGINE_VERSION` is 2; bump it whenever a change alters existing output.
-- **Mistakes**: `mistakes.register(id, name, skill)` links a typical mistake to a skill. It is the evidence the Bayesian profile will use.
+- **Mistakes**: `mistakes.register(id, name, skill)` links a typical mistake to a skill. It is the evidence the Bayesian profile uses (`docs/profile.md`).
 - **Scope**: only matura podstawowa. A family is offered by the generator and training only when none of its main skills is extended.
 
 ### Problem snapshot
@@ -138,13 +138,13 @@ Modules exposing `router` are auto-discovered. Each module has one owner:
 | Module | URLs | Purpose |
 |---|---|---|
 | `main.py`, `auth.py` (in `app/`) | `/`, `/login`, `/logout`, `/healthz`, `/robots.txt` | core, tutor dashboard |
-| `routes/students.py` | `/uczniowie...`, `/eksport.json` | students, checklist, results |
+| `routes/students.py` | `/uczniowie...` (incl. `/profil`), `/eksport.json` | students, checklist, results, profile |
 | `routes/generator.py` | `/generator...` | generator screen |
 | `routes/worksheets.py` | `/zestawy...` | saved worksheets, printing |
 | `routes/student_portal.py` | `/u/{token}...` | student portal |
 | `routes/help.py` | `/pomoc` | help page |
 
-Shared logic lives in `app/services/` (`skills.py`, `worksheets.py`).
+Shared logic lives in `app/services/` (`skills.py`, `worksheets.py`, `profile.py`, `results.py`, `training.py`).
 
 Shared pieces:
 

@@ -27,6 +27,7 @@ from app.auth import LoginThrottle, student_by_token
 from app.db import get_db
 from app.generator import checker, core, mistakes, parser
 from app.routes.students import format_datetime
+from app.services import profile as bayes
 from app.services import skills, training, worksheets
 from app.templating import templates
 
@@ -34,6 +35,7 @@ CHECKS_PER_MINUTE = 30
 PREVIEWS_PER_MINUTE = 200
 KEY_LIMIT = 200
 HINT_STATE_LIMIT = 10_000
+WEAK_LIMIT = 3  # weaknesses shown to the student
 RECENT_LIMIT = 8
 PREVIEW_KINDS = ("number", "expression", "set", "interval")
 SELF_ASSESSMENT = {"dobrze": "Zrobiłem dobrze", "blad": "Miałem błąd"}
@@ -441,6 +443,18 @@ def train(request: Request, db: Db, student: Student):
         return _render(request, "message.html", student,
                        message="Na razie nie ma zadań do treningu.")
     return _new_exercise(student, problem)
+
+
+@router.get("/u/{token}/profil", response_class=HTMLResponse)
+def strengths(request: Request, db: Db, student: Student):
+    """A short, encouraging view: what goes well, what to practise, how each category looks."""
+    content = curriculum.load_content()
+    found = bayes.student_profile(db, content, student["id"])
+    return _render(
+        request, "profile.html", student, content=content,
+        strong=found.strengths(), weak=found.to_improve[:WEAK_LIMIT],
+        categories=[c for c in found.categories if c.enough], practised=found.attempts,
+    )
 
 
 @router.get("/u/{token}/podobne", response_class=HTMLResponse)

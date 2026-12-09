@@ -92,21 +92,29 @@ def _default_category(content, student, areas, counts: dict[str, int]) -> str:
 
 
 @router.get("/generator", response_class=HTMLResponse)
-def index(request: Request, db: Db, uczen: str = "", kategoria: str = ""):
+def index(request: Request, db: Db, uczen: str = "", kategoria: str = "", umiejetnosc: str = ""):
     content = curriculum.load_content()
     student = find_student(db, uczen)
     areas = worksheets.matura_areas(content)
     counts = {area.id: len(worksheets.category_families(content, area.id)) for area in areas}
     if kategoria and kategoria not in counts:
         raise HTTPException(status_code=400, detail="Nie ma takiej kategorii.")
-    category = kategoria or _default_category(content, student, areas, counts)
+    focus = content.skills.get(umiejetnosc)
+    if umiejetnosc and (focus is None or (kategoria or focus.area) not in counts):
+        raise HTTPException(status_code=400, detail="Nie ma takiej umiejętności.")
+    category = kategoria or (focus.area if focus else "") or _default_category(
+        content, student, areas, counts
+    )
+    # With a skill in focus (from the profile) the families that practise it come first.
     cards = [
-        {"family": item, "example": _example(item.id)}
+        {"family": item, "example": _example(item.id),
+         "focus": bool(focus and focus.id in (*item.main_skills, *item.sub_skills))}
         for item in worksheets.category_families(content, category)
     ]
+    cards.sort(key=lambda card: not card["focus"])
     return _render(
         request, "index.html", students=student_choices(db, student["id"] if student else None),
-        student=student, areas=areas, counts=counts, category=category, cards=cards,
+        student=student, areas=areas, counts=counts, category=category, cards=cards, focus=focus,
         default_count=DEFAULT_COUNT, max_count=worksheets.MAX_PER_FAMILY,
     )
 

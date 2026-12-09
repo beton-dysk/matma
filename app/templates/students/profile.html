@@ -1,0 +1,100 @@
+{# The Bayesian profile of a student: categories, what to improve, per skill details. #}
+{% extends "students/page.html" %}
+
+{% macro bar(value, label) %}
+<progress value="{{ (value * 100)|round|int }}" max="100" aria-label="{{ label }}"></progress>
+{% endmacro %}
+
+{% block tab_content %}
+<h2>Kategorie</h2>
+<p class="muted">
+  Prawdopodobieństwo, że uczeń opanował dział (zakres matury podstawowej), liczone z checklisty
+  i wszystkich rozwiązanych zadań. Przy mniej niż {{ min_attempts }} próbach w kategorii: za mało danych.
+</p>
+{% for category in profile.categories %}
+<article class="profile-category" data-category="{{ category.area_id }}">
+  <p>
+    <strong>{{ category.title }}</strong>
+    <span class="muted">
+      · próby: {{ category.attempts }} · ćwiczone umiejętności: {{ category.practised }}/{{ category.skills }}
+    </span>
+  </p>
+  {{ bar(category.mastery, category.title) }}
+  <p class="muted">
+    {% if category.enough %}
+    {{ (category.mastery * 100)|round|int }}% (± {{ (category.margin * 100)|round|int }} p.p.)
+    {% else %}
+    {{ (category.mastery * 100)|round|int }}% – za mało danych
+    {% endif %}
+  </p>
+</article>
+{% else %}
+<p>Brak kategorii do pokazania.</p>
+{% endfor %}
+
+<h2>Do poprawy</h2>
+{% if profile.to_improve %}
+<p class="muted">
+  Umiejętności, za które uczeń najczęściej tracił punkty. Podumiejętność, przy której główna
+  umiejętność zadania jest w porządku, wymaga osobnego ćwiczenia.
+</p>
+{% for item in profile.to_improve %}
+{% set skill = content.skills[item.skill_id] %}
+<article class="to-improve" data-improve="{{ item.skill_id }}" data-role="{{ item.role }}">
+  <p>
+    <strong>{{ skill.name }}</strong>
+    <span class="badge">{{ "podumiejętność" if item.role == "sub" else "główna umiejętność" }}</span>
+    <br>
+    <span class="muted">
+      opanowanie {{ (item.mastery * 100)|round|int }}% · wina za {{ "%.1f"|format(item.blame) }} błędnych prób
+    </span>
+  </p>
+  {{ bar(item.mastery, skill.name) }}
+  {% if item.role == "sub" and item.mains %}
+  <p class="muted">
+    Używana w zadaniach z:
+    {% for main in item.mains %}{{ content.skills[main].name }} ({{ (profile.mastery(main) * 100)|round|int }}%){% if not loop.last %}, {% endif %}{% endfor %}.
+    {% if item.main_fine %}
+    <mark>To ona jest problemem, a nie {{ "główna umiejętność" if item.mains|length == 1 else "główne umiejętności" }} zadania.</mark>
+    {% endif %}
+  </p>
+  {% endif %}
+  <div class="actions">
+    {% if skill.area in generator_areas %}
+    <a href="/generator?uczen={{ student.id }}&amp;umiejetnosc={{ item.skill_id }}" role="button" class="secondary">
+      Zestaw na tę umiejętność
+    </a>
+    {% endif %}
+  </div>
+</article>
+{% endfor %}
+{% else %}
+<p>Na razie nic nie wymaga poprawy.</p>
+{% endif %}
+
+<h2>Umiejętności</h2>
+{% for area, items in details %}
+<details>
+  <summary>{{ area.title }} ({{ items|length }})</summary>
+  <div class="overflow-auto">
+    <table>
+      <thead>
+        <tr><th>Umiejętność</th><th>Opanowanie</th><th>Próby</th><th>Błędne</th></tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr data-skill="{{ item.skill_id }}">
+          <td>{{ content.skills[item.skill_id].name }}</td>
+          <td>{{ (item.mastery * 100)|round|int }}%</td>
+          <td>{{ item.evidence }}</td>
+          <td>{{ item.failed }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</details>
+{% else %}
+<p>Uczeń nie rozwiązał jeszcze żadnego zadania.</p>
+{% endfor %}
+{% endblock %}
