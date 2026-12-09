@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from pathlib import Path
 from datetime import UTC, datetime, tzinfo
 from typing import Annotated
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Path, Query, Request
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 
 from app import content as curriculum
 from app.auth import new_link_token, require_tutor
@@ -16,7 +17,7 @@ from app.db import get_db
 from app.generator import checker, core, mistakes
 from app.generator.answers import COMPOSITE_KINDS
 from app.services import profile as bayes
-from app.services import results, skills, worksheets
+from app.services import photo_grading, results, skills, worksheets
 from app.templating import templates
 
 router = APIRouter(dependencies=[Depends(require_tutor)])
@@ -285,12 +286,13 @@ def confirm_delete(request: Request, db: Db, student: Student):
 
 
 @router.post("/uczniowie/{student_id}/usun")
-def delete(db: Db, student: Student):
+def delete(request: Request, db: Db, student: Student):
     with db:
         # The schema would only unassign worksheets; deleting a student removes all their data.
         # Everything else goes with the student row (ON DELETE CASCADE).
         db.execute("DELETE FROM worksheet WHERE student_id = ?", (student["id"],))
         db.execute("DELETE FROM student WHERE id = ?", (student["id"],))
+    photo_grading.delete_student_photos(request.app.state.settings.data_dir, student["id"])
     return _redirect("/uczniowie")
 
 
@@ -399,7 +401,26 @@ def history(request: Request, db: Db, student: Student):
 # --- results and suggestions -----------------------------------------------------------------
 
 
-def _attempt_view(row: sqlite3.Row) -> dict:
+def _photo_view(photo: dict, data_dir: Path, student_id: int, attempt_id: int) -> dict:
+    """What the tutor sees of a photo-graded attempt: the grading, the override and the picture."""
+    core.load_families()
+    earned, total = photo_grading.effective_points(photo)
+    grading = photo["photo"]
+    override = photo.get("override") if isinstance(photo.get("override"), dict) else None
+    return {
+        "grading": grading,
+        "earned": earned,
+        "total": total,
+        "override": override,
+        "has_photo": photo_grading.has_photo(data_dir, student_id, attempt_id),
+        "mistakes": [mistakes.MISTAKES[m].label_pl for m in grading.get("mistake_ids") or ()
+                     if m in mistakes.MISTAKES],
+        "skills": [curriculum.load_content().skills[s].name for s in grading.get("failed_skills") or ()
+                   if s in curriculum.load_content().skills],
+    }
+
+
+def _attempt_view(row: sqlite3.Row, data_dir: Path) -> dict:
     problem = json.loads(row["problem"])
     family = worksheets.snapshot_family(problem)
     title = family.title if family else worksheets.snapshot_family_id(problem) or worksheets.FALLBACK_TITLE
@@ -410,9 +431,12 @@ def _attempt_view(row: sqlite3.Row) -> dict:
         "statement": problem["statement"],
         "mistake": mistake.label_pl if mistake else None,
         "composite": None,
+        "photo": None,
     }
     answer = problem.get("answer") or {}
-    if answer.get("kind") in COMPOSITE_KINDS:
+    if (photo := photo_grading.parse_raw(row["answer_raw"])) is not None:
+        view["photo"] = _photo_view(photo, data_dir, row["student_id"], row["id"])
+    elif answer.get("kind") in COMPOSITE_KINDS:
         result = checker.check(answer, row["answer_raw"])
         if result.valid_input:
             view["composite"] = {
@@ -436,7 +460,8 @@ def results_tab(request: Request, db: Db, student: Student):
         request, student, "results",
         suggestions=results.suggestions(db, student["id"], curriculum.load_content()),
         accuracy=results.accuracy(db, student["id"], known),
-        attempts=[_attempt_view(row) for row in results.recent_attempts(db, student["id"])],
+        attempts=[_attempt_view(row, request.app.state.settings.data_dir)
+                  for row in results.recent_attempts(db, student["id"])],
         days=results.ACCURACY_DAYS,
     )
 
@@ -448,6 +473,23 @@ def review_proof_attempt(db: Db, student: Student, attempt_id: int,
     if not results.review_proof(db, student["id"], attempt_id, kryterium or []):
         raise HTTPException(status_code=404, detail="Nie ma takiej próby.")
     return _redirect(f"/uczniowie/{student['id']}/wyniki")
+
+
+@router.post("/uczniowie/{student_id}/proby/{attempt_id}/punkty")
+def override_photo_points(db: Db, student: Student, attempt_id: int, punkty: Annotated[int, Form()],
+                          uwaga: Annotated[str, Form()] = ""):
+    """The tutor's points for a photo-graded attempt; they replace the model's in the profile."""
+    if not photo_grading.override_points(db, student["id"], attempt_id, punkty, uwaga):
+        raise HTTPException(status_code=404, detail="Nie ma takiej próby albo punktów spoza zakresu.")
+    return _redirect(f"/uczniowie/{student['id']}/wyniki")
+
+
+@router.get("/uczniowie/{student_id}/proby/{attempt_id}/zdjecie")
+def attempt_photo(request: Request, student: Student, attempt_id: int):
+    path = photo_grading.photo_path(request.app.state.settings.data_dir, student["id"], attempt_id)
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Nie ma takiego zdjęcia.")
+    return FileResponse(path, media_type="image/jpeg", headers={"Cache-Control": "private, no-store"})
 
 
 def suggested_status(status: str = Form("")) -> str:

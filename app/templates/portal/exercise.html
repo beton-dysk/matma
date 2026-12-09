@@ -128,7 +128,26 @@
 {% if feedback %}
 <article id="wynik" class="verdict {{ feedback.verdict }}" role="status">
   <p><strong>{{ feedback.message }}</strong></p>
-  {% if feedback.entries is defined %}
+  {% if feedback.mode == "photo" %}
+  <p>Punkty: <strong>{{ feedback.earned }} z {{ feedback.total }}</strong>
+    {% if feedback.override %}<span class="muted">(oceniono ręcznie przez korepetytora)</span>{% endif %}</p>
+  {% if feedback.override and feedback.override.note %}<p>Uwaga korepetytora: {{ feedback.override.note }}</p>{% endif %}
+  <ul class="entries">
+    {% for item in feedback.photo_data.criteria %}
+    <li class="{{ 'ok' if item.met else ('form' if item.points else 'wrong') }}">
+      <span role="img" aria-label="{{ 'zaliczone' if item.met else 'niezaliczone' }}">{{ "✅" if item.met else "❌" }}</span>
+      {{ item.text }} <span class="muted">({{ item.points }}/{{ item.max }} pkt)</span>
+      {% if item.comment %}<br><span class="muted">{{ item.comment }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% if feedback.photo_data.feedback %}<p>{{ feedback.photo_data.feedback }}</p>{% endif %}
+  <details>
+    <summary>Twoje zdjęcie i odczytany zapis</summary>
+    <img src="{{ home }}/zdjecie/{{ feedback.photo_id }}" alt="Zdjęcie Twojego rozwiązania" loading="lazy" class="photo-preview">
+    {% if feedback.photo_data.transcription %}<pre class="transcription">{{ feedback.photo_data.transcription }}</pre>{% endif %}
+  </details>
+  {% elif feedback.entries is defined %}
   {% if feedback.total %}<p>Punkty: <strong>{{ feedback.earned }} z {{ feedback.total }}</strong></p>{% endif %}
   {{ entries(feedback) }}
   {% else %}
@@ -245,6 +264,24 @@
   <button type="submit">Sprawdź</button>
 </form>
 {% if feedback %}</details>{% endif %}
+{% endif %}
+
+{% if photo_allowed %}
+<details class="photo"{% if photo_open %} open{% endif %}>
+  <summary role="button" class="secondary outline">Prześlij zdjęcie rozwiązania</summary>
+  {% if photo_enabled %}
+  <form method="post" action="{{ home }}/zdjecie" enctype="multipart/form-data" data-photo-form>
+    {{ hidden() }}
+    <p class="muted">Rozwiąż zadanie na kartce i zrób zdjęcie całego rozwiązania (z góry, przy dobrym świetle).
+      Zdjęcie ocenia usługa OpenAI, więc <strong>nie pisz na kartce swojego imienia ani nazwiska</strong>.</p>
+    <input type="file" name="zdjecie" accept="image/*" capture="environment" required>
+    <p class="muted" data-photo-status role="status"></p>
+    <button type="submit">Oceń zdjęcie</button>
+  </form>
+  {% else %}
+  <p class="muted">{{ photo_missing }}</p>
+  {% endif %}
+</details>
 {% endif %}
 
 {% if hint_count %}

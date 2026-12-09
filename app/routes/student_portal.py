@@ -16,9 +16,9 @@ from dataclasses import dataclass
 from typing import Annotated
 from urllib.parse import urlencode
 
-from fastapi import APIRouter, Depends, Form, Request
+from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
 from fastapi.routing import APIRoute
 from starlette.datastructures import FormData
 
@@ -29,7 +29,7 @@ from app.generator import checker, core, mistakes, parser
 from app.generator.answers import COMPOSITE_KINDS
 from app.routes.students import format_datetime
 from app.services import profile as bayes
-from app.services import cke_practice, skills, training, worksheets
+from app.services import cke_practice, photo_grading, skills, training, worksheets
 from app.templating import templates
 
 CHECKS_PER_MINUTE = 30
@@ -111,6 +111,9 @@ Student = Annotated[sqlite3.Row, Depends(find_student)]
 
 
 async def _form_data(request: Request) -> FormData:
+    length = request.headers.get("content-length", "")
+    if length.isdigit() and int(length) > photo_grading.MAX_UPLOAD_BYTES + 64 * 1024:
+        raise HTTPException(status_code=413, detail=photo_grading.MSG_TOO_BIG)
     return await request.form()
 
 
@@ -411,6 +414,8 @@ def _entries(problem: Mapping, mode: str, result: checker.CheckResult, raw: str)
 
 def _feedback(exercise: Exercise, attempt: sqlite3.Row) -> dict:
     """What the student sees after a check, rebuilt from the stored attempt."""
+    if (photo := photo_grading.parse_raw(attempt["answer_raw"])) is not None:
+        return _photo_feedback(photo, attempt)
     parsed_latex = None
     mode = input_mode(exercise.problem)
     if mode in COMPOSITE_KINDS:
@@ -454,6 +459,21 @@ def _feedback(exercise: Exercise, attempt: sqlite3.Row) -> dict:
         "answer": attempt["answer_raw"],
         "latex": parsed_latex,
         "mistake": mistake.label_pl if mistake else None,
+    }
+
+
+def _photo_feedback(photo: Mapping, attempt: sqlite3.Row) -> dict:
+    """The result of a photo-graded attempt: points per criterion and the grader's remarks."""
+    earned, total = photo_grading.effective_points(photo)
+    verdict = "ok" if total and earned == total else ("partial" if earned else "wrong")
+    override = photo.get("override") if isinstance(photo.get("override"), dict) else None
+    message = {"ok": "Świetnie! Komplet punktów.",
+               "partial": "Część rozwiązania jest poprawna.",
+               "wrong": "Tym razem bez punktów. Zobacz uwagi poniżej."}[verdict]
+    return {
+        "verdict": verdict, "message": message, "answer": "", "latex": None, "mistake": None,
+        "mode": "photo", "earned": earned, "total": total,
+        "photo_id": attempt["id"], "photo_data": photo["photo"], "override": override,
     }
 
 
@@ -530,7 +550,7 @@ def _render(request: Request, page: str, student: sqlite3.Row, status_code: int 
 def _exercise_page(request: Request, db: sqlite3.Connection, student: sqlite3.Row,
                    exercise: Exercise, *, status_code: int = 200, error: str = "",
                    feedback: dict | None = None, saved: str = "",
-                   typed: Mapping[str, str] | None = None) -> HTMLResponse:
+                   typed: Mapping[str, str] | None = None, photo_open: bool = False) -> HTMLResponse:
     token = student["link_token"]
     problem = exercise.problem
     shown = _state(request).hints_used((student["id"], *exercise.identity))
@@ -558,7 +578,9 @@ def _exercise_page(request: Request, db: sqlite3.Connection, student: sqlite3.Ro
         hints=problem["hints"][:shown], hint_count=len(problem["hints"]),
         similar_url=f"/u/{token}/podobne?{urlencode(exercise.fields)}",
         self_graded=bool(exercise.cke_ref) and mode in ("self_check", "proof"),
-        parser_limit=parser.MAX_LENGTH, **context,
+        parser_limit=parser.MAX_LENGTH, photo_open=photo_open,
+        photo_enabled=photo_grading.enabled(), photo_missing=photo_grading.MSG_NO_KEY,
+        photo_allowed=context["sitting"] is None, **context,
     )
 
 
@@ -830,6 +852,51 @@ def check(request: Request, db: Db, student: Student, fields: Fields):
         ).lastrowid
     url = exercise.url(student["link_token"], wynik=attempt_id)
     return RedirectResponse(f"{url}#wynik", status_code=303)
+
+
+@router.post("/u/{token}/zdjecie", response_class=HTMLResponse)
+def photo(request: Request, db: Db, student: Student, fields: Fields):
+    """Grade a photo of the student's handwritten solution and store it as an attempt."""
+    exercise = _exercise(db, student, fields)
+    if exercise.sitting is not None:
+        raise PortalNotFound  # no automatic feedback while a timed sheet is open
+
+    def refuse(error: photo_grading.PhotoError) -> HTMLResponse:
+        return _exercise_page(request, db, student, exercise, status_code=error.status_code,
+                              error=error.message, photo_open=True)
+
+    if not _state(request).checks.acquire(student["link_token"]):
+        return refuse(photo_grading.PhotoError(THROTTLED, 429))
+    upload = fields.get("zdjecie")
+    if not hasattr(upload, "file"):
+        return refuse(photo_grading.PhotoError(photo_grading.MSG_BAD_IMAGE))
+    try:
+        photo_grading.check_available(db, student["id"])
+        data = upload.file.read(photo_grading.MAX_UPLOAD_BYTES + 1)
+        jpeg = photo_grading.process_image(data)
+        grading = photo_grading.grade(exercise.problem, jpeg, student_id=student["id"])
+        is_item = exercise.worksheet is not None
+        attempt_id = photo_grading.record_attempt(
+            db, request.app.state.settings.data_dir, student["id"], exercise.problem, grading, jpeg,
+            hints=_state(request).hints_used((student["id"], *exercise.identity)),
+            worksheet_id=exercise.worksheet.id if is_item else None,
+            variant=exercise.variant if is_item else None,
+            item_index=exercise.index if is_item else None,
+            cke_ref=exercise.cke_ref or None,
+        )
+    except photo_grading.PhotoError as error:
+        return refuse(error)
+    return RedirectResponse(f"{exercise.url(student['link_token'], wynik=attempt_id)}#wynik",
+                            status_code=303)
+
+
+@router.get("/u/{token}/zdjecie/{attempt_id}")
+def own_photo(request: Request, db: Db, student: Student, attempt_id: str):
+    path = photo_grading.photo_path(request.app.state.settings.data_dir, student["id"],
+                                    _number(attempt_id))
+    if not path.is_file():
+        raise PortalNotFound
+    return FileResponse(path, media_type="image/jpeg", headers={"Cache-Control": "private, no-store"})
 
 
 def _store_original(db: sqlite3.Connection, student: sqlite3.Row, exercise: Exercise,

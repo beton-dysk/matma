@@ -179,6 +179,20 @@ Shared pieces:
 - Student routes resolve the token with `student_by_token` and answer 404 (`not_found.html`) when it returns nothing. New tokens come from `new_link_token`.
 - Front-end libraries are vendored in `app/static/vendor/`; no CDN at runtime.
 
+## Photo grading (`app/services/photo_grading.py`)
+
+A student may photograph a paper solution instead of typing it (generated problems and original CKE tasks; not during a timed sheet).
+
+- Upload: the browser shrinks the picture (canvas, max 2000 px, JPEG; `app/static/app.js`) and posts it to `POST /u/{token}/zdjecie`. The server accepts at most 8 MB, a real JPEG/PNG/WebP of at most 4000 px, and re-encodes it as a JPEG of at most 2000 px **without metadata** (EXIF and GPS are dropped).
+- Storage: `$DATA_DIR/photos/<student>/<attempt>.jpg`. Photos are deleted after 180 days (at startup) and with the student. The grading stays in the attempt.
+- Model call: `httpx` to the OpenAI Chat Completions API (`OPENAI_API_KEY`, model `VISION_MODEL`, default `gpt-5.4`, timeout 60 s). The prompt has the statement, the expected answer, the solution (CKE key), the scoring criteria (proof criteria, parts, or one criterion with the task's points) and the skills and registered mistakes of the problem (ids and Polish names). The reply must match a strict JSON schema: `readable`, `transcription`, `final_answer`, per-criterion `met`/`points`, `total_points`, `failed_skills`, `mistake_ids` and Polish `feedback`.
+- Untrusted input: the page text is data. The system prompt tells the model to ignore instructions on the page, and the reply is validated strictly (types, index and point ranges, text length caps). Ids outside the given lists are dropped; the points total is recomputed from the criteria. A reply that does not validate stores nothing.
+- Stored form: `attempt.answer_raw` is JSON `{"photo": {...}, "override": {...}}` (no migration). `correct` means full points. `photo_grading.parse_raw` tells such attempts apart; the proof self-review refuses them.
+- Tutor: the results tab shows the photo, the transcription and the grading, and sets points (`POST /uczniowie/{id}/proby/{attempt}/punkty`); the override wins everywhere, including the profile.
+- Profile: a photo attempt is one observation per skill of the task (`profile._photo_attempts`): skills named in `failed_skills` fail, the others pass; a wrong work with none named blames the main skills. The grader is less reliable than an exact check, so slip is 0.15 and guess 0.1.
+- Caps (counted from stored photo attempts): `PHOTO_DAILY_LIMIT` per student per UTC day (default 30) and `PHOTO_MONTHLY_LIMIT` for the whole app per UTC month (default 1000). A missing key or a reached cap gives a Polish message that points to typing the answer or self-checking against the key. Token usage is logged per call, never image data.
+- Privacy: photos go to OpenAI. The tutor should tell students to keep their name off the page (the help page says so).
+
 ## Security
 
 - Tutor password:
@@ -190,4 +204,4 @@ Shared pieces:
 - Student link: a token from `secrets.token_urlsafe(16)`. The tutor can regenerate or disable it; links of archived students do not work. A student only sees their own data.
 - Cookies: HttpOnly, SameSite=Lax, Secure. Set `COOKIE_SECURE=0` for local http and tests.
 - Crawlers and referrers: `robots.txt` disallows everything; responses send `X-Robots-Tag: noindex, nofollow` and `Referrer-Policy: no-referrer` (the student token is in the URL), plus `X-Content-Type-Options: nosniff` and `X-Frame-Options: DENY`.
-- Personal data: first name or nickname only; export and delete per student.
+- Personal data: first name or nickname only; export and delete per student (delete also removes the student's photos).

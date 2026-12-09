@@ -6,7 +6,7 @@ from fastapi.responses import HTMLResponse
 
 from app.auth import require_tutor
 from app.generator import core
-from app.services import results, skills, training
+from app.services import photo_grading, results, skills, training
 from app.templating import templates
 
 router = APIRouter(dependencies=[Depends(require_tutor)])
@@ -40,6 +40,7 @@ def index(request: Request):
         "examples": _examples(),
         "icons": skills.STATUS_ICONS,
         "labels": skills.STATUS_LABELS,
+        "photo": photo_grading,
         "results": results,
         "training": training,
     })
