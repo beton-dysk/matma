@@ -119,7 +119,7 @@ def test_generator_preview_errors_are_friendly(tutor):
 
 def test_worksheet_flow_with_printing(tutor, student, connection):
     student_id, _ = student
-    families = [item.id for item in core.all_families()]
+    families = [item.id for item in core.all_families()][:20]  # a worksheet holds at most MAX_ITEMS = 40 items
     data = {"rodzina": families, "uczen": str(student_id)}
     for family in families:
         data[f"count:{family}"] = "2"
