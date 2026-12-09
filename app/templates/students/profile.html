@@ -8,11 +8,11 @@
 {% block tab_content %}
 <h2>Kategorie</h2>
 <p class="muted">
-  Prawdopodobieństwo, że uczeń opanował dział (zakres matury podstawowej), liczone z checklisty
+  Prawdopodobieństwo, że uczeń opanował kategorię (zakres matury podstawowej), liczone z checklisty
   i wszystkich rozwiązanych zadań. Przy mniej niż {{ min_attempts }} próbach w kategorii: za mało danych.
 </p>
 {% for category in profile.categories %}
-<article class="profile-category" data-category="{{ category.area_id }}">
+<article class="profile-category" data-category="{{ category.category_id }}">
   <p>
     <strong>{{ category.title }}</strong>
     <span class="muted">
@@ -30,6 +30,33 @@
 </article>
 {% else %}
 <p>Brak kategorii do pokazania.</p>
+{% endfor %}
+
+<h2>Typy zadań</h2>
+<p class="muted">
+  Zadania przekrojowe (dowody, optymalizacja, zadania tekstowe, odczyt z wykresu), niezależnie od kategorii.
+  Opanowanie liczone z umiejętności użytych w próbach danego typu.
+</p>
+{% for item in profile.types %}
+<article class="profile-type" data-type="{{ item.type_id }}">
+  <p>
+    <strong>{{ item.title }}</strong>
+    <span class="muted">· próby: {{ item.attempts }} · poprawne: {{ item.correct }}</span>
+  </p>
+  {% if item.attempts %}
+  {{ bar(item.mastery, item.title) }}
+  <p class="muted">
+    {% if item.enough %}
+    {{ (item.mastery * 100)|round|int }}% (± {{ (item.margin * 100)|round|int }} p.p.)
+    {% else %}
+    {{ (item.mastery * 100)|round|int }}% – za mało danych
+    {% endif %}
+    · <a href="/generator?uczen={{ student.id }}&amp;typ={{ item.type_id }}">Zestaw tego typu</a>
+  </p>
+  {% else %}
+  <p class="muted">brak prób · <a href="/generator?uczen={{ student.id }}&amp;typ={{ item.type_id }}">Zestaw tego typu</a></p>
+  {% endif %}
+</article>
 {% endfor %}
 
 <h2>Do poprawy</h2>
@@ -60,7 +87,7 @@
   </p>
   {% endif %}
   <div class="actions">
-    {% if skill.area in generator_areas %}
+    {% if skill_category(skill.id) in generator_categories %}
     <a href="/generator?uczen={{ student.id }}&amp;umiejetnosc={{ item.skill_id }}" role="button" class="secondary">
       Zestaw na tę umiejętność
     </a>

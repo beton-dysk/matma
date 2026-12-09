@@ -216,7 +216,7 @@ def test_strengths(content):
 
 
 def real(found):
-    return next(c for c in found.categories if c.area_id == "real")
+    return next(c for c in found.categories if c.category_id == "real")
 
 
 def test_a_category_without_attempts_has_too_little_data(content):
@@ -235,9 +235,31 @@ def test_category_mastery_is_weighted_by_evidence(content):
     assert not few.enough
 
 
-def test_categories_cover_the_matura_areas(content):
+def test_categories_follow_the_cke_taxonomy(content):
     found = bayes.build_profile(content, {}, [])
-    assert [c.area_id for c in found.categories][:2] == ["sp", "real"]
+    ids = [c.category_id for c in found.categories]
+    assert ids[:2] == ["real", "expr"]
+    assert {"func_linear", "func_quadratic", "func_other", "stereo"} <= set(ids)
+    assert all(c.skills for c in found.categories)
+
+
+def test_task_types_are_aggregated_from_the_attempts(content):
+    proof = bayes.Attempt((MAIN,), (), True, types=("proof",))
+    other = bayes.Attempt((OTHER_SUB,), (), False)
+    found = bayes.build_profile(content, {}, [proof, proof, other])
+    by_type = {t.type_id: t for t in found.types}
+    assert set(by_type) == {"proof", "optimization", "word_problem", "graph_reading"}
+    assert by_type["proof"].attempts == 2 and by_type["proof"].correct == 2
+    assert by_type["proof"].mastery > 0.5 and not by_type["proof"].enough
+    assert by_type["optimization"].attempts == 0 and by_type["optimization"].mastery == 0
+
+
+def test_attempt_types_come_from_the_family_catalog():
+    problem = {"main_skills": [MAIN], "family_id": "func.quadratic_optimization"}
+    found = bayes.attempt_from_row(
+        {"problem": json.dumps(problem), "correct": 1, "mistake_id": None, "hints_used": 0}, {}
+    )
+    assert {"optimization", "word_problem"} <= set(found.types)
 
 
 # --- attempts from the database ------------------------------------------------------------------

@@ -57,13 +57,22 @@ chapters:
     skills: [real.numbers.classify, ...]
 ```
 
+## CKE categories and task types (`content/cke/categories.yaml`, `app/cke.py`)
+
+Skill areas are coarse, so a mapping layer sits above them. Skill ids never change; a category only lists skill ids or prefixes (`func.linear.*`) it covers.
+
+- **Categories** (curriculum order): `real`, `expr`, `eq`, `sys`, `func_props`, `func_linear`, `func_quadratic`, `func_other`, `seq`, `trig`, `plan`, `coord`, `stereo`, `comb`, `prob`. Every skill of the `matura-basic` path belongs to exactly one (the primary-school `sp.*` skills go to the category of their topic). `load_taxonomy()` returns them; `Taxonomy.category_of_skill()` resolves a skill.
+- **Task types** (cross-cutting, a task or family has zero or more): `proof`, `optimization`, `word_problem`, `graph_reading`, each with a Polish title.
+- Every task of `content/cke/exams/*.yaml` and every family of `content/cke/families.yaml` has `category` and `types: [...]`; `tests/test_cke_corpus.py` validates them, and that a family has the category of all its tasks and the union of their types.
+- The generator screen (`/generator?kategoria=ID` or `?typ=ID`, one at a time) and `app/services/profile.py` (`Profile.categories`, `Profile.types`) use them. A generator family has the category and types of the catalog family with the same id, else the category of its first main skill and no types.
+
 ## Generator (`app/generator/`)
 
 Writing a family: `docs/families.md`.
 
 - **Family**: a Python builder registered with `@family(...)` in `app/generator/families/*.py` (auto-discovered). One family is one CKE task type, solved the way the CKE key solves it. Metadata:
   - `id` (`<category>.<name>`), Polish `title`;
-  - `category`: an area id of `content/skills/`;
+  - `category`: an area id of `content/skills/` (the id prefix). The *matura category* shown in the generator and the profile is a separate mapping layer, see "CKE categories and task types" below;
   - `main_skills`: the skill the task is about; `sub_skills`: the supporting steps;
   - `sources`: CKE task references such as `2023-05/7` (empty for the example families);
   - `variants`: layout variant names; `ctx.variant` tells the builder which one. A variant may add sub skills through `Draft.sub_skills`;

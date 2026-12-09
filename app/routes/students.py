@@ -383,7 +383,8 @@ def profile_tab(request: Request, db: Db, student: Student):
     ]
     return _student_page(
         request, student, "profile", profile=found, details=details,
-        generator_areas={c.area_id for c in found.categories},
+        generator_categories={c.category_id for c in found.categories},
+        skill_category=worksheets.category_of_skill,
         min_attempts=bayes.MIN_CATEGORY_ATTEMPTS,
     )
 
