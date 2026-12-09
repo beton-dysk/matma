@@ -1,0 +1,633 @@
+# Matura podstawowa z matematyki, próbny egzamin maturalny z marca 2026 (formuła 2023, arkusz MMAP-P0-100-A, wersja A).
+# A trial sheet published by CKE under "materiały dodatkowe"; it is not a real matura sheet.
+# Answers are the key of version A. Closed answers: a label ("B"); true_false: [first, second] with P/F;
+# matching: a mapping or a list of labels. `solve_rate` is null: the CKE keys do not publish it.
+exam: "trial-2026-03"
+title: "Próbny egzamin maturalny, marzec 2026, poziom podstawowy, formuła 2023"
+sources:
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/probny_egzamin/2026_marzec/Matematyka/MMAP-P0-100-A-2601-arkusz.pdf"
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/probny_egzamin/2026_marzec/Matematyka/MMAP-P0-100-2601-zasady.pdf"
+tasks:
+  - number: "1"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.division_remainder_expression
+    skills: {main: [real.divisibility.remainders], sub: [sp.fractions.multiply_divide]}
+    statement: 'Liczby $x$ oraz $y$ są całkowite i dodatnie. W wyniku dzielenia liczby $x$ przez liczbę $y$ otrzymano iloraz $20$ i resztę $26$. Liczba $\dfrac{x}{y}$ jest równa:'
+    choices:
+      - {label: "A", latex: '26+\dfrac{20}{x}'}
+      - {label: "B", latex: '26+\dfrac{20}{y}'}
+      - {label: "C", latex: '20+\dfrac{26}{x}'}
+      - {label: "D", latex: '20+\dfrac{26}{y}'}
+    figure: null
+    answer: "D"
+    key:
+      - "Z definicji dzielenia z resztą x = 20 · y + 26."
+      - "Zatem x / y = (20y + 26) / y = 20 + 26/y."
+    solve_rate: null
+  - number: "2"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.powers_roots_laws
+    skills: {main: [real.roots.operations, real.roots.odd_degree], sub: []}
+    statement: 'Liczba $\dfrac{\sqrt[3]{50}\cdot\sqrt[3]{-15}}{\sqrt[3]{2}\cdot\sqrt[3]{3}}$ jest równa:'
+    choices:
+      - {label: "A", latex: '5'}
+      - {label: "B", latex: '-5'}
+      - {label: "C", latex: '5\sqrt[3]{5}'}
+      - {label: "D", latex: '-5\sqrt[3]{5}'}
+    figure: null
+    answer: "B"
+    key:
+      - "Pierwiastki trzeciego stopnia łączymy: ∛(50 · (-15) / (2 · 3)) = ∛(-125)."
+      - "∛(-125) = -5."
+    solve_rate: null
+  - number: "3"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.powers_roots_laws
+    skills: {main: [real.powers.integer_exponent], sub: [real.powers.rational_exponent]}
+    statement: 'Liczba $\dfrac{3^{10}\cdot 9^{20}}{27^{15}}$ jest równa:'
+    choices:
+      - {label: "A", latex: '1'}
+      - {label: "B", latex: '3^5'}
+      - {label: "C", latex: '3^{15}'}
+      - {label: "D", latex: '3^{45}'}
+    figure: null
+    answer: "B"
+    key:
+      - "Sprowadzamy do podstawy 3: 3^10 · 3^40 / 3^45."
+      - "Wykładnik: 10 + 40 - 45 = 5, więc wynik to 3^5."
+    solve_rate: null
+  - number: "4"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.log_value
+    skills: {main: [real.log.definition, real.log.properties], sub: [real.powers.rational_exponent]}
+    statement: 'Liczba $\log_8\sqrt[5]{2}$ jest równa:'
+    choices:
+      - {label: "A", latex: '\dfrac{1}{15}'}
+      - {label: "B", latex: '-15'}
+      - {label: "C", latex: '\dfrac{3}{5}'}
+      - {label: "D", latex: '\dfrac{5}{3}'}
+    figure: null
+    answer: "A"
+    key:
+      - "Zapisujemy ⁵√2 = 2^(1/5) = (8^(1/3))^(1/5) = 8^(1/15)."
+      - "log_8 8^(1/15) = 1/15."
+    solve_rate: null
+  - number: "5"
+    points: 2
+    format: proof
+    category: real
+    types: [proof]
+    family: real.divisibility_proof
+    skills: {main: [real.divisibility.proofs], sub: [expr.short_mult.difference_of_squares]}
+    statement: 'Wykaż, że liczba $2501^4-2499^4$ jest podzielna przez $10\,000$.'
+    choices: []
+    figure: null
+    answer: "Dowód: 2501^4 - 2499^4 = (2501^2 - 2499^2)(2501^2 + 2499^2) = (2 · 5000)(2501^2 + 2499^2) = 10 000 · (2501^2 + 2499^2)."
+    key:
+      - "Dwukrotnie wzór a^2 - b^2 = (a - b)(a + b): 2501^4 - 2499^4 = (2501^2 - 2499^2)(2501^2 + 2499^2)."
+      - "2501^2 - 2499^2 = (2501 - 2499)(2501 + 2499) = 2 · 5000 = 10 000, a drugi czynnik jest liczbą całkowitą, więc cała liczba dzieli się przez 10 000."
+      - "Punkty: 1 za rozkład na iloczyn, 2 za zapis w postaci 10 000 · n."
+    solve_rate: null
+  - number: "6"
+    points: 1
+    format: choice
+    category: expr
+    types: []
+    family: expr.rational_multiply
+    skills: {main: [expr.rational.multiply_divide, expr.rational.simplify], sub: [expr.short_mult.square]}
+    statement: 'Dla każdej liczby rzeczywistej $x$ różnej od $(-10)$ oraz różnej od $0$ wartość wyrażenia $\dfrac{x^2+20x+100}{x^3}\cdot\dfrac{x^2}{x+10}$ jest równa wartości wyrażenia:'
+    choices:
+      - {label: "A", latex: '20x+10'}
+      - {label: "B", latex: '\dfrac{1}{x}'}
+      - {label: "C", latex: '\dfrac{x+10}{x}'}
+      - {label: "D", latex: '\dfrac{x^2+30}{x}'}
+    figure: null
+    answer: "C"
+    key:
+      - "x^2 + 20x + 100 = (x + 10)^2."
+      - "(x + 10)^2 / x^3 · x^2 / (x + 10) = (x + 10) / x."
+    solve_rate: null
+  - number: "7"
+    points: 1
+    format: choice
+    category: eq
+    types: []
+    family: eq.factored_roots
+    skills: {main: [eq.polynomial.factored, eq.quadratic.zero_product], sub: [eq.quadratic.formula]}
+    statement: 'Równanie $2x(x^2-3)(x^2+2x+3)=0$ w zbiorze liczb rzeczywistych ma dokładnie:'
+    choices:
+      - {label: "A", latex: '\text{jedno rozwiązanie}'}
+      - {label: "B", latex: '\text{dwa rozwiązania}'}
+      - {label: "C", latex: '\text{trzy rozwiązania}'}
+      - {label: "D", latex: '\text{pięć rozwiązań}'}
+    figure: null
+    answer: "C"
+    key:
+      - "2x = 0 daje x = 0; x^2 - 3 = 0 daje x = √3 lub x = -√3."
+      - "Trójmian x^2 + 2x + 3 ma Δ = 4 - 12 < 0, więc nie ma pierwiastków rzeczywistych."
+      - "Razem trzy rozwiązania."
+    solve_rate: null
+  - number: "8"
+    points: 2
+    format: open
+    category: eq
+    types: []
+    family: eq.quadratic_inequality
+    skills: {main: [eq.quadratic.inequality], sub: [expr.expand.brackets, real.sets.interval_operations]}
+    statement: 'Rozwiąż nierówność $(x-3)(x+5)>9$. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "x ∈ (-∞, -6) ∪ (4, +∞)"
+    key:
+      - "Rozwijamy: x^2 + 2x - 15 > 9, czyli x^2 + 2x - 24 > 0; Δ = 4 + 96 = 100, x_1 = -6, x_2 = 4."
+      - "Parabola z ramionami w górę leży nad osią poza miejscami zerowymi: x ∈ (-∞, -6) ∪ (4, +∞)."
+      - "Punkty: 1 za miejsca zerowe, 2 za poprawny zbiór rozwiązań."
+    solve_rate: null
+  - number: "9"
+    points: 1
+    format: true_false
+    category: sys
+    types: []
+    family: sys.system_solve_pair
+    skills: {main: [sys.linear.elimination], sub: [sys.linear.classification]}
+    statement: 'Rozwiązaniem układu równań $\begin{cases} 20x+20y=1 \\ 26x-26y=1 \end{cases}$ jest para liczb $x=x_0$, $y=y_0$. Oceń prawdziwość stwierdzeń. 1. Suma $x_0+y_0$ jest liczbą dodatnią. 2. Iloczyn $x_0\cdot y_0$ jest liczbą dodatnią.'
+    choices: []
+    figure: null
+    answer: ["P", "P"]
+    key:
+      - "Dzielimy równania: x + y = 1/20 oraz x - y = 1/26."
+      - "x_0 = (1/20 + 1/26)/2 > 0 oraz y_0 = (1/20 - 1/26)/2 > 0, bo 1/20 > 1/26."
+      - "Suma i iloczyn są dodatnie (prawda, prawda)."
+    solve_rate: null
+  - number: "10"
+    points: 1
+    format: true_false
+    category: func_linear
+    types: []
+    family: func.linear_formula_conditions
+    skills: {main: [func.linear.properties, func.linear.coefficients], sub: [func.linear.formula]}
+    statement: 'Funkcja liniowa $f$ jest określona wzorem $f(x)=(k+2)x+(k-3)$, gdzie $k$ jest liczbą rzeczywistą. Oceń prawdziwość stwierdzeń. 1. Funkcja $f$ jest malejąca dla każdej liczby $k$ należącej do przedziału $(-\infty,2)$. 2. W kartezjańskim układzie współrzędnych $(x,y)$ wykres funkcji $f$ przechodzi przez punkt $(0,1)$ dla $k=4$.'
+    choices: []
+    figure: null
+    answer: ["F", "P"]
+    key:
+      - "Funkcja jest malejąca, gdy k + 2 < 0, czyli k < -2; np. k = 0 ∈ (-∞, 2) daje funkcję rosnącą (fałsz)."
+      - "f(0) = k - 3 = 1 dla k = 4 (prawda)."
+    solve_rate: null
+  - number: "11.1"
+    points: 1
+    format: true_false
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.graph.reading, func.graph.properties], sub: [func.basics.piecewise]}
+    statement: 'Funkcja $f$ jest określona następująco: $f(x)=\begin{cases} x+5 & \text{dla } x\in\langle -4,-2) \\ x+3 & \text{dla } x\in\langle -2,1\rangle \\ -2x+5 & \text{dla } x\in(1,3\rangle \end{cases}$. Wykres funkcji $y=f(x)$ przedstawiono na rysunku. Oceń prawdziwość stwierdzeń. 1. Funkcja $f$ jest rosnąca w przedziale $\langle -4,-2\rangle$. 2. Funkcja $f$ jest malejąca w przedziale $\langle 1,3\rangle$.'
+    choices: []
+    figure: "Wykres funkcji częściowej: rosnący odcinek od (-4, 1) do (-2, 3) (koniec niezamalowany), rosnący odcinek od (-2, 1) do (1, 4), malejący odcinek od (1, 4) (niezamalowany) do (3, -1)."
+    answer: ["F", "P"]
+    key:
+      - "W punkcie x = -2 wartość spada z 3 (granica z lewej) do f(-2) = 1, więc funkcja nie jest rosnąca w <-4, -2> (fałsz)."
+      - "Na przedziale <1, 3> wartości maleją od f(1) = 4 do f(3) = -1 (prawda)."
+    solve_rate: null
+  - number: "11.2"
+    points: 2
+    format: open
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.graph.reading, func.graph.properties], sub: [real.numbers.compare]}
+    statement: 'Dla funkcji $f$ z zadania 11 uzupełnij zdania, wpisując odpowiednie liczby. 1. Największa wartość funkcji $f$ jest równa ... . 2. Równanie $f(x)=\sqrt{5}$ ma ... rozwiązania.'
+    choices: []
+    figure: "Ten sam wykres co w zadaniu 11.1."
+    answer: "1. 4; 2. 3"
+    key:
+      - "Największa wartość to 4 (dla x = 1)."
+      - "Poziom y = √5 ≈ 2,24 przecina każdy z trzech odcinków wykresu: na pierwszym (wartości od 1 do 3), na drugim (od 1 do 4) i na trzecim (od 4 do -1), więc równanie ma 3 rozwiązania."
+      - "Punkty: 1 za każdą poprawną odpowiedź."
+    solve_rate: null
+  - number: "11.3"
+    points: 2
+    format: open
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.basics.domain, func.graph.reading], sub: [eq.linear.inequality]}
+    statement: 'Dla funkcji $f$ z zadania 11 uzupełnij zdania, wpisując przedziały. 1. Dziedziną funkcji $f$ jest przedział ... . 2. Zbiorem wszystkich rozwiązań nierówności $f(x)<1$ jest przedział ... .'
+    choices: []
+    figure: "Ten sam wykres co w zadaniu 11.1."
+    answer: "1. <-4, 3>; 2. (2, 3]"
+    key:
+      - "Dziedzina: <-4, 3>."
+      - "f(x) < 1: na pierwszych dwóch odcinkach wartości są co najmniej 1; na trzecim -2x + 5 < 1 dla x > 2, więc x ∈ (2, 3]."
+      - "Punkty: 1 za każdą poprawną odpowiedź."
+    solve_rate: null
+  - number: "12"
+    points: 3
+    format: open
+    category: func_quadratic
+    types: []
+    family: func.quadratic_triangle_area
+    skills: {main: [func.quadratic.properties, func.quadratic.extrema], sub: [func.quadratic.formula, plan.area.triangle]}
+    statement: 'Funkcja kwadratowa $f$ jest określona wzorem $f(x)=-16x^2+40x+11$. W kartezjańskim układzie współrzędnych $(x,y)$ wykresem funkcji $f$ jest parabola o wierzchołku w punkcie $C$. Ta parabola przecina oś $Ox$ w punktach $A$ oraz $B$. Oblicz pole trójkąta $ABC$. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "P = 54"
+    key:
+      - "Δ = 40^2 + 4 · 16 · 11 = 2304, √Δ = 48; miejsca zerowe x = -1/4 i x = 11/4, więc |AB| = 3."
+      - "Wierzchołek: p = 40/32 = 5/4, q = f(5/4) = 36, wysokość trójkąta to 36."
+      - "P = (1/2) · 3 · 36 = 54. Punkty: 1 za miejsca zerowe, 2 za wierzchołek lub podstawę i wysokość, 3 za pole."
+    solve_rate: null
+  - number: "13"
+    points: 1
+    format: choice
+    category: func_other
+    types: []
+    family: func.inverse_proportion_value
+    skills: {main: [func.rational.inverse], sub: [sp.proportions.direct]}
+    statement: 'Wielkości $x$ oraz $y$ zestawione w tabeli są odwrotnie proporcjonalne: dla $x=18$ mamy $y=9$, dla $x=24$ mamy $y=a$. Liczba $a$ jest równa:'
+    choices:
+      - {label: "A", latex: '3'}
+      - {label: "B", latex: '6{,}75'}
+      - {label: "C", latex: '12'}
+      - {label: "D", latex: '15'}
+    figure: null
+    answer: "B"
+    key:
+      - "Dla wielkości odwrotnie proporcjonalnych iloczyn x · y jest stały: 18 · 9 = 162."
+      - "24 · a = 162, więc a = 6,75."
+    solve_rate: null
+  - number: "14"
+    points: 3
+    format: open
+    category: seq
+    types: []
+    family: seq.arithmetic_property
+    skills: {main: [seq.arithmetic.mean], sub: [seq.basics.general_term, eq.quadratic.incomplete]}
+    statement: 'Ciąg $(a_n)$ jest określony wzorem $a_n=\dfrac{3n+9}{n+1}$ dla każdej liczby naturalnej $n\ge 1$. Wyznacz wszystkie wartości $x$, dla których trzywyrazowy ciąg $(a_5,\ 2x^2,\ 3x^2+5)$ jest arytmetyczny. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "x = -3 lub x = 3"
+    key:
+      - "a_5 = (15 + 9) / 6 = 4."
+      - "Ciąg (4, 2x^2, 3x^2 + 5) jest arytmetyczny, gdy 2x^2 - 4 = 3x^2 + 5 - 2x^2, czyli x^2 = 9."
+      - "Stąd x = -3 lub x = 3 (sprawdzenie: 4, 18, 32)."
+      - "Punkty: 1 za a_5 = 4, 2 za równanie z x, 3 za oba rozwiązania."
+    solve_rate: null
+  - number: "15"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.arithmetic_sum_recursive
+    skills: {main: [seq.arithmetic.sum, seq.basics.recursive], sub: [seq.arithmetic.general_term]}
+    statement: 'Ciąg $(a_n)$ jest określony następująco: $a_1=5$ oraz $a_{n+1}=a_n+2$ dla każdej liczby naturalnej $n\ge 1$. Suma stu początkowych kolejnych wyrazów ciągu $(a_n)$ jest równa:'
+    choices:
+      - {label: "A", latex: '203'}
+      - {label: "B", latex: '205'}
+      - {label: "C", latex: '10\,400'}
+      - {label: "D", latex: '10\,500'}
+    figure: null
+    answer: "C"
+    key:
+      - "Ciąg jest arytmetyczny z a_1 = 5 i r = 2, więc a_100 = 5 + 99 · 2 = 203."
+      - "S_100 = (5 + 203) / 2 · 100 = 10 400."
+    solve_rate: null
+  - number: "16"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.geometric_property
+    skills: {main: [seq.geometric.general_term], sub: [seq.basics.monotonicity]}
+    statement: 'Ciąg geometryczny $(a_n)$, określony dla każdej liczby naturalnej $n\ge 1$, jest malejący. Wyrazy tego ciągu spełniają warunek $a_6=25\cdot a_8$. Iloraz ciągu $(a_n)$ jest równy:'
+    choices:
+      - {label: "A", latex: '\dfrac{1}{5}'}
+      - {label: "B", latex: '-\dfrac{1}{5}'}
+      - {label: "C", latex: '5'}
+      - {label: "D", latex: '-5'}
+    figure: null
+    answer: "A"
+    key:
+      - "a_8 = a_6 · q^2, więc a_6 = 25 · a_6 · q^2 i q^2 = 1/25, q = 1/5 lub q = -1/5."
+      - "Ciąg malejący (monotoniczny) wymaga q > 0, więc q = 1/5."
+    solve_rate: null
+  - number: "17"
+    points: 2
+    format: open
+    category: trig
+    types: []
+    family: trig.cos_from_sin_obtuse
+    skills: {main: [trig.identities.pythagorean, trig.angles.obtuse], sub: [trig.identities.tangent, real.roots.rationalize]}
+    statement: 'Kąt o mierze $\alpha$ jest rozwarty oraz $\sin\alpha=\dfrac{1}{\sqrt{3}}$. Oblicz wartość wyrażenia $\dfrac{3\sin\alpha}{\operatorname{tg}\alpha}$. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "-√6"
+    key:
+      - "3 sin α / tg α = 3 cos α."
+      - "cos^2 α = 1 - 1/3 = 2/3, a dla kąta rozwartego cos α = -√6/3."
+      - "Wartość wyrażenia: 3 · (-√6/3) = -√6."
+    solve_rate: null
+  - number: "18"
+    points: 1
+    format: choice
+    category: trig
+    types: []
+    family: trig.right_triangle_ratios
+    skills: {main: [trig.right.ratios], sub: [eq.transform.proportion]}
+    statement: 'Dany jest trójkąt prostokątny $ABC$, w którym bok $BC$ jest przeciwprostokątną oraz $|AC|=6$. Tangens kąta $BCA$ jest równy $\dfrac{3}{2}$. Odcinek $AB$ ma długość:'
+    choices:
+      - {label: "A", latex: '3'}
+      - {label: "B", latex: '4'}
+      - {label: "C", latex: '9'}
+      - {label: "D", latex: '\sqrt{117}'}
+    figure: null
+    answer: "C"
+    key:
+      - "tg ∠BCA = |AB| / |AC| = 3/2, więc |AB| = (3/2) · 6 = 9."
+    solve_rate: null
+  - number: "19"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.triangle_incenter
+    skills: {main: [plan.triangle.centers, plan.circle.incircle_circumcircle], sub: [plan.triangle.bisector]}
+    statement: 'W każdym trójkącie środek okręgu wpisanego w ten trójkąt leży w punkcie przecięcia się:'
+    choices:
+      - {label: "A", latex: '\text{dwusiecznych kątów tego trójkąta}'}
+      - {label: "B", latex: '\text{symetralnych boków tego trójkąta}'}
+      - {label: "C", latex: '\text{środkowych tego trójkąta}'}
+      - {label: "D", latex: '\text{wysokości tego trójkąta}'}
+    figure: null
+    answer: "A"
+    key:
+      - "Środek okręgu wpisanego jest równo odległy od boków, więc leży na dwusiecznych kątów trójkąta (symetralne dają środek okręgu opisanego)."
+    solve_rate: null
+  - number: "20"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.inscribed_central_angle
+    skills: {main: [plan.circle.angles, plan.circle.elements], sub: [plan.angles.relations]}
+    statement: 'Punkty $A$, $B$, $C$ oraz $D$ leżą na okręgu o środku w punkcie $O$. Punkt $K$ jest punktem przecięcia cięciwy $AC$ i średnicy $BD$. Kąt $COB$ jest prosty, a kąt $AKD$ ma miarę $78^\circ$ (zobacz rysunek). Miara kąta ostrego $BDA$ jest równa:'
+    choices:
+      - {label: "A", latex: '45^\circ'}
+      - {label: "B", latex: '51^\circ'}
+      - {label: "C", latex: '57^\circ'}
+      - {label: "D", latex: '78^\circ'}
+    figure: "Okrąg ze środkiem O; średnica BD i cięciwa AC przecinają się w punkcie K; promień OC prostopadły do średnicy BD; kąt AKD = 78°."
+    answer: "C"
+    key:
+      - "Kąt wpisany ∠BAC oparty na łuku BC ma 90°/2 = 45°. Kąt AKD jest kątem zewnętrznym trójkąta ABK, więc 78° = ∠ABD + 45°, czyli ∠ABD = 33°."
+      - "Trójkąt ABD jest prostokątny (kąt A oparty na średnicy BD ma 90°), więc ∠BDA = 90° - 33° = 57°."
+    solve_rate: null
+  - number: "21"
+    points: 3
+    format: proof
+    category: plan
+    types: [proof]
+    family: plan.trapezoid_angle_proof
+    skills: {main: [plan.quadrilateral.trapezoids, plan.triangle.bisector], sub: [plan.proofs.geometric, trig.right.special_angles]}
+    statement: 'Dany jest trapez równoramienny $ABCD$ o podstawach $AB$ i $CD$, w którym $|AB|=2\cdot|CD|$. Przekątna $AC$ tego trapezu jest zawarta w dwusiecznej kąta $DAB$. Wykaż, że w tym trapezie miara kąta $DAB$ jest równa $60^\circ$.'
+    choices: []
+    figure: "Trapez równoramienny ABCD z dłuższą podstawą AB i krótszą CD oraz przekątną AC będącą dwusieczną kąta DAB."
+    answer: "Dowód: ∠DAC = ∠CAB (dwusieczna) = ∠ACD (kąty naprzemianległe), więc trójkąt ACD jest równoramienny: |AD| = |CD| = a. Wtedy |AB| = 2a i rzut D na AB leży w odległości (2a - a)/2 = a/2 od A, więc cos ∠DAB = (a/2)/a = 1/2 i ∠DAB = 60°."
+    key:
+      - "Niech |CD| = a, |AB| = 2a. Z równoległości AB i CD kąty ∠ACD i ∠CAB są równe, a ∠CAB = ∠DAC z założenia, więc trójkąt ACD jest równoramienny i |AD| = |CD| = a."
+      - "Trapez jest równoramienny, więc |BC| = |AD| = a. Wysokość z D wyznacza na AB odcinek długości (|AB| - |CD|)/2 = a/2."
+      - "W trójkącie prostokątnym o przeciwprostokątnej a i przyprostokątnej a/2 mamy cos ∠DAB = 1/2, więc ∠DAB = 60° (równoważnie: trapez jest połową sześciokąta foremnego)."
+      - "Inne sposoby: przez rachunek kątów (kąty trójkąta ABC: α, 2α, 180° - 3α) i twierdzenie sinusów lub twierdzenie cosinusów. Punkty: 1 za zauważenie |AD| = |CD|, 2 za zapisanie jednej zależności prowadzącej do kąta, 3 za pełne uzasadnienie."
+    solve_rate: null
+  - number: "22"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.regular_hexagon_in_circle
+    skills: {main: [plan.polygon.regular, plan.circle.arc_sector], sub: [plan.area.triangle]}
+    statement: 'Sześciokąt foremny wpisano w koło o promieniu $1$ (zobacz rysunek; zacieniowane są sześć odcinków koła między bokami sześciokąta a okręgiem). Pole zacieniowanej figury jest równe:'
+    choices:
+      - {label: "A", latex: '\pi-\dfrac{\sqrt{3}}{4}'}
+      - {label: "B", latex: '\pi-\dfrac{3\sqrt{3}}{2}'}
+      - {label: "C", latex: '\dfrac{\pi-\sqrt{3}}{4}'}
+      - {label: "D", latex: '\dfrac{\pi-3\sqrt{3}}{2}'}
+    figure: "Koło o promieniu 1 z wpisanym sześciokątem foremnym; zacieniowane jest sześć odcinków koła pomiędzy bokami sześciokąta a okręgiem."
+    answer: "B"
+    key:
+      - "Pole koła: π · 1^2 = π."
+      - "Sześciokąt foremny składa się z 6 trójkątów równobocznych o boku 1: 6 · √3/4 = 3√3/2."
+      - "Pole zacieniowanej figury: π - 3√3/2."
+    solve_rate: null
+  - number: "23"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.line_relations
+    skills: {main: [coord.line.parallel, coord.line.equations], sub: [eq.transform.equivalent]}
+    statement: 'W kartezjańskim układzie współrzędnych $(x,y)$ proste $k$ oraz $l$ są określone równaniami $k: (m-1)x+3y+5=0$ oraz $l: 6x+y+7=0$. Proste $k$ oraz $l$ są równoległe, gdy liczba $m$ jest równa:'
+    choices:
+      - {label: "A", latex: '6'}
+      - {label: "B", latex: '7'}
+      - {label: "C", latex: '18'}
+      - {label: "D", latex: '19'}
+    figure: null
+    answer: "D"
+    key:
+      - "Prosta l: y = -6x - 7, współczynnik kierunkowy -6. Prosta k: y = -(m - 1)/3 · x - 5/3."
+      - "Równość współczynników: -(m - 1)/3 = -6, więc m - 1 = 18 i m = 19."
+    solve_rate: null
+  - number: "24"
+    points: 4
+    format: open
+    category: coord
+    types: []
+    family: coord.square_circumcircle_symmetry
+    skills: {main: [coord.circle.equation, coord.symmetry.axial], sub: [coord.segment.midpoint, coord.segment.length]}
+    statement: 'W kartezjańskim układzie współrzędnych $(x,y)$ punkty $A=(-3,0)$ oraz $C=(5,6)$ są końcami przekątnej kwadratu $ABCD$. Kwadrat $A^{\prime}B^{\prime}C^{\prime}D^{\prime}$ jest obrazem kwadratu $ABCD$ w symetrii osiowej względem osi $Oy$. Wyznacz równanie okręgu opisanego na kwadracie $A^{\prime}B^{\prime}C^{\prime}D^{\prime}$. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "(x + 1)^2 + (y - 3)^2 = 25"
+    key:
+      - "Środek okręgu opisanego na kwadracie ABCD to środek przekątnej AC: S = (1, 3); promień r = (1/2)|AC| = (1/2) · √(8^2 + 6^2) = 5."
+      - "Symetria względem osi Oy zachowuje promień, a środek przechodzi na S' = (-1, 3) (A' = (3, 0), C' = (-5, 6))."
+      - "Równanie okręgu opisanego na A'B'C'D': (x + 1)^2 + (y - 3)^2 = 25."
+      - "Punkty: 1 za środek lub promień okręgu, 2 za oba, 3 za obraz środka w symetrii, 4 za równanie."
+    solve_rate: null
+  - number: "25"
+    points: 1
+    format: choice
+    category: stereo
+    types: []
+    family: stereo.cube_triangle_section
+    skills: {main: [stereo.prism.diagonals, stereo.section.cube], sub: [plan.area.triangle]}
+    statement: 'Dany jest sześcian $ABCDEFGH$ (zobacz rysunek). Pole trójkąta $ACH$ jest równe $4\sqrt{3}$. Długość krawędzi tego sześcianu jest równa:'
+    choices:
+      - {label: "A", latex: '2'}
+      - {label: "B", latex: '2\sqrt{2}'}
+      - {label: "C", latex: '4'}
+      - {label: "D", latex: '4\sqrt{2}'}
+    figure: "Sześcian ABCDEFGH z zaznaczonym trójkątem ACH, którego bokami są przekątne trzech ścian."
+    answer: "B"
+    key:
+      - "Trójkąt ACH ma wszystkie boki równe przekątnej ściany, czyli a√2; jest równoboczny."
+      - "Pole: (a√2)^2 · √3 / 4 = a^2 √3 / 2 = 4√3, więc a^2 = 8 i a = 2√2."
+    solve_rate: null
+  - number: "26"
+    points: 2
+    format: open
+    category: stereo
+    types: []
+    family: stereo.pyramid_regular_trig
+    skills: {main: [stereo.pyramid.angles, stereo.pyramid.volume_area], sub: [trig.right.special_angles]}
+    statement: 'Dany jest ostrosłup prawidłowy czworokątny, w którym krawędź podstawy ma długość $12$. Ściana boczna tego ostrosłupa tworzy z płaszczyzną podstawy kąt o mierze $30^\circ$. Oblicz objętość tego ostrosłupa. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "V = 96√3"
+    key:
+      - "Odległość spodka wysokości od krawędzi podstawy to 12/2 = 6; H = 6 · tg 30° = 6 · √3/3 = 2√3."
+      - "V = (1/3) · 12^2 · 2√3 = 96√3. Punkty: 1 za wysokość ostrosłupa, 2 za objętość."
+    solve_rate: null
+  - number: "27"
+    points: 1
+    format: true_false
+    category: stereo
+    types: []
+    family: stereo.similar_solids
+    skills: {main: [stereo.solids.similar], sub: [plan.similarity.areas]}
+    statement: 'Pole powierzchni całkowitej walca $\mathcal{C}_1$ jest równe $12\pi$, a objętość tego walca jest równa $4\pi$. Walec $\mathcal{C}_2$ jest podobny do walca $\mathcal{C}_1$ w skali $k=2$. Oceń prawdziwość stwierdzeń. 1. Pole powierzchni całkowitej walca $\mathcal{C}_2$ jest równe $48\pi$. 2. Objętość walca $\mathcal{C}_2$ jest równa $32\pi$.'
+    choices: []
+    figure: null
+    answer: ["P", "P"]
+    key:
+      - "Pola powierzchni brył podobnych w skali k mają stosunek k^2: 12π · 4 = 48π (prawda)."
+      - "Objętości mają stosunek k^3: 4π · 8 = 32π (prawda)."
+    solve_rate: null
+  - number: "28"
+    points: 1
+    format: choice
+    category: comb
+    types: []
+    family: comb.coloring_regions
+    skills: {main: [comb.rules.product, comb.problems.mixed], sub: []}
+    statement: 'Rysunek drwala składa się z sześciu obszarów ponumerowanych liczbami od 1 do 6 (zobacz rysunek). Każdy z tych obszarów należy pokolorować jednym z siedmiu kolorów w taki sposób, aby każde dwa obszary graniczące ze sobą miały różny kolor. Wszystkich takich sposobów pokolorowania drwala jest:'
+    choices:
+      - {label: "A", latex: '7\cdot 6^5'}
+      - {label: "B", latex: '7^3\cdot 6^3'}
+      - {label: "C", latex: '7\cdot 6'}
+      - {label: "D", latex: '7\cdot6\cdot5\cdot4\cdot3\cdot2'}
+    figure: "Rysunek drwala: obszary 1 (kapelusz), 2 (głowa), 3 (tułów z ramionami), 4 (spodnie), 5 (ręka trzymająca siekierę), 6 (siekiera). Granice: 1–2, 2–3, 3–4, 3–5, 5–6."
+    answer: "A"
+    key:
+      - "Obszar sąsiaduje tylko z poprzednio pokolorowanymi (graf jest drzewem): 1–2, 2–3, 3–4, 3–5, 5–6."
+      - "Pierwszy obszar kolorujemy na 7 sposobów, a każdy kolejny na 6 (różny od koloru sąsiada, z którym graniczy): 7 · 6^5."
+    solve_rate: null
+  - number: "29"
+    points: 1
+    format: choice
+    category: prob
+    types: []
+    family: prob.classical_multiples
+    skills: {main: [prob.classical.definition], sub: [real.divisibility.remainders]}
+    statement: 'Ze zbioru wszystkich liczb naturalnych dwucyfrowych losujemy jedną liczbę. Zdarzenie $A$ polega na tym, że wylosujemy liczbę, która jest wielokrotnością liczby $34$. Prawdopodobieństwo zdarzenia $A$ jest równe:'
+    choices:
+      - {label: "A", latex: '\dfrac{1}{89}'}
+      - {label: "B", latex: '\dfrac{2}{89}'}
+      - {label: "C", latex: '\dfrac{1}{90}'}
+      - {label: "D", latex: '\dfrac{2}{90}'}
+    figure: null
+    answer: "D"
+    key:
+      - "Liczb dwucyfrowych jest 90, więc |Ω| = 90."
+      - "Dwucyfrowe wielokrotności 34 to 34 i 68, więc |A| = 2 i P(A) = 2/90."
+    solve_rate: null
+  - number: "30"
+    points: 1
+    format: choice
+    category: prob
+    types: []
+    family: prob.weighted_mean_grades
+    skills: {main: [prob.stats.weighted_mean], sub: [sp.decimals.operations]}
+    statement: 'Wykładowca akademicki, aby ustalić oceny semestralne, oblicza średnie ważone ocen otrzymanych przez studentów. Ocenom przypisano wagi: ocena z kartkówki – waga $2$, ocena z projektu – waga $3$, ocena za aktywność – waga $4$. Karolina w trakcie semestru otrzymała oceny: kartkówki: $4$, $4$, $3$; projekty: $2$, $5$; aktywność: $5$, $4$. Średnia ważona ocen uzyskanych przez Karolinę jest równa:'
+    choices:
+      - {label: "A", latex: '3{,}85'}
+      - {label: "B", latex: '3{,}9'}
+      - {label: "C", latex: '3{,}95'}
+      - {label: "D", latex: '4'}
+    figure: null
+    answer: "C"
+    key:
+      - "Suma ważona: 2 · (4 + 4 + 3) + 3 · (2 + 5) + 4 · (5 + 4) = 22 + 21 + 36 = 79."
+      - "Suma wag (każda ocena ma swoją wagę): 3 · 2 + 2 · 3 + 2 · 4 = 20."
+      - "Średnia: 79 / 20 = 3,95."
+    solve_rate: null
+  - number: "31"
+    points: 1
+    format: choice
+    category: prob
+    types: [graph_reading]
+    family: prob.mean_median_diagram
+    skills: {main: [prob.stats.median], sub: [real.percent.calculations]}
+    statement: 'Podczas pewnego turnieju piłkarskiego rozegrano $50$ meczów. Na diagramie kołowym przedstawiono liczbę goli strzelonych w tych meczach: $0$ goli – $8\%$ meczów, $1$ gol – $42\%$, $2$ gole – $32\%$, $3$ gole – $12\%$, $4$ gole – $6\%$. Mediana liczb goli strzelonych w meczach tego turnieju jest równa:'
+    choices:
+      - {label: "A", latex: '1'}
+      - {label: "B", latex: '1{,}5'}
+      - {label: "C", latex: '2'}
+      - {label: "D", latex: '2{,}5'}
+    figure: "Diagram kołowy z udziałami meczów według liczby goli: 0 – 8%, 1 – 42%, 2 – 32%, 3 – 12%, 4 – 6%."
+    answer: "B"
+    key:
+      - "Liczby meczów: 0 goli – 4, 1 gol – 21, 2 gole – 16, 3 gole – 6, 4 gole – 3."
+      - "Skumulowane liczebności: 4, 25, 41, 47, 50. Mediana z 50 wyników to średnia 25. i 26. wyniku: 25. wynik to 1, 26. to 2."
+      - "Mediana = (1 + 2) / 2 = 1,5."
+    solve_rate: null
+  - number: "32.1"
+    points: 1
+    format: choice
+    category: func_quadratic
+    types: []
+    family: func.quadratic_extrema_interval
+    skills: {main: [func.quadratic.extrema, func.quadratic.canonical], sub: [func.quadratic.properties]}
+    statement: 'Funkcja kwadratowa $f$ jest określona wzorem $f(x)=-5(x-\pi)^2+\sqrt{2}$. Funkcja $f$ przyjmuje wartość największą w przedziale $\langle 0,6\rangle$ dla argumentu:'
+    choices:
+      - {label: "A", latex: '0'}
+      - {label: "B", latex: '3'}
+      - {label: "C", latex: '\pi'}
+      - {label: "D", latex: '6'}
+    figure: null
+    answer: "C"
+    key:
+      - "Ramiona paraboli skierowane w dół, wierzchołek p = π ≈ 3,14 ∈ <0, 6>, więc największa wartość jest przyjmowana dla x = π."
+    solve_rate: null
+  - number: "32.2"
+    points: 1
+    format: choice
+    category: func_quadratic
+    types: []
+    family: func.quadratic_extrema_interval
+    skills: {main: [func.quadratic.extrema], sub: [func.quadratic.properties, real.numbers.compare]}
+    statement: 'Dla funkcji $f$ z zadania 32: funkcja $f$ przyjmuje wartość najmniejszą w przedziale $\langle 0,6\rangle$ dla argumentu:'
+    choices:
+      - {label: "A", latex: '0'}
+      - {label: "B", latex: '3'}
+      - {label: "C", latex: '\pi'}
+      - {label: "D", latex: '6'}
+    figure: null
+    answer: "A"
+    key:
+      - "Dla ramion skierowanych w dół wartość najmniejsza jest na tym końcu przedziału, który leży dalej od wierzchołka p = π."
+      - "|0 - π| ≈ 3,14 > |6 - π| ≈ 2,86, więc najmniejsza wartość jest przyjmowana dla x = 0."
+    solve_rate: null

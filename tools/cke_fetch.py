@@ -19,7 +19,11 @@ USER_AGENT = "Mozilla/5.0 (compatible; matma-corpus-fetch)"
 
 _BASE = "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne"
 
-# name -> list of (file name, url). The May main sessions 2023-2026 are curated.
+_MD = "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe"
+_PR = "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Probny/2024/Matematyka/poziom_podstawowy"
+
+# name -> list of (file name, url). The May main sessions 2023-2026 and the diagnostic/trial sheets below are curated
+# (2024-06 etc.: CKE does not publish June/August sheets of formula 2023; see content/cke/README.md).
 SOURCES: dict[str, list[tuple[str, str]]] = {
     "2023-05": [
         ("arkusz.pdf", f"{_BASE}/2023/Matematyka/poziom_podstawowy/MMAP-P0-100-2305.pdf"),
@@ -36,6 +40,28 @@ SOURCES: dict[str, list[tuple[str, str]]] = {
     "2026-05": [
         ("arkusz.pdf", f"{_BASE}/2026/Matematyka/poziom_podstawowy/MMAP-P0-100-A-2605-arkusz.pdf"),
         ("zasady.pdf", f"{_BASE}/2026/Matematyka/poziom_podstawowy/MMAP-P0-100-2605-zasady.pdf"),
+    ],
+    "diag-2022-09": [
+        ("arkusz.pdf", f"{_MD}/diagnostyczne/matematyka/MMAP-P0-100-2209.pdf"),
+        ("zasady.pdf", f"{_MD}/diagnostyczne/matematyka/MMAP-P0-100-200-300-400-660-700-Q00-2209-zasady.pdf"),
+    ],
+    "diag-2023-12": [
+        ("arkusz.pdf", f"{_MD}/diagnostyczne_12_23/matematyka/MMAP-P0-100-A-2312-arkusz.pdf"),
+        ("zasady.pdf", f"{_MD}/diagnostyczne_12_23/matematyka/MMAP-P0-100-200-300-400-660-Q00-K00-MMAU-100-2312-zasady.pdf"),
+    ],
+    "diag-2024-12": [
+        ("arkusz.pdf", f"{_PR}/MMAP-P0-100-A-2412-arkusz.pdf"),
+        ("zasady.pdf", f"{_PR}/MMAP-P0-100-200-300-400-700-Q00-K00-MMAU-2412-zasady.pdf"),
+    ],
+    "trial-2026-03": [
+        ("arkusz.pdf", f"{_MD}/probny_egzamin/2026_marzec/Matematyka/MMAP-P0-100-A-2601-arkusz.pdf"),
+        ("zasady.pdf", f"{_MD}/probny_egzamin/2026_marzec/Matematyka/MMAP-P0-100-2601-zasady.pdf"),
+    ],
+    "informator-2024": [
+        (
+            "informator.pdf",
+            "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/2024/Informator_EM2024_matematyka_pp.pdf",
+        ),
     ],
     "zbior": [
         (

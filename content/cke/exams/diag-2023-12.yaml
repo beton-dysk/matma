@@ -1,0 +1,630 @@
+# Matura podstawowa z matematyki, test diagnostyczny z grudnia 2023 (formuła 2023, arkusz MMAP-P0-100-A, wersja A).
+# A trial (diagnostic) sheet published by CKE under "materiały dodatkowe"; it is not a real matura sheet.
+# Answers are the key of version A. Closed answers: a label ("B"); true_false: [first, second] with P/F;
+# matching: a mapping or a list of labels. `solve_rate` is null: the CKE keys do not publish it.
+exam: "diag-2023-12"
+title: "Test diagnostyczny, grudzień 2023, poziom podstawowy, formuła 2023"
+sources:
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/diagnostyczne_12_23/matematyka/MMAP-P0-100-A-2312-arkusz.pdf"
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/diagnostyczne_12_23/matematyka/MMAP-P0-100-200-300-400-660-Q00-K00-MMAU-100-2312-zasady.pdf"
+tasks:
+  - number: "1"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.powers_roots_laws
+    skills: {main: [real.powers.rational_exponent, real.powers.integer_exponent], sub: [real.roots.operations]}
+    statement: 'Liczba $\left(3^{-2{,}4}\cdot 3^{\frac{2}{5}}\right)^{\frac{1}{2}}$ jest równa:'
+    choices:
+      - {label: "A", latex: '\sqrt{3}'}
+      - {label: "B", latex: '\dfrac{\sqrt{3}}{3}'}
+      - {label: "C", latex: '\dfrac{1}{3}'}
+      - {label: "D", latex: '0{,}3'}
+    figure: null
+    answer: "C"
+    key:
+      - "Mnożymy potęgi o tej samej podstawie: 3^(-2,4) · 3^(2/5) = 3^(-2,4 + 0,4) = 3^(-2)."
+      - "Potęga potęgi: (3^(-2))^(1/2) = 3^(-1) = 1/3."
+    solve_rate: null
+  - number: "2"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.log_value
+    skills: {main: [real.log.properties], sub: [real.log.definition]}
+    statement: 'Liczba $\log_2 96-\log_2 3$ jest równa:'
+    choices:
+      - {label: "A", latex: '\log_2 93'}
+      - {label: "B", latex: '\log_2 30'}
+      - {label: "C", latex: '4'}
+      - {label: "D", latex: '5'}
+    figure: null
+    answer: "D"
+    key:
+      - "Różnica logarytmów o tej samej podstawie: log_2 96 - log_2 3 = log_2 (96 : 3) = log_2 32."
+      - "log_2 32 = 5, bo 2^5 = 32."
+    solve_rate: null
+  - number: "3"
+    points: 1
+    format: choice
+    category: real
+    types: [word_problem]
+    family: real.compound_interest
+    skills: {main: [real.percent.compound], sub: [real.percent.calculations]}
+    statement: 'Pan Grzegorz wpłacił do banku pewną kwotę na lokatę dwuletnią. Po każdym rocznym okresie oszczędzania bank doliczał odsetki w wysokości $5\%$ od kwoty bieżącego kapitału znajdującego się na lokacie. Po dwóch latach oszczędzania pan Grzegorz odebrał z tego banku wraz z odsetkami kwotę $4851$ zł (bez uwzględnienia podatków). Kwota wpłacona przez pana Grzegorza na tę lokatę była równa:'
+    choices:
+      - {label: "A", latex: '4300\ \text{zł}'}
+      - {label: "B", latex: '4400\ \text{zł}'}
+      - {label: "C", latex: '4500\ \text{zł}'}
+      - {label: "D", latex: '4600\ \text{zł}'}
+    figure: null
+    answer: "B"
+    key:
+      - "Oznaczmy wpłaconą kwotę przez K. Po dwóch latach: K · 1,05^2 = 4851."
+      - "K = 4851 : 1,1025 = 4400 zł."
+    solve_rate: null
+  - number: "4"
+    points: 1
+    format: choice
+    category: real
+    types: [graph_reading]
+    family: real.abs_inequality_axis
+    skills: {main: [real.abs.inequalities], sub: [real.sets.intervals]}
+    statement: 'Na osi liczbowej zaznaczono przedział. Zbiór zaznaczony na osi jest zbiorem wszystkich rozwiązań nierówności:'
+    choices:
+      - {label: "A", latex: '|x-2|<5'}
+      - {label: "B", latex: '|x-2|>5'}
+      - {label: "C", latex: '|x-5|<2'}
+      - {label: "D", latex: '|x-5|>2'}
+    figure: "Oś liczbowa z zaznaczonym (zamalowana linia między punktami) przedziałem o końcach -3 i 7, końce niezamalowane (przedział otwarty)."
+    answer: "A"
+    key:
+      - "Środek przedziału (-3, 7) to 2, a odległość środka od końców to 5."
+      - "Punkty oddalone od 2 o mniej niż 5 spełniają |x - 2| < 5."
+    solve_rate: null
+  - number: "5"
+    points: 2
+    format: proof
+    category: real
+    types: [proof]
+    family: real.divisibility_proof
+    skills: {main: [real.divisibility.proofs], sub: [expr.expand.polynomials, expr.factor.common_factor]}
+    statement: 'Wykaż, że dla każdej liczby całkowitej nieparzystej $n$ liczba $3n^2+4n+1$ jest podzielna przez $4$.'
+    choices: []
+    figure: null
+    answer: "Dowód: 3n^2 + 4n + 1 = (3n + 1)(n + 1); dla nieparzystego n obie liczby 3n + 1 i n + 1 są parzyste, więc iloczyn dzieli się przez 2 · 2 = 4."
+    key:
+      - "Sposób I: n = 2l + 1, l całkowite; 3n^2 + 4n + 1 = 3(4l^2 + 4l + 1) + 4(2l + 1) + 1 = 12l^2 + 20l + 8 = 4(3l^2 + 5l + 2), a 3l^2 + 5l + 2 jest liczbą całkowitą."
+      - "Sposób II: składnik 4n dzieli się przez 4; wystarczy pokazać, że 3n^2 + 1 = 12l^2 + 12l + 4 = 4(3l^2 + 3l + 1) dzieli się przez 4."
+      - "Sposób III: 3n^2 + 4n + 1 = (3n + 1)(n + 1); dla nieparzystego n oba czynniki są parzyste, więc iloczyn dzieli się przez 4."
+      - "Sposób IV: 3n^2 + 4n + 1 = 4(n^2 + n) + (1 - n)(1 + n); drugi składnik to iloczyn dwóch liczb parzystych."
+      - "Sposób V: dwa przypadki, n = 4l + 1 (wynik 4(12l^2 + 10l + 2)) i n = 4l + 3 (wynik 4(12l^2 + 22l + 10)). Sprawdzenie dla wybranych n daje 0 pkt. 1 pkt za jeden poprawny krok, 2 pkt za całość."
+    solve_rate: null
+  - number: "6"
+    points: 1
+    format: choice
+    category: sys
+    types: []
+    family: sys.system_solve_pair
+    skills: {main: [sys.linear.elimination, sys.linear.substitution], sub: []}
+    statement: 'Dany jest układ równań $\begin{cases} x-3y+5=0 \\ 2x+y+3=0 \end{cases}$. Rozwiązaniem tego układu równań jest para liczb:'
+    choices:
+      - {label: "A", latex: 'x=1\ \text{i}\ y=2'}
+      - {label: "B", latex: 'x=0\ \text{i}\ y=-3'}
+      - {label: "C", latex: 'x=-2\ \text{i}\ y=1'}
+      - {label: "D", latex: 'x=-1\ \text{i}\ y=-1'}
+    figure: null
+    answer: "C"
+    key:
+      - "Z pierwszego równania x = 3y - 5; podstawiamy do drugiego: 2(3y - 5) + y + 3 = 0, więc 7y = 7, y = 1."
+      - "Wtedy x = 3 · 1 - 5 = -2. Sprawdzenie: 2 · (-2) + 1 + 3 = 0."
+    solve_rate: null
+  - number: "7"
+    points: 1
+    format: choice
+    category: expr
+    types: []
+    family: expr.rational_multiply
+    skills: {main: [expr.rational.multiply_divide, expr.rational.simplify], sub: [expr.factor.common_factor, expr.short_mult.square]}
+    statement: 'Dla każdej liczby rzeczywistej $x$ różnej od $(-3)$ i $(-2)$ wartość wyrażenia $\dfrac{x+3}{x^2+4x+4}\cdot\dfrac{x^2+2x}{2x+6}$ jest równa wartości wyrażenia:'
+    choices:
+      - {label: "A", latex: '\dfrac{x}{2}'}
+      - {label: "B", latex: '\dfrac{x}{4}'}
+      - {label: "C", latex: '\dfrac{x}{2x+4}'}
+      - {label: "D", latex: '\dfrac{x^3+3x^2}{6x^2+24x+24}'}
+    figure: null
+    answer: "C"
+    key:
+      - "Rozkładamy: x^2 + 4x + 4 = (x + 2)^2, x^2 + 2x = x(x + 2), 2x + 6 = 2(x + 3)."
+      - "Iloczyn: (x + 3) · x(x + 2) / ((x + 2)^2 · 2(x + 3)) = x / (2(x + 2)) = x/(2x + 4)."
+    solve_rate: null
+  - number: "8"
+    points: 1
+    format: choice
+    category: expr
+    types: []
+    family: expr.polynomial_parameter_divisible
+    skills: {main: [expr.polynomial.remainder_theorem], sub: [expr.polynomial.factorization, eq.linear.solutions]}
+    statement: 'Dany jest wielomian $W(x)=-3x^3-x^2+kx+1$, gdzie $k$ jest pewną liczbą rzeczywistą. Wiadomo, że wielomian $W$ można zapisać w postaci $W(x)=(x+1)\cdot Q(x)$ dla pewnego wielomianu $Q$. Liczba $k$ jest równa:'
+    choices:
+      - {label: "A", latex: '29'}
+      - {label: "B", latex: '-3'}
+      - {label: "C", latex: '0'}
+      - {label: "D", latex: '3'}
+    figure: null
+    answer: "D"
+    key:
+      - "Skoro W(x) = (x + 1) · Q(x), to W(-1) = 0."
+      - "W(-1) = 3 - 1 - k + 1 = 3 - k = 0, więc k = 3."
+    solve_rate: null
+  - number: "9"
+    points: 3
+    format: open
+    category: eq
+    types: []
+    family: eq.cubic_by_factoring
+    skills: {main: [eq.polynomial.factored, expr.factor.grouping], sub: [eq.quadratic.incomplete]}
+    statement: 'Rozwiąż równanie $2x^3+3x^2=10x+15$. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "x = -3/2, x = -√5 lub x = √5"
+    key:
+      - "Przenosimy wszystko na lewą stronę i grupujemy: 2x^3 + 3x^2 - 10x - 15 = x^2(2x + 3) - 5(2x + 3) = (2x + 3)(x^2 - 5) = 0."
+      - "Czynnik 2x + 3 = 0 daje x = -3/2; czynnik x^2 - 5 = 0 daje x = √5 lub x = -√5."
+      - "Punkty: 1 za przekształcenie do postaci W(x) = 0, 2 za rozkład na czynniki (albo jedno poprawne rozwiązanie z rozkładu), 3 za wszystkie rozwiązania."
+    solve_rate: null
+  - number: "10"
+    points: 1
+    format: true_false
+    category: func_linear
+    types: []
+    family: func.linear_zero_and_intercept
+    skills: {main: [func.linear.properties, func.linear.graph], sub: [eq.linear.solutions]}
+    statement: 'Funkcja liniowa $f$ jest określona wzorem $f(x)=-\dfrac{1}{6}x+\dfrac{2}{3}$. Oceń prawdziwość stwierdzeń. 1. Miejscem zerowym funkcji $f$ jest liczba $4$. 2. Punkt przecięcia wykresu funkcji $f$ z osią $Oy$ ma współrzędne $\left(0,-\dfrac{1}{6}\right)$.'
+    choices: []
+    figure: null
+    answer: ["P", "F"]
+    key:
+      - "f(x) = 0: -x/6 + 2/3 = 0, więc x = 4 (prawda)."
+      - "f(0) = 2/3, więc punkt przecięcia z osią Oy to (0, 2/3), a nie (0, -1/6) (fałsz)."
+    solve_rate: null
+  - number: "11.1"
+    points: 1
+    format: choice
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.graph.reading, func.quadratic.properties], sub: [func.quadratic.extrema]}
+    statement: 'W kartezjańskim układzie współrzędnych $(x,y)$ przedstawiono fragment wykresu funkcji kwadratowej $f$. Wierzchołek paraboli, która jest wykresem funkcji $f$, oraz punkty przecięcia paraboli z osiami układu współrzędnych mają współrzędne całkowite. Zbiorem wartości funkcji $f$ jest przedział:'
+    choices:
+      - {label: "A", latex: '(-\infty,-2\rangle'}
+      - {label: "B", latex: '(-\infty,4\rangle'}
+      - {label: "C", latex: '\langle -2,+\infty)'}
+      - {label: "D", latex: '\langle 4,+\infty)'}
+    figure: "Fragment paraboli z ramionami w górę, wierzchołek (4, -2), miejsca zerowe 2 i 6, przecięcie z osią Oy w punkcie (0, 6)."
+    answer: "C"
+    key:
+      - "Ramiona paraboli są skierowane w górę, a wierzchołek ma rzędną -2, więc zbiorem wartości jest <-2, +∞)."
+    solve_rate: null
+  - number: "11.2"
+    points: 1
+    format: open
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.graph.reading, func.quadratic.properties], sub: [func.quadratic.factored]}
+    statement: 'Dla funkcji $f$ z zadania 11 zapisz w postaci przedziału zbiór wszystkich argumentów, dla których funkcja $f$ przyjmuje wartości ujemne.'
+    choices: []
+    figure: "Ten sam wykres co w zadaniu 11.1: parabola z miejscami zerowymi 2 i 6."
+    answer: "(2, 6)"
+    key:
+      - "Wykres leży poniżej osi Ox między miejscami zerowymi 2 i 6, czyli dla x ∈ (2, 6) (przedział otwarty)."
+    solve_rate: null
+  - number: "11.3"
+    points: 2
+    format: matching
+    category: func_quadratic
+    types: [graph_reading]
+    family: func.quadratic_formula_from_graph
+    skills: {main: [func.quadratic.canonical, func.quadratic.factored], sub: [func.graph.reading]}
+    statement: 'Wzór funkcji $f$ z zadania 11 można przedstawić w postaci: ... oraz ... . Wybierz dwie właściwe odpowiedzi spośród A–F.'
+    choices:
+      - {label: "A", latex: 'f(x)=\dfrac{1}{2}(x-2)(x-6)'}
+      - {label: "B", latex: 'f(x)=\dfrac{1}{2}(x-4)^2-2'}
+      - {label: "C", latex: 'f(x)=2(x-2)(x-6)'}
+      - {label: "D", latex: 'f(x)=\dfrac{1}{2}(x+4)^2-2'}
+      - {label: "E", latex: 'f(x)=2(x+2)(x+6)'}
+      - {label: "F", latex: 'f(x)=2(x+4)^2-2'}
+    figure: "Ten sam wykres co w zadaniu 11.1."
+    answer: ["A", "B"]
+    key:
+      - "Wierzchołek (4, -2), miejsca zerowe 2 i 6, f(0) = 6, więc współczynnik a spełnia a · (0 - 2)(0 - 6) = 6, czyli a = 1/2."
+      - "Postać iloczynowa: f(x) = 1/2 (x - 2)(x - 6) (A), postać kanoniczna: f(x) = 1/2 (x - 4)^2 - 2 (B)."
+      - "Punkty: 1 za każdą poprawnie wybraną odpowiedź."
+    solve_rate: null
+  - number: "11.4"
+    points: 1
+    format: choice
+    category: func_props
+    types: [graph_reading]
+    family: func.graph_transformations
+    skills: {main: [func.transform.translation], sub: [func.graph.reading]}
+    statement: 'Funkcja kwadratowa $g$ jest określona za pomocą funkcji $f$ z zadania 11 następująco: $g(x)=f(x+1)$. Na jednym z rysunków A–D przedstawiono fragment wykresu funkcji $y=g(x)$. Fragment wykresu funkcji $y=g(x)$ przedstawiono na rysunku:'
+    choices:
+      - {label: "A", latex: '\text{rysunek A}'}
+      - {label: "B", latex: '\text{rysunek B}'}
+      - {label: "C", latex: '\text{rysunek C}'}
+      - {label: "D", latex: '\text{rysunek D}'}
+    figure: "Cztery rysunki A–D z fragmentami parabol w układzie współrzędnych. Poprawny (B) ma wierzchołek (3, -2) i miejsca zerowe 1 i 5."
+    answer: "B"
+    key:
+      - "g(x) = f(x + 1): wykres f przesuwamy o 1 jednostkę w lewo."
+      - "Wierzchołek (4, -2) przechodzi na (3, -2), miejsca zerowe 2 i 6 na 1 i 5."
+    solve_rate: null
+  - number: "12"
+    points: 1
+    format: choice
+    category: func_other
+    types: [word_problem]
+    family: func.exponential_value
+    skills: {main: [func.exponential.applications], sub: [func.basics.values, real.powers.rational_exponent]}
+    statement: 'Proces stygnięcia naparu z ziół w otoczeniu o stałej temperaturze $22^\circ\text{C}$ opisuje funkcja wykładnicza $T(x)=78\cdot 2^{-0{,}05x}+22$, gdzie $T(x)$ to temperatura naparu wyrażona w stopniach Celsjusza po $x$ minutach liczonych od momentu $x=0$, w którym zioła zalano wrzątkiem. Temperatura naparu po $20$ minutach od momentu zalania ziół wrzątkiem jest równa:'
+    choices:
+      - {label: "A", latex: '22^\circ\text{C}'}
+      - {label: "B", latex: '39^\circ\text{C}'}
+      - {label: "C", latex: '78^\circ\text{C}'}
+      - {label: "D", latex: '61^\circ\text{C}'}
+    figure: null
+    answer: "D"
+    key:
+      - "T(20) = 78 · 2^(-0,05 · 20) + 22 = 78 · 2^(-1) + 22 = 39 + 22 = 61 (°C)."
+    solve_rate: null
+  - number: "13"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.arithmetic_property
+    skills: {main: [seq.arithmetic.general_term], sub: [seq.arithmetic.recognize]}
+    statement: 'Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\ge 1$. W tym ciągu $a_2=4$ oraz $a_3=9$. Szósty wyraz ciągu $(a_n)$ jest równy:'
+    choices:
+      - {label: "A", latex: '24'}
+      - {label: "B", latex: '29'}
+      - {label: "C", latex: '36'}
+      - {label: "D", latex: '69'}
+    figure: null
+    answer: "A"
+    key:
+      - "Różnica ciągu r = a_3 - a_2 = 9 - 4 = 5."
+      - "a_6 = a_3 + 3r = 9 + 15 = 24."
+    solve_rate: null
+  - number: "14"
+    points: 1
+    format: true_false
+    category: seq
+    types: []
+    family: seq.sum_formula_terms
+    skills: {main: [seq.basics.general_term], sub: [seq.basics.recursive, real.powers.integer_exponent]}
+    statement: 'Ciąg $(a_n)$ jest określony dla każdej liczby naturalnej $n\ge 1$. Suma $n$ początkowych wyrazów tego ciągu jest określona wzorem $S_n=4\cdot(2^n-1)$ dla każdej liczby naturalnej $n\ge 1$. Oceń prawdziwość stwierdzeń. 1. Pierwszy wyraz ciągu $(a_n)$ jest równy $4$. 2. Drugi wyraz ciągu $(a_n)$ jest równy $12$.'
+    choices: []
+    figure: null
+    answer: ["P", "F"]
+    key:
+      - "a_1 = S_1 = 4 · (2 - 1) = 4 (prawda)."
+      - "a_2 = S_2 - S_1 = 4 · 3 - 4 = 8, a nie 12 (fałsz)."
+    solve_rate: null
+  - number: "15"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.geometric_property
+    skills: {main: [seq.geometric.mean], sub: [seq.geometric.recognize, eq.linear.solutions]}
+    statement: 'Trzywyrazowy ciąg $(1-2a,\ 12,\ 48)$ jest geometryczny. Liczba $a$ jest równa:'
+    choices:
+      - {label: "A", latex: '-1'}
+      - {label: "B", latex: '3'}
+      - {label: "C", latex: '4'}
+      - {label: "D", latex: '12{,}5'}
+    figure: null
+    answer: "A"
+    key:
+      - "Dla ciągu geometrycznego 12^2 = (1 - 2a) · 48, więc 1 - 2a = 144 : 48 = 3."
+      - "Stąd a = -1."
+    solve_rate: null
+  - number: "16"
+    points: 2
+    format: matching
+    category: trig
+    types: [graph_reading]
+    family: trig.definition_from_point
+    skills: {main: [trig.general.any_angle, trig.angles.obtuse], sub: [trig.right.ratios]}
+    statement: 'Dane są dwa kąty o miarach $\alpha$ oraz $\beta$: $\alpha\in(0^\circ,180^\circ)$ i $\operatorname{tg}\alpha=-\dfrac{2}{3}$ oraz $\beta\in(0^\circ,180^\circ)$ i $\cos\beta=\dfrac{1}{\sqrt{10}}$. Na rysunkach A–F w kartezjańskim układzie współrzędnych zaznaczono różne kąty – w tym kąt o mierze $\alpha$ oraz kąt o mierze $\beta$. Jedno z ramion każdego z tych kątów pokrywa się z dodatnią półosią $Ox$, a drugie przechodzi przez jeden z punktów o współrzędnych całkowitych A, B, C, D, E lub F. Wpisz, na którym rysunku zaznaczono kąt $\alpha$ (16.1), a na którym kąt $\beta$ (16.2).'
+    choices:
+      - {label: "A", latex: '\text{rysunek A}'}
+      - {label: "B", latex: '\text{rysunek B}'}
+      - {label: "C", latex: '\text{rysunek C}'}
+      - {label: "D", latex: '\text{rysunek D}'}
+      - {label: "E", latex: '\text{rysunek E}'}
+      - {label: "F", latex: '\text{rysunek F}'}
+    figure: "Sześć rysunków A–F: kąt z ramieniem na dodatniej półosi Ox i drugim ramieniem przez punkt kratowy. Kąt α to kąt rozwarty (ramię przez punkt (-3, 2)), kąt β to ostry (ramię przez punkt (1, 3))."
+    answer: {"16.1": "B", "16.2": "D"}
+    key:
+      - "tg α = -2/3 < 0 i α ∈ (0°, 180°), więc α jest rozwarty; punkt (x, y) na ramieniu spełnia y/x = -2/3, np. (-3, 2) (rysunek B)."
+      - "cos β = 1/√10 > 0, więc β jest ostry; dla punktu (1, 3) mamy r = √(1 + 9) = √10, cos β = 1/√10 (rysunek D)."
+      - "Punkty: 1 za każde poprawne przyporządkowanie."
+    solve_rate: null
+  - number: "17"
+    points: 1
+    format: choice
+    category: trig
+    types: []
+    family: trig.right_triangle_ratios
+    skills: {main: [trig.right.ratios, trig.identities.pythagorean], sub: [trig.identities.tangent]}
+    statement: 'Kąt $\alpha$ jest ostry oraz $\sin\alpha=\dfrac{\sqrt{5}}{3}$. Tangens kąta $\alpha$ jest równy:'
+    choices:
+      - {label: "A", latex: '\dfrac{\sqrt{5}}{2}'}
+      - {label: "B", latex: '\dfrac{2}{3}'}
+      - {label: "C", latex: '\dfrac{2\sqrt{5}}{5}'}
+      - {label: "D", latex: '\dfrac{3\sqrt{5}}{5}'}
+    figure: null
+    answer: "A"
+    key:
+      - "cos^2 α = 1 - sin^2 α = 1 - 5/9 = 4/9, więc cos α = 2/3 (kąt ostry)."
+      - "tg α = sin α / cos α = (√5/3) : (2/3) = √5/2."
+    solve_rate: null
+  - number: "18"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.line_relations
+    skills: {main: [coord.line.perpendicular, coord.line.equations], sub: [coord.line.through_points]}
+    statement: 'W kartezjańskim układzie współrzędnych $(x,y)$ dana jest prosta $l$ o równaniu $y=\dfrac{3}{2}x-\dfrac{15}{2}$. Prosta $k$ jest prostopadła do prostej $l$ i przechodzi przez punkt $P=(6,0)$. Prosta $k$ ma równanie:'
+    choices:
+      - {label: "A", latex: 'y=\dfrac{3}{2}x+6'}
+      - {label: "B", latex: 'y=-\dfrac{2}{3}x+6'}
+      - {label: "C", latex: 'y=\dfrac{3}{2}x-9'}
+      - {label: "D", latex: 'y=-\dfrac{2}{3}x+4'}
+    figure: null
+    answer: "D"
+    key:
+      - "Prosta prostopadła do prostej o współczynniku kierunkowym 3/2 ma współczynnik -2/3."
+      - "Przechodzi przez (6, 0): 0 = -2/3 · 6 + b, więc b = 4 i y = -2/3 x + 4."
+    solve_rate: null
+  - number: "19"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.line_relations
+    skills: {main: [coord.line.parallel], sub: [eq.linear.solutions]}
+    statement: 'W kartezjańskim układzie współrzędnych $(x,y)$ dane są proste $k$ oraz $l$ o równaniach $k: y=-\dfrac{1}{2}x-7$ oraz $l: y=(2m-1)x+13$. Proste $k$ oraz $l$ są równoległe, gdy:'
+    choices:
+      - {label: "A", latex: 'm=-\dfrac{1}{2}'}
+      - {label: "B", latex: 'm=\dfrac{1}{4}'}
+      - {label: "C", latex: 'm=\dfrac{3}{2}'}
+      - {label: "D", latex: 'm=2'}
+    figure: null
+    answer: "B"
+    key:
+      - "Proste są równoległe, gdy mają równe współczynniki kierunkowe: 2m - 1 = -1/2."
+      - "Stąd 2m = 1/2, m = 1/4."
+    solve_rate: null
+  - number: "20"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.circle_equation
+    skills: {main: [coord.circle.equation, coord.circle.tangent], sub: []}
+    statement: 'W kartezjańskim układzie współrzędnych $(x,y)$ dany jest okrąg $\mathcal{O}$ o środku w punkcie $S=(4,-2)$. Okrąg $\mathcal{O}$ jest styczny do osi $Ox$ układu współrzędnych. Okrąg $\mathcal{O}$ jest określony równaniem:'
+    choices:
+      - {label: "A", latex: '(x-4)^2+(y+2)^2=4'}
+      - {label: "B", latex: '(x-4)^2+(y+2)^2=2'}
+      - {label: "C", latex: '(x+4)^2+(y-2)^2=4'}
+      - {label: "D", latex: '(x+4)^2+(y-2)^2=2'}
+    figure: null
+    answer: "A"
+    key:
+      - "Okrąg o środku (4, -2) styczny do osi Ox ma promień równy odległości środka od osi, czyli |-2| = 2."
+      - "Równanie: (x - 4)^2 + (y + 2)^2 = 2^2 = 4."
+    solve_rate: null
+  - number: "21"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.equilateral_triangle_area
+    skills: {main: [coord.segment.length, coord.figures.polygons], sub: [plan.area.triangle]}
+    statement: 'W kartezjańskim układzie współrzędnych $(x,y)$ punkty $K=(-7,-2)$ oraz $L=(-1,4)$ są wierzchołkami trójkąta równobocznego $KLM$. Pole trójkąta $KLM$ jest równe:'
+    choices:
+      - {label: "A", latex: '17\sqrt{2}'}
+      - {label: "B", latex: '17\sqrt{3}'}
+      - {label: "C", latex: '18\sqrt{2}'}
+      - {label: "D", latex: '18\sqrt{3}'}
+    figure: null
+    answer: "D"
+    key:
+      - "|KL|^2 = (-1 + 7)^2 + (4 + 2)^2 = 36 + 36 = 72."
+      - "Pole trójkąta równobocznego o boku a: a^2 √3 / 4 = 72 √3 / 4 = 18√3."
+    solve_rate: null
+  - number: "22"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.inscribed_central_angle
+    skills: {main: [plan.circle.angles, plan.circle.tangent], sub: [plan.angles.relations]}
+    statement: 'Punkty $A$, $B$ oraz $C$ leżą na okręgu o środku w punkcie $O$. Prosta $k$ jest styczna do tego okręgu w punkcie $A$ i tworzy z cięciwą $AB$ kąt o mierze $32^\circ$. Ponadto odcinek $AC$ jest średnicą tego okręgu. Miara kąta rozwartego $BOC$ jest równa:'
+    choices:
+      - {label: "A", latex: '148^\circ'}
+      - {label: "B", latex: '116^\circ'}
+      - {label: "C", latex: '154^\circ'}
+      - {label: "D", latex: '122^\circ'}
+    figure: "Okrąg ze środkiem O, średnica AC, punkt B na okręgu, styczna k w punkcie A tworząca z cięciwą AB kąt 32°."
+    answer: "B"
+    key:
+      - "Kąt między styczną a cięciwą AB jest równy kątowi wpisanemu ACB opartemu na tym samym łuku: |∠ACB| = 32°."
+      - "Kąt środkowy AOB oparty na tym samym łuku ma 2 · 32° = 64°, więc rozwarty kąt BOC ma 180° - 64° = 116°."
+    solve_rate: null
+  - number: "23"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.rhombus_diagonal_angle
+    skills: {main: [plan.area.quadrilateral, plan.quadrilateral.parallelograms], sub: [trig.right.special_angles]}
+    statement: 'W rombie $ABCD$ dłuższa przekątna $AC$ ma długość $12$ i tworzy z bokiem $AB$ kąt o mierze $30^\circ$. Pole rombu $ABCD$ jest równe:'
+    choices:
+      - {label: "A", latex: '24'}
+      - {label: "B", latex: '36'}
+      - {label: "C", latex: '24\sqrt{3}'}
+      - {label: "D", latex: '36\sqrt{2}'}
+    figure: "Romb ABCD z przekątną AC i kątem 30° między przekątną AC a bokiem AB."
+    answer: "C"
+    key:
+      - "Przekątne rombu są prostopadłe i dzielą się na połowy; w trójkącie prostokątnym o przyprostokątnych 6 i d/2 mamy tg 30° = (d/2) : 6, więc połowa krótszej przekątnej to 6 · √3/3 = 2√3, a krótsza przekątna ma 4√3."
+      - "Pole rombu: P = (1/2) · 12 · 4√3 = 24√3."
+    solve_rate: null
+  - number: "24"
+    points: 2
+    format: open
+    category: plan
+    types: []
+    family: plan.intersecting_chords
+    skills: {main: [plan.circle.elements, plan.similarity.criteria], sub: [eq.linear.solutions]}
+    statement: 'Dany jest okrąg $\mathcal{O}$ o środku w punkcie $S$. Średnica $AB$ tego okręgu przecina cięciwę $CD$ w punkcie $P$. Ponadto: $|PB|=4$, $|PC|=8$ oraz $|PD|=5$. Oblicz promień okręgu $\mathcal{O}$. Zapisz obliczenia.'
+    choices: []
+    figure: "Okrąg ze środkiem S, średnica AB i cięciwa CD przecinające się w punkcie P."
+    answer: "r = 7"
+    key:
+      - "Trójkąty APD i CPB są podobne (kąty wpisane oparte na tych samych łukach) albo stosujemy twierdzenie o siecznych: |PA| · |PB| = |PC| · |PD|."
+      - "|PA| · 4 = 8 · 5, więc |PA| = 10; |AB| = 10 + 4 = 14, r = 7."
+      - "Punkty: 1 za poprawną metodę wyznaczenia |PA| lub |AB|, 2 za promień."
+    solve_rate: null
+  - number: "25"
+    points: 1
+    format: choice
+    category: stereo
+    types: []
+    family: stereo.cube_distance_sum
+    skills: {main: [stereo.prism.volume_area], sub: [stereo.space.perpendicular]}
+    statement: 'Dany jest sześcian $ABCDEFGH$ o krawędzi długości $5$. Wewnątrz sześcianu znajduje się punkt $P$. Suma odległości punktu $P$ od wszystkich ścian sześcianu $ABCDEFGH$ jest równa:'
+    choices:
+      - {label: "A", latex: '15'}
+      - {label: "B", latex: '20'}
+      - {label: "C", latex: '25'}
+      - {label: "D", latex: '30'}
+    figure: "Sześcian ABCDEFGH z punktem P wewnątrz."
+    answer: "A"
+    key:
+      - "Odległości punktu P od każdej pary przeciwległych ścian dają w sumie długość krawędzi, czyli 5."
+      - "Są trzy takie pary, więc suma wszystkich sześciu odległości to 3 · 5 = 15."
+    solve_rate: null
+  - number: "26"
+    points: 3
+    format: open
+    category: stereo
+    types: []
+    family: stereo.pyramid_regular_trig
+    skills: {main: [stereo.pyramid.angles, stereo.pyramid.volume_area], sub: [trig.right.ratios, eq.polynomial.equations]}
+    statement: 'Objętość ostrosłupa prawidłowego czworokątnego jest równa $384$. Wysokość ściany bocznej tego ostrosłupa tworzy z płaszczyzną podstawy kąt o mierze $\alpha$ taki, że $\operatorname{tg}\alpha=\dfrac{4}{3}$. Oblicz wysokość ściany bocznej tego ostrosłupa. Zapisz obliczenia.'
+    choices: []
+    figure: "Ostrosłup prawidłowy czworokątny z zaznaczoną wysokością ściany bocznej i kątem α między nią a płaszczyzną podstawy."
+    answer: "h_b = 10"
+    key:
+      - "Niech a to krawędź podstawy, H wysokość ostrosłupa. W trójkącie prostokątnym o przyprostokątnych H i a/2: tg α = H : (a/2) = 4/3, więc H = 2a/3."
+      - "V = (1/3) a^2 H = (1/3) a^2 · 2a/3 = 2a^3/9 = 384, więc a^3 = 1728, a = 12, H = 8."
+      - "Wysokość ściany bocznej: h_b^2 = H^2 + (a/2)^2 = 64 + 36 = 100, h_b = 10 (równoważnie h_b = 5x przy bokach trójkąta 3x, 4x, 5x dla x = 2)."
+      - "Punkty: 1 za zapisanie zależności między H i a, 2 za obliczenie a, 3 za wysokość ściany bocznej."
+    solve_rate: null
+  - number: "27"
+    points: 2
+    format: open
+    category: comb
+    types: []
+    family: comb.rule_product_digits
+    skills: {main: [comb.rules.digits, comb.rules.product], sub: [seq.arithmetic.recognize]}
+    statement: 'E-dowód ma zapisany na pierwszej stronie specjalny sześciocyfrowy numer CAN, który zabezpiecza go przed odczytaniem danych przez osoby nieuprawnione. Oblicz, ile jest wszystkich sześciocyfrowych numerów CAN o różnych cyfrach, spełniających warunek: trzy pierwsze cyfry są kolejnymi wyrazami ciągu arytmetycznego o różnicy $(-3)$. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "840"
+    key:
+      - "Trzy pierwsze cyfry to a, a - 3, a - 6 dla a ∈ {6, 7, 8, 9}: (6, 3, 0), (7, 4, 1), (8, 5, 2), (9, 6, 3), czyli 4 możliwości."
+      - "Każda z trzech pozostałych cyfr musi różnić się od użytych: 7 · 6 · 5 = 210 możliwości."
+      - "Razem 4 · 210 = 840. Samo zapisanie 840 daje 1 pkt."
+    solve_rate: null
+  - number: "28"
+    points: 1
+    format: choice
+    category: prob
+    types: []
+    family: prob.classical_two_draws
+    skills: {main: [prob.classical.definition, prob.classical.two_stage], sub: []}
+    statement: 'Doświadczenie losowe polega na dwukrotnym rzucie symetryczną sześcienną kostką do gry, która na każdej ściance ma inną liczbę oczek – od jednego oczka do sześciu oczek. Prawdopodobieństwo zdarzenia polegającego na tym, że iloczyn liczb wyrzuconych oczek jest liczbą nieparzystą, jest równe:'
+    choices:
+      - {label: "A", latex: '\dfrac{1}{2}'}
+      - {label: "B", latex: '\dfrac{1}{5}'}
+      - {label: "C", latex: '\dfrac{1}{4}'}
+      - {label: "D", latex: '\dfrac{3}{4}'}
+    figure: null
+    answer: "C"
+    key:
+      - "|Ω| = 6 · 6 = 36."
+      - "Iloczyn jest nieparzysty, gdy obie liczby są nieparzyste: 3 · 3 = 9 zdarzeń sprzyjających."
+      - "P = 9/36 = 1/4."
+    solve_rate: null
+  - number: "29.1"
+    points: 1
+    format: choice
+    category: prob
+    types: [graph_reading]
+    family: prob.classical_from_diagram
+    skills: {main: [prob.classical.definition, prob.stats.problems], sub: [real.numbers.arithmetic]}
+    statement: 'W hurtowni owoców wyselekcjonowane jabłko spełnia normę jakości, gdy jego masa (po zaokrągleniu do pełnych dekagramów) mieści się w przedziale $\langle 19\ \text{dag},\ 21\ \text{dag}\rangle$. Pobrano próbę kontrolną liczącą $50$ jabłek i zważono każde z nich. Na wykresie słupkowym przedstawiono rozkład masy jabłek w badanej próbie (na osi poziomej masa jabłka w dag, na osi pionowej liczba jabłek). Spośród $50$ zważonych jabłek losujemy jedno jabłko. Prawdopodobieństwo zdarzenia polegającego na tym, że wylosowane jabłko spełnia normę jakości, jest równe:'
+    choices:
+      - {label: "A", latex: '\dfrac{3}{7}'}
+      - {label: "B", latex: '\dfrac{5}{7}'}
+      - {label: "C", latex: '\dfrac{18}{25}'}
+      - {label: "D", latex: '\dfrac{9}{10}'}
+    figure: "Wykres słupkowy: oś pozioma masa jabłka 17–23 dag, oś pionowa liczba jabłek; jabłek o masie 19, 20 i 21 dag jest łącznie 36, najwyższy słupek odpowiada masie 20 dag."
+    answer: "C"
+    key:
+      - "Norma jakości dotyczy mas 19, 20 i 21 dag; odczytujemy z wykresu liczby jabłek o tych masach, razem 36."
+      - "P = 36/50 = 18/25."
+    solve_rate: null
+  - number: "29.2"
+    points: 1
+    format: matching
+    category: prob
+    types: [graph_reading]
+    family: prob.mean_median_diagram
+    skills: {main: [prob.stats.mode], sub: [prob.stats.problems]}
+    statement: 'Dokończ zdanie tak, aby było prawdziwe: wybierz odpowiedź A albo B oraz jej uzasadnienie 1., 2. albo 3. Dominanta masy $50$ zważonych jabłek (w zaokrągleniu do pełnych dekagramów) z pobranej próby kontrolnej jest równa A. $20$ dag, B. $23$ dag, ponieważ: 1. ta masa jest największa w tej próbie. 2. iloczyn tej masy i liczby jabłek o takiej masie jest największy w tej próbie. 3. ta masa występuje najliczniej w tej próbie.'
+    choices: []
+    figure: "Ten sam wykres słupkowy co w zadaniu 29.1."
+    answer: {odpowiedź: "A", uzasadnienie: "3"}
+    key:
+      - "Dominanta to wartość występująca najczęściej, czyli ta, której odpowiada najwyższy słupek: 20 dag."
+      - "Poprawne uzasadnienie: ta masa występuje najliczniej w tej próbie (A3)."
+    solve_rate: null
+  - number: "30"
+    points: 4
+    format: open
+    category: func_quadratic
+    types: [optimization, word_problem]
+    family: func.quadratic_optimization
+    skills: {main: [func.quadratic.optimization, func.quadratic.extrema], sub: [plan.quadrilateral.trapezoids, plan.area.quadrilateral]}
+    statement: 'Zgodnie z założeniem architekta okno na poddaszu ma mieć kształt trapezu równoramiennego, który nie jest równoległobokiem. Dłuższa podstawa trapezu ma mieć długość $12$ dm, a suma długości krótszej podstawy i wysokości tego trapezu ma być równa $18$ dm. Oblicz, jaką długość powinna mieć krótsza podstawa tego trapezu, tak aby pole powierzchni okna było największe. Oblicz to pole. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "krótsza podstawa 3 dm, największe pole 112,5 dm^2"
+    key:
+      - "Niech b to krótsza podstawa (0 < b < 12), wtedy wysokość h = 18 - b."
+      - "Pole: P(b) = (1/2)(12 + b)(18 - b) = (1/2)(-b^2 + 6b + 216), funkcja kwadratowa o ramionach w dół."
+      - "Największa wartość w wierzchołku: b = 3 ∈ (0, 12), h = 15, P(3) = (1/2) · 15 · 15 = 112,5 dm^2."
+      - "Punkty: 1 za zapisanie wysokości, 2 za funkcję pola i dziedzinę, 3 za wierzchołek, 4 za pole."
+    solve_rate: null
