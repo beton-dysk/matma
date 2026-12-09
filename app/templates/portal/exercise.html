@@ -39,6 +39,10 @@
   <li>{{ criterion.text }} ({{ criterion.points }} pkt)</li>
   {% endfor %}
 </ul>
+{% elif problem.cke_ref and mode == "text" %}
+<p>Odpowiedź: ${{ problem.answer.latex }}$</p>
+{% elif problem.cke_ref and mode == "self_check" and problem.answer.latex %}
+<p>Odpowiedź: {{ problem.answer.latex }}</p>
 {% endif %}
 {% endmacro %}
 
@@ -64,9 +68,35 @@
 
 {% block content %}
 <div class="topbar">
-  <a href="{{ home }}">← Start</a>
-  <span class="muted">{{ worksheet.title if worksheet else "Trening" }}</span>
+  <a href="{{ home }}{{ '/cke' if cke_task else '' }}">← {{ "Arkusze CKE" if cke_task else "Start" }}</a>
+  <span class="muted">{{ worksheet.title if worksheet else ("Arkusz CKE" if cke_task else "Trening") }}</span>
 </div>
+
+{% if sitting %}
+<div class="timer" role="timer" data-seconds="{{ seconds_left }}">
+  Pozostały czas: <strong id="timer-left">{{ seconds_left // 3600 }}:{{ "%02d"|format(seconds_left % 3600 // 60) }}:{{ "%02d"|format(seconds_left % 60) }}</strong>
+</div>
+<script>
+(function () {
+  var box = document.querySelector(".timer");
+  var out = document.getElementById("timer-left");
+  var end = Date.now() + Number(box.dataset.seconds) * 1000;
+  function tick() {
+    var left = Math.max(0, Math.round((end - Date.now()) / 1000));
+    var h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+    out.textContent = h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    if (left === 0) { window.location.href = "{{ home }}/cke/arkusz/{{ sitting.id }}/wynik"; }
+  }
+  setInterval(tick, 1000);
+})();
+</script>
+<nav class="dots" aria-label="Zadania w arkuszu">
+  {% for url in urls %}
+  <a href="{{ url }}"{% if loop.index0 == exercise.index %} aria-current="page"{% endif %}
+     {%- if task_refs[loop.index0] in answered_refs %} class="ok" title="odpowiedź zapisana"{% endif %}>{{ loop.index }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
 
 {% if worksheet %}
 <nav class="dots" aria-label="Zadania w zestawie">
@@ -77,15 +107,23 @@
   {% endfor %}
 </nav>
 <h2>Zadanie {{ exercise.index + 1 }} z {{ urls|length }}</h2>
+{% elif sitting %}
+<h2>Zadanie {{ cke_task.number }} <span class="muted">({{ cke_task.points }} pkt)</span></h2>
+{% elif cke_task %}
+<h2>{{ title }} <span class="muted">({{ cke_task.points }} pkt)</span></h2>
 {% else %}
 <h2>{{ title }}</h2>
 {% endif %}
+{% if not cke_task %}
 <p class="muted">Trudność:
   <span role="img" aria-label="{{ problem.difficulty }} z 5">{{ "★" * problem.difficulty }}{{ "☆" * (5 - problem.difficulty) }}</span>
 </p>
+{% endif %}
 
 <div class="statement">{{ problem.statement }}</div>
 {% if problem.figure %}<figure class="figure">{{ problem.figure|safe }}</figure>{% endif %}
+{% if problem.figure_description %}<p class="muted"><em>Rysunek: {{ problem.figure_description }}</em></p>{% endif %}
+{% if saved %}<p role="status"><strong>{{ saved }}</strong></p>{% endif %}
 
 {% if feedback %}
 <article id="wynik" class="verdict {{ feedback.verdict }}" role="status">
@@ -103,8 +141,10 @@
     <summary>Pełne rozwiązanie</summary>
     {{ solution() }}
   </details>
-  <a href="{{ similar_url }}" role="button" class="secondary wide">Podobne zadanie</a>
-  {% if not worksheet %}
+  {% if has_similar %}<a href="{{ similar_url }}" role="button" class="secondary wide">Podobne zadanie</a>{% endif %}
+  {% if cke_task %}
+  <a href="{{ home }}/cke" role="button" class="wide">Wróć do arkuszy CKE</a>
+  {% elif not worksheet %}
   <a href="{{ home }}/trening" role="button" class="wide">Następne zadanie</a>
   {% endif %}
 </article>
@@ -112,7 +152,9 @@
 
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 
-{% if mode == "self_check" %}
+{% if sitting and self_graded %}
+<p>Rozwiąż to zadanie na kartce. Ocenisz je po zakończeniu arkusza, według klucza.</p>
+{% elif mode == "self_check" %}
 <details{% if typed %} open{% endif %}>
   <summary role="button" class="secondary">Pokaż rozwiązanie wzorcowe</summary>
   {{ solution() }}
@@ -122,7 +164,7 @@
     <button type="submit" name="ocena" value="blad" class="secondary">Miałem błąd</button>
   </form>
 </details>
-{% elif mode == "proof" %}
+{% elif mode == "proof" and not sitting %}
 <details{% if typed %} open{% endif %}>
   <summary role="button" class="secondary">Pokaż rozwiązanie wzorcowe i oceń się</summary>
   {{ solution() }}
@@ -140,7 +182,7 @@
     <button type="submit">Zapisz ocenę</button>
   </form>
 </details>
-{% else %}
+{% elif mode != "proof" %}
 {% if feedback %}
 <details{% if error %} open{% endif %}>
 <summary>Spróbuj jeszcze raz</summary>
@@ -209,7 +251,19 @@
 {% include "portal/_hints.html" %}
 {% endif %}
 
-{% if worksheet %}
+{% if sitting %}
+<div class="pager">
+  {% if exercise.index > 0 %}
+  <a href="{{ urls[exercise.index - 1] }}" role="button" class="secondary outline">← Poprzednie</a>
+  {% else %}<span></span>{% endif %}
+  {% if exercise.index + 1 < urls|length %}
+  <a href="{{ urls[exercise.index + 1] }}" role="button" class="secondary outline">Następne →</a>
+  {% else %}<span></span>{% endif %}
+</div>
+<form method="post" action="{{ finish_url }}">
+  <button type="submit" class="secondary">Zakończ arkusz</button>
+</form>
+{% elif worksheet %}
 <div class="pager">
   {% if exercise.index > 0 %}
   <a href="{{ urls[exercise.index - 1] }}" role="button" class="secondary outline">← Poprzednie</a>

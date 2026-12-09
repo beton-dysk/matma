@@ -1,0 +1,66 @@
+{% extends "base_student.html" %}
+
+{% block title %}Wynik arkusza – matma{% endblock %}
+{% block head %}{% include "portal/_style.html" %}{% endblock %}
+
+{% macro tally(rows) %}
+<table>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.title }}</td>
+      <td>{{ row.earned }} / {{ row.total }} pkt</td>
+      <td>{{ (100 * row.earned / row.total)|round|int if row.total else 0 }}%</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% block content %}
+<div class="topbar"><a href="{{ home }}/cke">← Arkusze CKE</a></div>
+<h1>{{ exam.title }}</h1>
+<p><strong>Wynik: {{ summary.earned }} z {{ summary.total }} pkt</strong>
+  ({{ (100 * summary.earned / summary.total)|round|int if summary.total else 0 }}%)</p>
+
+{% if summary.pending %}
+<article>
+  <h2>Oceń własne rozwiązania</h2>
+  <p>Tych zadań nie sprawdzamy automatycznie. Porównaj swoje rozwiązanie z kluczem i wpisz zdobyte punkty.</p>
+  <form method="post" action="{{ home }}/cke/arkusz/{{ sitting.id }}/ocena">
+    {% for row in summary.pending %}
+    <details>
+      <summary>Zadanie {{ row.task.number }} ({{ row.task.points }} pkt)</summary>
+      <div class="statement">{{ row.task.statement }}</div>
+      {% if row.task.figure %}<p class="muted"><em>Rysunek: {{ row.task.figure }}</em></p>{% endif %}
+      {% for step in row.task.key %}<p>{{ step }}</p>{% endfor %}
+      <p>Odpowiedź: {{ row.task.answer if row.task.answer is string else "" }}</p>
+    </details>
+    <label>Zadanie {{ row.task.number }} – zdobyte punkty (0–{{ row.task.points }})
+      <input type="number" name="pkt_{{ row.task.ref }}" min="0" max="{{ row.task.points }}" value="0">
+    </label>
+    {% endfor %}
+    <button type="submit">Zapisz oceny</button>
+  </form>
+</article>
+{% endif %}
+
+<h2>Według kategorii</h2>
+{{ tally(summary.categories) }}
+{% if summary.types %}
+<h2>Według typów zadań</h2>
+{{ tally(summary.types) }}
+{% endif %}
+
+<h2>Zadania</h2>
+<table>
+  <tbody>
+    {% for row in summary.rows %}
+    <tr>
+      <td>{{ row.task.number }}</td>
+      <td>{% if row.answered %}{{ row.earned }} / {{ row.task.points }} pkt{% else %}—{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

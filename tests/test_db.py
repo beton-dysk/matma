@@ -27,8 +27,9 @@ def test_connection_pragmas(connection):
 
 def test_migrate_is_idempotent(tmp_path):
     path = tmp_path / "matma.db"
-    assert db.migrate(path) == db.latest_version() == 1
-    assert db.migrate(path) == 1
+    latest = db.latest_version()
+    assert db.migrate(path) == latest
+    assert db.migrate(path) == latest
 
 
 def test_migrations_apply_in_order_and_atomically(tmp_path):
