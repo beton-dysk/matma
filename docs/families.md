@@ -172,3 +172,25 @@ Stored worksheets and keys regenerate problems from their generation key. If a c
 - the snapshot carries the category, skills and sources of the family.
 
 `tests/generator/test_content_links.py` checks that categories, skills and CKE sources exist and that ids are unique. Add focused tests in `tests/generator/` for anything specific, such as a reference exercise of a CKE task. Keep the whole harness fast: slow `simplify` calls in a builder are multiplied by thousands of generations.
+
+## Figures
+
+A draft may carry a drawing: set `Draft.figure` to an SVG string built with `app/generator/figures.py`. It is stored in the snapshot as `figure` (`null` when absent) and shown under the statement in the generator, worksheets, print and the student portal (inline SVG, responsive, black and white).
+
+Builders: `number_line` (intervals, points), `coordinate_plane` (grid, axes, points, segments, graphs from a callable or sampled points), `polygon` (vertex labels, angle arcs, right-angle marks, side labels), `circle` (points by angle, chords, radii, arc labels) and `solid` (cuboid, prism, pyramid, cylinder, cone, sphere with dashed hidden edges). Output is deterministic and all text is escaped; pass only numbers and short labels from the builder, never user input.
+
+```python
+from app.generator import figures
+
+return Draft(
+    statement="Oblicz miarę kąta α.",
+    figure=figures.polygon(
+        [(0, 0, "A"), (6, 0, "B"), (2, 4, "C")],
+        angles=[(0, "α"), (1, "40°")],
+        sides=[(0, "6")],
+    ),
+    ...
+)
+```
+
+Old snapshots without `figure` still load, and existing families generate the same output, so `ENGINE_VERSION` stays.
