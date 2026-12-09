@@ -51,7 +51,7 @@ def test_family_skills_and_category_exist(item):
 def test_family_sources_are_cke_tasks(item):
     corpus = cke.load_corpus()
     known = {task.ref for task in corpus.tasks()}
-    assert all(re.fullmatch(r"\d{4}-\d{2}/\d+(\.\d+)?", source) for source in item.sources)
+    assert all(re.fullmatch(core.SOURCE_RE.pattern, source) for source in item.sources)
     assert set(item.sources) <= known
 
 

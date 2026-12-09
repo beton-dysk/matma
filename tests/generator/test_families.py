@@ -9,7 +9,7 @@ from app.generator import checker, core, mistakes
 
 SEEDS = 200
 CATALOG = Path(__file__).resolve().parents[2] / "content" / "cke" / "families.yaml"
-PLACEHOLDER = re.compile(r"\{[a-z_]{3,}\}")  # `{expression}`; one-letter `^{x}` is LaTeX
+PLACEHOLDER = re.compile(r"(?<!\\begin)(?<!\\end)\{[a-z_]{3,}\}")  # `{expression}`; one-letter `^{x}` and `\begin{cases}` are LaTeX
 
 
 def _cases():
@@ -29,7 +29,14 @@ def test_every_seed_generates_a_checked_problem(family_id, variant, fmt):
             assert not PLACEHOLDER.search(text), text
         assert problem.solution and problem.hints
         # the stored answer parses back and is accepted by the checker (claims were verified by the engine)
-        raw = next(c.label for c in problem.choices if c.correct) if fmt == "choice" else problem.answer.value
+        if fmt == "choice":
+            raw = next(c.label for c in problem.choices if c.correct)
+        elif problem.answer.kind == "proof":
+            raw = checker.proof_raw(list(range(len(problem.answer.criteria))))
+        elif problem.answer.kind == "parts":
+            raw = checker.parts_raw({part.label: part.answer.value for part in problem.answer.parts})
+        else:
+            raw = problem.answer.value
         assert checker.check_problem(problem, raw).correct, problem.statement
         if fmt == "choice":
             wrong = [c for c in problem.choices if not c.correct]
@@ -47,10 +54,10 @@ def test_catalog_status_matches_the_registered_families():
     assert implemented == {item.id for item in core.all_families()}
 
 
-def test_families_cover_both_years_and_state_their_sources():
+def test_families_state_their_cke_sources():
     for item in core.all_families():
-        years = {source.split("/")[0] for source in item.sources}
-        assert years == {"2023-05", "2024-05"}, item.id
+        assert item.sources, item.id
+        assert len(set(item.sources)) == len(item.sources), item.id
 
 
 def test_every_family_has_a_phrasing_bank_and_registered_distractors():

@@ -10,11 +10,11 @@ families:
     category: real
     types: [graph_reading]
     method: "Interpretacja geometryczna |x - a| ≥ r (odległość od a co najmniej r) lub |x - a| ≤ r. Odczytujemy środek a i promień r zbioru z osi albo odwrotnie, rysujemy zbiór rozwiązań."
-    main_skills: [real.abs.inequalities]
-    sub_skills: [real.sets.intervals]
+    main_skills: [real.abs.definition]
+    sub_skills: [real.sets.intervals, real.abs.equations]
     sources: ["2023-05/1", "2024-05/1", "diag-2023-12/4"]
     variants: ["z osi do nierówności (4 nierówności do wyboru)", "z nierówności do osi (4 rysunki do wyboru)"]
-    status: planned
+    status: implemented
   - id: real.powers_roots_laws
     title: "Działania na potęgach i pierwiastkach"
     category: real
@@ -34,7 +34,7 @@ families:
     sub_skills: [expr.short_mult.square, expr.expand.polynomials, expr.factor.common_factor]
     sources: ["2023-05/3", "2024-05/3", "2025-05/5", "2026-05/7", "diag-2023-12/5", "diag-2024-12/3", "trial-2026-03/5"]
     variants: ["podzielność przez 8 wyrażenia (2n + 1)^2 - 1", "reszta 2 z dzielenia przez 3 sumy trzech kwadratów kolejnych liczb", "kwadrat nieparzystej liczby, wyrażenie 3n^2 + 2n + 7 i podzielność przez 4", "wyrażenie 7n^2 + 21n i podzielność przez 14 (podzielność przez 2 i przez 7)"]
-    status: planned
+    status: implemented
   - id: real.log_value
     title: "Obliczanie wartości logarytmu"
     category: real
@@ -74,7 +74,7 @@ families:
     sub_skills: [eq.polynomial.factored]
     sources: ["2023-05/7", "2025-05/7", "2026-05/8", "trial-2026-03/7"]
     variants: ["czynnik stały √3, czynnik kwadratowy x^2 - 2 i liniowy", "czynnik x^2 + 25 bez rozwiązań rzeczywistych, liczba rozwiązań", "parametr m z warunku na sumę rozwiązań równania iloczynowego"]
-    status: planned
+    status: implemented
   - id: eq.rational_zero_numerator
     title: "Równanie wymierne: licznik zerem, mianownik różny od zera"
     category: eq
@@ -84,17 +84,17 @@ families:
     sub_skills: [expr.rational.domain]
     sources: ["2023-05/8", "2024-05/7", "2019-05/6"]
     variants: ["zera licznika wypadają z dziedziny, brak rozwiązań", "jedno zero licznika należy do dziedziny"]
-    status: planned
+    status: implemented
   - id: eq.cubic_by_factoring
     title: "Równanie trzeciego stopnia przez rozkład na czynniki"
     category: eq
     types: []
     method: "Grupujemy wyrazy lub wyłączamy wspólny czynnik, otrzymując iloczyn czynników liniowych i kwadratowych (różnica kwadratów), i rozwiązujemy każdy czynnik. Nie dzielimy przez czynnik zawierający niewiadomą bez założenia."
-    main_skills: [eq.polynomial.factored, expr.factor.grouping, expr.factor.common_factor]
-    sub_skills: [expr.short_mult.difference_of_squares, expr.expand.polynomials]
+    main_skills: [eq.polynomial.factored, expr.factor.common_factor]
+    sub_skills: [expr.factor.grouping, expr.short_mult.difference_of_squares, expr.expand.polynomials]
     sources: ["2023-05/9", "2024-05/8", "2024-05/9", "diag-2023-12/9", "2019-05/26"]
     variants: ["grupowanie dające x^2 - 4 (pierwiastki całkowite i ułamek 2/3)", "grupowanie dające x^2 - 3 (pierwiastki niewymierne)", "wyłączenie wspólnego czynnika 3x, test prawda/fałsz"]
-    status: planned
+    status: implemented
   - id: sys.system_from_graph
     title: "Układ równań a jego interpretacja geometryczna"
     category: sys
@@ -104,7 +104,7 @@ families:
     sub_skills: [func.linear.coefficients, func.linear.graph]
     sources: ["2023-05/10", "2024-05/11"]
     variants: ["proste przecinające się, jedno rozwiązanie", "proste równoległe, układ sprzeczny"]
-    status: planned
+    status: implemented
   - id: sys.system_from_text
     title: "Układ równań z zadania tekstowego (wybór modelu)"
     category: sys
@@ -114,7 +114,7 @@ families:
     sub_skills: [eq.linear.word_problems, real.percent.calculations]
     sources: ["2023-05/11", "2024-05/10", "2025-05/9", "2026-05/11"]
     variants: ["geometria: obwód prostokąta i różnica boków, wybór dwóch układów", "procenty: dwa sady, ubytek drzew i stosunek pozostałych", "procenty: dwa zespoły, łączna kwota i łączne wykorzystanie (zadanie otwarte)", "bilety normalny i ulgowy, koszty jako procent wpływów (zadanie otwarte)"]
-    status: planned
+    status: implemented
   - id: func.read_graph_properties
     title: "Odczytywanie własności funkcji z wykresu"
     category: func_props
@@ -124,7 +124,7 @@ families:
     sub_skills: [real.sets.intervals]
     sources: ["2023-05/12.1", "2023-05/12.2", "2023-05/12.3", "2024-05/14.1", "2025-05/11", "2026-05/12.1", "2026-05/12.2", "diag-2023-12/11.1", "diag-2023-12/11.2", "diag-2024-12/10", "trial-2026-03/11.1", "trial-2026-03/11.2", "trial-2026-03/11.3", "2019-05/8", "2019-05/9"]
     variants: ["dziedzina", "największa wartość w przedziale domkniętym", "przedział monotoniczności", "rozwiązanie nierówności f(x) ≥ 0 jako przedział", "funkcja kawałkami liniowa: dziedzina, zbiór wartości, f(x) > 0 i f(x) = 3 jako przedziały", "równanie f(x) = k i największa wartość w przedziale", "zbiór wartości i rozwiązanie nierówności f(x) > 1"]
-    status: planned
+    status: implemented
   - id: func.linear_coefficients
     title: "Znaki i warunki na współczynniki funkcji liniowej"
     category: func_linear
@@ -134,7 +134,7 @@ families:
     sub_skills: [func.linear.graph, eq.linear.inequality]
     sources: ["2023-05/13", "2024-05/12", "2025-05/13", "2026-05/13.1", "2026-05/13.2", "diag-2024-12/11"]
     variants: ["znaki a i b z wykresu", "warunek na parametr k, dla którego funkcja jest malejąca", "brak miejsca zerowego dla parametru w współczynniku kierunkowym", "znaki a i b z wykresu o całkowitych punktach przecięcia z osiami", "tangens kąta nachylenia prostej do osi Ox jako współczynnik kierunkowy"]
-    status: planned
+    status: implemented
   - id: func.linear_formula_conditions
     title: "Wzór funkcji liniowej z warunku na miejsce zerowe"
     category: func_linear
@@ -144,7 +144,7 @@ families:
     sub_skills: [eq.linear.solutions]
     sources: ["2024-05/13", "trial-2026-03/10"]
     variants: ["wspólne miejsce zerowe dwóch funkcji liniowych"]
-    status: planned
+    status: implemented
   - id: func.quadratic_symmetry
     title: "Symetria paraboli: wierzchołek, miejsca zerowe, równe wartości"
     category: func_quadratic
@@ -154,7 +154,7 @@ families:
     sub_skills: [func.quadratic.graph, func.graph.reading]
     sources: ["2023-05/14", "2024-05/14.3", "2025-05/12.2", "2019-05/10"]
     variants: ["z miejsca zerowego i wierzchołka do drugiego miejsca zerowego", "z wykresu: która równość f(a) = f(b) jest prawdziwa", "oś symetrii paraboli z wierzchołka (3, 6)"]
-    status: planned
+    status: implemented
   - id: func.quadratic_formula_from_graph
     title: "Wzór funkcji kwadratowej z wykresu"
     category: func_quadratic
@@ -164,17 +164,17 @@ families:
     sub_skills: [func.quadratic.graph, func.graph.reading]
     sources: ["2024-05/14.2", "2025-05/12.1", "2026-05/14", "diag-2023-12/11.3"]
     variants: ["wybór wzoru w postaci kanonicznej spośród czterech", "postać kanoniczna z wierzchołka i punktu przecięcia z osią Oy", "postać ogólna z wierzchołka i miejsca zerowego przesuniętej funkcji g(x) = f(x + 1)"]
-    status: planned
+    status: implemented
   - id: func.graph_transformations
     title: "Wykresy funkcji f(x + a) i f(-x)"
     category: func_props
     types: [graph_reading]
     method: "Wykres f(x + a) to wykres f przesunięty o a w lewo; wykres f(-x) to symetria względem osi Oy. Śledzimy wierzchołek i miejsca zerowe, dobierając rysunki."
-    main_skills: [func.transform.translation, func.transform.reflection]
-    sub_skills: [func.graph.reading]
+    main_skills: [func.transform.translation]
+    sub_skills: [func.graph.reading, func.transform.reflection]
     sources: ["2024-05/14.4", "2025-05/12.3", "diag-2023-12/11.4", "2019-05/19"]
     variants: ["dobór dwóch wykresów z sześciu: przesunięcie i odbicie", "przesunięcie pionowe o 3 w dół i suma miejsc zerowych"]
-    status: planned
+    status: implemented
   - id: func.quadratic_optimization
     title: "Zadanie optymalizacyjne z funkcją kwadratową"
     category: func_quadratic
@@ -184,7 +184,7 @@ families:
     sub_skills: [func.quadratic.canonical, eq.linear.solutions]
     sources: ["2023-05/31.2", "2024-05/31", "2025-05/31", "diag-2023-12/30", "diag-2024-12/30"]
     variants: ["funkcja kwadratowa dana wzorem (liczba klientów w n-tym dniu)", "funkcję pola trzeba zbudować samodzielnie z warunku na długość siatki", "prostopadłościan o danej krawędzi i sumie trzech krawędzi z wierzchołka, największe pole powierzchni"]
-    status: planned
+    status: implemented
   - id: func.value_from_formula
     title: "Wartość funkcji danej wzorem w kontekście"
     category: func_quadratic
@@ -194,7 +194,7 @@ families:
     sub_skills: [func.quadratic.properties]
     sources: ["2023-05/31.1"]
     variants: ["prawda/fałsz: L(30) a suma z 30 dni, L(3) = 336"]
-    status: planned
+    status: implemented
   - id: seq.general_term_value
     title: "Wyrazy ciągu danego wzorem ogólnym"
     category: seq
@@ -204,7 +204,7 @@ families:
     sub_skills: [real.numbers.arithmetic]
     sources: ["2023-05/15", "2024-05/15", "diag-2024-12/14"]
     variants: ["jedna wartość a_4 ze wzoru 2^n · (n + 1)", "prawda/fałsz z czynnikiem (-1)^n, porównanie a_1 i a_3 oraz znak wyrazów"]
-    status: planned
+    status: implemented
   - id: seq.geometric_property
     title: "Ciąg geometryczny trzywyrazowy: nieznany wyraz"
     category: seq
@@ -404,7 +404,7 @@ families:
     sub_skills: [expr.factor.common_factor, expr.factor.short_mult]
     sources: ["2025-05/8", "diag-2023-12/7", "diag-2024-12/6", "trial-2026-03/6"]
     variants: ["iloczyn (x^2 + x)/(x + 2)^2 i (x + 2)/x, wybór postaci"]
-    status: planned
+    status: implemented
   - id: eq.quadratic_inequality
     title: "Nierówność kwadratowa"
     category: eq
@@ -414,17 +414,17 @@ families:
     sub_skills: [eq.quadratic.formula, real.sets.intervals]
     sources: ["2025-05/10", "2026-05/10", "diag-2024-12/9", "trial-2026-03/8", "2019-05/27"]
     variants: ["3(2x^2 + 1) < 11x, wynik przedział otwarty", "3x^2 + 4x ≥ 6x + 8, wynik suma dwóch promieni domkniętych"]
-    status: planned
+    status: implemented
   - id: eq.rational_proportion
     title: "Równanie wymierne jako proporcja"
     category: eq
     types: []
     method: "Zapisujemy dziedzinę (mianownik różny od zera), mnożymy na krzyż, rozwiązujemy równanie liniowe i sprawdzamy, czy rozwiązanie należy do dziedziny."
-    main_skills: [eq.rational.equations, eq.transform.proportion]
-    sub_skills: [expr.rational.domain]
+    main_skills: [eq.transform.proportion]
+    sub_skills: [expr.rational.domain, eq.rational.equations]
     sources: ["2026-05/9", "diag-2024-12/8"]
     variants: ["(x + 2)/(3x - 1) = 2/5, wybór rozwiązania z czterech liczb"]
-    status: planned
+    status: implemented
   - id: seq.recursive_definition
     title: "Ciąg określony rekurencyjnie"
     category: seq
@@ -434,7 +434,7 @@ families:
     sub_skills: []
     sources: ["2025-05/14.1", "2025-05/14.2"]
     variants: ["a_1 = 2, a_(n+1) = 2a_n + 1: trzeci wyraz", "prawda/fałsz: ciąg arytmetyczny, ciąg geometryczny"]
-    status: planned
+    status: implemented
   - id: seq.arithmetic_property
     title: "Ciąg arytmetyczny: własność średniej i wyrazy"
     category: seq
@@ -444,7 +444,7 @@ families:
     sub_skills: [eq.quadratic.formula, eq.linear.solutions]
     sources: ["2025-05/15", "2026-05/16", "diag-2023-12/13", "diag-2024-12/15", "trial-2026-03/14"]
     variants: ["parametr m: ciąg (2m + 11, m^2 + 3, 5 - m) arytmetyczny i malejący (zadanie otwarte)", "a_1 = 1 i a_5 = 17, dziewiąty wyraz"]
-    status: planned
+    status: implemented
   - id: trig.right_triangle_ratios
     title: "Funkcje trygonometryczne kąta w trójkącie prostokątnym"
     category: trig
@@ -534,7 +534,7 @@ families:
     sub_skills: [real.percent.calculations]
     sources: ["2026-05/2", "diag-2023-12/3", "diag-2024-12/5"]
     variants: ["10 000 zł, 6% rocznie przez 2 lata, łączne odsetki"]
-    status: planned
+    status: implemented
   - id: real.powers_divisibility_digits
     title: "Potęgi: podzielność i liczba cyfr"
     category: real
@@ -544,7 +544,7 @@ families:
     sub_skills: [real.notation.scientific, real.numbers.arithmetic]
     sources: ["2026-05/5", "2019-05/2"]
     variants: ["4^12 · 5^24: podzielna przez 20 i 25-cyfrowa (prawda/fałsz)"]
-    status: planned
+    status: implemented
   - id: plan.inscribed_equilateral_triangle
     title: "Trójkąt równoboczny wpisany w okrąg"
     category: plan
@@ -564,7 +564,7 @@ families:
     sub_skills: [eq.quadratic.incomplete, func.quadratic.properties]
     sources: ["2026-05/33.1", "2026-05/33.2"]
     variants: ["h(t) = -4,9t^2 + 14,7t: chwila uderzenia w ziemię", "ta sama funkcja: chwila największej wysokości"]
-    status: planned
+    status: implemented
   - id: sys.system_solve_pair
     title: "Rozwiązanie układu dwóch równań liniowych"
     category: sys
@@ -574,17 +574,17 @@ families:
     sub_skills: []
     sources: ["diag-2023-12/6", "trial-2026-03/9"]
     variants: ["układ w postaci ogólnej, wybór pary spośród czterech"]
-    status: planned
+    status: implemented
   - id: expr.polynomial_parameter_divisible
     title: "Parametr wielomianu z warunku podzielności przez dwumian"
     category: expr
     types: []
     method: "Jeśli W(x) = (x - a) · Q(x), to W(a) = 0 (twierdzenie Bézouta). Podstawiamy a do wzoru wielomianu i wyznaczamy parametr z równania liniowego."
-    main_skills: [expr.polynomial.remainder_theorem]
-    sub_skills: [expr.polynomial.factorization, eq.linear.solutions]
+    main_skills: [eq.linear.solutions]
+    sub_skills: [expr.polynomial.remainder_theorem, expr.polynomial.factorization]
     sources: ["diag-2023-12/8"]
     variants: ["wielomian trzeciego stopnia z parametrem k i czynnikiem (x + 1)"]
-    status: planned
+    status: implemented
   - id: func.linear_zero_and_intercept
     title: "Miejsce zerowe i punkt przecięcia z osią Oy funkcji liniowej"
     category: func_linear
@@ -594,7 +594,7 @@ families:
     sub_skills: [eq.linear.solutions]
     sources: ["diag-2023-12/10", "2019-05/7"]
     variants: ["wzór z ułamkami, dwa stwierdzenia prawda/fałsz"]
-    status: planned
+    status: implemented
   - id: func.exponential_value
     title: "Wartość funkcji wykładniczej w kontekście"
     category: func_other
@@ -604,7 +604,7 @@ families:
     sub_skills: [func.basics.values, real.powers.rational_exponent]
     sources: ["diag-2023-12/12"]
     variants: ["stygnięcie naparu T(x) = 78 · 2^(-0,05x) + 22 po 20 minutach"]
-    status: planned
+    status: implemented
   - id: seq.sum_formula_terms
     title: "Wyrazy ciągu z wzoru na sumę początkowych wyrazów"
     category: seq
@@ -614,7 +614,7 @@ families:
     sub_skills: [seq.basics.recursive, real.powers.integer_exponent]
     sources: ["diag-2023-12/14"]
     variants: ["S_n = 4 · (2^n - 1), ocena pierwszego i drugiego wyrazu"]
-    status: planned
+    status: implemented
   - id: coord.equilateral_triangle_area
     title: "Pole trójkąta równobocznego o bokach w układzie współrzędnych"
     category: coord
@@ -674,7 +674,7 @@ families:
     sub_skills: [real.abs.definition]
     sources: ["diag-2024-12/1"]
     variants: ["|x + 4| = 7, suma dwóch różnych rozwiązań"]
-    status: planned
+    status: implemented
   - id: real.log_sum_expression
     title: "Zapis sumy logarytmów jako jednego logarytmu"
     category: real
@@ -684,17 +684,17 @@ families:
     sub_skills: [real.log.definition]
     sources: ["diag-2024-12/4"]
     variants: ["log_7 x + 6 log_7 y, wybór równego wyrażenia spośród czterech"]
-    status: planned
+    status: implemented
   - id: sys.system_parameters_from_solution
     title: "Parametry układu równań z jego rozwiązania"
     category: sys
     types: []
     method: "Podstawiamy znaną parę (x, y) do obu równań i wyznaczamy parametry z równań liniowych, a następnie obliczamy żądane wyrażenie."
-    main_skills: [sys.parameter.linear]
-    sub_skills: [sys.linear.substitution, eq.linear.solutions]
+    main_skills: [sys.linear.substitution]
+    sub_skills: [sys.parameter.linear, eq.linear.solutions]
     sources: ["diag-2024-12/7", "2019-05/5"]
     variants: ["układ z parametrami a i b, wartość iloczynu a · b"]
-    status: planned
+    status: implemented
   - id: func.quadratic_from_vertex_point
     title: "Funkcja kwadratowa z wierzchołka i punktu paraboli"
     category: func_quadratic
@@ -704,7 +704,7 @@ families:
     sub_skills: [func.quadratic.formula, func.quadratic.extrema, func.transform.translation]
     sources: ["diag-2024-12/12.1", "diag-2024-12/12.2", "diag-2024-12/12.3"]
     variants: ["wierzchołek (3, 0) i punkt (0, -9): przedział monotoniczności, dwa wzory, własności g(x) = f(x) - 1"]
-    status: planned
+    status: implemented
   - id: func.logarithmic_function_properties
     title: "Własności funkcji logarytmicznej"
     category: func_other
@@ -714,7 +714,7 @@ families:
     sub_skills: [func.basics.values]
     sources: ["diag-2024-12/13"]
     variants: ["f(x) = log_6 x: wartość dla 36 i monotoniczność"]
-    status: planned
+    status: implemented
   - id: trig.cos_from_sin_obtuse
     title: "Cosinus kąta rozwartego ze znanego sinusa"
     category: trig
@@ -784,7 +784,7 @@ families:
     sub_skills: [sp.fractions.multiply_divide]
     sources: ["trial-2026-03/1"]
     variants: ["iloraz 20 i reszta 26, wartość ułamka x/y"]
-    status: planned
+    status: implemented
   - id: func.quadratic_triangle_area
     title: "Pole trójkąta z wierzchołka paraboli i miejsc zerowych"
     category: func_quadratic
@@ -794,7 +794,7 @@ families:
     sub_skills: [func.quadratic.formula, plan.area.triangle]
     sources: ["trial-2026-03/12"]
     variants: ["f(x) = -16x^2 + 40x + 11, trójkąt ABC z wierzchołkiem C"]
-    status: planned
+    status: implemented
   - id: func.inverse_proportion_value
     title: "Wielkości odwrotnie proporcjonalne: brakująca wartość"
     category: func_other
@@ -804,7 +804,7 @@ families:
     sub_skills: [sp.proportions.direct]
     sources: ["trial-2026-03/13"]
     variants: ["tabela z dwiema parami (18, 9) i (24, a)"]
-    status: planned
+    status: implemented
   - id: seq.arithmetic_sum_recursive
     title: "Suma początkowych wyrazów ciągu danego rekurencyjnie"
     category: seq
@@ -814,7 +814,7 @@ families:
     sub_skills: [seq.arithmetic.general_term]
     sources: ["trial-2026-03/15"]
     variants: ["a_1 = 5, a_(n+1) = a_n + 2, suma stu wyrazów"]
-    status: planned
+    status: implemented
   - id: plan.triangle_incenter
     title: "Środek okręgu wpisanego w trójkąt: punkt przecięcia dwusiecznych"
     category: plan
@@ -904,7 +904,7 @@ families:
     sub_skills: [func.quadratic.properties, real.numbers.compare]
     sources: ["trial-2026-03/32.1", "trial-2026-03/32.2"]
     variants: ["f(x) = -5(x - π)^2 + √2 w przedziale <0, 6>"]
-    status: planned
+    status: implemented
   - id: real.percent_points
     title: "Punkty procentowe a procenty"
     category: real
@@ -914,7 +914,7 @@ families:
     sub_skills: [real.percent.calculations]
     sources: ["2019-05/3"]
     variants: ["obniżka prowizji z 4% o 1 punkt procentowy, o ile procent spadła"]
-    status: planned
+    status: implemented
   - id: eq.fraction_equation_unknown_denominator
     title: "Równanie z niewiadomą w mianowniku jednego ułamka"
     category: eq
@@ -924,7 +924,7 @@ families:
     sub_skills: [sp.fractions.operations]
     sources: ["2019-05/4"]
     variants: ["suma 1/4 + 1/5 + 1/a = 1"]
-    status: planned
+    status: implemented
   - id: seq.arithmetic_sum_from_terms
     title: "Suma wyrazów ciągu arytmetycznego z pierwszego i ostatniego wyrazu"
     category: seq
@@ -934,7 +934,7 @@ families:
     sub_skills: [seq.arithmetic.general_term]
     sources: ["2019-05/11"]
     variants: ["suma ośmiu wyrazów z a_1 = 7 i a_8 = -49"]
-    status: planned
+    status: implemented
   - id: trig.cos_from_sin_acute
     title: "Cosinus kąta ostrego z danego sinusa"
     category: trig
@@ -984,7 +984,7 @@ families:
     sub_skills: [expr.short_mult.square]
     sources: ["2019-05/28"]
     variants: ["3a^2 - 2ab + 3b^2 >= 0 dla dowolnych a, b"]
-    status: planned
+    status: implemented
   - id: plan.isosceles_angles_proof
     title: "Dowód o kątach z trójkątów równoramiennych i kąta zewnętrznego"
     category: plan
@@ -1014,7 +1014,7 @@ families:
     sub_skills: [seq.arithmetic.mean, eq.linear.solutions]
     sources: ["2019-05/32"]
     variants: ["średnia sześciu wyrazów i różnica r = -4, potem numer wyrazu -78"]
-    status: planned
+    status: implemented
   - id: coord.point_symmetric_to_line
     title: "Punkt symetryczny względem prostej"
     category: coord
