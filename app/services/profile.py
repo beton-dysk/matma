@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 
 from app.content import Content, topological_order
 from app import cke
+from app.services import photo_grading
 from app.services.worksheets import MATURA_PATH, matura_categories
 
 # --- parameters ------------------------------------------------------------------------------
@@ -68,6 +69,8 @@ class Attempt:
     choices: int = 0  # number of options of a choice task
     mistake_skills: tuple[str, ...] = ()  # skills of the registered mistake behind a wrong answer
     types: tuple[str, ...] = ()  # task types of the family of the task (proof, optimization, ...)
+    slip_rate: float | None = None  # replaces SLIP for evidence from a less reliable source
+    guess_rate: float | None = None
 
     @property
     def skills(self) -> tuple[str, ...]:
@@ -75,10 +78,14 @@ class Attempt:
 
     @property
     def slip(self) -> float:
+        if self.slip_rate is not None:
+            return self.slip_rate
         return SLIP_WITH_HINTS if self.hints_used else SLIP
 
     @property
     def guess(self) -> float:
+        if self.guess_rate is not None:
+            return self.guess_rate
         return guess_rate(self.format, self.choices)
 
 
@@ -445,11 +452,31 @@ def _part_attempts(row: Mapping, problem: Mapping, main: tuple[str, ...], sub: t
     return attempts
 
 
+def _photo_attempts(photo: Mapping, found: Attempt) -> list[Attempt]:
+    """One observation per skill of a photo-graded task (step-level evidence).
+
+    The grader is less reliable than an exact check, so slip and guess are the grader's. A main
+    skill stays main and a sub skill stays sub, so the blame lands where the grading put it.
+    """
+    attempts = []
+    for skill_id, passed in photo_grading.skill_observations(photo, found.main, found.sub):
+        is_main = skill_id in found.main
+        attempts.append(Attempt(
+            main=(skill_id,) if is_main else (), sub=() if is_main else (skill_id,),
+            correct=passed, hints_used=0, format="open", types=found.types,
+            slip_rate=photo_grading.GRADER_SLIP, guess_rate=photo_grading.GRADER_GUESS,
+        ))
+    return attempts
+
+
 def attempts_from_row(row: Mapping, mistake_skills: Mapping[str, Sequence[str]]) -> list[Attempt]:
     """The observations of an ``attempt`` row: one, or one per answered part of a ``parts`` problem."""
     found = attempt_from_row(row, mistake_skills)
     if found is None:
         return []
+    photo = photo_grading.parse_raw(row["answer_raw"])
+    if photo is not None:
+        return _photo_attempts(photo, found)
     problem = json.loads(row["problem"])
     answer = problem.get("answer")
     if isinstance(answer, dict) and answer.get("kind") == "parts":

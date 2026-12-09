@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
 from app.content import Content
-from app.services import profile, skills
+from app.services import photo_grading, profile, skills
 
 ACCURACY_DAYS = 30
 RECENT_LIMIT = 20
@@ -88,7 +88,7 @@ def review_proof(db: sqlite3.Connection, student_id: int, attempt_id: int,
         "SELECT problem, answer_raw FROM attempt WHERE id = ? AND student_id = ?",
         (attempt_id, student_id),
     ).fetchone()
-    if row is None:
+    if row is None or photo_grading.parse_raw(row["answer_raw"]) is not None:
         return False
     try:
         answer = Answer.from_dict(json.loads(row["problem"])["answer"])
