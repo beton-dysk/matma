@@ -184,7 +184,7 @@ families:
     sub_skills: [func.quadratic.canonical, eq.linear.solutions]
     sources: ["2023-05/31.2", "2024-05/31", "2025-05/31", "diag-2023-12/30", "diag-2024-12/30"]
     variants: ["funkcja kwadratowa dana wzorem (liczba klientów w n-tym dniu)", "funkcję pola trzeba zbudować samodzielnie z warunku na długość siatki", "prostopadłościan o danej krawędzi i sumie trzech krawędzi z wierzchołka, największe pole powierzchni"]
-    status: planned
+    status: implemented
   - id: func.value_from_formula
     title: "Wartość funkcji danej wzorem w kontekście"
     category: func_quadratic
@@ -564,7 +564,7 @@ families:
     sub_skills: [eq.quadratic.incomplete, func.quadratic.properties]
     sources: ["2026-05/33.1", "2026-05/33.2"]
     variants: ["h(t) = -4,9t^2 + 14,7t: chwila uderzenia w ziemię", "ta sama funkcja: chwila największej wysokości"]
-    status: planned
+    status: implemented
   - id: sys.system_solve_pair
     title: "Rozwiązanie układu dwóch równań liniowych"
     category: sys
@@ -794,7 +794,7 @@ families:
     sub_skills: [func.quadratic.formula, plan.area.triangle]
     sources: ["trial-2026-03/12"]
     variants: ["f(x) = -16x^2 + 40x + 11, trójkąt ABC z wierzchołkiem C"]
-    status: planned
+    status: implemented
   - id: func.inverse_proportion_value
     title: "Wielkości odwrotnie proporcjonalne: brakująca wartość"
     category: func_other
@@ -904,7 +904,7 @@ families:
     sub_skills: [func.quadratic.properties, real.numbers.compare]
     sources: ["trial-2026-03/32.1", "trial-2026-03/32.2"]
     variants: ["f(x) = -5(x - π)^2 + √2 w przedziale <0, 6>"]
-    status: planned
+    status: implemented
   - id: real.percent_points
     title: "Punkty procentowe a procenty"
     category: real
