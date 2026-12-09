@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} – matma{% endblock %}
+{% block head %}{% include "worksheets/_style.html" %}{% endblock %}
+
+{% block content %}
+<p><a href="/cke?egzamin={{ task.exam|urlencode }}">← {{ task.exam }}</a></p>
+<h1>{{ title }}</h1>
+<p>
+  <span class="badge">{{ task.points }} pkt</span>
+  <span class="badge">{{ formats[task.format] }}</span>
+  <span class="badge">{{ category }}</span>
+  {% for name in types %}<span class="badge">{{ name }}</span> {% endfor %}
+  {% if not task.in_scope %}<span class="badge">poza wymaganiami 2023</span>{% endif %}
+</p>
+{% if assigned >= 0 %}<p role="status">Przypisano: {{ assigned }}.</p>{% endif %}
+
+<div class="statement">{{ task.statement }}</div>
+{% if task.figure %}<p class="muted"><em>Rysunek: {{ task.figure }}</em></p>{% endif %}
+{% if task.choices %}
+<ul class="options">
+  {% for choice in task.choices %}<li><strong>{{ choice.label }}.</strong> ${{ choice.latex }}$</li>{% endfor %}
+</ul>
+{% endif %}
+
+<h2>Klucz</h2>
+<p><strong>Odpowiedź:</strong> {{ task.answer if task.answer is string else task.answer|tojson }}</p>
+<p class="muted">Sprawdzanie: {{ "przez ucznia, według klucza" if checked_by == "self" else "automatyczne" }}.
+  {% if similar %}Podobne zadania z generatora: rodzina <code>{{ similar }}</code>.{% else %}Rodzina <code>{{ task.family }}</code> nie ma jeszcze generatora.{% endif %}</p>
+<ol>
+  {% for step in task.key %}<li>{{ step }}</li>{% endfor %}
+</ol>
+
+<h2>Przypisz uczniowi</h2>
+<form method="post" action="/cke/przypisz" class="actions">
+  <input type="hidden" name="egzamin" value="{{ task.exam }}">
+  <input type="hidden" name="zadania" value="{{ task.ref }}">
+  <input type="hidden" name="wroc" value="/cke/zadanie/{{ task.exam }}/{{ task.number }}">
+  <select name="uczen" aria-label="Uczeń" required>
+    <option value="">— uczeń —</option>
+    {% for student in students %}<option value="{{ student.id }}">{{ student.name }}</option>{% endfor %}
+  </select>
+  <button type="submit">Przypisz zadanie</button>
+</form>
+{% endblock %}

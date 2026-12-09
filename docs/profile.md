@@ -26,6 +26,8 @@ An `unknown` skill with prerequisites starts at `0.3 × (1 − 0.5 × (1 − s))
 
 An attempt row has a problem snapshot (`main_skills`, `sub_skills`, `format`, `choices`; see `docs/architecture.md`), `correct`, `mistake_id` and `hints_used`. Old snapshots only have `skills`, which then all count as main skills. Snapshots with no skills are ignored.
 
+A `parts` task (CKE 11.1, 11.2, ...) is not one observation: every **answered** part is its own observation with the skills of that part (the problem's skills when the part has none), the correctness of that part, the hints of the attempt and the guess rate of the part's format. Skipped parts give no evidence. The part correctness is recomputed from the stored snapshot and raw answer (`attempts_from_row`). `matching` and `proof` stay one observation, correct only for full marks; a tutor review of a proof updates `attempt.correct`.
+
 The task *requires* all its skills (main and sub). With `slip` and `guess`:
 
 - `P(correct | all required skills mastered) = 1 − slip`, with slip 0.1 (0.2 when hints were used);
@@ -60,12 +62,16 @@ A failed attempt hands out one unit of **blame** among its skills, in proportion
 
 ## Categories
 
-A category is a matura-basic area. Its mastery is the mean over its skills in the `matura-basic` path (basic scope) **weighted by evidence**; without evidence it is the mean prior. The page shows the ~90% margin (`1.64 × sd` of the weighted mean, treating skills as independent). A category with fewer than 5 attempts is shown as "za mało danych".
+A category is an entry of `content/cke/categories.yaml` (a mapping layer above the skill areas: `func` is split into `func_props`, `func_linear`, `func_quadratic` and `func_other`; the primary-school `sp.*` skills belong to the category of their topic). Its mastery is the mean over its skills in the `matura-basic` path (basic scope) **weighted by evidence**; without evidence it is the mean prior. The page shows the ~90% margin (`1.64 × sd` of the weighted mean, treating skills as independent). A category with fewer than 5 attempts is shown as "za mało danych".
+
+## Task types
+
+The cross-cutting types `proof`, `optimization`, `word_problem` and `graph_reading` (same file) are aggregated from the attempts: an attempt has the types of its family (`family_id` of the snapshot, looked up in `content/cke/families.yaml`; none for a family outside the catalog). The mastery of a type is the mean over the skills of its attempts, weighted by how many of those attempts each skill took part in, with the same ~90% margin and the same "za mało danych" threshold. A type without attempts shows "brak prób". `Profile.types` holds them.
 
 ## Where it is used
 
-- **Tutor page** `/uczniowie/{id}/profil`: categories with bars, `to_improve` with a link to the generator focused on the skill (`/generator?uczen=ID&umiejetnosc=SKILL`: the families practising it come first), per skill details.
-- **Student portal** `/u/{token}/profil`: strengths (mastery ≥ 0.8 after ≥ 2 attempts), up to 3 weaknesses and the categories with enough data.
+- **Tutor page** `/uczniowie/{id}/profil`: categories and task types with bars (the type links to `/generator?uczen=ID&typ=TYPE`), `to_improve` with a link to the generator focused on the skill (`/generator?uczen=ID&umiejetnosc=SKILL`: the families practising it come first), per skill details.
+- **Student portal** `/u/{token}/profil`: strengths (mastery ≥ 0.8 after ≥ 2 attempts), up to 3 weaknesses and the categories and task types with enough data.
 - **Training** (`app/services/training.py`): each family of the chapter gets the expected success `P = Π mastery(required skills) · (1 − slip) + (1 − Π) · guess`, averaged over its formats. Its weight is `1 / (|P − 0.7| + 0.15)`, doubled when a main or sub skill is in `to_improve`, and divided by `1 + 0.5 · |difficulty − level|`. The family is drawn randomly by these weights; recently seen problems are still avoided.
 - **Status suggestions** (`app/services/results.py`): `ok` when mastery ≥ 0.85 after ≥ 3 attempts, `gap` when mastery ≤ 0.25 after ≥ 4 attempts. A dismissed suggestion returns only after 3 more attempts on the skill still satisfy the rule. The tutor accepts or dismisses; statuses never change automatically.
 

@@ -1,6 +1,7 @@
 {# One exercise per screen. Hints and the solution are only in the page once the student may
    see them (a self-check shows the model solution on request). #}
 {% extends "base_student.html" %}
+{% from "portal/_fields.html" import field with context %}
 
 {% block title %}{{ title }} – matma{% endblock %}
 {% block head %}{% include "portal/_style.html" %}{% endblock %}
@@ -25,14 +26,77 @@
 <p>Poprawne oceny:
   {% for statement in problem.statements %}{{ loop.index }} – <strong>{{ "P" if statement.value else "F" }}</strong>{{ ", " if not loop.last }}{% endfor %}
 </p>
+{% elif mode == "parts" %}
+<p>Poprawne odpowiedzi:
+  {% for part in problem.answer.parts %}{{ part.label }} – ${{ part.answer.latex }}${{ "; " if not loop.last }}{% endfor %}
+</p>
+{% elif mode == "matching" %}
+<p>Poprawne dopasowanie: ${{ problem.answer.latex }}$</p>
+{% elif mode == "proof" %}
+<p>Kryteria oceny:</p>
+<ul>
+  {% for criterion in problem.answer.criteria %}
+  <li>{{ criterion.text }} ({{ criterion.points }} pkt)</li>
+  {% endfor %}
+</ul>
+{% elif problem.cke_ref and mode == "text" %}
+<p>Odpowiedź: ${{ problem.answer.latex }}$</p>
+{% elif problem.cke_ref and mode == "self_check" and problem.answer.latex %}
+<p>Odpowiedź: {{ problem.answer.latex }}</p>
 {% endif %}
+{% endmacro %}
+
+{% macro entries(feedback) %}
+<ul class="entries">
+  {% for entry in feedback.entries %}
+  <li class="{{ entry.verdict }}">
+    {% if feedback.mode == "proof" %}
+    <span role="img" aria-label="{{ 'zaliczone' if entry.earned else 'niezaliczone' }}">{{ "✅" if entry.earned else "❌" }}</span>
+    {{ entry.text }} <span class="muted">({{ entry.earned }}/{{ entry.points }} pkt)</span>
+    {% else %}
+    <strong>{{ entry.label }}.</strong> {{ entry.text }}
+    <br>
+    {% if entry.answered %}
+    {% if entry.latex %}${{ entry.latex }}${% else %}<code>{{ entry.answer }}</code>{% endif %}
+    {% endif %}
+    <span class="muted">{{ entry.message }}{% if feedback.mode == "parts" %} ({{ entry.earned }}/{{ entry.points }} pkt){% endif %}</span>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
 {% endmacro %}
 
 {% block content %}
 <div class="topbar">
-  <a href="{{ home }}">← Start</a>
-  <span class="muted">{{ worksheet.title if worksheet else "Trening" }}</span>
+  <a href="{{ home }}{{ '/cke' if cke_task else '' }}">← {{ "Arkusze CKE" if cke_task else "Start" }}</a>
+  <span class="muted">{{ worksheet.title if worksheet else ("Arkusz CKE" if cke_task else "Trening") }}</span>
 </div>
+
+{% if sitting %}
+<div class="timer" role="timer" data-seconds="{{ seconds_left }}">
+  Pozostały czas: <strong id="timer-left">{{ seconds_left // 3600 }}:{{ "%02d"|format(seconds_left % 3600 // 60) }}:{{ "%02d"|format(seconds_left % 60) }}</strong>
+</div>
+<script>
+(function () {
+  var box = document.querySelector(".timer");
+  var out = document.getElementById("timer-left");
+  var end = Date.now() + Number(box.dataset.seconds) * 1000;
+  function tick() {
+    var left = Math.max(0, Math.round((end - Date.now()) / 1000));
+    var h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+    out.textContent = h + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    if (left === 0) { window.location.href = "{{ home }}/cke/arkusz/{{ sitting.id }}/wynik"; }
+  }
+  setInterval(tick, 1000);
+})();
+</script>
+<nav class="dots" aria-label="Zadania w arkuszu">
+  {% for url in urls %}
+  <a href="{{ url }}"{% if loop.index0 == exercise.index %} aria-current="page"{% endif %}
+     {%- if task_refs[loop.index0] in answered_refs %} class="ok" title="odpowiedź zapisana"{% endif %}>{{ loop.index }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
 
 {% if worksheet %}
 <nav class="dots" aria-label="Zadania w zestawie">
@@ -43,28 +107,63 @@
   {% endfor %}
 </nav>
 <h2>Zadanie {{ exercise.index + 1 }} z {{ urls|length }}</h2>
+{% elif sitting %}
+<h2>Zadanie {{ cke_task.number }} <span class="muted">({{ cke_task.points }} pkt)</span></h2>
+{% elif cke_task %}
+<h2>{{ title }} <span class="muted">({{ cke_task.points }} pkt)</span></h2>
 {% else %}
 <h2>{{ title }}</h2>
 {% endif %}
+{% if not cke_task %}
 <p class="muted">Trudność:
   <span role="img" aria-label="{{ problem.difficulty }} z 5">{{ "★" * problem.difficulty }}{{ "☆" * (5 - problem.difficulty) }}</span>
 </p>
+{% endif %}
 
 <div class="statement">{{ problem.statement }}</div>
+{% if problem.figure %}<figure class="figure">{{ problem.figure|safe }}</figure>{% endif %}
+{% if problem.figure_description %}<p class="muted"><em>Rysunek: {{ problem.figure_description }}</em></p>{% endif %}
+{% if saved %}<p role="status"><strong>{{ saved }}</strong></p>{% endif %}
 
 {% if feedback %}
 <article id="wynik" class="verdict {{ feedback.verdict }}" role="status">
   <p><strong>{{ feedback.message }}</strong></p>
+  {% if feedback.mode == "photo" %}
+  <p>Punkty: <strong>{{ feedback.earned }} z {{ feedback.total }}</strong>
+    {% if feedback.override %}<span class="muted">(oceniono ręcznie przez korepetytora)</span>{% endif %}</p>
+  {% if feedback.override and feedback.override.note %}<p>Uwaga korepetytora: {{ feedback.override.note }}</p>{% endif %}
+  <ul class="entries">
+    {% for item in feedback.photo_data.criteria %}
+    <li class="{{ 'ok' if item.met else ('form' if item.points else 'wrong') }}">
+      <span role="img" aria-label="{{ 'zaliczone' if item.met else 'niezaliczone' }}">{{ "✅" if item.met else "❌" }}</span>
+      {{ item.text }} <span class="muted">({{ item.points }}/{{ item.max }} pkt)</span>
+      {% if item.comment %}<br><span class="muted">{{ item.comment }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% if feedback.photo_data.feedback %}<p>{{ feedback.photo_data.feedback }}</p>{% endif %}
+  <details>
+    <summary>Twoje zdjęcie i odczytany zapis</summary>
+    <img src="{{ home }}/zdjecie/{{ feedback.photo_id }}" alt="Zdjęcie Twojego rozwiązania" loading="lazy" class="photo-preview">
+    {% if feedback.photo_data.transcription %}<pre class="transcription">{{ feedback.photo_data.transcription }}</pre>{% endif %}
+  </details>
+  {% elif feedback.entries is defined %}
+  {% if feedback.total %}<p>Punkty: <strong>{{ feedback.earned }} z {{ feedback.total }}</strong></p>{% endif %}
+  {{ entries(feedback) }}
+  {% else %}
   <p>Twoja odpowiedź:
     {% if feedback.latex %}${{ feedback.latex }}${% else %}<code>{{ feedback.answer }}</code>{% endif %}
   </p>
+  {% endif %}
   {% if feedback.mistake %}<p>Prawdopodobny błąd: {{ feedback.mistake }}.</p>{% endif %}
   <details>
     <summary>Pełne rozwiązanie</summary>
     {{ solution() }}
   </details>
-  <a href="{{ similar_url }}" role="button" class="secondary wide">Podobne zadanie</a>
-  {% if not worksheet %}
+  {% if has_similar %}<a href="{{ similar_url }}" role="button" class="secondary wide">Podobne zadanie</a>{% endif %}
+  {% if cke_task %}
+  <a href="{{ home }}/cke" role="button" class="wide">Wróć do arkuszy CKE</a>
+  {% elif not worksheet %}
   <a href="{{ home }}/trening" role="button" class="wide">Następne zadanie</a>
   {% endif %}
 </article>
@@ -72,7 +171,9 @@
 
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 
-{% if mode == "self_check" %}
+{% if sitting and self_graded %}
+<p>Rozwiąż to zadanie na kartce. Ocenisz je po zakończeniu arkusza, według klucza.</p>
+{% elif mode == "self_check" %}
 <details{% if typed %} open{% endif %}>
   <summary role="button" class="secondary">Pokaż rozwiązanie wzorcowe</summary>
   {{ solution() }}
@@ -82,7 +183,25 @@
     <button type="submit" name="ocena" value="blad" class="secondary">Miałem błąd</button>
   </form>
 </details>
-{% else %}
+{% elif mode == "proof" and not sitting %}
+<details{% if typed %} open{% endif %}>
+  <summary role="button" class="secondary">Pokaż rozwiązanie wzorcowe i oceń się</summary>
+  {{ solution() }}
+  <form method="post" action="{{ home }}/sprawdz">
+    {{ hidden() }}
+    <fieldset class="criteria">
+      <legend>Zaznacz kryteria, które spełnia Twoje rozwiązanie:</legend>
+      {% for criterion in problem.answer.criteria %}
+      <label>
+        <input type="checkbox" name="kryterium" value="{{ loop.index0 }}">
+        {{ criterion.text }} <span class="muted">({{ criterion.points }} pkt)</span>
+      </label>
+      {% endfor %}
+    </fieldset>
+    <button type="submit">Zapisz ocenę</button>
+  </form>
+</details>
+{% elif mode != "proof" %}
 {% if feedback %}
 <details{% if error %} open{% endif %}>
 <summary>Spróbuj jeszcze raz</summary>
@@ -113,6 +232,17 @@
     </fieldset>
     {% endfor %}
   </div>
+  {% elif mode == "matching" %}
+  {{ field(problem.answer, "", typed, true) }}
+  {% elif mode == "parts" %}
+  <p class="muted">Możesz zostawić podpunkt bez odpowiedzi; punkty liczone są osobno za każdy podpunkt.</p>
+  {% for part in problem.answer.parts %}
+  <fieldset class="part">
+    <legend>{{ part.label }}{% if part.points > 1 %} <span class="muted">({{ part.points }} pkt)</span>{% endif %}</legend>
+    <p>{{ part.statement }}</p>
+    {{ field(part.answer, "p%d"|format(loop.index0), typed, false) }}
+  </fieldset>
+  {% endfor %}
   {% else %}
   {% set kind = problem.answer.kind %}
   <label for="answer">Twoja odpowiedź</label>
@@ -136,11 +266,41 @@
 {% if feedback %}</details>{% endif %}
 {% endif %}
 
+{% if photo_allowed %}
+<details class="photo"{% if photo_open %} open{% endif %}>
+  <summary role="button" class="secondary outline">Prześlij zdjęcie rozwiązania</summary>
+  {% if photo_enabled %}
+  <form method="post" action="{{ home }}/zdjecie" enctype="multipart/form-data" data-photo-form>
+    {{ hidden() }}
+    <p class="muted">Rozwiąż zadanie na kartce i zrób zdjęcie całego rozwiązania (z góry, przy dobrym świetle).
+      Zdjęcie ocenia usługa OpenAI, więc <strong>nie pisz na kartce swojego imienia ani nazwiska</strong>.</p>
+    <input type="file" name="zdjecie" accept="image/*" capture="environment" required>
+    <p class="muted" data-photo-status role="status"></p>
+    <button type="submit">Oceń zdjęcie</button>
+  </form>
+  {% else %}
+  <p class="muted">{{ photo_missing }}</p>
+  {% endif %}
+</details>
+{% endif %}
+
 {% if hint_count %}
 {% include "portal/_hints.html" %}
 {% endif %}
 
-{% if worksheet %}
+{% if sitting %}
+<div class="pager">
+  {% if exercise.index > 0 %}
+  <a href="{{ urls[exercise.index - 1] }}" role="button" class="secondary outline">← Poprzednie</a>
+  {% else %}<span></span>{% endif %}
+  {% if exercise.index + 1 < urls|length %}
+  <a href="{{ urls[exercise.index + 1] }}" role="button" class="secondary outline">Następne →</a>
+  {% else %}<span></span>{% endif %}
+</div>
+<form method="post" action="{{ finish_url }}">
+  <button type="submit" class="secondary">Zakończ arkusz</button>
+</form>
+{% elif worksheet %}
 <div class="pager">
   {% if exercise.index > 0 %}
   <a href="{{ urls[exercise.index - 1] }}" role="button" class="secondary outline">← Poprzednie</a>

@@ -30,11 +30,21 @@
 {% endif %}
 
 {% if categories %}
-<h2>Działy</h2>
+<h2>Kategorie</h2>
 {% for category in categories %}
 <p>
   {{ category.title }}
   <progress value="{{ (category.mastery * 100)|round|int }}" max="100" aria-label="{{ category.title }}"></progress>
+</p>
+{% endfor %}
+{% endif %}
+
+{% if types %}
+<h2>Typy zadań</h2>
+{% for item in types %}
+<p>
+  {{ item.title }}
+  <progress value="{{ (item.mastery * 100)|round|int }}" max="100" aria-label="{{ item.title }}"></progress>
 </p>
 {% endfor %}
 {% endif %}

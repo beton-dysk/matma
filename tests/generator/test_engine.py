@@ -142,7 +142,7 @@ def test_snapshot_shape():
     assert set(data) == {
         "family_id", "variant", "category", "main_skills", "sub_skills", "skills", "sources",
         "seed", "format", "statement", "answer", "choices", "statements", "hints", "solution",
-        "difficulty", "engine_version",
+        "difficulty", "engine_version", "figure",
     }
     assert set(data["answer"]) == {"kind", "value", "latex", "round_to", "form"}
     assert data["family_id"] == RATIONALIZE and data["variant"] == "podstawa_niewymierna"

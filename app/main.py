@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app import auth, db, routes
 from app.config import Settings
+from app.services import photo_grading
 from app.templating import templates
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -113,6 +114,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         settings.data_dir.mkdir(parents=True, exist_ok=True)
         db.migrate(db.db_path(settings.data_dir))
         app.state.secret_key = auth.load_secret_key(settings.data_dir)
+        photo_grading.purge_old_photos(settings.data_dir)
         yield
 
     app = FastAPI(title=settings.app_name, lifespan=lifespan,

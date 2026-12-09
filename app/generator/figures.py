@@ -1,0 +1,433 @@
+"""Server-side SVG figures for problems.
+
+A small, dependency-free builder. Every function returns a complete `<svg>` string that is
+deterministic (same arguments, same bytes), black and white friendly and accessible (`role="img"`
+with a `<title>`). Builders pass only numbers and short labels produced by the generator; all text
+is XML-escaped anyway, and nothing a student types ever reaches a figure.
+
+Coordinates given to the plane and shape helpers are mathematical (y grows up); the helpers flip
+to SVG space themselves. Labels are plain text (Greek letters and `°` are fine), not LaTeX.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Callable, Sequence
+from xml.sax.saxutils import escape
+
+Point = tuple[float, float]
+
+_STROKE = "#111"
+_FONT = "font-family:sans-serif;font-size:14px"
+
+
+def _n(value: float) -> str:
+    """Format a number compactly and stably."""
+    text = f"{value:.2f}".rstrip("0").rstrip(".")
+    return "0" if text in ("-0", "") else text
+
+
+def _esc(text: object) -> str:
+    return escape(str(text), {'"': "&quot;"})
+
+
+class _Svg:
+    """Collects elements and wraps them into one `<svg>` string."""
+
+    def __init__(self, width: float, height: float, title: str) -> None:
+        self.width, self.height, self.title = width, height, title
+        self.parts: list[str] = []
+
+    def add(self, element: str) -> None:
+        self.parts.append(element)
+
+    def line(self, a: Point, b: Point, *, width: float = 1.5, dashed: bool = False, color: str = _STROKE) -> None:
+        dash = ' stroke-dasharray="5 4"' if dashed else ""
+        self.add(
+            f'<line x1="{_n(a[0])}" y1="{_n(a[1])}" x2="{_n(b[0])}" y2="{_n(b[1])}" '
+            f'stroke="{color}" stroke-width="{_n(width)}"{dash}/>'
+        )
+
+    def poly(self, points: Sequence[Point], *, fill: str = "none", closed: bool = True, width: float = 1.5) -> None:
+        tag = "polygon" if closed else "polyline"
+        data = " ".join(f"{_n(x)},{_n(y)}" for x, y in points)
+        self.add(f'<{tag} points="{data}" fill="{fill}" stroke="{_STROKE}" stroke-width="{_n(width)}" stroke-linejoin="round"/>')
+
+    def dot(self, p: Point, radius: float = 3.5, *, filled: bool = True) -> None:
+        fill = _STROKE if filled else "#fff"
+        self.add(f'<circle cx="{_n(p[0])}" cy="{_n(p[1])}" r="{_n(radius)}" fill="{fill}" stroke="{_STROKE}" stroke-width="1.5"/>')
+
+    def text(self, p: Point, label: object, *, anchor: str = "middle", bold: bool = False) -> None:
+        weight = ";font-weight:bold" if bold else ""
+        self.add(
+            f'<text x="{_n(p[0])}" y="{_n(p[1])}" text-anchor="{anchor}" dominant-baseline="central" '
+            f'style="{_FONT}{weight}" fill="{_STROKE}">{_esc(label)}</text>'
+        )
+
+    def render(self) -> str:
+        w, h = _n(self.width), _n(self.height)
+        return (
+            f'<svg xmlns="http://www.w3.org/2000/svg" class="figure-svg" viewBox="0 0 {w} {h}" '
+            f'width="{w}" height="{h}" role="img" aria-label="{_esc(self.title)}">'
+            f"<title>{_esc(self.title)}</title>" + "".join(self.parts) + "</svg>"
+        )
+
+
+def _outward(p: Point, center: Point, distance: float) -> Point:
+    dx, dy = p[0] - center[0], p[1] - center[1]
+    length = math.hypot(dx, dy) or 1.0
+    return (p[0] + dx / length * distance, p[1] + dy / length * distance)
+
+
+def _centroid(points: Sequence[Point]) -> Point:
+    return (sum(p[0] for p in points) / len(points), sum(p[1] for p in points) / len(points))
+
+
+# --- number line ---------------------------------------------------------------------------
+
+
+def number_line(
+    lo: float,
+    hi: float,
+    *,
+    intervals: Sequence[tuple[float | None, float | None, bool, bool]] = (),
+    points: Sequence[tuple[float, str]] = (),
+    step: float = 1,
+    title: str = "Oś liczbowa",
+) -> str:
+    """Number line from `lo` to `hi` with ticks every `step`.
+
+    An interval is `(a, b, a_closed, b_closed)`; `None` means unbounded on that side. Closed ends
+    are filled dots, open ends are empty dots. `points` are `(x, label)` pairs.
+    """
+    if not lo < hi or step <= 0:
+        raise ValueError("number_line needs lo < hi and step > 0")
+    pad, width, y = 30, 420, 50
+    svg = _Svg(width + 2 * pad, 90, title)
+
+    def px(x: float) -> float:
+        return pad + (x - lo) / (hi - lo) * width
+
+    svg.line((pad - 14, y), (pad + width + 14, y))
+    svg.poly([(pad + width + 14, y), (pad + width + 6, y - 4), (pad + width + 6, y + 4)], fill=_STROKE)
+    k = math.ceil(lo / step - 1e-9)
+    while k * step <= hi + 1e-9:
+        x = k * step
+        svg.line((px(x), y - 4), (px(x), y + 4), width=1)
+        svg.text((px(x), y + 18), _n(x))
+        k += 1
+    for a, b, a_closed, b_closed in intervals:
+        left = pad - 14 if a is None else px(max(a, lo))
+        right = pad + width + 14 if b is None else px(min(b, hi))
+        svg.line((left, y), (right, y), width=5)
+        if a is not None:
+            svg.dot((px(a), y), 5, filled=a_closed)
+        if b is not None:
+            svg.dot((px(b), y), 5, filled=b_closed)
+    for x, label in points:
+        svg.dot((px(x), y), 4)
+        svg.text((px(x), y - 18), label, bold=True)
+    return svg.render()
+
+
+# --- coordinate plane ----------------------------------------------------------------------
+
+
+def coordinate_plane(
+    x_range: tuple[float, float],
+    y_range: tuple[float, float],
+    *,
+    points: Sequence[tuple[float, float, str]] = (),
+    lines: Sequence[tuple[Point, Point]] = (),
+    graphs: Sequence[Callable[[float], float] | Sequence[Point]] = (),
+    labels: Sequence[tuple[float, float, str]] = (),
+    grid: bool = True,
+    unit: float = 28,
+    title: str = "Układ współrzędnych",
+) -> str:
+    """Coordinate plane with grid, axes, points, lines and function graphs.
+
+    `lines` are segments `(p, q)` (extend them yourself if you need a full line). A graph is
+    either a callable `f(x)` (sampled; values outside the view are cut) or a list of points.
+    """
+    (x0, x1), (y0, y1) = x_range, y_range
+    if not (x0 < x1 and y0 < y1):
+        raise ValueError("ranges must be increasing")
+    pad = 22
+    width, height = (x1 - x0) * unit, (y1 - y0) * unit
+    svg = _Svg(width + 2 * pad, height + 2 * pad, title)
+
+    def px(x: float, y: float) -> Point:
+        return (pad + (x - x0) * unit, pad + (y1 - y) * unit)
+
+    if grid:
+        for gx in range(math.ceil(x0), math.floor(x1) + 1):
+            svg.line(px(gx, y0), px(gx, y1), width=0.5, color="#bbb")
+        for gy in range(math.ceil(y0), math.floor(y1) + 1):
+            svg.line(px(x0, gy), px(x1, gy), width=0.5, color="#bbb")
+    ox, oy = min(max(0.0, x0), x1), min(max(0.0, y0), y1)
+    svg.line(px(x0, oy), px(x1, oy), width=1.5)
+    svg.line(px(ox, y0), px(ox, y1), width=1.5)
+    ax, ay = px(x1, oy)
+    svg.poly([(ax, ay), (ax - 7, ay - 3.5), (ax - 7, ay + 3.5)], fill=_STROKE)
+    ax, ay = px(ox, y1)
+    svg.poly([(ax, ay), (ax - 3.5, ay + 7), (ax + 3.5, ay + 7)], fill=_STROKE)
+    svg.text((px(x1, oy)[0] - 6, px(x1, oy)[1] + 14), "x")
+    svg.text((px(ox, y1)[0] + 12, px(ox, y1)[1] + 6), "y")
+    for gx in range(math.ceil(x0), math.floor(x1) + 1):
+        if gx != 0 and gx != math.floor(x1):
+            svg.line((px(gx, oy)[0], px(gx, oy)[1] - 3), (px(gx, oy)[0], px(gx, oy)[1] + 3), width=1)
+            svg.text((px(gx, oy)[0], px(gx, oy)[1] + 14), gx)
+    for gy in range(math.ceil(y0), math.floor(y1) + 1):
+        if gy != 0 and gy != math.floor(y1):
+            svg.line((px(ox, gy)[0] - 3, px(ox, gy)[1]), (px(ox, gy)[0] + 3, px(ox, gy)[1]), width=1)
+            svg.text((px(ox, gy)[0] - 10, px(ox, gy)[1]), gy, anchor="end")
+    svg.text((px(ox, oy)[0] - 8, px(ox, oy)[1] + 12), 0, anchor="end")
+
+    for p, q in lines:
+        svg.line(px(*p), px(*q), width=2)
+    for graph in graphs:
+        if callable(graph):
+            samples = 160
+            sampled = [(x0 + (x1 - x0) * i / samples, 0.0) for i in range(samples + 1)]
+            sampled = [(x, graph(x)) for x, _ in sampled]
+        else:
+            sampled = list(graph)
+        run: list[Point] = []
+        for x, y in sampled:
+            if math.isfinite(y) and y0 <= y <= y1:
+                run.append(px(x, y))
+            elif run:
+                svg.poly(run, closed=False, width=2)
+                run = []
+        if len(run) > 1:
+            svg.poly(run, closed=False, width=2)
+    for x, y, label in points:
+        svg.dot(px(x, y), 3.5)
+        if label:
+            cx, cy = px(x, y)
+            svg.text((cx + 10, cy - 10), label, bold=True)
+    for x, y, label in labels:
+        svg.text(px(x, y), label)
+    return svg.render()
+
+
+# --- polygons ------------------------------------------------------------------------------
+
+
+def _arc(svg: _Svg, vertex: Point, a: Point, b: Point, radius: float, label: str | None, right: bool) -> None:
+    """Mark the angle at `vertex` between the rays towards `a` and `b`."""
+    a1 = math.atan2(a[1] - vertex[1], a[0] - vertex[0])
+    a2 = math.atan2(b[1] - vertex[1], b[0] - vertex[0])
+    delta = (a2 - a1 + math.pi) % (2 * math.pi) - math.pi  # signed, in (-pi, pi]
+    if right:
+        s = 11
+        u = (math.cos(a1), math.sin(a1))
+        v = (math.cos(a2), math.sin(a2))
+        p1 = (vertex[0] + u[0] * s, vertex[1] + u[1] * s)
+        p2 = (p1[0] + v[0] * s, p1[1] + v[1] * s)
+        p3 = (vertex[0] + v[0] * s, vertex[1] + v[1] * s)
+        svg.poly([p1, p2, p3], closed=False, width=1.2)
+        return
+    start = (vertex[0] + radius * math.cos(a1), vertex[1] + radius * math.sin(a1))
+    end = (vertex[0] + radius * math.cos(a1 + delta), vertex[1] + radius * math.sin(a1 + delta))
+    sweep = 1 if delta > 0 else 0
+    svg.add(
+        f'<path d="M {_n(start[0])} {_n(start[1])} A {_n(radius)} {_n(radius)} 0 0 {sweep} '
+        f'{_n(end[0])} {_n(end[1])}" fill="none" stroke="{_STROKE}" stroke-width="1.2"/>'
+    )
+    if label:
+        mid = a1 + delta / 2
+        svg.text((vertex[0] + (radius + 13) * math.cos(mid), vertex[1] + (radius + 13) * math.sin(mid)), label)
+
+
+def polygon(
+    vertices: Sequence[tuple[float, float, str]],
+    *,
+    angles: Sequence[tuple[int, str | None]] = (),
+    right_angles: Sequence[int] = (),
+    sides: Sequence[tuple[int, str]] = (),
+    unit: float = 24,
+    title: str = "Wielokąt",
+) -> str:
+    """Polygon (triangle, quadrilateral, ...) from `(x, y, name)` vertices in mathematical coordinates.
+
+    `angles` marks the interior angle at vertex index i with an arc and an optional label,
+    `right_angles` draws the square mark, `sides` labels side i (from vertex i to i+1).
+    """
+    n = len(vertices)
+    if n < 3:
+        raise ValueError("a polygon needs at least three vertices")
+    xs, ys = [v[0] for v in vertices], [v[1] for v in vertices]
+    pad = 34
+    width, height = (max(xs) - min(xs)) * unit, (max(ys) - min(ys)) * unit
+    svg = _Svg(width + 2 * pad, height + 2 * pad, title)
+    pts = [(pad + (x - min(xs)) * unit, pad + (max(ys) - y) * unit) for x, y, _ in vertices]
+    center = _centroid(pts)
+    svg.poly(pts)
+    for i, label in sides:
+        a, b = pts[i % n], pts[(i + 1) % n]
+        svg.text(_outward(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), center, 13), label)
+    for i, label in angles:
+        _arc(svg, pts[i], pts[(i + 1) % n], pts[(i - 1) % n], 18, label, right=False)
+    for i in right_angles:
+        _arc(svg, pts[i], pts[(i + 1) % n], pts[(i - 1) % n], 0, None, right=True)
+    for p, (_, _, name) in zip(pts, vertices, strict=True):
+        svg.text(_outward(p, center, 14), name, bold=True)
+    return svg.render()
+
+
+# --- circles -------------------------------------------------------------------------------
+
+
+def circle(
+    *,
+    points: Sequence[tuple[float, str]] = (),
+    chords: Sequence[tuple[int, int]] = (),
+    center_label: str | None = "O",
+    radii: Sequence[int] = (),
+    arcs: Sequence[tuple[int, int, str]] = (),
+    radius: float = 85,
+    title: str = "Okrąg",
+) -> str:
+    """Circle with labelled points given by their angle in degrees (counter-clockwise from the
+    positive x axis). `chords` and `radii` refer to point indices (a radius goes from the centre;
+    drawing two radii and a chord shows a central angle, two chords from one point an inscribed
+    one). `arcs` are `(i, j, label)`: an arc label placed beside the arc from point i to j."""
+    pad = 34
+    size = 2 * (radius + pad)
+    svg = _Svg(size, size, title)
+    c = (size / 2, size / 2)
+
+    def at(deg: float, r: float = radius) -> Point:
+        return (c[0] + r * math.cos(math.radians(deg)), c[1] - r * math.sin(math.radians(deg)))
+
+    svg.add(f'<circle cx="{_n(c[0])}" cy="{_n(c[1])}" r="{_n(radius)}" fill="none" stroke="{_STROKE}" stroke-width="1.5"/>')
+    pts = [at(deg) for deg, _ in points]
+    for i, j in chords:
+        svg.line(pts[i], pts[j])
+    for i in radii:
+        svg.line(c, pts[i])
+    if center_label is not None:
+        svg.dot(c, 3)
+        svg.text((c[0] + 4, c[1] + 14), center_label, anchor="start")
+    for i, j, label in arcs:
+        a, b = points[i][0], points[j][0]
+        mid = a + ((b - a) % 360) / 2
+        svg.text(at(mid, radius + 16), label)
+    for (deg, name), p in zip(points, pts, strict=True):
+        svg.dot(p, 3)
+        svg.text(at(deg, radius + 15), name, bold=True)
+    return svg.render()
+
+
+# --- solids in oblique projection ----------------------------------------------------------
+
+_SOLIDS = ("cuboid", "prism", "pyramid", "cylinder", "cone", "sphere")
+
+
+def solid(
+    kind: str,
+    *,
+    labels: dict[str, str] | None = None,
+    scale: float = 1.0,
+    title: str | None = None,
+) -> str:
+    """A solid in oblique projection, hidden edges dashed.
+
+    `kind` is one of cuboid, prism (triangular), pyramid (square base), cylinder, cone, sphere.
+    `labels` maps dimension keys to text: `a`, `b` (base edges), `h` (height), `r` (radius),
+    `l` (slant height). Unknown keys are ignored; text is escaped.
+    """
+    if kind not in _SOLIDS:
+        raise ValueError(f"unknown solid {kind!r}; expected one of {_SOLIDS}")
+    labels = labels or {}
+    names = {
+        "cuboid": "Prostopadłościan", "prism": "Graniastosłup", "pyramid": "Ostrosłup",
+        "cylinder": "Walec", "cone": "Stożek", "sphere": "Kula",
+    }
+    s = scale * 100
+    svg = _Svg(300 * scale, 250 * scale, title or names[kind])
+
+    def lab(key: str, p: Point, anchor: str = "middle") -> None:
+        if key in labels:
+            svg.text(p, labels[key], anchor=anchor)
+
+    ox, oy = 50 * scale, 200 * scale  # front bottom-left corner
+    dx, dy = 0.5 * s * 0.8, -0.5 * s * 0.55  # depth vector
+    if kind in ("cuboid", "pyramid"):
+        w, h = 1.4 * s, (1.1 if kind == "cuboid" else 1.3) * s
+        fbl, fbr = (ox, oy), (ox + w, oy)
+        bbl, bbr = (ox + dx, oy + dy), (ox + w + dx, oy + dy)
+        svg.line(fbl, fbr)
+        svg.line(fbr, bbr)
+        svg.line(bbl, bbr, dashed=True)
+        svg.line(fbl, bbl, dashed=True)
+        if kind == "cuboid":
+            ftl, ftr = (ox, oy - h), (ox + w, oy - h)
+            btl, btr = (ox + dx, oy - h + dy), (ox + w + dx, oy - h + dy)
+            svg.poly([ftl, ftr, btr, btl])
+            svg.line(fbl, ftl)
+            svg.line(fbr, ftr)
+            svg.line(bbr, btr)
+            svg.line(bbl, btl, dashed=True)
+            lab("a", (ox + w / 2, oy + 14))
+            lab("b", (ox + w + dx / 2 + 12, oy + dy / 2 + 4))
+            lab("h", (ox - 12, oy - h / 2))
+        else:
+            apex = (ox + (w + dx) / 2, oy - h)
+            for corner in (fbl, fbr, bbr):
+                svg.line(apex, corner)
+            svg.line(apex, bbl, dashed=True)
+            foot = (apex[0], oy + (dy / 2))
+            svg.line(apex, foot, dashed=True)
+            lab("a", (ox + w / 2, oy + 14))
+            lab("h", (apex[0] + 10, (apex[1] + foot[1]) / 2), "start")
+    elif kind == "prism":
+        w, h = 1.3 * s, 1.1 * s
+        a, b, c = (ox, oy), (ox + w, oy), (ox + 0.55 * w + dx * 0.5, oy + dy)
+        up = (0, -h)
+        a2, b2, c2 = ((p[0] + up[0], p[1] + up[1]) for p in (a, b, c))
+        svg.poly([a2, b2, c2])
+        svg.line(a, b)
+        svg.line(b, c, dashed=True)
+        svg.line(a, c, dashed=True)
+        svg.line(a, a2)
+        svg.line(b, b2)
+        svg.line(c, c2, dashed=True)
+        lab("a", ((a[0] + b[0]) / 2, oy + 14))
+        lab("h", (ox - 12, oy - h / 2))
+    elif kind in ("cylinder", "cone"):
+        r, ry = 0.7 * s, 0.22 * s
+        cx, base = ox + r + 10 * scale, oy - 20 * scale
+        top = base - 1.5 * s
+        # base ellipse: front half solid, back half dashed
+        svg.add(f'<path d="M {_n(cx - r)} {_n(base)} A {_n(r)} {_n(ry)} 0 0 0 {_n(cx + r)} {_n(base)}" fill="none" stroke="{_STROKE}" stroke-width="1.5"/>')
+        svg.add(f'<path d="M {_n(cx - r)} {_n(base)} A {_n(r)} {_n(ry)} 0 0 1 {_n(cx + r)} {_n(base)}" fill="none" stroke="{_STROKE}" stroke-width="1.5" stroke-dasharray="5 4"/>')
+        if kind == "cylinder":
+            svg.add(f'<ellipse cx="{_n(cx)}" cy="{_n(top)}" rx="{_n(r)}" ry="{_n(ry)}" fill="none" stroke="{_STROKE}" stroke-width="1.5"/>')
+            svg.line((cx - r, base), (cx - r, top))
+            svg.line((cx + r, base), (cx + r, top))
+            svg.line((cx, base), (cx + r, base), dashed=True)
+            lab("r", (cx + r / 2, base + 12))
+            lab("h", (cx + r + 12, (base + top) / 2), "start")
+        else:
+            apex = (cx, top)
+            svg.line(apex, (cx - r, base))
+            svg.line(apex, (cx + r, base))
+            svg.line(apex, (cx, base), dashed=True)
+            svg.line((cx, base), (cx + r, base), dashed=True)
+            lab("r", (cx + r / 2, base + 12))
+            lab("h", (cx + 8, (base + top) / 2), "start")
+            lab("l", (cx + r / 2 + 14, (base + top) / 2 - 6), "start")
+    else:  # sphere
+        r = 1.0 * s
+        cx, cy = 150 * scale, 125 * scale
+        svg.add(f'<circle cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(r)}" fill="none" stroke="{_STROKE}" stroke-width="1.5"/>')
+        ry = 0.28 * r
+        svg.add(f'<path d="M {_n(cx - r)} {_n(cy)} A {_n(r)} {_n(ry)} 0 0 0 {_n(cx + r)} {_n(cy)}" fill="none" stroke="{_STROKE}" stroke-width="1.2"/>')
+        svg.add(f'<path d="M {_n(cx - r)} {_n(cy)} A {_n(r)} {_n(ry)} 0 0 1 {_n(cx + r)} {_n(cy)}" fill="none" stroke="{_STROKE}" stroke-width="1.2" stroke-dasharray="5 4"/>')
+        svg.line((cx, cy), (cx + r, cy), dashed=True)
+        svg.dot((cx, cy), 2.5)
+        lab("r", (cx + r / 2, cy - 12))
+    return svg.render()

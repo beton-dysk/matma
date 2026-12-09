@@ -2,12 +2,36 @@
 
 {% macro body(problem) %}
 <div class="statement">{{ problem.statement }}</div>
+{% if problem.figure %}<figure class="figure">{{ problem.figure|safe }}</figure>{% endif %}
 {% if problem.choices %}
 <div class="options">
   {% for choice in problem.choices %}
   <div><strong>{{ choice.label }}.</strong> ${{ choice.latex }}$</div>
   {% endfor %}
 </div>
+{% endif %}
+{% if problem.answer.kind == "parts" %}
+<ol class="parts">
+  {% for part in problem.answer.parts %}
+  <li class="part"><strong>{{ part.label }}</strong> {{ part.statement }}{{ options(part.answer) }}</li>
+  {% endfor %}
+</ol>
+{% elif problem.answer.kind == "matching" %}
+{{ options(problem.answer) }}
+<table class="statements-table">
+  <thead>
+    <tr><th scope="col">Pozycja</th>
+      {% for option in problem.answer.options %}<th scope="col" class="mark">{{ option.label }}</th>{% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in problem.answer.rows %}
+    <tr><td>{{ loop.index }}. {{ item }}</td>
+      {% for option in problem.answer.options %}<td class="mark">○</td>{% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
 {% endif %}
 {% if problem.statements %}
 <table class="statements-table">
@@ -23,8 +47,31 @@
 {% endif %}
 {% endmacro %}
 
+{# The options of a choice part or a matching, and the statements of a true/false part. #}
+{% macro options(answer) %}
+{% if answer.kind == "choice" %}
+<div class="options">
+  {% for option in answer.options %}<div><strong>{{ option.label }}.</strong> {{ option.text }}</div>{% endfor %}
+</div>
+{% elif answer.kind == "matching" and answer.options|selectattr("label", "ne", "P")|list|length == answer.options|length %}
+<div class="options">
+  {% for option in answer.options %}<div><strong>{{ option.label }}.</strong> {{ option.text }}</div>{% endfor %}
+</div>
+{% elif answer.kind == "true_false" %}
+<ol class="statements">
+  {% for text in answer.rows %}<li>{{ text }} <span class="mark">P / F</span></li>{% endfor %}
+</ol>
+{% endif %}
+{% endmacro %}
+
 {% macro answer(problem) %}
-{%- if problem.choices -%}
+{%- if problem.answer.kind == "parts" -%}
+  {%- for part in problem.answer.parts %}<strong>{{ part.label }}</strong> ${{ part.answer.latex }}${{ "; " if not loop.last }}{% endfor -%}
+{%- elif problem.answer.kind == "matching" -%}
+  ${{ problem.answer.latex }}$
+{%- elif problem.answer.kind == "proof" -%}
+  zadanie na dowód. Kryteria: {% for criterion in problem.answer.criteria %}{{ criterion.text }} ({{ criterion.points }} pkt){{ "; " if not loop.last }}{% endfor -%}
+{%- elif problem.choices -%}
   {%- for choice in problem.choices if choice.correct %}<strong>{{ choice.label }}</strong>: ${{ choice.latex }}${% endfor -%}
 {%- elif problem.statements -%}
   {%- for statement in problem.statements %}{{ loop.index }} – <strong>{{ "P" if statement.value else "F" }}</strong>{{ ", " if not loop.last }}{% endfor -%}

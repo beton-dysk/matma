@@ -1,4 +1,4 @@
-"""Generator screen: pick a category, family and variant, preview problems and save them (tutor only).
+"""Generator screen: pick a category or a task type, family and variant, preview problems and save them (tutor only).
 
 The browser only holds generation keys; every key is validated and regenerated here.
 """
@@ -15,6 +15,7 @@ from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from starlette.datastructures import FormData
 
+from app import cke
 from app import content as curriculum
 from app.auth import require_tutor
 from app.db import get_db
@@ -74,17 +75,17 @@ def _problem_view(snapshot: dict) -> dict:
     }
 
 
-def _default_category(content, student, areas, counts: dict[str, int]) -> str:
-    """The area of the student's current chapter, else the first area that has families."""
-    ids = [area.id for area in areas]
+def _default_category(content, student, categories, counts: dict[str, int]) -> str:
+    """The category of the student's current chapter, else the first one that has families."""
+    ids = [category.id for category in categories]
     path = content.paths.get(worksheets.MATURA_PATH)
     if student and path:
         chapter = next((c for c in path.chapters if c.id == student["current_chapter"]), None)
-        area = next(
-            (content.skills[s].area for s in chapter.skills if s in content.skills), None
+        found = next(
+            (worksheets.category_of_skill(s) for s in chapter.skills if s in content.skills), None
         ) if chapter else None
-        if area in ids:
-            return area
+        if found in ids:
+            return found
     return next((i for i in ids if counts[i]), ids[0] if ids else "")
 
 
@@ -92,29 +93,40 @@ def _default_category(content, student, areas, counts: dict[str, int]) -> str:
 
 
 @router.get("/generator", response_class=HTMLResponse)
-def index(request: Request, db: Db, uczen: str = "", kategoria: str = "", umiejetnosc: str = ""):
+def index(request: Request, db: Db, uczen: str = "", kategoria: str = "", typ: str = "",
+          umiejetnosc: str = ""):
     content = curriculum.load_content()
     student = find_student(db, uczen)
-    areas = worksheets.matura_areas(content)
-    counts = {area.id: len(worksheets.category_families(content, area.id)) for area in areas}
+    categories = worksheets.matura_categories(content)
+    counts = {c.id: len(worksheets.category_families(content, c.id)) for c in categories}
+    types = cke.load_taxonomy().types
+    type_counts = {t.id: len(worksheets.type_families(content, t.id)) for t in types}
     if kategoria and kategoria not in counts:
         raise HTTPException(status_code=400, detail="Nie ma takiej kategorii.")
+    if typ and typ not in type_counts:
+        raise HTTPException(status_code=400, detail="Nie ma takiego typu zadań.")
     focus = content.skills.get(umiejetnosc)
-    if umiejetnosc and (focus is None or (kategoria or focus.area) not in counts):
+    focus_category = worksheets.category_of_skill(focus.id) if focus else None
+    if umiejetnosc and (focus is None or (kategoria or focus_category) not in counts):
         raise HTTPException(status_code=400, detail="Nie ma takiej umiejętności.")
-    category = kategoria or (focus.area if focus else "") or _default_category(
-        content, student, areas, counts
-    )
+    if typ:  # a task type cuts across the categories
+        category, found = "", worksheets.type_families(content, typ)
+    else:
+        category = kategoria or focus_category or _default_category(
+            content, student, categories, counts
+        )
+        found = worksheets.category_families(content, category)
     # With a skill in focus (from the profile) the families that practise it come first.
     cards = [
         {"family": item, "example": _example(item.id),
          "focus": bool(focus and focus.id in (*item.main_skills, *item.sub_skills))}
-        for item in worksheets.category_families(content, category)
+        for item in found
     ]
     cards.sort(key=lambda card: not card["focus"])
     return _render(
         request, "index.html", students=student_choices(db, student["id"] if student else None),
-        student=student, areas=areas, counts=counts, category=category, cards=cards, focus=focus,
+        student=student, categories=categories, counts=counts, category=category, cards=cards,
+        focus=focus, types=types, type_counts=type_counts, task_type=typ,
         default_count=DEFAULT_COUNT, max_count=worksheets.MAX_PER_FAMILY,
     )
 

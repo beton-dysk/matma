@@ -2,7 +2,9 @@
 
 The corpus holds official CKE exam tasks (matura podstawowa z matematyki) with their keys
 and a catalog of task families (one family = one way of solving). See `content/cke/README.md`.
-Validation of cross references against the skill catalog lives in `tests/test_cke_corpus.py`.
+`content/cke/categories.yaml` holds the matura categories (a mapping layer above the skill areas) and
+the cross-cutting task types. Validation of cross references against the skill catalog lives in
+`tests/test_cke_corpus.py`.
 """
 
 from __future__ import annotations
@@ -31,6 +33,7 @@ class CkeTask:
     points: int
     format: str
     category: str
+    types: tuple[str, ...]
     family: str
     main_skills: tuple[str, ...]
     sub_skills: tuple[str, ...]
@@ -40,6 +43,7 @@ class CkeTask:
     answer: object
     key: tuple[str, ...]
     solve_rate: float | None
+    in_scope: bool = True  # False: the topic is outside the current (formula 2023) matura requirements
 
     @property
     def ref(self) -> str:
@@ -52,6 +56,7 @@ class Exam:
     title: str
     sources: tuple[str, ...]
     tasks: tuple[CkeTask, ...]
+    formula: int = 2023  # matura formula the sheet belongs to: 2015 or 2023
 
 
 @dataclass(frozen=True)
@@ -59,12 +64,54 @@ class Family:
     id: str
     title: str
     category: str
+    types: tuple[str, ...]
     method: str
     main_skills: tuple[str, ...]
     sub_skills: tuple[str, ...]
     sources: tuple[str, ...]
     variants: tuple[str, ...]
     status: str
+
+
+@dataclass(frozen=True)
+class Category:
+    id: str
+    title: str
+    skills: tuple[str, ...]  # skill ids or prefixes ending in `*`
+
+    def covers(self, skill_id: str) -> bool:
+        return any(
+            skill_id.startswith(entry[:-1]) if entry.endswith("*") else skill_id == entry
+            for entry in self.skills
+        )
+
+
+@dataclass(frozen=True)
+class TaskType:
+    id: str
+    title: str
+
+
+@dataclass(frozen=True)
+class Taxonomy:
+    """Categories (in curriculum order) and task types of `content/cke/categories.yaml`."""
+
+    categories: tuple[Category, ...]
+    types: tuple[TaskType, ...]
+
+    def category(self, category_id: str) -> Category | None:
+        return next((c for c in self.categories if c.id == category_id), None)
+
+    def type(self, type_id: str) -> TaskType | None:
+        return next((t for t in self.types if t.id == type_id), None)
+
+    def categories_of_skill(self, skill_id: str) -> list[str]:
+        return [c.id for c in self.categories if c.covers(skill_id)]
+
+    def category_of_skill(self, skill_id: str) -> str | None:
+        """The category of a skill (the first one when a catalog is misconfigured), or None."""
+        found = self.categories_of_skill(skill_id)
+        return found[0] if found else None
 
 
 @dataclass(frozen=True)
@@ -84,6 +131,34 @@ class Corpus:
 
     def tasks_of_family(self, family_id: str) -> list[CkeTask]:
         return [task for task in self.tasks() if task.family == family_id]
+
+
+def load_taxonomy(root: Path | None = None) -> Taxonomy:
+    return _taxonomy_cached(Path(root) if root else CKE_DIR)
+
+
+@lru_cache(maxsize=4)
+def _taxonomy_cached(root: Path) -> Taxonomy:
+    data = _read(root / "categories.yaml")
+    return Taxonomy(
+        categories=tuple(
+            Category(str(c["id"]), str(c["title"]), tuple(str(s) for s in c["skills"]))
+            for c in data["categories"]
+        ),
+        types=tuple(TaskType(str(t["id"]), str(t["title"])) for t in data["types"]),
+    )
+
+
+@lru_cache(maxsize=1)
+def family_types() -> dict[str, tuple[str, ...]]:
+    """Task types of every catalog family, by family id."""
+    return {f.id: f.types for f in load_corpus().families.values()}
+
+
+@lru_cache(maxsize=1)
+def family_categories() -> dict[str, str]:
+    """Category of every catalog family, by family id."""
+    return {f.id: f.category for f in load_corpus().families.values()}
 
 
 def load_corpus(root: Path | None = None) -> Corpus:
@@ -116,6 +191,7 @@ def _parse_exam(data: dict, where: str) -> Exam:
         title=str(data["title"]),
         sources=tuple(data["sources"]),
         tasks=tasks,
+        formula=int(data.get("formula", 2023)),
     )
 
 
@@ -130,6 +206,7 @@ def _parse_task(exam: str, entry: dict, where: str) -> CkeTask:
         points=int(entry["points"]),
         format=entry["format"],
         category=entry["category"],
+        types=tuple(entry.get("types") or ()),
         family=entry["family"],
         main_skills=tuple(skills["main"]),
         sub_skills=tuple(skills.get("sub") or ()),
@@ -139,6 +216,7 @@ def _parse_task(exam: str, entry: dict, where: str) -> CkeTask:
         answer=entry["answer"],
         key=tuple(str(step) for step in entry["key"]),
         solve_rate=entry.get("solve_rate"),
+        in_scope=bool(entry.get("in_scope", True)),
     )
 
 
@@ -149,6 +227,7 @@ def _parse_families(data: dict) -> dict[str, Family]:
             id=entry["id"],
             title=str(entry["title"]),
             category=entry["category"],
+            types=tuple(entry.get("types") or ()),
             method=str(entry["method"]).strip(),
             main_skills=tuple(entry["main_skills"]),
             sub_skills=tuple(entry.get("sub_skills") or ()),

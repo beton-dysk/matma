@@ -59,10 +59,68 @@
     </span>
   </p>
   <p>{{ item.statement }}</p>
+  {% set composite = item.composite %}
+  {% set photo = item.photo %}
+  {% if photo %}
+  <p class="muted">
+    Ocena zdjęcia: <strong>{{ photo.earned }} z {{ photo.total }}</strong>
+    {% if photo.override %}(punkty ustawione ręcznie; model dał {{ photo.grading.earned }}){% endif %}
+    · model: {{ photo.grading.model }}
+  </p>
+  {% if photo.has_photo %}
+  <details>
+    <summary>Zdjęcie ucznia</summary>
+    <img src="/uczniowie/{{ student.id }}/proby/{{ item.row.id }}/zdjecie" alt="Zdjęcie rozwiązania ucznia" loading="lazy" style="max-width: 100%; height: auto;">
+  </details>
+  {% else %}
+  <p class="muted">Zdjęcie zostało już usunięte (przechowujemy je 180 dni).</p>
+  {% endif %}
+  <details>
+    <summary>Odczytany zapis, kryteria i uwagi</summary>
+    <pre style="white-space: pre-wrap;">{{ photo.grading.transcription }}</pre>
+    <p>Odczytana odpowiedź końcowa: <code>{{ photo.grading.final_answer }}</code></p>
+    <ul>
+      {% for c in photo.grading.criteria %}
+      <li>{{ "✅" if c.met else "❌" }} {{ c.text }} ({{ c.points }}/{{ c.max }} pkt){% if c.comment %} – {{ c.comment }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% if photo.skills %}<p>Słabe umiejętności: {{ photo.skills|join(", ") }}.</p>{% endif %}
+    {% if photo.mistakes %}<p>Wykryte błędy: {{ photo.mistakes|join(", ") }}.</p>{% endif %}
+    {% if photo.grading.feedback %}<p>Uwaga dla ucznia: {{ photo.grading.feedback }}</p>{% endif %}
+  </details>
+  <form method="post" action="/uczniowie/{{ student.id }}/proby/{{ item.row.id }}/punkty">
+    <label>Punkty (0–{{ photo.total }}), zastępują ocenę modelu
+      <input type="number" name="punkty" min="0" max="{{ photo.total }}" value="{{ photo.earned }}" required>
+    </label>
+    <label>Uwaga dla ucznia (opcjonalnie)
+      <input type="text" name="uwaga" maxlength="500" value="{{ photo.override.note if photo.override else '' }}">
+    </label>
+    <button type="submit" class="secondary">Zapisz punkty</button>
+  </form>
+  {% elif composite %}
+  <p class="muted">
+    Punkty: <strong>{{ composite.earned }} z {{ composite.total }}</strong> · podpowiedzi: {{ item.row.hints_used }}
+  </p>
+  {% if composite.kind == "proof" %}
+  <form method="post" action="/uczniowie/{{ student.id }}/proby/{{ item.row.id }}/ocena">
+    <fieldset>
+      <legend>{{ "Ocena korepetytora" if composite.reviewed else "Samoocena ucznia" }} (kryteria oceniania):</legend>
+      {% for criterion in composite.criteria %}
+      <label>
+        <input type="checkbox" name="kryterium" value="{{ loop.index0 }}"{% if criterion.accepted %} checked{% endif %}>
+        {{ criterion.text }} ({{ criterion.points }} pkt)
+      </label>
+      {% endfor %}
+    </fieldset>
+    <button type="submit" class="secondary">Zapisz ocenę</button>
+  </form>
+  {% endif %}
+  {% else %}
   <p class="muted">
     Odpowiedź: <code>{{ item.row.answer_raw }}</code> · podpowiedzi: {{ item.row.hints_used }}
     {% if item.mistake %}· prawdopodobny błąd: {{ item.mistake }}{% endif %}
   </p>
+  {% endif %}
 </article>
 {% endfor %}
 {% else %}

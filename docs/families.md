@@ -67,13 +67,13 @@ uv run python -c "from app.generator import core; print(core.generate('real.perc
 |---|---|
 | `id` | `<category>.<name>`. Stored in worksheets and attempts, so never rename it. Matches the id in `content/cke/families.yaml`. |
 | `title` | Polish name shown to the tutor. |
-| `category` | An area id of `content/skills/` (`real`, `expr`, `eq`, ...). The generator groups families by it. |
+| `category` | An area id of `content/skills/` (`real`, `expr`, `eq`, ...); it names the module and the id prefix. The generator screen and the profile group families by the *CKE category* instead: the `category` of the catalog entry in `content/cke/families.yaml` (an id of `content/cke/categories.yaml`), else the category of the first main skill. Task types (`proof`, `optimization`, ...) also come from the catalog entry. |
 | `main_skills` | The skills the task is about, e.g. arithmetic sequences. At least one; every one must exist. A family whose main skill is extended is hidden (only matura podstawowa is offered). |
 | `sub_skills` | Supporting steps, e.g. factoring out. Must not repeat a main skill. |
 | `sources` | CKE task references `<exam>/<number>` such as `2023-05/7` or `2023-05/12.1`; they must exist in `content/cke/exams/`. Empty for the example families. |
 | `variants` | Non-empty tuple of layout variant names, written in lower-case ASCII Polish words with underscores (`iloczyn`, `jeden_pierwiastek`): the tutor sees them in the generator with the underscores replaced by spaces. A family with one layout still needs one name. |
 | `formats` | Any of `open`, `choice`, `true_false`, `self_check`; the first one is the default. |
-| `answer_kind` | `number`, `expression`, `set`, `interval`, `choice`, `true_false` or `self_check`. |
+| `answer_kind` | `number`, `expression`, `set`, `interval`, `choice`, `true_false`, `self_check` or a composite kind: `parts`, `matching`, `proof` (open format only, see `docs/architecture.md`). |
 | `difficulty` | 1-5, fixed for the family. A mapping `{variant: level}` (one entry per variant) makes it depend on the variant. |
 | `bounds` | `Bounds(max_abs, max_denominator)`: limits for the numbers in the answer. |
 
@@ -107,7 +107,7 @@ Use only exact SymPy values (`Integer`, `Rational`, `sqrt`, `pi`, `log`). Floats
 
 ### Claims
 
-`claims` prove that the exercise and the answer match. Each claim is either an expression that must equal zero or a pair `(a, b)` that must be equal (numbers, expressions in `x`, or sets). At least one claim is required except for `self_check` answers.
+`claims` prove that the exercise and the answer match. Each claim is either an expression that must equal zero or a pair `(a, b)` that must be equal (numbers, expressions in `x`, or sets). At least one claim is required except for `self_check` and `proof` answers.
 
 Compute the claimed value **from the numbers shown in the statement**, not from the steps that produced the answer. A claim that repeats the construction proves nothing. A failed claim is retried, but the test harness treats it as a bug.
 
@@ -118,11 +118,14 @@ Build them with `app/generator/answers.py`:
 | Function | Kind |
 |---|---|
 | `answers.number(value, round_to=None, form=())` | exact number, or rounded to `round_to` decimals |
-| `answers.expression(value, form=())` | expression in `x` (`from app.generator.compare import X`) |
+| `answers.expression(value, form=())` | expression in `x` or in `a, b, c, m, n, y` (`from app.generator.compare import X, VARIABLES`) |
 | `answers.finite_set([a, b])` | finite set |
 | `answers.interval(sympy_set)` | union of intervals, e.g. `Union(Interval(-oo, 2), Interval.open(5, oo))` |
 | `answers.choice("B")`, `answers.true_false([...])` | exercises that are choices by nature |
 | `answers.self_check(latex)` | proofs: the student compares with the model answer |
+| `answers.multi_part([answers.part(label, statement, answer, points=1)])` | sub-answers (11.1, 11.2, ...), partial credit |
+| `answers.matching(pairs, rows, options)`, `answers.true_false_pairs(values, rows)` | pairs such as 1-B, 2-A or P/F, checked per item |
+| `answers.proof([Criterion(text, points)])` | a proof with the CKE scoring criteria as a checklist |
 
 The value is stored in the safe-parser syntax and read back only by that parser, so it must fit the parser's limits (200 characters). Pass `latex=` when the default rendering is not what you want to show.
 
@@ -172,3 +175,25 @@ Stored worksheets and keys regenerate problems from their generation key. If a c
 - the snapshot carries the category, skills and sources of the family.
 
 `tests/generator/test_content_links.py` checks that categories, skills and CKE sources exist and that ids are unique. Add focused tests in `tests/generator/` for anything specific, such as a reference exercise of a CKE task. Keep the whole harness fast: slow `simplify` calls in a builder are multiplied by thousands of generations.
+
+## Figures
+
+A draft may carry a drawing: set `Draft.figure` to an SVG string built with `app/generator/figures.py`. It is stored in the snapshot as `figure` (`null` when absent) and shown under the statement in the generator, worksheets, print and the student portal (inline SVG, responsive, black and white).
+
+Builders: `number_line` (intervals, points), `coordinate_plane` (grid, axes, points, segments, graphs from a callable or sampled points), `polygon` (vertex labels, angle arcs, right-angle marks, side labels), `circle` (points by angle, chords, radii, arc labels) and `solid` (cuboid, prism, pyramid, cylinder, cone, sphere with dashed hidden edges). Output is deterministic and all text is escaped; pass only numbers and short labels from the builder, never user input.
+
+```python
+from app.generator import figures
+
+return Draft(
+    statement="Oblicz miarę kąta α.",
+    figure=figures.polygon(
+        [(0, 0, "A"), (6, 0, "B"), (2, 4, "C")],
+        angles=[(0, "α"), (1, "40°")],
+        sides=[(0, "6")],
+    ),
+    ...
+)
+```
+
+Old snapshots without `figure` still load, and existing families generate the same output, so `ENGINE_VERSION` stays.

@@ -109,6 +109,28 @@
       {{ training.START_DIFFICULTY }}, rośnie po {{ training.RAISE_AFTER }} poprawnych odpowiedziach z
       rzędu i spada po {{ training.LOWER_AFTER }} błędnych.</li>
   </ul>
+  <h3>Zdjęcia rozwiązań</h3>
+  <p>Zamiast wpisywać odpowiedź, uczeń może zrobić zdjęcie rozwiązania z kartki (przycisk „Prześlij
+    zdjęcie rozwiązania” pod zadaniem; na telefonie otwiera się aparat). To dobry sposób dla zadań
+    otwartych, dowodów i zadań z kilku podpunktów. Zdjęcie ocenia model wizyjny: przepisuje
+    rozwiązanie, przyznaje punkty za kolejne kryteria klucza, wskazuje słabe umiejętności i typowe
+    błędy oraz pisze uczniowi krótką uwagę.</p>
+  <ul>
+    <li>Ocena modelu może się mylić. W zakładce „Wyniki” zobaczysz zdjęcie, odczytany zapis i
+      punkty, i możesz <strong>ustawić własne punkty</strong>; Twoja ocena zastępuje ocenę modelu
+      także w profilu.</li>
+    <li>Wynik zdjęcia liczy się do profilu osobno dla każdej umiejętności zadania, z mniejszą wagą niż
+      automatyczne sprawdzenie, bo ocena modelu jest mniej pewna.</li>
+    <li><strong>Zdjęcia wysyłane są do firmy OpenAI.</strong> Powiedz uczniowi, żeby nie pisał na
+      kartce imienia ani nazwiska i nie fotografował niczego poza rozwiązaniem. Z zapisanego pliku
+      usuwamy dane EXIF (w tym lokalizację).</li>
+    <li>Zdjęcia przechowujemy {{ photo.RETENTION_DAYS }} dni (oceny zostają) i kasujemy razem z uczniem.</li>
+    <li>Obowiązują limity: {{ photo.daily_limit() }} zdjęć dziennie na ucznia i
+      {{ photo.monthly_limit() }} miesięcznie w całej aplikacji (zmienne <code>PHOTO_DAILY_LIMIT</code>,
+      <code>PHOTO_MONTHLY_LIMIT</code>). Gdy brakuje klucza usługi lub limit jest wyczerpany, uczeń
+      dostaje komunikat i może wpisać odpowiedź albo porównać się z rozwiązaniem wzorcowym.</li>
+    <li>Zdjęć nie można dołączać podczas arkusza na czas.</li>
+  </ul>
   <h3>Wyniki i sugestie</h3>
   <p>Zakładka „Wyniki” pokazuje skuteczność w każdej umiejętności z ostatnich
     {{ results.ACCURACY_DAYS }} dni oraz ostatnie próby. Aplikacja proponuje zmianę statusu, ale
@@ -133,8 +155,10 @@
       przestaje działać. Link zarchiwizowanego ucznia też nie działa.</li>
     <li><strong>Eksport (JSON)</strong> pobiera dane jednego ucznia; na liście uczniów pobierzesz
       wszystkie dane. Eksport nie zawiera linków.</li>
-    <li><strong>Usuń</strong> kasuje na zawsze wszystkie dane ucznia, także przypisane mu zestawy i
-      rozwiązania.</li>
+    <li><strong>Usuń</strong> kasuje na zawsze wszystkie dane ucznia, także przypisane mu zestawy,
+      rozwiązania i zdjęcia.</li>
+    <li>Zdjęcia rozwiązań trafiają do OpenAI (ocena automatyczna); uczeń nie powinien podpisywać
+      kartki imieniem ani nazwiskiem.</li>
   </ul>
 </section>
 

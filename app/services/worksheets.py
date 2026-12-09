@@ -18,6 +18,7 @@ import sqlite3
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 
+from app import cke
 from app.content import Area, Content
 from app.generator import core
 from app.services import skills
@@ -76,6 +77,8 @@ def snapshot_family(snapshot: Mapping) -> core.Family | None:
 
 def problem_title(snapshot: Mapping) -> str:
     """The title of the family of a snapshot, or a neutral one for a removed family."""
+    if snapshot.get("cke_ref"):
+        return f"Zadanie CKE {snapshot['cke_ref']}"
     found = snapshot_family(snapshot)
     return found.title if found else FALLBACK_TITLE
 
@@ -101,13 +104,52 @@ def matura_areas(content: Content) -> list[Area]:
     return [area for area in content.areas if area.id in used]
 
 
+def matura_categories(content: Content) -> list[cke.Category]:
+    """The categories of `content/cke/categories.yaml` that cover a skill of the matura path."""
+    path = content.paths.get(MATURA_PATH)
+    if path is None:
+        return []
+    taxonomy = cke.load_taxonomy()
+    used = {
+        taxonomy.category_of_skill(skill_id)
+        for chapter in path.chapters
+        for skill_id in chapter.skills
+    }
+    return [category for category in taxonomy.categories if category.id in used]
+
+
+def category_of_skill(skill_id: str) -> str | None:
+    return cke.load_taxonomy().category_of_skill(skill_id)
+
+
+def family_category(item: core.Family) -> str | None:
+    """The category of a family: from the CKE catalog, else from its first main skill."""
+    found = cke.family_categories().get(item.id)
+    if found:
+        return found
+    return category_of_skill(item.main_skills[0]) if item.main_skills else None
+
+
+def family_types(item: core.Family) -> tuple[str, ...]:
+    """The task types of a family (from the CKE catalog; none for a family outside it)."""
+    return cke.family_types().get(item.id, ())
+
+
+def _basic_families(content: Content) -> list[core.Family]:
+    return sorted(
+        (item for item in core.all_families() if is_basic(content, item)),
+        key=lambda item: (item.title, item.id),
+    )
+
+
 def category_families(content: Content, category: str) -> list[core.Family]:
-    """The basic families of an area, by title."""
-    found = [
-        item for item in core.all_families()
-        if item.category == category and is_basic(content, item)
-    ]
-    return sorted(found, key=lambda item: (item.title, item.id))
+    """The basic families of a category, by title."""
+    return [item for item in _basic_families(content) if family_category(item) == category]
+
+
+def type_families(content: Content, task_type: str) -> list[core.Family]:
+    """The basic families with a task type (proof, optimization, ...), by title."""
+    return [item for item in _basic_families(content) if task_type in family_types(item)]
 
 
 def chapter_families(content: Content, path_id: str, chapter_id: str) -> list[core.Family]:
