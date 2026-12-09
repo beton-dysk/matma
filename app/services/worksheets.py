@@ -77,6 +77,8 @@ def snapshot_family(snapshot: Mapping) -> core.Family | None:
 
 def problem_title(snapshot: Mapping) -> str:
     """The title of the family of a snapshot, or a neutral one for a removed family."""
+    if snapshot.get("cke_ref"):
+        return f"Zadanie CKE {snapshot['cke_ref']}"
     found = snapshot_family(snapshot)
     return found.title if found else FALLBACK_TITLE
 

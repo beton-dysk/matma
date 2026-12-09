@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Arkusze CKE – matma{% endblock %}
+{% block head %}{% include "worksheets/_style.html" %}{% endblock %}
+
+{% block content %}
+<h1>Arkusze CKE</h1>
+{% if assigned >= 0 %}<p role="status">Przypisano: {{ assigned }}.</p>{% endif %}
+
+<h2>Arkusze</h2>
+<div class="overflow-auto">
+  <table>
+    <thead>
+      <tr><th scope="col">Arkusz</th><th scope="col">Zadania</th><th scope="col">Punkty</th><th scope="col">Przypisz cały arkusz</th></tr>
+    </thead>
+    <tbody>
+      {% for exam, points in sheets %}
+      <tr>
+        <td><a href="/cke?egzamin={{ exam.exam|urlencode }}">{{ exam.title }}</a></td>
+        <td>{{ exam.tasks|length }}</td>
+        <td>{{ points }}</td>
+        <td>
+          <form method="post" action="/cke/przypisz" class="actions">
+            <input type="hidden" name="egzamin" value="{{ exam.exam }}">
+            <input type="hidden" name="caly" value="1">
+            <select name="uczen" aria-label="Uczeń" required>
+              <option value="">— uczeń —</option>
+              {% for student in students %}<option value="{{ student.id }}">{{ student.name }}</option>{% endfor %}
+            </select>
+            <button type="submit" class="secondary">Przypisz</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Zadania</h2>
+<form method="get" action="/cke" class="actions">
+  <select name="egzamin" aria-label="Arkusz">
+    <option value="">wszystkie arkusze</option>
+    {% for exam in exams %}<option value="{{ exam.exam }}"{% if selected.egzamin == exam.exam %} selected{% endif %}>{{ exam.title }}</option>{% endfor %}
+  </select>
+  <select name="kategoria" aria-label="Kategoria">
+    <option value="">wszystkie kategorie</option>
+    {% for category in taxonomy.categories %}<option value="{{ category.id }}"{% if selected.kategoria == category.id %} selected{% endif %}>{{ category.title }}</option>{% endfor %}
+  </select>
+  <select name="typ" aria-label="Typ zadania">
+    <option value="">wszystkie typy</option>
+    {% for type in taxonomy.types %}<option value="{{ type.id }}"{% if selected.typ == type.id %} selected{% endif %}>{{ type.title }}</option>{% endfor %}
+  </select>
+  <select name="format" aria-label="Rodzaj">
+    <option value="">wszystkie rodzaje</option>
+    {% for key, label in formats.items() %}<option value="{{ key }}"{% if selected.format == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button type="submit">Filtruj</button>
+</form>
+
+<p class="muted">Znaleziono: {{ tasks|length }}.</p>
+{% if tasks %}
+<form method="post" action="/cke/przypisz">
+  <div class="actions">
+    <select name="uczen" aria-label="Uczeń" required>
+      <option value="">— uczeń —</option>
+      {% for student in students %}<option value="{{ student.id }}">{{ student.name }}</option>{% endfor %}
+    </select>
+    {% if selected.egzamin %}<input type="hidden" name="egzamin" value="{{ selected.egzamin }}">{% endif %}
+    <button type="submit"{% if not selected.egzamin %} disabled title="Wybierz arkusz, aby przypisać zaznaczone zadania"{% endif %}>Przypisz zaznaczone</button>
+  </div>
+  <div class="overflow-auto">
+    <table>
+      <thead>
+        <tr><th></th><th scope="col">Zadanie</th><th scope="col">Pkt</th><th scope="col">Rodzaj</th><th scope="col">Kategoria</th><th scope="col">Typy</th></tr>
+      </thead>
+      <tbody>
+        {% for task in tasks %}
+        <tr>
+          <td>{% if selected.egzamin %}<input type="checkbox" name="zadania" value="{{ task.ref }}" aria-label="Zaznacz {{ task.ref }}">{% endif %}</td>
+          <td><a href="/cke/zadanie/{{ task.exam|urlencode }}/{{ task.number|urlencode }}">{{ task.exam }} / {{ task.number }}</a></td>
+          <td>{{ task.points }}</td>
+          <td>{{ formats[task.format] }}</td>
+          <td>{{ categories.get(task.category, task.category) }}</td>
+          <td>{% for id in task.types %}<span class="badge">{{ types.get(id, id) }}</span> {% endfor %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

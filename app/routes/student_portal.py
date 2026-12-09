@@ -29,7 +29,7 @@ from app.generator import checker, core, mistakes, parser
 from app.generator.answers import COMPOSITE_KINDS
 from app.routes.students import format_datetime
 from app.services import profile as bayes
-from app.services import skills, training, worksheets
+from app.services import cke_practice, skills, training, worksheets
 from app.templating import templates
 
 CHECKS_PER_MINUTE = 30
@@ -129,9 +129,13 @@ class Exercise:
     worksheet: worksheets.Worksheet | None = None
     variant: str = "A"
     index: int = 0
+    cke_ref: str = ""  # an original CKE task (`<exam>/<number>`)
+    sitting: int | None = None  # the timed sheet sitting it is solved in
 
     @property
     def identity(self) -> tuple:
+        if self.cke_ref:
+            return ("cke", self.cke_ref, self.sitting)
         if self.worksheet is None:
             return ("key", self.key)
         return ("item", self.worksheet.id, self.variant, self.index)
@@ -139,12 +143,22 @@ class Exercise:
     @property
     def fields(self) -> dict[str, str]:
         """The hidden form fields (and query parameters) that identify the exercise."""
+        if self.cke_ref:
+            fields = {"cke": self.cke_ref}
+            if self.sitting is not None:
+                fields["arkusz"] = str(self.sitting)
+            return fields
         if self.worksheet is None:
             return {"klucz": self.key}
         return {"zestaw": str(self.worksheet.id), "wariant": self.variant, "nr": str(self.index)}
 
     def url(self, token: str, **query) -> str:
-        if self.worksheet is None:
+        if self.cke_ref and self.sitting is not None:
+            path = f"/u/{token}/cke/arkusz/{self.sitting}/{self.index}"
+        elif self.cke_ref:
+            path = f"/u/{token}/cke/zadanie"
+            query = {"cke": self.cke_ref, **query}
+        elif self.worksheet is None:
             path = f"/u/{token}/zadanie"
             query = {"klucz": self.key, **query}
         else:
@@ -186,8 +200,36 @@ def _key_exercise(key: str) -> Exercise:
     return Exercise(problem, key=worksheets.generation_key(problem))
 
 
+def _own_sitting(db: sqlite3.Connection, student: sqlite3.Row,
+                 sitting_id: str) -> cke_practice.Sitting:
+    sitting = cke_practice.load_sitting(db, _number(sitting_id))
+    if sitting is None or sitting.student_id != student["id"]:
+        raise PortalNotFound
+    return sitting
+
+
+def _cke_exercise(db: sqlite3.Connection, student: sqlite3.Row, ref: str,
+                  sitting_id: str = "") -> Exercise:
+    """An original task: one assigned to the student, or a task of one of their sittings."""
+    task = cke_practice.find_task(ref)
+    if task is None:
+        raise PortalNotFound
+    if sitting_id:
+        sitting = _own_sitting(db, student, sitting_id)
+        exam = cke_practice.find_exam(sitting.exam)
+        if exam is None or task not in exam.tasks:
+            raise PortalNotFound
+        return Exercise(cke_practice.snapshot(task), cke_ref=ref, sitting=sitting.id,
+                        index=exam.tasks.index(task))
+    if not cke_practice.is_assigned(db, student["id"], task):
+        raise PortalNotFound
+    return Exercise(cke_practice.snapshot(task), cke_ref=ref)
+
+
 def _exercise(db: sqlite3.Connection, student: sqlite3.Row,
               fields: Mapping[str, str]) -> Exercise:
+    if "cke" in fields:
+        return _cke_exercise(db, student, str(fields["cke"]), str(fields.get("arkusz", "")))
     if "zestaw" in fields:
         return _item_exercise(db, student, str(fields["zestaw"]),
                               str(fields.get("wariant", "")), str(fields.get("nr", "")))
@@ -423,8 +465,11 @@ def _own_attempt(db: sqlite3.Connection, student: sqlite3.Row, exercise: Exercis
     ).fetchone()
     if row is None:
         raise PortalNotFound
-    if exercise.worksheet is None:
+    if exercise.cke_ref:
+        matches = (row["cke_ref"], row["sitting_id"]) == (exercise.cke_ref, exercise.sitting)
+    elif exercise.worksheet is None:
         matches = (row["item_index"] is None
+                   and row["cke_ref"] is None
                    and worksheets.generation_key(json.loads(row["problem"])) == exercise.key)
     else:
         matches = (row["worksheet_id"], row["variant"], row["item_index"]) == (
@@ -433,6 +478,24 @@ def _own_attempt(db: sqlite3.Connection, student: sqlite3.Row, exercise: Exercis
     if not matches:
         raise PortalNotFound
     return row
+
+
+def _sitting_nav(db: sqlite3.Connection, student: sqlite3.Row,
+                 sitting: cke_practice.Sitting) -> dict:
+    """The task dots and the countdown of a sitting."""
+    exam = cke_practice.find_exam(sitting.exam)
+    tasks = exam.tasks if exam else ()
+    answered = cke_practice.latest_attempts(db, sitting.id)
+    token = student["link_token"]
+    return {
+        "urls": [Exercise({}, cke_ref=t.ref, sitting=sitting.id, index=i).url(token)
+                 for i, t in enumerate(tasks)],
+        "answered_refs": set(answered),
+        "task_refs": [t.ref for t in tasks],
+        "seconds_left": sitting.seconds_left(),
+        "deadline": sitting.deadline_at,
+        "finish_url": f"/u/{token}/cke/arkusz/{sitting.id}/koniec",
+    }
 
 
 def _progress(db: sqlite3.Connection, student_id: int,
@@ -466,12 +529,19 @@ def _render(request: Request, page: str, student: sqlite3.Row, status_code: int 
 
 def _exercise_page(request: Request, db: sqlite3.Connection, student: sqlite3.Row,
                    exercise: Exercise, *, status_code: int = 200, error: str = "",
-                   feedback: dict | None = None,
+                   feedback: dict | None = None, saved: str = "",
                    typed: Mapping[str, str] | None = None) -> HTMLResponse:
     token = student["link_token"]
     problem = exercise.problem
     shown = _state(request).hints_used((student["id"], *exercise.identity))
-    context: dict = {}
+    context: dict = {"has_similar": True, "cke_task": None, "sitting": None}
+    if exercise.cke_ref:
+        task = cke_practice.find_task(exercise.cke_ref)
+        context.update(cke_task=task, has_similar=cke_practice.similar_family(task) is not None)
+        if exercise.sitting is not None:
+            sitting = cke_practice.load_sitting(db, exercise.sitting)
+            context.update(sitting=sitting, **_sitting_nav(db, student, sitting))
+            context["has_similar"] = False
     if worksheet := exercise.worksheet:
         progress = _progress(db, student["id"], worksheet, exercise.variant)
         urls = [
@@ -482,11 +552,12 @@ def _exercise_page(request: Request, db: sqlite3.Connection, student: sqlite3.Ro
     mode = input_mode(problem)
     return _render(
         request, "exercise.html", student, status_code, exercise=exercise, problem=problem,
-        title=_title(problem), mode=mode, error=error, feedback=feedback, typed=typed or {},
+        title=_title(problem), mode=mode, error=error, feedback=feedback, saved=saved, typed=typed or {},
         labels=[c["label"] for c in problem.get("choices") or ()] or list(mistakes.LABELS),
         choices={c["label"]: c["latex"] for c in problem.get("choices") or ()},
         hints=problem["hints"][:shown], hint_count=len(problem["hints"]),
         similar_url=f"/u/{token}/podobne?{urlencode(exercise.fields)}",
+        self_graded=bool(exercise.cke_ref) and mode in ("self_check", "proof"),
         parser_limit=parser.MAX_LENGTH, **context,
     )
 
@@ -587,17 +658,139 @@ def strengths(request: Request, db: Db, student: Student):
 @router.get("/u/{token}/podobne", response_class=HTMLResponse)
 def similar(request: Request, db: Db, student: Student):
     """The same family, variant and format with a new seed."""
-    old = _exercise(db, student, request.query_params).problem
+    exercise = _exercise(db, student, request.query_params)
+    old = exercise.problem
+    family_id, fmt = worksheets.snapshot_family_id(old), old["format"]
+    if exercise.cke_ref:
+        task = cke_practice.find_task(exercise.cke_ref)
+        found = cke_practice.similar_family(task) if exercise.sitting is None else None
+        if found is None:
+            return _render(request, "message.html", student,
+                           message="Dla tego zadania nie ma jeszcze podobnych zadań.")
+        fmt = cke_practice.similar_format(found, fmt)
     try:
         # A snapshot of a removed family (or of engine version 1) has no family to draw from.
         problem = worksheets.new_problem(
-            worksheets.snapshot_family_id(old), old.get("variant"), old["format"],
+            family_id, old.get("variant"), fmt,
             random.SystemRandom(), avoid={worksheets.signature(old)},
         )
     except worksheets.WorksheetError:
         return _render(request, "message.html", student,
                        message="Nie udało się przygotować podobnego zadania.")
     return _new_exercise(student, problem)
+
+
+# --- original CKE tasks and sheet sittings ---------------------------------------------------
+
+
+def assigned_originals(db: sqlite3.Connection, student: sqlite3.Row) -> dict:
+    """Assigned sheets and single tasks of a student, with their last results."""
+    sheets, singles = [], []
+    for row in cke_practice.assignments(db, student["id"]):
+        exam = cke_practice.find_exam(row["exam"])
+        if exam is None:
+            continue
+        if row["task_ref"] is None:
+            last = db.execute(
+                "SELECT id FROM cke_sitting WHERE student_id = ? AND exam = ? ORDER BY id DESC",
+                (student["id"], exam.exam),
+            ).fetchone()
+            sheets.append({
+                "exam": exam,
+                "sitting": cke_practice.load_sitting(db, last["id"]) if last else None,
+                "points": sum(t.points for t in exam.tasks),
+            })
+        elif (task := cke_practice.find_task(row["task_ref"])) is not None:
+            done = db.execute(
+                "SELECT MAX(correct) FROM attempt WHERE student_id = ? AND cke_ref = ? "
+                "AND sitting_id IS NULL", (student["id"], task.ref),
+            ).fetchone()[0]
+            singles.append({"task": task, "title": cke_practice.task_title(task), "done": done})
+    return {"sheets": sheets, "singles": singles}
+
+
+@router.get("/u/{token}/cke", response_class=HTMLResponse)
+def cke_home(request: Request, db: Db, student: Student):
+    return _render(request, "cke.html", student, **assigned_originals(db, student))
+
+
+@router.get("/u/{token}/cke/zadanie", response_class=HTMLResponse)
+def cke_original(request: Request, db: Db, student: Student, cke: str = "", wynik: str = ""):
+    exercise = _cke_exercise(db, student, cke)
+    feedback = None
+    if wynik:
+        feedback = _feedback(exercise, _own_attempt(db, student, exercise, wynik))
+    return _exercise_page(request, db, student, exercise, feedback=feedback)
+
+
+def _first_task_url(student: sqlite3.Row, sitting: cke_practice.Sitting) -> str:
+    return Exercise({}, cke_ref="x", sitting=sitting.id, index=0).url(student["link_token"])
+
+
+@router.post("/u/{token}/cke/start/{exam_id}")
+def cke_start(db: Db, student: Student, exam_id: str):
+    exam = cke_practice.find_exam(exam_id)
+    if exam is None or not cke_practice.sheet_assigned(db, student["id"], exam_id):
+        raise PortalNotFound
+    sitting = cke_practice.start_sitting(db, student["id"], exam_id)
+    return RedirectResponse(_first_task_url(student, sitting), status_code=303)
+
+
+def _closed_sitting_url(token: str, sitting: cke_practice.Sitting) -> str:
+    return f"/u/{token}/cke/arkusz/{sitting.id}/wynik"
+
+
+@router.post("/u/{token}/cke/arkusz/{sitting_id}/koniec")
+def cke_finish(db: Db, student: Student, sitting_id: str):
+    sitting = _own_sitting(db, student, sitting_id)
+    cke_practice.finish_sitting(db, sitting)
+    return RedirectResponse(_closed_sitting_url(student["link_token"], sitting), status_code=303)
+
+
+@router.get("/u/{token}/cke/arkusz/{sitting_id}/wynik", response_class=HTMLResponse)
+def cke_summary(request: Request, db: Db, student: Student, sitting_id: str):
+    sitting = _own_sitting(db, student, sitting_id)
+    if sitting.finished_at is None and not sitting.is_open():
+        cke_practice.finish_sitting(db, sitting)
+        sitting = _own_sitting(db, student, sitting_id)
+    if sitting.finished_at is None:  # still running: back to the sheet
+        return RedirectResponse(_first_task_url(student, sitting), status_code=303)
+    return _render(request, "cke_summary.html", student, sitting=sitting,
+                   exam=cke_practice.find_exam(sitting.exam),
+                   summary=cke_practice.summarize(db, sitting))
+
+
+@router.post("/u/{token}/cke/arkusz/{sitting_id}/ocena")
+def cke_self_grade(db: Db, student: Student, sitting_id: str, fields: Fields):
+    """Points the student gives to the tasks that only the key can grade (after the sitting)."""
+    sitting = _own_sitting(db, student, sitting_id)
+    if sitting.finished_at is None:
+        raise PortalNotFound
+    for row in cke_practice.summarize(db, sitting).pending:
+        value = str(fields.get(f"pkt_{row.task.ref}", ""))
+        if not (value.isascii() and value.isdigit() and len(value) <= 3):
+            continue
+        problem = cke_practice.snapshot(row.task)
+        raw, correct = cke_practice.self_grade_raw(problem, row.task, int(value))
+        cke_practice.store_attempt(db, student["id"], problem, raw, correct, sitting_id=sitting.id)
+    return RedirectResponse(_closed_sitting_url(student["link_token"], sitting), status_code=303)
+
+
+@router.get("/u/{token}/cke/arkusz/{sitting_id}/{index}", response_class=HTMLResponse)
+def cke_sitting_item(request: Request, db: Db, student: Student, sitting_id: str, index: str,
+                     zapisano: str = ""):
+    sitting = _own_sitting(db, student, sitting_id)
+    if not sitting.is_open():
+        cke_practice.finish_sitting(db, sitting)
+        return RedirectResponse(_closed_sitting_url(student["link_token"], sitting),
+                                status_code=303)
+    exam = cke_practice.find_exam(sitting.exam)
+    number = _number(index)
+    if exam is None or number >= len(exam.tasks):
+        raise PortalNotFound
+    exercise = _cke_exercise(db, student, exam.tasks[number].ref, sitting_id)
+    saved = "Odpowiedź zapisana. Wynik zobaczysz po zakończeniu arkusza." if zapisano else ""
+    return _exercise_page(request, db, student, exercise, saved=saved)
 
 
 @router.post("/u/{token}/sprawdz", response_class=HTMLResponse)
@@ -613,6 +806,8 @@ def check(request: Request, db: Db, student: Student, fields: Fields):
     except Unreadable as problem:
         return _exercise_page(request, db, student, exercise, status_code=422,
                               error=str(problem), typed=typed)
+    if exercise.cke_ref:
+        return _store_original(db, student, exercise, outcome, _state(request))
     is_item = exercise.worksheet is not None
     hints = _state(request).hints_used((student["id"], *exercise.identity))
     with db:
@@ -635,6 +830,28 @@ def check(request: Request, db: Db, student: Student, fields: Fields):
         ).lastrowid
     url = exercise.url(student["link_token"], wynik=attempt_id)
     return RedirectResponse(f"{url}#wynik", status_code=303)
+
+
+def _store_original(db: sqlite3.Connection, student: sqlite3.Row, exercise: Exercise,
+                    outcome: Outcome, state: PortalState) -> RedirectResponse:
+    token = student["link_token"]
+    if exercise.sitting is not None:
+        sitting = cke_practice.load_sitting(db, exercise.sitting)
+        if sitting is None or not sitting.is_open():
+            if sitting is not None:
+                cke_practice.finish_sitting(db, sitting)
+            if sitting is None:
+                raise PortalNotFound
+            return RedirectResponse(_closed_sitting_url(token, sitting), status_code=303)
+        if input_mode(exercise.problem) in ("self_check", "proof"):
+            raise PortalNotFound  # graded by the student after the sitting
+    hints = state.hints_used((student["id"], *exercise.identity))
+    attempt_id = cke_practice.store_attempt(
+        db, student["id"], exercise.problem, outcome.raw, outcome.correct,
+        sitting_id=exercise.sitting, hints=hints, mistake_id=outcome.mistake_id)
+    if exercise.sitting is not None:
+        return RedirectResponse(exercise.url(token, zapisano=1), status_code=303)
+    return RedirectResponse(f"{exercise.url(token, wynik=attempt_id)}#wynik", status_code=303)
 
 
 # --- htmx fragments --------------------------------------------------------------------------

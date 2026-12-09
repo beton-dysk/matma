@@ -1,5 +1,6 @@
 import pytest
 
+from app import db
 from app.main import SECURITY_HEADERS
 
 
@@ -7,7 +8,7 @@ def test_healthz_ok_with_current_schema(client, connection):
     response = client.get("/healthz")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
-    assert connection.execute("PRAGMA user_version").fetchone()[0] == 1
+    assert connection.execute("PRAGMA user_version").fetchone()[0] == db.latest_version()
 
 
 def test_healthz_fails_on_schema_mismatch(client, connection):
