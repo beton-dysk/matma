@@ -8,13 +8,13 @@ from app.generator import answers, core
 from app.generator.mistakes import Statement
 from app.services import skills, worksheets
 
-POWERS = "real.example_powers"
-ROOTS = "real.example_rationalize"
+POWERS = "real.powers_roots_laws"
+ROOTS = "real.log_value"
 
 
 def make_items(fmt="open", count=2) -> list[dict]:
     entries = [
-        worksheets.Entry(POWERS, "iloczyn", fmt, count),
+        worksheets.Entry(POWERS, "potegi_dwojki", fmt, count),
         worksheets.Entry(ROOTS, "", "open", 1),  # a random variant
     ]
     return worksheets.generate_set(entries, random.Random(7))
@@ -50,7 +50,7 @@ def test_save_and_load_return_identical_snapshots(connection):
     for item in worksheet.items:
         assert core.Problem.from_dict(item).to_dict() == item
     assert worksheet.spec["entries"][0] == {
-        "family_id": POWERS, "variant": "iloczyn", "format": "choice",
+        "family_id": POWERS, "variant": "potegi_dwojki", "format": "choice",
     }
     assert worksheet.items[0]["family_id"] == POWERS and "tags" not in worksheet.items[0]
 
@@ -265,7 +265,7 @@ def test_old_snapshots_render_from_the_stored_data(tutor, connection, saved):
 
 
 def test_problem_title_of_a_known_and_a_removed_family(saved):
-    assert worksheets.problem_title(saved.items[0]).startswith("Przykład:")
+    assert worksheets.problem_title(saved.items[0]).startswith("Działania na potęgach")
     assert worksheets.problem_title({"template_id": "real.powers.evaluate"}) == "Zadanie"
     assert worksheets.problem_title({"family_id": "gone"}) == "Zadanie"
 

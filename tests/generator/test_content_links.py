@@ -62,12 +62,12 @@ def test_family_ids_are_unique():
     assert sorted(declared) == [item.id for item in core.all_families()]
 
 
-def test_example_families_have_no_source_and_are_marked():
-    examples = [item for item in core.all_families() if "example" in item.id]
-    assert examples
-    for item in examples:
-        assert item.sources == ()
-        assert item.title.startswith("Przykład:")
+def test_every_family_has_cke_sources_and_no_example_is_left():
+    assert core.all_families()
+    for item in core.all_families():
+        assert "example" not in item.id
+        assert item.sources, f"{item.id}: a family needs CKE sources"
+        assert not item.title.startswith("Przykład:")
 
 
 def test_the_old_template_machinery_is_gone():
