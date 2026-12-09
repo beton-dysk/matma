@@ -14,7 +14,8 @@ from app import content as curriculum
 from app.auth import new_link_token, require_tutor
 from app.db import get_db
 from app.generator import core, mistakes
-from app.services import results, skills
+from app.services import profile as bayes
+from app.services import results, skills, worksheets
 from app.templating import templates
 
 router = APIRouter(dependencies=[Depends(require_tutor)])
@@ -367,6 +368,26 @@ def upcoming(request: Request, db: Db, student: Student):
     return _student_page(request, student, "next", items=items, statuses=statuses)
 
 
+@router.get("/uczniowie/{student_id}/profil", response_class=HTMLResponse)
+def profile_tab(request: Request, db: Db, student: Student):
+    content = curriculum.load_content()
+    found = bayes.student_profile(db, content, student["id"])
+    areas = {area.id: area for area in content.areas}
+    groups: dict[str, list[bayes.SkillProfile]] = {}
+    for item in found.skills.values():
+        if item.evidence:
+            groups.setdefault(content.skills[item.skill_id].area, []).append(item)
+    details = [
+        (areas[area_id], sorted(groups[area_id], key=lambda i: (i.mastery, i.skill_id)))
+        for area_id in areas if area_id in groups
+    ]
+    return _student_page(
+        request, student, "profile", profile=found, details=details,
+        generator_areas={c.area_id for c in found.categories},
+        min_attempts=bayes.MIN_CATEGORY_ATTEMPTS,
+    )
+
+
 @router.get("/uczniowie/{student_id}/historia", response_class=HTMLResponse)
 def history(request: Request, db: Db, student: Student):
     return _student_page(request, student, "history",
@@ -378,10 +399,8 @@ def history(request: Request, db: Db, student: Student):
 
 def _attempt_view(row: sqlite3.Row) -> dict:
     problem = json.loads(row["problem"])
-    try:
-        title = core.get_template(problem["template_id"]).title
-    except KeyError:
-        title = problem["template_id"]
+    family = worksheets.snapshot_family(problem)
+    title = family.title if family else worksheets.snapshot_family_id(problem) or worksheets.FALLBACK_TITLE
     mistake = mistakes.MISTAKES.get(row["mistake_id"])
     return {
         "row": row,
@@ -394,10 +413,10 @@ def _attempt_view(row: sqlite3.Row) -> dict:
 @router.get("/uczniowie/{student_id}/wyniki", response_class=HTMLResponse)
 def results_tab(request: Request, db: Db, student: Student):
     known = curriculum.load_content().skills
-    core.load_templates()  # the templates register their mistakes
+    core.load_families()  # the families register their mistakes
     return _student_page(
         request, student, "results",
-        suggestions=results.suggestions(db, student["id"], known),
+        suggestions=results.suggestions(db, student["id"], curriculum.load_content()),
         accuracy=results.accuracy(db, student["id"], known),
         attempts=[_attempt_view(row) for row in results.recent_attempts(db, student["id"])],
         days=results.ACCURACY_DAYS,
@@ -415,13 +434,13 @@ SuggestedStatus = Annotated[str, Depends(suggested_status)]
 
 @router.post("/uczniowie/{student_id}/sugestie/{skill_id}/przyjmij")
 def accept_suggestion(db: Db, student: Student, skill_id: SkillId, status: SuggestedStatus):
-    results.accept(db, student["id"], skill_id, status)
+    results.accept(db, student["id"], curriculum.load_content(), skill_id, status)
     return _redirect(f"/uczniowie/{student['id']}/wyniki")
 
 
 @router.post("/uczniowie/{student_id}/sugestie/{skill_id}/odrzuc")
 def dismiss_suggestion(db: Db, student: Student, skill_id: SkillId, status: SuggestedStatus):
-    results.dismiss(db, student["id"], skill_id, status)
+    results.dismiss(db, student["id"], curriculum.load_content(), skill_id, status)
     return _redirect(f"/uczniowie/{student['id']}/wyniki")
 
 

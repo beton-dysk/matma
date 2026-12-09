@@ -1,4 +1,4 @@
-"""Harness run against every registered template: new templates are covered automatically."""
+"""Harness run against every registered family and variant: new families are covered automatically."""
 import json
 import os
 import re
@@ -10,36 +10,18 @@ import pytest
 import sympy
 
 from app.generator import checker, compare, core, mistakes, parser
-from app.generator import tags as tag_rules
 from app.generator.answers import serialize
 
-SEEDS = 30
-MIN_SEEDS = 10
-# Templates with many tag combinations get fewer seeds so that the file stays fast.
-CASES_PER_TEMPLATE = 2000
+SEEDS = 50
 
 UGLY = (r"\+-", r"\+ -", r"--", r"(?<![\d,}])1x", r"(?<![\d,}])1\s*\\cdot\s*x")
 
 
 def _cases():
-    for item in core.all_templates():
-        combinations = tag_rules.valid_combinations(item, max_size=3)
-        budget = CASES_PER_TEMPLATE // (len(combinations) * len(item.formats))
-        seeds = max(MIN_SEEDS, min(SEEDS, budget))
-        for combination in combinations:
+    for item in core.all_families():
+        for variant in item.variants:
             for fmt in item.formats:
-                name = f"{item.id}-{'+'.join(combination) or 'plain'}-{fmt}"
-                yield pytest.param(item.id, combination, fmt, seeds, id=name)
-
-
-def _full_cases():
-    """The largest valid combinations, which the size limit above does not reach."""
-    for item in core.all_templates():
-        combinations = tag_rules.valid_combinations(item, max_size=len(item.tags))
-        largest = max(len(c) for c in combinations)
-        for combination in combinations:
-            if len(combination) == largest:
-                yield pytest.param(item.id, combination, id=f"{item.id}-{'+'.join(combination)}")
+                yield pytest.param(item.id, variant, fmt, id=f"{item.id}-{variant}-{fmt}")
 
 
 def _assert_nice_latex(text: str) -> None:
@@ -62,25 +44,32 @@ def _floats(data) -> bool:
     return isinstance(data, float)
 
 
-def _check_generation(item: core.Template, combination, fmt: str, seed: int) -> None:
-    report = core.generate_report(item.id, combination, seed, fmt)
+def _check_generation(item: core.Family, variant: str, fmt: str, seed: int) -> None:
+    report = core.generate_report(item.id, variant, seed, fmt)
     problem, draft = report.problem, report.draft
 
-    # A failed claim is a bug in the template, even though the engine would retry.
+    # A failed claim is a bug in the family, even though the engine would retry.
     assert report.failed_claims == 0
     assert all(core.verify_claim(claim) for claim in draft.claims)
 
     data = problem.to_dict()
-    assert core.generate(item.id, combination, seed, fmt).to_dict() == data
+    assert core.generate(item.id, variant, seed, fmt).to_dict() == data
     restored = core.Problem.from_dict(json.loads(json.dumps(data, ensure_ascii=False)))
     assert restored == problem
     assert restored.to_dict() == data
 
     assert not _floats(data)
     assert problem.engine_version == core.ENGINE_VERSION
-    assert (problem.template_id, problem.tags, problem.seed, problem.format) == (item.id, combination, seed, fmt)
+    assert (problem.family_id, problem.variant, problem.seed, problem.format) == (item.id, variant, seed, fmt)
+    assert "tags" not in data and "template_id" not in data
     assert 1 <= problem.difficulty <= 5
-    assert set(item.chapter_skills) <= set(problem.skills)
+    assert problem.difficulty == item.difficulty_of(variant)
+    assert (problem.category, problem.main_skills, problem.sources) == (
+        item.category, item.main_skills, item.sources,
+    )
+    assert set(item.sub_skills) <= set(problem.sub_skills)
+    assert problem.skills == (*problem.main_skills, *problem.sub_skills)
+    assert not set(problem.main_skills) & set(problem.sub_skills)
     assert problem.hints and problem.solution
 
     for text in (problem.statement, *problem.hints, *problem.solution):
@@ -126,38 +115,35 @@ def _check_generation(item: core.Template, combination, fmt: str, seed: int) -> 
         assert problem.statements is None
 
 
-def test_templates_are_registered():
-    ids = {item.id for item in core.all_templates()}
-    assert {"real.powers.evaluate", "real.roots.rationalize_denominator"} <= ids
+def test_families_are_registered():
+    ids = {item.id for item in core.all_families()}
+    assert {
+        "real.powers_roots_laws", "real.log_value", "expr.short_mult_expression",
+        "eq.linear_inequality", "seq.geometric_property", "seq.arithmetic_sum",
+    } <= ids
 
 
-@pytest.mark.parametrize(("template_id", "combination", "fmt", "seeds"), list(_cases()))
-def test_template(template_id, combination, fmt, seeds):
-    item = core.get_template(template_id)
-    for index in range(seeds):
-        _check_generation(item, combination, fmt, 1 + 1000 * index)
+@pytest.mark.parametrize(("family_id", "variant", "fmt"), list(_cases()))
+def test_family(family_id, variant, fmt):
+    item = core.get_family(family_id)
+    for index in range(SEEDS):
+        _check_generation(item, variant, fmt, 1 + 1000 * index)
 
 
-@pytest.mark.parametrize(("template_id", "combination"), list(_full_cases()))
-def test_all_tags_together(template_id, combination):
-    item = core.get_template(template_id)
-    for fmt in item.formats:
-        for seed in (5, 1005, 2005):
-            _check_generation(item, combination, fmt, seed)
-
-
-@pytest.mark.parametrize("template_id", [item.id for item in core.all_templates()])
-def test_seeds_give_variety(template_id):
-    statements = {core.generate(template_id, (), seed * 97).statement for seed in range(30)}
-    assert len(statements) >= 8
+@pytest.mark.parametrize("family_id", [item.id for item in core.all_families()])
+def test_seeds_give_variety(family_id):
+    item = core.get_family(family_id)
+    for variant in item.variants:
+        statements = {core.generate(family_id, variant, seed * 97).statement for seed in range(30)}
+        assert len(statements) >= 8, variant
 
 
 def test_generation_does_not_depend_on_the_hash_seed():
     script = (
         "import json\n"
-        "from app.generator import core, tags\n"
-        "out = [core.generate(t.id, c, 11, f).to_dict() for t in core.all_templates()\n"
-        "       for c in tags.valid_combinations(t, 3)[::4] for f in t.formats]\n"
+        "from app.generator import core\n"
+        "out = [core.generate(t.id, v, 11, f).to_dict() for t in core.all_families()\n"
+        "       for v in t.variants for f in t.formats]\n"
         "print(json.dumps(out, sort_keys=True))\n"
     )
     root = Path(__file__).resolve().parents[2]

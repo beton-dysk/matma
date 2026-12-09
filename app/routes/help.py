@@ -6,28 +6,26 @@ from fastapi.responses import HTMLResponse
 
 from app.auth import require_tutor
 from app.generator import core
-from app.generator import tags as tag_rules
 from app.services import results, skills, training
 from app.templating import templates
 
 router = APIRouter(dependencies=[Depends(require_tutor)])
 
-EXAMPLE_TEMPLATE = "real.powers.evaluate"
+EXAMPLE_FAMILY = "real.powers_roots_laws"
 EXAMPLE_SEED = 7
-# The same exercise with different tags: (tags, Polish caption).
-EXAMPLE_TAGS = (
-    ((), "Bez tagów"),
-    (("factor_out",), "Tag „wyciąganie przed nawias”"),
-    (("frac",), "Tag „ułamki zwykłe”"),
+# The same family in different variants: (variant, Polish caption).
+EXAMPLE_VARIANTS = (
+    ("potegi_dwojki", "Wariant „potęgi dwójki”"),
+    ("pierwiastki_trzeciego_stopnia", "Wariant „pierwiastki trzeciego stopnia”"),
 )
 
 
 @lru_cache(maxsize=None)
 def _examples() -> tuple[dict, ...]:
-    """Real generated exercises that show what tags change."""
+    """Real generated exercises that show what a variant changes."""
     found = []
-    for tags, caption in EXAMPLE_TAGS:
-        problem = core.generate(EXAMPLE_TEMPLATE, tags, EXAMPLE_SEED, "open")
+    for variant, caption in EXAMPLE_VARIANTS:
+        problem = core.generate(EXAMPLE_FAMILY, variant, EXAMPLE_SEED, "open")
         found.append({
             "caption": caption,
             "statement": problem.statement,
@@ -40,7 +38,6 @@ def _examples() -> tuple[dict, ...]:
 def index(request: Request):
     return templates.TemplateResponse(request, "help.html", {
         "examples": _examples(),
-        "tags": tag_rules.load_tags().values(),
         "icons": skills.STATUS_ICONS,
         "labels": skills.STATUS_LABELS,
         "results": results,

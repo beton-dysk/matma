@@ -8,15 +8,19 @@ from collections.abc import Iterable, Mapping, Sequence
 
 from app.content import Chapter, Content, CurriculumPath
 from app.generator import core
+from app.services import profile as bayes
 from app.services import skills, worksheets
 
-PRACTICE_SHARE = 0.7  # exercises on skills being practised; the rest reviews mastered ones
+TARGET_SUCCESS = 0.7  # the expected success probability that a new task should aim at
+DISTANCE_SOFTENING = 0.15  # the weight of a family is 1 / (distance to the target + this)
+IMPROVE_BOOST = 2.0  # weight factor of a family that trains a skill from the "to improve" list
+LEVEL_PENALTY = 0.5  # weight divisor per step of distance from the student's difficulty level
 START_DIFFICULTY = 2
 RAISE_AFTER = 3  # correct answers in a row
 LOWER_AFTER = 2  # wrong answers in a row
 HISTORY_LIMIT = 100  # attempts replayed to find the current difficulty
 AVOID_LIMIT = 20  # recent problems that should not come back
-TEMPLATE_TRIES = 3
+FAMILY_TRIES = 3
 
 
 def difficulty_level(results: Iterable[bool]) -> int:
@@ -48,26 +52,42 @@ def _chapters(content: Content, student: sqlite3.Row) -> list[tuple[CurriculumPa
     return sorted(chapters, key=lambda pair: pair[1].id != student["current_chapter"])
 
 
-def chapter_pool(content: Content, student: sqlite3.Row) -> list[core.Template]:
-    """The templates of the current chapter, else of the first chapter that has any."""
-    include_extended = worksheets.includes_extended(student)
+def chapter_pool(content: Content, student: sqlite3.Row) -> list[core.Family]:
+    """The families of the current chapter, else of the first chapter that has any."""
     for path, chapter in _chapters(content, student):
-        found = worksheets.chapter_templates(content, path.id, chapter.id, include_extended)
+        found = worksheets.chapter_families(content, path.id, chapter.id)
         if found:
             return found
     return []
 
 
-def pick_template(templates: Sequence[core.Template], statuses: Mapping[str, str],
-                  rng: random.Random) -> core.Template:
-    """Mostly a template on a skill being learned or unchecked, sometimes a review."""
-    practice = [
-        t for t in templates
-        if any(statuses.get(s, "unknown") in ("unknown", "learning") for s in t.chapter_skills)
-    ]
-    review = [t for t in templates if all(statuses.get(s) == "ok" for s in t.chapter_skills)]
-    first, second = (practice, review) if rng.random() < PRACTICE_SHARE else (review, practice)
-    return rng.choice(first or second or list(templates))
+def family_success(item: core.Family, mastery: Mapping[str, float]) -> float:
+    """The expected success probability of a family, averaged over its formats."""
+    required = (*item.main_skills, *item.sub_skills)
+    return sum(
+        bayes.expected_success(required, mastery, fmt) for fmt in item.formats
+    ) / len(item.formats)
+
+
+def pick_family(families: Sequence[core.Family], student: bayes.Profile,
+                rng: random.Random, level: int = START_DIFFICULTY) -> core.Family:
+    """A family whose expected success is close to :data:`TARGET_SUCCESS`.
+
+    Families whose main or sub skills are on the profile's ``to_improve`` list weigh more, and
+    so do those whose difficulty is close to the student's level. The choice is random among
+    all of them, weighted, so that a student does not get the same family over and over.
+    """
+    wanted = {item.skill_id for item in student.to_improve}
+    mastery = {s: p.mastery for s, p in student.skills.items()}
+    weights = []
+    for item in families:
+        success = family_success(item, mastery)
+        weight = 1 / (abs(success - TARGET_SUCCESS) + DISTANCE_SOFTENING)
+        if wanted & {*item.main_skills, *item.sub_skills}:
+            weight *= IMPROVE_BOOST
+        weight /= 1 + LEVEL_PENALTY * abs(item.difficulty_of() - level)
+        weights.append(weight)
+    return rng.choices(list(families), weights)[0]
 
 
 def _recent_signatures(db: sqlite3.Connection, student_id: int) -> set[tuple]:
@@ -80,21 +100,21 @@ def _recent_signatures(db: sqlite3.Connection, student_id: int) -> set[tuple]:
 
 def next_exercise(db: sqlite3.Connection, content: Content, student: sqlite3.Row,
                   rng: random.Random) -> dict | None:
-    """A new problem snapshot for the student, or None when there is nothing to practise."""
+    """A new problem snapshot for the student, or None when there is nothing to practise.
+
+    A task of a random variant of a family of the current chapter; the family comes from the
+    student's Bayesian profile (:func:`pick_family`).
+    """
     pool = chapter_pool(content, student)
-    statuses = {s: state.status for s, state in skills.get_states(db, student["id"]).items()}
+    student_profile = bayes.student_profile(db, content, student["id"])
     level = current_difficulty(db, student["id"])
     avoid = _recent_signatures(db, student["id"])
-    for _ in range(TEMPLATE_TRIES):
+    for _ in range(FAMILY_TRIES):
         if not pool:
             break
-        template = pick_template(pool, statuses, rng)
-        preference = worksheets.student_preference(template, statuses)
-        tags = worksheets.random_tags(template, level, rng, preference)
+        item = pick_family(pool, student_profile, rng, level)
         try:
-            return worksheets.new_problem(
-                template.id, tags, rng.choice(template.formats), rng, avoid
-            )
+            return worksheets.new_problem(item.id, None, rng.choice(item.formats), rng, avoid)
         except worksheets.GenerationFailed:
-            pool = [t for t in pool if t.id != template.id]
+            pool = [f for f in pool if f.id != item.id]
     return None

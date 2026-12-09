@@ -7,7 +7,7 @@
 <ul aria-label="Spis treści">
   <li><a href="#start">Szybki start</a></li>
   <li><a href="#statusy">Statusy i luki</a></li>
-  <li><a href="#generator">Generator i tagi</a></li>
+  <li><a href="#generator">Generator i rodziny zadań</a></li>
   <li><a href="#zestawy">Zestawy i wydruki</a></li>
   <li><a href="#portal">Portal ucznia i wyniki</a></li>
   <li><a href="#prywatnosc">Linki i prywatność</a></li>
@@ -20,7 +20,7 @@
     <li>W zakładce <a href="/uczniowie">Uczniowie</a> dodaj ucznia: imię lub pseudonim, szkołę, zakres,
       ścieżki nauki i bieżący dział.</li>
     <li>Na stronie ucznia oznacz statusy umiejętności. Nie musisz oznaczać wszystkich od razu.</li>
-    <li>W <a href="/generator">Generatorze</a> wybierz ucznia i dział, zaznacz rodzaje zadań, ustaw tagi
+    <li>W <a href="/generator">Generatorze</a> wybierz kategorię, zaznacz rodziny zadań, ustaw wariant
       i kliknij „Generuj”. Przejrzyj podgląd i zapisz zestaw.</li>
     <li>Wydrukuj zestaw albo przypisz go uczniowi, aby rozwiązał go w przeglądarce.</li>
     <li>Wyślij uczniowi jego link ze strony ucznia.</li>
@@ -53,14 +53,15 @@
 </section>
 
 <section id="generator">
-  <h2>Generator i tagi</h2>
-  <p><strong>Tag</strong> wplata w zadanie wcześniejszą umiejętność. Może zmienić:</p>
-  <ul>
-    <li>liczby w zadaniu (np. ułamki albo pierwiastki),</li>
-    <li>zapis, tak aby trzeba było użyć danej umiejętności (np. wyciągnąć czynnik przed nawias),</li>
-    <li>wymaganą postać odpowiedzi (np. bez niewymierności w mianowniku).</li>
-  </ul>
-  <p>Przykład: to samo zadanie „Wartość wyrażenia z potęgami” z różnymi tagami.</p>
+  <h2>Generator i rodziny zadań</h2>
+  <p><strong>Rodzina zadań</strong> to jeden typ zadania z arkusza maturalnego CKE, rozwiązywany tą samą
+    metodą co w kluczu CKE. Generator losuje liczby i dobiera sformułowanie polecenia, więc z jednej
+    rodziny powstaje wiele podobnych zadań. Przy rodzinie widać arkusze CKE, z których pochodzi
+    (np. 2023-05/7 to zadanie 7 z arkusza z maja 2023).</p>
+  <p><strong>Wariant</strong> to drobna odmiana układu zadania w ramach rodziny (np. potęgi o wspólnej podstawie albo pierwiastki trzeciego stopnia).
+    Możesz wybrać konkretny wariant albo zostawić „losowy”. Wariant może dołożyć do zadania dodatkową
+    umiejętność pomocniczą.</p>
+  <p>Przykład: ta sama rodzina w dwóch wariantach.</p>
   {% for example in examples %}
   <article>
     <p><strong>{{ example.caption }}</strong> · trudność
@@ -69,30 +70,18 @@
     <p>{{ example.statement }}</p>
   </article>
   {% endfor %}
-  <p>Gwiazdki pokazują trudność: bazową trudność zadania powiększoną o wagi wybranych tagów (od 1 do 5).
-    Niektóre tagi wymagają innych (zostaną dodane automatycznie) albo się wykluczają.</p>
+  <p>Gwiazdki pokazują trudność rodziny (od 1 do 5); jest stała i może zależeć od wariantu.</p>
   <ul>
-    <li><strong>Losuj tagi</strong>: losowy zestaw tagów o trudności bliskiej wybranej.</li>
-    <li><strong>Dobierz pod ucznia</strong>: wybiera głównie tagi z umiejętności, które uczeń ćwiczy
-      (🟡), i pomija te z lukami (❌). Zaznacz „ćwicz luki”, jeśli chcesz ćwiczyć właśnie braki.</li>
-    <li><strong>Forma</strong>: zadanie otwarte, ABCD, prawda/fałsz lub dowód, zależnie od rodzaju
-      zadania.</li>
+    <li><strong>Kategoria</strong>: dział matury podstawowej. Generator pokazuje tylko zakres podstawowy.</li>
+    <li><strong>Forma</strong>: zadanie otwarte, ABCD, prawda/fałsz lub dowód, zależnie od rodziny.</li>
   </ul>
-  <details>
-    <summary>Wszystkie tagi</summary>
-    <ul>
-      {% for tag in tags %}
-      <li><strong>{{ tag.label }}</strong> (waga {{ tag.weight }}): {{ tag.description }}</li>
-      {% endfor %}
-    </ul>
-  </details>
 </section>
 
 <section id="zestawy">
   <h2>Zestawy i wydruki</h2>
   <ul>
     <li>Zapisany zestaw nie zmienia się: zadania są takie jak w chwili zapisu.</li>
-    <li><strong>Wersja B</strong> to te same rodzaje zadań i tagi z nowymi liczbami. Po utworzeniu nie
+    <li><strong>Wersja B</strong> to te same rodziny, warianty i formy zadań z nowymi liczbami. Po utworzeniu nie
       zmienia się.</li>
     <li>W sekcji „Drukowanie” wybierz wersję i ilość miejsca na rozwiązanie. Klucz odpowiedzi i pełne
       rozwiązania drukują się na osobnych stronach. Strona jest przygotowana pod kartkę A4, a
@@ -115,7 +104,7 @@
     <li>Odpowiedź, której nie da się odczytać, nie jest zapisywana jako próba.</li>
     <li>Sprawdzarka porównuje wartości, więc przepisanie wyrażenia z treści zadania też może zostać
       uznane. Przeglądaj odpowiedzi w zakładce „Wyniki”.</li>
-    <li><strong>Trening</strong> wybiera zadania z bieżącego działu: zwykle z umiejętności ćwiczonych
+    <li><strong>Trening</strong> wybiera rodziny zadań z bieżącego działu (losowy wariant): zwykle z umiejętności ćwiczonych
       lub niesprawdzonych, czasem powtórkę opanowanych. Trudność zaczyna się od
       {{ training.START_DIFFICULTY }}, rośnie po {{ training.RAISE_AFTER }} poprawnych odpowiedziach z
       rzędu i spada po {{ training.LOWER_AFTER }} błędnych.</li>
@@ -157,7 +146,8 @@
          ("Ścieżka", "Program nauki ułożony w działy: zakres podstawowy, rozszerzony lub matura."),
          ("Dział", "Rozdział ścieżki; „bieżący dział” to ten, nad którym teraz pracujecie."),
          ("Luka", "Umiejętność ze statusem „nie umie”."),
-         ("Tag", "Dodatek do zadania, który wymaga wcześniejszej umiejętności."),
+         ("Rodzina zadań", "Typ zadania z arkusza CKE, rozwiązywany jedną metodą, z losowymi liczbami."),
+         ("Wariant", "Drobna odmiana układu zadania w ramach rodziny."),
          ("Zestaw", "Zapisana lista zadań do druku lub do rozwiązania w portalu."),
          ("Próba", "Jedno sprawdzenie odpowiedzi ucznia."),
          ("Trening", "Zadania dobierane na bieżąco w portalu ucznia."),

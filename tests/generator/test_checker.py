@@ -161,10 +161,10 @@ def test_self_check_is_neutral():
 
 
 def test_check_problem_uses_the_format():
-    template_id = "real.roots.rationalize_denominator"
-    open_problem = core.generate(template_id, (), 3, "open")
+    family_id = "real.log_value"
+    open_problem = core.generate(family_id, None, 3, "open")
     assert check_problem(open_problem, open_problem.answer.value).correct
-    choice_problem = core.generate(template_id, (), 3, "choice")
+    choice_problem = core.generate(family_id, None, 3, "choice")
     right = next(c.label for c in choice_problem.choices if c.correct)
     assert check_problem(choice_problem, right).correct
     assert not check_problem(choice_problem, "A" if right != "A" else "B").correct

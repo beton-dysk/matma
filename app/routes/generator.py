@@ -1,4 +1,4 @@
-"""Generator screen: pick templates and tags, preview problems and save them (tutor only).
+"""Generator screen: pick a category, family and variant, preview problems and save them (tutor only).
 
 The browser only holds generation keys; every key is validated and regenerated here.
 """
@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import random
 import sqlite3
-from collections.abc import Generator, Sequence
+from collections.abc import Generator
 from contextlib import contextmanager
 from functools import lru_cache
 from typing import Annotated
@@ -19,7 +19,6 @@ from app import content as curriculum
 from app.auth import require_tutor
 from app.db import get_db
 from app.generator import core
-from app.generator import tags as tag_rules
 from app.routes.students import format_date
 from app.routes.worksheets import find_student, student_choices
 from app.services import skills, worksheets
@@ -28,10 +27,8 @@ from app.templating import templates
 router = APIRouter(dependencies=[Depends(require_tutor)])
 
 Db = Annotated[sqlite3.Connection, Depends(get_db)]
-DEFAULT_PATH = "basic"
 DEFAULT_COUNT = 3
 EXAMPLE_SEED = 1
-SCOPE_LABELS = {"basic": "podstawowy", "extended": "rozszerzony"}
 
 
 async def _form_data(request: Request) -> FormData:
@@ -42,11 +39,7 @@ Fields = Annotated[FormData, Depends(_form_data)]
 
 
 def _render(request: Request, page: str, status_code: int = 200, **context) -> HTMLResponse:
-    context.update(
-        tag_catalog=tag_rules.load_tags(),
-        format_labels=worksheets.FORMAT_LABELS,
-        scope_labels=SCOPE_LABELS,
-    )
+    context.update(format_labels=worksheets.FORMAT_LABELS, variant_label=variant_label)
     return templates.TemplateResponse(
         request, f"generator/{page}", context, status_code=status_code
     )
@@ -60,122 +53,90 @@ def _bad_request() -> Generator[None]:
         raise HTTPException(status_code=400, detail=str(error)) from error
 
 
+def variant_label(variant: str) -> str:
+    """Variant names are Polish words in snake_case; show them as plain words."""
+    return variant.replace("_", " ")
+
+
 @lru_cache(maxsize=None)
-def _example(template_id: str) -> dict | None:
+def _example(family_id: str) -> dict | None:
     try:
-        return core.generate(template_id, (), EXAMPLE_SEED).to_dict()
+        return core.generate(family_id, None, EXAMPLE_SEED).to_dict()
     except core.GenerationError:
         return None
 
 
-def _chips(template: core.Template, selected: Sequence[str] = ()) -> dict:
-    """The context of the tag chips of one template."""
-    states = tag_rules.tag_states(template, selected)
-    chosen = [tag_id for tag_id, state in states.items() if state.selected]
-    return {
-        "template": template,
-        "states": states,
-        "difficulty": tag_rules.difficulty(template, chosen),
-    }
-
-
 def _problem_view(snapshot: dict) -> dict:
-    template = worksheets.get_template(snapshot["template_id"])
     return {
         "problem": snapshot,
         "key": worksheets.generation_key(snapshot),
-        "title": template.title,
+        "title": worksheets.problem_title(snapshot),
     }
+
+
+def _default_category(content, student, areas, counts: dict[str, int]) -> str:
+    """The area of the student's current chapter, else the first area that has families."""
+    ids = [area.id for area in areas]
+    path = content.paths.get(worksheets.MATURA_PATH)
+    if student and path:
+        chapter = next((c for c in path.chapters if c.id == student["current_chapter"]), None)
+        area = next(
+            (content.skills[s].area for s in chapter.skills if s in content.skills), None
+        ) if chapter else None
+        if area in ids:
+            return area
+    return next((i for i in ids if counts[i]), ids[0] if ids else "")
 
 
 # --- screen ----------------------------------------------------------------------------------
 
 
 @router.get("/generator", response_class=HTMLResponse)
-def index(request: Request, db: Db, uczen: str = "", sciezka: str = "", dzial: str = ""):
+def index(request: Request, db: Db, uczen: str = "", kategoria: str = "", umiejetnosc: str = ""):
     content = curriculum.load_content()
     student = find_student(db, uczen)
-    student_paths = []
-    if student:
-        student_paths = skills.student_paths(content, skills.student_path_ids(student))
-    if sciezka:
-        path = content.paths.get(sciezka)
-        if path is None:
-            raise HTTPException(status_code=400, detail="Nie ma takiej ścieżki.")
-    elif student_paths:
-        path = student_paths[0]
-    else:
-        path = content.paths.get(DEFAULT_PATH) or next(iter(content.paths.values()))
-    include_extended = worksheets.includes_extended(student)
-    catalog = {
-        c.id: worksheets.chapter_templates(content, path.id, c.id, include_extended)
-        for c in path.chapters
-    }
-    # A chapter left over from another path falls back to a default.
-    wanted = [dzial, student["current_chapter"] if student else None]
-    chapter_id = next((c for c in wanted if c in catalog), None)
-    if chapter_id is None:
-        chapter_id = next((c for c, found in catalog.items() if found), path.chapters[0].id)
+    areas = worksheets.matura_areas(content)
+    counts = {area.id: len(worksheets.category_families(content, area.id)) for area in areas}
+    if kategoria and kategoria not in counts:
+        raise HTTPException(status_code=400, detail="Nie ma takiej kategorii.")
+    focus = content.skills.get(umiejetnosc)
+    if umiejetnosc and (focus is None or (kategoria or focus.area) not in counts):
+        raise HTTPException(status_code=400, detail="Nie ma takiej umiejętności.")
+    category = kategoria or (focus.area if focus else "") or _default_category(
+        content, student, areas, counts
+    )
+    # With a skill in focus (from the profile) the families that practise it come first.
     cards = [
-        {**_chips(item), "example": _example(item.id), "target": min(5, item.base_difficulty + 1)}
-        for item in catalog[chapter_id]
+        {"family": item, "example": _example(item.id),
+         "focus": bool(focus and focus.id in (*item.main_skills, *item.sub_skills))}
+        for item in worksheets.category_families(content, category)
     ]
+    cards.sort(key=lambda card: not card["focus"])
     return _render(
         request, "index.html", students=student_choices(db, student["id"] if student else None),
-        student=student, paths=content.paths.values(), path=path, catalog=catalog,
-        chapter_id=chapter_id, cards=cards, default_count=DEFAULT_COUNT,
-        max_count=worksheets.MAX_PER_TEMPLATE,
+        student=student, areas=areas, counts=counts, category=category, cards=cards, focus=focus,
+        default_count=DEFAULT_COUNT, max_count=worksheets.MAX_PER_FAMILY,
     )
-
-
-@router.get("/generator/tagi", response_class=HTMLResponse)
-def tag_chips(request: Request, szablon: str = ""):
-    """The chips of a template after the tutor changed the selection (htmx fragment)."""
-    with _bad_request():
-        template = worksheets.get_template(szablon)
-        selected = worksheets.check_tags(template, request.query_params.getlist(f"tags:{szablon}"))
-    return _render(request, "_chips.html", **_chips(template, selected))
-
-
-@router.get("/generator/losuj", response_class=HTMLResponse)
-def random_chips(request: Request, db: Db, szablon: str = "", tryb: str = "losowo",
-                 uczen: str = "", cwicz_luki: bool = False):
-    """Chips with a random selection, plain or fitted to a student (htmx fragment)."""
-    with _bad_request():
-        template = worksheets.get_template(szablon)
-    target = request.query_params.get(f"target:{szablon}", str(template.base_difficulty))
-    if target not in ("1", "2", "3", "4", "5"):
-        raise HTTPException(status_code=400, detail="Trudność musi być liczbą od 1 do 5.")
-    preference = worksheets.NO_PREFERENCE
-    if tryb == "uczen":
-        student = find_student(db, uczen)
-        if student is None:
-            raise HTTPException(status_code=400, detail="Wybierz ucznia.")
-        statuses = skills.get_statuses(db, student["id"], worksheets.tag_skill_ids(template))
-        preference = worksheets.student_preference(template, statuses, cwicz_luki)
-    elif tryb != "losowo":
-        raise HTTPException(status_code=400, detail="Nieznany sposób losowania.")
-    combination = worksheets.random_tags(template, int(target), random.SystemRandom(), preference)
-    selected = worksheets.explicit_tags(template, combination)
-    return _render(request, "_chips.html", **_chips(template, selected))
 
 
 # --- preview ---------------------------------------------------------------------------------
 
 
-def _entry(fields: FormData, template_id: str) -> worksheets.Entry:
-    template = worksheets.get_template(template_id)
-    tags = worksheets.resolve_tags(template, fields.getlist(f"tags:{template_id}"))
-    fmt = fields.get(f"format:{template_id}", template.formats[0])
-    if fmt not in template.formats:
+def _entry(fields: FormData, family_id: str) -> worksheets.Entry:
+    item = worksheets.get_family(family_id)
+    variant = str(fields.get(f"wariant:{family_id}", ""))
+    if variant and variant not in item.variants:
+        raise worksheets.InvalidRequest("To zadanie nie ma wybranego wariantu.")
+    fmt = str(fields.get(f"format:{family_id}", item.formats[0]))
+    if fmt not in item.formats:
         raise worksheets.InvalidRequest("To zadanie nie obsługuje wybranego formatu.")
-    count = str(fields.get(f"count:{template_id}", DEFAULT_COUNT))
+    count = str(fields.get(f"count:{family_id}", DEFAULT_COUNT))
     if not (count.isascii() and count.isdigit() and len(count) <= 3
-            and 1 <= int(count) <= worksheets.MAX_PER_TEMPLATE):
+            and 1 <= int(count) <= worksheets.MAX_PER_FAMILY):
         raise worksheets.WorksheetError(
-            f"{template.title}: liczba zadań musi być od 1 do {worksheets.MAX_PER_TEMPLATE}."
+            f"{item.title}: liczba zadań musi być od 1 do {worksheets.MAX_PER_FAMILY}."
         )
-    return worksheets.Entry(template_id, tags, fmt, int(count))
+    return worksheets.Entry(family_id, variant, fmt, int(count))
 
 
 @router.post("/generator/podglad", response_class=HTMLResponse)
@@ -184,9 +145,9 @@ def preview(request: Request, db: Db, fields: Fields):
     error, items = "", []
     try:
         with _bad_request():
-            entries = [_entry(fields, t) for t in dict.fromkeys(fields.getlist("szablon"))]
+            entries = [_entry(fields, f) for f in dict.fromkeys(fields.getlist("rodzina"))]
         if not entries:
-            raise worksheets.WorksheetError("Zaznacz co najmniej jeden rodzaj zadania.")
+            raise worksheets.WorksheetError("Zaznacz co najmniej jedną rodzinę zadań.")
         if sum(entry.count for entry in entries) > worksheets.MAX_ITEMS:
             raise worksheets.WorksheetError(
                 f"Zestaw może mieć najwyżej {worksheets.MAX_ITEMS} zadań."
@@ -222,7 +183,7 @@ def refresh(request: Request, current: str = Form(""), key: list[str] = Form([])
         try:
             shown = [old, *(worksheets.problem_from_key(k) for k in key if k != current)]
             problem = worksheets.new_problem(
-                old["template_id"], old["tags"], old["format"], random.SystemRandom(),
+                old["family_id"], old["variant"], old["format"], random.SystemRandom(),
                 avoid={worksheets.signature(item) for item in shown},
             )
         except worksheets.GenerationFailed as failure:

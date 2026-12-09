@@ -10,9 +10,9 @@
 <form method="get" action="/generator" class="grid">
   <label>
     Uczeń (opcjonalnie)
-    {# A new student starts at their own path and chapter. #}
+    {# A new student starts at the category of their current chapter. #}
     <select name="uczen" autocomplete="off"
-            onchange="this.form.sciezka.disabled = this.form.dzial.disabled = true; this.form.submit()">
+            onchange="this.form.kategoria.disabled = true; this.form.submit()">
       <option value="">— bez ucznia —</option>
       {% for row in students %}
       <option value="{{ row.id }}"{% if student and row.id == student.id %} selected{% endif %}>{{ row.name }}</option>
@@ -20,19 +20,11 @@
     </select>
   </label>
   <label>
-    Ścieżka
-    <select name="sciezka" autocomplete="off" onchange="this.form.submit()">
-      {% for item in paths %}
-      <option value="{{ item.id }}"{% if item.id == path.id %} selected{% endif %}>{{ item.title }}</option>
-      {% endfor %}
-    </select>
-  </label>
-  <label>
-    Dział
-    <select name="dzial" autocomplete="off" onchange="this.form.submit()">
-      {% for chapter in path.chapters %}
-      <option value="{{ chapter.id }}"{% if chapter.id == chapter_id %} selected{% endif %}>
-        {{- chapter.title }} ({{ catalog[chapter.id]|length }})
+    Kategoria
+    <select name="kategoria" autocomplete="off" onchange="this.form.submit()">
+      {% for area in areas %}
+      <option value="{{ area.id }}"{% if area.id == category %} selected{% endif %}>
+        {{- area.section }}. {{ area.title }} ({{ counts[area.id] }})
       </option>
       {% endfor %}
     </select>
@@ -43,62 +35,51 @@
 {% if cards %}
 {# novalidate: htmx would drop an invalid form silently; the server explains what is wrong. #}
 <form id="generator-form" hx-post="/generator/podglad" hx-target="#preview" hx-swap="innerHTML" novalidate>
-  <div id="student-options">
-    <input type="hidden" name="uczen" value="{{ student.id if student else '' }}">
-    {% if student %}
-    <label>
-      <input type="checkbox" name="cwicz_luki" value="1" autocomplete="off">
-      ćwicz luki (przy „Dobierz pod ucznia” wybieraj też tagi z umiejętności, których uczeń nie umie)
-    </label>
-    {% endif %}
-  </div>
+  <input type="hidden" name="uczen" value="{{ student.id if student else '' }}">
 
   {% for card in cards %}
-  {% set template = card.template %}
-  {% set slug = template.id|replace(".", "-") %}
-  <article class="template-card">
+  {% set family = card.family %}
+  {% set slug = family.id|replace(".", "-") %}
+  {% set difficulty = family.difficulty_of() %}
+  <article class="family-card">
     <label>
-      <input type="checkbox" name="szablon" value="{{ template.id }}" autocomplete="off">
-      <strong>{{ template.title }}</strong>
-      <span class="badge">{{ scope_labels[template.scope] }}</span>
+      <input type="checkbox" name="rodzina" value="{{ family.id }}" autocomplete="off">
+      <strong>{{ family.title }}</strong>
+      {% if card.focus %}<span class="badge">ćwiczy: {{ focus.name }}</span>{% endif %}
     </label>
+    <p class="muted sources">
+      {% if family.sources %}Zadania CKE:
+      {% for source in family.sources %}<span class="badge">{{ source }}</span> {% endfor %}
+      {% else %}Bez zadania CKE (przykład){% endif %}
+      · trudność
+      <span role="img" aria-label="{{ difficulty }} z 5">{{ "★" * difficulty }}{{ "☆" * (5 - difficulty) }}</span>
+    </p>
     <div class="example">
       <span class="muted">Przykład:</span>
       {% if card.example %}{{ show.body(card.example) }}{% else %}<p class="muted">brak przykładu</p>{% endif %}
     </div>
     <div class="config">
-      {% with states = card.states, difficulty = card.difficulty %}
-      {% include "generator/_chips.html" %}
-      {% endwith %}
-      <div class="actions">
-        <label for="target-{{ slug }}">Trudność przy losowaniu</label>
-        <select id="target-{{ slug }}" name="target:{{ template.id }}">
-          {% for level in range(1, 6) %}
-          <option value="{{ level }}"{% if level == card.target %} selected{% endif %}>{{ level }}</option>
-          {% endfor %}
-        </select>
-        <button type="button" class="secondary"
-                hx-get="/generator/losuj?szablon={{ template.id|urlencode }}&amp;tryb=losowo"
-                hx-include="#target-{{ slug }}" hx-target="#chips-{{ slug }}" hx-swap="outerHTML">Losuj tagi</button>
-        {% if student %}
-        <button type="button" class="secondary outline"
-                hx-get="/generator/losuj?szablon={{ template.id|urlencode }}&amp;tryb=uczen"
-                hx-include="#target-{{ slug }}, #student-options" hx-target="#chips-{{ slug }}"
-                hx-swap="outerHTML">Dobierz pod ucznia</button>
-        {% endif %}
-      </div>
       <div class="grid">
         <label>
-          Liczba zadań
-          <input type="number" name="count:{{ template.id }}" value="{{ default_count }}" min="1" max="{{ max_count }}">
+          Wariant
+          <select name="wariant:{{ family.id }}" autocomplete="off">
+            <option value="">losowy</option>
+            {% for variant in family.variants %}
+            <option value="{{ variant }}">{{ variant_label(variant) }}</option>
+            {% endfor %}
+          </select>
         </label>
         <label>
           Forma
-          <select name="format:{{ template.id }}">
-            {% for format in template.formats %}
+          <select name="format:{{ family.id }}" autocomplete="off">
+            {% for format in family.formats %}
             <option value="{{ format }}">{{ format_labels[format] }}</option>
             {% endfor %}
           </select>
+        </label>
+        <label>
+          Liczba zadań
+          <input type="number" name="count:{{ family.id }}" value="{{ default_count }}" min="1" max="{{ max_count }}">
         </label>
       </div>
     </div>
@@ -109,6 +90,6 @@
 </form>
 <section id="preview" aria-live="polite"></section>
 {% else %}
-<p>W tym dziale nie ma jeszcze zadań. Wybierz inny dział (liczba w nawiasie to liczba rodzajów zadań).</p>
+<p>W tej kategorii nie ma jeszcze rodzin zadań. Wybierz inną kategorię (liczba w nawiasie to liczba rodzin).</p>
 {% endif %}
 {% endblock %}

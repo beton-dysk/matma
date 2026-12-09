@@ -27,6 +27,7 @@ from app.auth import LoginThrottle, student_by_token
 from app.db import get_db
 from app.generator import checker, core, mistakes, parser
 from app.routes.students import format_datetime
+from app.services import profile as bayes
 from app.services import skills, training, worksheets
 from app.templating import templates
 
@@ -34,6 +35,7 @@ CHECKS_PER_MINUTE = 30
 PREVIEWS_PER_MINUTE = 200
 KEY_LIMIT = 200
 HINT_STATE_LIMIT = 10_000
+WEAK_LIMIT = 3  # weaknesses shown to the student
 RECENT_LIMIT = 8
 PREVIEW_KINDS = ("number", "expression", "set", "interval")
 SELF_ASSESSMENT = {"dobrze": "Zrobiłem dobrze", "blad": "Miałem błąd"}
@@ -204,10 +206,7 @@ def input_mode(problem: Mapping) -> str:
 
 
 def _title(problem: Mapping) -> str:
-    try:
-        return core.get_template(problem["template_id"]).title
-    except KeyError:
-        return "Zadanie"
+    return worksheets.problem_title(problem)
 
 
 # --- checking --------------------------------------------------------------------------------
@@ -279,7 +278,7 @@ def _feedback(exercise: Exercise, attempt: sqlite3.Row) -> dict:
         message = result.message_pl
         if input_mode(exercise.problem) == "text":
             parsed_latex = result.parsed_latex
-    core.load_templates()  # the templates register their mistakes
+    core.load_families()  # the families register their mistakes
     mistake = mistakes.MISTAKES.get(attempt["mistake_id"])
     return {
         "verdict": verdict,
@@ -446,14 +445,27 @@ def train(request: Request, db: Db, student: Student):
     return _new_exercise(student, problem)
 
 
+@router.get("/u/{token}/profil", response_class=HTMLResponse)
+def strengths(request: Request, db: Db, student: Student):
+    """A short, encouraging view: what goes well, what to practise, how each category looks."""
+    content = curriculum.load_content()
+    found = bayes.student_profile(db, content, student["id"])
+    return _render(
+        request, "profile.html", student, content=content,
+        strong=found.strengths(), weak=found.to_improve[:WEAK_LIMIT],
+        categories=[c for c in found.categories if c.enough], practised=found.attempts,
+    )
+
+
 @router.get("/u/{token}/podobne", response_class=HTMLResponse)
 def similar(request: Request, db: Db, student: Student):
-    """The same template, tags and format with a new seed."""
+    """The same family, variant and format with a new seed."""
     old = _exercise(db, student, request.query_params).problem
     try:
+        # A snapshot of a removed family (or of engine version 1) has no family to draw from.
         problem = worksheets.new_problem(
-            old["template_id"], old["tags"], old["format"], random.SystemRandom(),
-            avoid={worksheets.signature(old)},
+            worksheets.snapshot_family_id(old), old.get("variant"), old["format"],
+            random.SystemRandom(), avoid={worksheets.signature(old)},
         )
     except worksheets.WorksheetError:
         return _render(request, "message.html", student,

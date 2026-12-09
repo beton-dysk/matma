@@ -7,6 +7,7 @@ dist/
 build/
 .data/
 .pytest_cache/
+.cache/
 
 # lab tooling
 .claude/worktrees/

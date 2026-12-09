@@ -7,7 +7,7 @@
 <article data-suggestion="{{ item.skill_id }}:{{ item.suggested }}">
   <p>
     <strong>{{ skill.name }}</strong><br>
-    {{ item.correct }} z {{ item.total }} ostatnich prób poprawnych.
+    Prawdopodobieństwo opanowania: {{ (item.mastery * 100)|round|int }}% po {{ item.attempts }} {{ plural(item.attempts, "próbie", "próbach", "próbach") }}.
     Teraz: {{ icons[item.status] }} {{ labels[item.status] }} →
     propozycja: {{ icons[item.suggested] }} {{ labels[item.suggested] }}
   </p>

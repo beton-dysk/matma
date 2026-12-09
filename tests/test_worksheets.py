@@ -8,14 +8,14 @@ from app.generator import answers, core
 from app.generator.mistakes import Statement
 from app.services import skills, worksheets
 
-POWERS = "real.powers.evaluate"
-ROOTS = "real.roots.rationalize_denominator"
+POWERS = "real.powers_roots_laws"
+ROOTS = "real.log_value"
 
 
 def make_items(fmt="open", count=2) -> list[dict]:
     entries = [
-        worksheets.Entry(POWERS, ("frac",), fmt, count),
-        worksheets.Entry(ROOTS, (), "open", 1),
+        worksheets.Entry(POWERS, "potegi_dwojki", fmt, count),
+        worksheets.Entry(ROOTS, "", "open", 1),  # a random variant
     ]
     return worksheets.generate_set(entries, random.Random(7))
 
@@ -50,8 +50,9 @@ def test_save_and_load_return_identical_snapshots(connection):
     for item in worksheet.items:
         assert core.Problem.from_dict(item).to_dict() == item
     assert worksheet.spec["entries"][0] == {
-        "template_id": POWERS, "tags": ["frac"], "format": "choice",
+        "family_id": POWERS, "variant": "potegi_dwojki", "format": "choice",
     }
+    assert worksheet.items[0]["family_id"] == POWERS and "tags" not in worksheet.items[0]
 
 
 def test_regenerating_one_item_changes_only_that_item(tutor, connection):
@@ -65,7 +66,7 @@ def test_regenerating_one_item_changes_only_that_item(tutor, connection):
     assert worksheet.items[0] == items[0]
     assert worksheet.items[2] == items[2]
     assert worksheet.items[1] != items[1]
-    assert worksheet.items[1]["tags"] == items[1]["tags"]
+    assert worksheet.items[1]["variant"] == items[1]["variant"]
 
 
 def test_variant_b_has_the_same_settings_and_other_problems(connection, saved):
@@ -73,7 +74,7 @@ def test_variant_b_has_the_same_settings_and_other_problems(connection, saved):
     assert worksheet.items == saved.items
     assert len(worksheet.items_b) == len(saved.items)
     for first, second in zip(worksheet.items, worksheet.items_b):
-        for key in ("template_id", "tags", "format"):
+        for key in ("family_id", "variant", "format"):
             assert first[key] == second[key]
         assert first["seed"] != second["seed"]
         assert worksheets.signature(first) != worksheets.signature(second)
@@ -228,12 +229,45 @@ def test_print_never_regenerates_saved_items(tutor, connection, saved):
     assert "Tekst tylko w bazie." in tutor.get(f"/zestawy/{worksheet_id}/druk").text
 
 
-def test_variant_b_of_a_retired_template_fails_cleanly(tutor, connection, saved):
-    retired = [{**saved.items[0], "template_id": "real.old.removed"}]
+def test_variant_b_of_a_removed_family_fails_cleanly(tutor, connection, saved):
+    retired = [{**saved.items[0], "family_id": "real.old.removed"}]
     worksheet_id = worksheets.create(connection, "Stary", retired)
     assert tutor.get(f"/zestawy/{worksheet_id}/druk").status_code == 200
     assert tutor.get(f"/zestawy/{worksheet_id}/druk?wariant=B").status_code == 409
     assert worksheets.load(connection, worksheet_id).items_b is None
+
+
+def version_one_snapshot(item: dict) -> dict:
+    """What engine version 1 stored: a template id and tags, no family fields."""
+    old = {k: v for k, v in item.items() if k not in (
+        "family_id", "variant", "category", "main_skills", "sub_skills", "sources")}
+    return {**old, "template_id": "real.powers.evaluate", "tags": ["frac"], "engine_version": 1}
+
+
+def test_old_snapshots_render_from_the_stored_data(tutor, connection, saved):
+    old = version_one_snapshot(saved.items[0])
+    with connection:
+        cursor = connection.execute(
+            "INSERT INTO worksheet (title, spec, items, created_at) VALUES (?, ?, ?, ?)",
+            ("Sprzed zmiany", json.dumps({"entries": []}), json.dumps([old]), skills.utc_now()),
+        )
+    worksheet_id = cursor.lastrowid
+    for url in (f"/zestawy/{worksheet_id}", f"/zestawy/{worksheet_id}?odpowiedzi=1",
+                f"/zestawy/{worksheet_id}/druk?klucz=1&rozwiazania=1", "/zestawy"):
+        response = tutor.get(url)
+        assert response.status_code == 200, url
+    assert old["statement"] in tutor.get(f"/zestawy/{worksheet_id}").text
+    assert tutor.post(f"/zestawy/{worksheet_id}/duplikuj").status_code == 303
+    # a version B cannot be made from it, and nothing is stored
+    assert tutor.post(f"/zestawy/{worksheet_id}/wersja-b").status_code == 409
+    assert tutor.get(f"/zestawy/{worksheet_id}/druk?wariant=B").status_code == 409
+    assert worksheets.load(connection, worksheet_id).items_b is None
+
+
+def test_problem_title_of_a_known_and_a_removed_family(saved):
+    assert worksheets.problem_title(saved.items[0]).startswith("Działania na potęgach")
+    assert worksheets.problem_title({"template_id": "real.powers.evaluate"}) == "Zadanie"
+    assert worksheets.problem_title({"family_id": "gone"}) == "Zadanie"
 
 
 @pytest.mark.parametrize("query", ["wariant=C", "miejsce=huge", "klucz=maybe"])

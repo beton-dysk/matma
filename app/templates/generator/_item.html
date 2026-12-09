@@ -6,7 +6,8 @@
   {{ show.body(problem) }}
   <p class="muted">
     {{ item.title }} · {{ format_labels[problem.format] }} · trudność {{ problem.difficulty }}/5
-    {% for tag_id in problem.tags %}<span class="badge">{{ tag_catalog[tag_id].label }}</span> {% endfor %}
+    {% if problem.variant %}· wariant: {{ variant_label(problem.variant) }}{% endif %}
+    {% for source in problem.sources %}<span class="badge">{{ source }}</span> {% endfor %}
   </p>
   <details>
     <summary>Odpowiedź</summary>
