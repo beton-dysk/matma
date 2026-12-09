@@ -37,6 +37,25 @@ def test_points_add_up_to_the_sheet_total(exam, total):
     assert sum(task.points for task in corpus.exams[exam].tasks) == total
 
 
+def test_formula_2015_sheets_are_loaded_with_the_formula_field():
+    assert corpus.exams["2019-05"].formula == 2015
+    assert corpus.exams["2023-05"].formula == 2023  # default
+    assert {e.formula for e in corpus.exams.values()} <= {2015, 2023}
+
+
+def test_formula_2015_sheet_is_complete():
+    exam = corpus.exams["2019-05"]
+    assert sum(task.points for task in exam.tasks) == 50
+    assert [t.number for t in exam.tasks] == [str(n) for n in range(1, 35)]
+
+
+def test_in_scope_defaults_to_true_and_marks_out_of_scope_tasks():
+    assert all(task.in_scope for task in corpus.exams["2023-05"].tasks)
+    out = [task.ref for task in TASKS if not task.in_scope]
+    assert "2019-05/26" in out
+    assert all(corpus.exams[ref.split("/")[0]].formula == 2015 for ref in out)
+
+
 @pytest.mark.parametrize("task", TASKS, ids=lambda t: t.ref)
 def test_task_fields(task):
     assert task.format in FORMATS

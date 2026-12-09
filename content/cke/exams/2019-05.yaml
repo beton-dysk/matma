@@ -1,0 +1,611 @@
+# Matura podstawowa z matematyki, termin główny, 7 maja 2019 (formuła 2015, arkusz MMA-P1_1P, wersja I).
+# Formula 2015 sheets differ from formula 2023: the sheet has 50 points (25 closed + 9 open tasks, 1-34).
+# `in_scope: false` marks a task whose topic is outside the 2023 requirements.
+# Answers are the key of version I. `solve_rate` is null: the CKE keys do not publish it.
+exam: "2019-05"
+formula: 2015
+title: "Matura 2019 (maj), poziom podstawowy, formuła 2015"
+sources:
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2019/formula_od_2015/matematyka/MMA-P1_1P-192.pdf"
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2019/formula_od_2015/Zasady_oceniania/MMA-P1_1P-192_model.pdf"
+tasks:
+  - number: "1"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.log_value
+    skills: {main: [real.log.definition], sub: [real.powers.rational_exponent]}
+    statement: 'Liczba $\log_{\sqrt{2}} 2$ jest równa:'
+    choices:
+      - {label: "A", latex: '2'}
+      - {label: "B", latex: '4'}
+      - {label: "C", latex: '\sqrt{2}'}
+      - {label: "D", latex: '\dfrac{1}{2}'}
+    figure: null
+    answer: "A"
+    key:
+      - "Z definicji logarytmu: $(\\sqrt{2})^x = 2$, czyli $2^{x/2} = 2^1$, stąd $x = 2$."
+    solve_rate: null
+  - number: "2"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.powers_divisibility_digits
+    skills: {main: [real.powers.integer_exponent], sub: [real.notation.scientific]}
+    statement: 'Liczba naturalna $n = 2^{14}\cdot 5^{15}$ w zapisie dziesiętnym ma:'
+    choices:
+      - {label: "A", latex: '14\text{ cyfr}'}
+      - {label: "B", latex: '15\text{ cyfr}'}
+      - {label: "C", latex: '16\text{ cyfr}'}
+      - {label: "D", latex: '30\text{ cyfr}'}
+    figure: null
+    answer: "B"
+    key:
+      - "$n = 2^{14}\\cdot 5^{14}\\cdot 5 = 10^{14}\\cdot 5 = 5\\cdot 10^{14}$, czyli cyfra 5 i czternaście zer: 15 cyfr."
+    solve_rate: null
+  - number: "3"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.percent_points
+    skills: {main: [real.percent.points], sub: [real.percent.calculations]}
+    statement: 'W pewnym banku prowizja od udzielanych kredytów hipotecznych przez cały styczeń była równa 4%. Na początku lutego ten bank obniżył wysokość prowizji od wszystkich kredytów o 1 punkt procentowy. Oznacza to, że prowizja od kredytów hipotecznych w tym banku zmniejszyła się o:'
+    choices:
+      - {label: "A", latex: '1\%'}
+      - {label: "B", latex: '25\%'}
+      - {label: "C", latex: '33\%'}
+      - {label: "D", latex: '75\%'}
+    figure: null
+    answer: "B"
+    key:
+      - "Prowizja spadła z 4% do 3%, czyli o $\\dfrac{1}{4}=25\\%$ pierwotnej wartości (a nie o 1%, bo to punkt procentowy)."
+    solve_rate: null
+  - number: "4"
+    points: 1
+    format: choice
+    category: eq
+    types: []
+    family: eq.fraction_equation_unknown_denominator
+    skills: {main: [eq.linear.solutions], sub: [sp.fractions.operations]}
+    statement: 'Równość $\dfrac{1}{4}+\dfrac{1}{5}+\dfrac{1}{a}=1$ jest prawdziwa dla:'
+    choices:
+      - {label: "A", latex: 'a=\dfrac{11}{20}'}
+      - {label: "B", latex: 'a=\dfrac{8}{9}'}
+      - {label: "C", latex: 'a=\dfrac{9}{8}'}
+      - {label: "D", latex: 'a=\dfrac{20}{11}'}
+    figure: null
+    answer: "D"
+    key:
+      - "$\\dfrac{1}{a}=1-\\dfrac{1}{4}-\\dfrac{1}{5}=\\dfrac{11}{20}$, stąd $a=\\dfrac{20}{11}$."
+    solve_rate: null
+  - number: "5"
+    points: 1
+    format: choice
+    category: sys
+    types: []
+    family: sys.system_parameters_from_solution
+    skills: {main: [sys.parameter.linear], sub: [sys.linear.substitution, eq.linear.solutions]}
+    statement: 'Para liczb $x=2$ i $y=2$ jest rozwiązaniem układu równań $\begin{cases} ax+y=4 \\ -2x+3y=2a \end{cases}$ dla:'
+    choices:
+      - {label: "A", latex: 'a=-1'}
+      - {label: "B", latex: 'a=1'}
+      - {label: "C", latex: 'a=-2'}
+      - {label: "D", latex: 'a=2'}
+    figure: null
+    answer: "B"
+    key:
+      - "Podstawiamy $x=2$, $y=2$ do pierwszego równania: $2a+2=4$, stąd $a=1$."
+      - "Sprawdzenie w drugim: $-4+6=2=2a$. Zgadza się."
+    solve_rate: null
+  - number: "6"
+    points: 1
+    format: choice
+    category: eq
+    types: []
+    family: eq.rational_zero_numerator
+    skills: {main: [eq.polynomial.factored], sub: [expr.rational.domain]}
+    statement: 'Równanie $\dfrac{(x-1)(x+2)}{x-3}=0$'
+    choices:
+      - {label: "A", latex: '\text{ma trzy różne rozwiązania: } x=1,\ x=3,\ x=-2.'}
+      - {label: "B", latex: '\text{ma trzy różne rozwiązania: } x=-1,\ x=-3,\ x=2.'}
+      - {label: "C", latex: '\text{ma dwa różne rozwiązania: } x=1,\ x=-2.'}
+      - {label: "D", latex: '\text{ma dwa różne rozwiązania: } x=-1,\ x=2.'}
+    figure: null
+    answer: "C"
+    key:
+      - "Dziedzina: $x\\ne 3$. Ułamek jest równy zero, gdy licznik jest zerem: $x=1$ lub $x=-2$ (oba należą do dziedziny)."
+    solve_rate: null
+  - number: "7"
+    points: 1
+    format: choice
+    category: func_linear
+    types: []
+    family: func.linear_zero_and_intercept
+    skills: {main: [func.linear.properties], sub: [eq.linear.solutions]}
+    statement: 'Miejscem zerowym funkcji liniowej $f$ określonej wzorem $f(x)=3(x+1)-6\sqrt{3}$ jest liczba:'
+    choices:
+      - {label: "A", latex: '3-6\sqrt{3}'}
+      - {label: "B", latex: '1-6\sqrt{3}'}
+      - {label: "C", latex: '2\sqrt{3}-1'}
+      - {label: "D", latex: '2\sqrt{3}-\dfrac{1}{3}'}
+    figure: null
+    answer: "C"
+    key:
+      - "$f(x)=0 \\iff 3(x+1)=6\\sqrt{3} \\iff x+1=2\\sqrt{3}$, stąd $x=2\\sqrt{3}-1$."
+    solve_rate: null
+  - number: "8"
+    points: 1
+    format: choice
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.graph.reading, func.graph.properties], sub: [real.sets.intervals]}
+    statement: 'Na rysunku przedstawiony jest fragment paraboli będącej wykresem funkcji kwadratowej $f$. Wierzchołkiem tej paraboli jest punkt $W=(2,-4)$. Liczby 0 i 4 to miejsca zerowe funkcji $f$. Zbiorem wartości funkcji $f$ jest przedział:'
+    choices:
+      - {label: "A", latex: '(-\infty;\,0\rangle'}
+      - {label: "B", latex: '\langle 0;\,4\rangle'}
+      - {label: "C", latex: '\langle -4;\,+\infty)'}
+      - {label: "D", latex: '\langle 4;\,+\infty)'}
+    figure: "Parabola z ramionami w górę, wierzchołek W=(2, -4), przecina oś Ox w punktach (0, 0) i (4, 0); siatka współrzędnych."
+    answer: "C"
+    key:
+      - "Ramiona skierowane w górę, wartość najmniejsza to rzędna wierzchołka, czyli $-4$. Zbiór wartości: $\\langle -4;\\,+\\infty)$."
+    solve_rate: null
+  - number: "9"
+    points: 1
+    format: choice
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.graph.reading, func.graph.properties], sub: [real.sets.intervals]}
+    statement: 'Funkcja kwadratowa $f$ z rysunku do zadania 8 (wierzchołek $W=(2,-4)$, miejsca zerowe 0 i 4). Największa wartość funkcji $f$ w przedziale $\langle 1;\,4\rangle$ jest równa:'
+    choices:
+      - {label: "A", latex: '-3'}
+      - {label: "B", latex: '-4'}
+      - {label: "C", latex: '4'}
+      - {label: "D", latex: '0'}
+    figure: "Ten sam rysunek co w zadaniu 8: parabola z wierzchołkiem W=(2, -4) i miejscami zerowymi 0 i 4."
+    answer: "D"
+    key:
+      - "Na przedziale $\\langle 1;\\,4\\rangle$: $f(1)=-3$, $f(2)=-4$, $f(4)=0$. Największa wartość to $f(4)=0$ (na prawym końcu)."
+    solve_rate: null
+  - number: "10"
+    points: 1
+    format: choice
+    category: func_quadratic
+    types: [graph_reading]
+    family: func.quadratic_symmetry
+    skills: {main: [func.quadratic.properties], sub: [func.graph.reading]}
+    statement: 'Funkcja kwadratowa $f$ z rysunku do zadania 8 (wierzchołek $W=(2,-4)$, miejsca zerowe 0 i 4). Osią symetrii wykresu funkcji $f$ jest prosta o równaniu:'
+    choices:
+      - {label: "A", latex: 'y=-4'}
+      - {label: "B", latex: 'x=-4'}
+      - {label: "C", latex: 'y=2'}
+      - {label: "D", latex: 'x=2'}
+    figure: "Ten sam rysunek co w zadaniu 8."
+    answer: "D"
+    key:
+      - "Oś symetrii paraboli jest pionowa i przechodzi przez wierzchołek: $x=2$ (też środek odcinka między miejscami zerowymi 0 i 4)."
+    solve_rate: null
+  - number: "11"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.arithmetic_sum_from_terms
+    skills: {main: [seq.arithmetic.sum], sub: [seq.arithmetic.general_term]}
+    statement: 'W ciągu arytmetycznym $(a_n)$, określonym dla $n\ge 1$, dane są dwa wyrazy: $a_1=7$ i $a_8=-49$. Suma ośmiu początkowych wyrazów tego ciągu jest równa:'
+    choices:
+      - {label: "A", latex: '-168'}
+      - {label: "B", latex: '-189'}
+      - {label: "C", latex: '-21'}
+      - {label: "D", latex: '-42'}
+    figure: null
+    answer: "A"
+    key:
+      - "$S_8=\\dfrac{a_1+a_8}{2}\\cdot 8=\\dfrac{7-49}{2}\\cdot 8=-168$."
+    solve_rate: null
+  - number: "12"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.geometric_property
+    skills: {main: [seq.geometric.recognize], sub: [seq.basics.monotonicity, eq.linear.solutions]}
+    statement: 'Dany jest ciąg geometryczny $(a_n)$, określony dla $n\ge 1$. Wszystkie wyrazy tego ciągu są dodatnie i spełniony jest warunek $\dfrac{a_5}{a_3}=\dfrac{1}{9}$. Iloraz tego ciągu jest równy:'
+    choices:
+      - {label: "A", latex: '\dfrac{1}{3}'}
+      - {label: "B", latex: '\dfrac{1}{\sqrt{3}}'}
+      - {label: "C", latex: '3'}
+      - {label: "D", latex: '\sqrt{3}'}
+    figure: null
+    answer: "A"
+    key:
+      - "$\\dfrac{a_5}{a_3}=q^2=\\dfrac{1}{9}$, a wyrazy są dodatnie, więc $q>0$ i $q=\\dfrac{1}{3}$."
+    solve_rate: null
+  - number: "13"
+    points: 1
+    format: choice
+    category: trig
+    types: []
+    family: trig.cos_from_sin_acute
+    skills: {main: [trig.identities.pythagorean], sub: [trig.right.ratios]}
+    statement: 'Sinus kąta ostrego $\alpha$ jest równy $\dfrac{4}{5}$. Wtedy:'
+    choices:
+      - {label: "A", latex: '\cos\alpha=\dfrac{5}{4}'}
+      - {label: "B", latex: '\cos\alpha=\dfrac{1}{5}'}
+      - {label: "C", latex: '\cos\alpha=\dfrac{9}{25}'}
+      - {label: "D", latex: '\cos\alpha=\dfrac{3}{5}'}
+    figure: null
+    answer: "D"
+    key:
+      - "$\\cos^2\\alpha=1-\\dfrac{16}{25}=\\dfrac{9}{25}$, a kąt jest ostry, więc $\\cos\\alpha=\\dfrac{3}{5}$ (trójkąt 3, 4, 5)."
+    solve_rate: null
+  - number: "14"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.inscribed_central_angle
+    skills: {main: [plan.circle.angles], sub: [plan.triangle.special]}
+    statement: 'Punkty $D$ i $E$ leżą na okręgu opisanym na trójkącie równobocznym $ABC$ (zobacz rysunek). Odcinek $CD$ jest średnicą tego okręgu. Kąt wpisany $DEB$ ma miarę $\alpha$. Zatem:'
+    choices:
+      - {label: "A", latex: '\alpha=30^\circ'}
+      - {label: "B", latex: '\alpha<30^\circ'}
+      - {label: "C", latex: '\alpha>45^\circ'}
+      - {label: "D", latex: '\alpha=45^\circ'}
+    figure: "Okrąg z wpisanym trójkątem równobocznym ABC (C u góry), średnica CD (D na dole łuku AB), punkt E na łuku BC; zaznaczony kąt DEB."
+    answer: "A"
+    key:
+      - "Kąt $DEB$ jest oparty na tym samym łuku $DB$ co kąt $DCB$. Ponieważ $CD$ jest osią symetrii trójkąta, $\\angle DCB=\\dfrac{1}{2}\\cdot 60^\\circ=30^\\circ$."
+      - "Zatem $\\alpha=30^\\circ$."
+    solve_rate: null
+  - number: "15"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.similarity_scale
+    skills: {main: [plan.similarity.criteria], sub: [plan.circle.tangent]}
+    statement: 'Dane są dwa okręgi: okrąg o środku w punkcie $O$ i promieniu 5 oraz okrąg o środku w punkcie $P$ i promieniu 3. Odcinek $OP$ ma długość 16. Prosta $AB$ jest styczna do tych okręgów w punktach $A$ i $B$. Ponadto prosta $AB$ przecina odcinek $OP$ w punkcie $K$ (zobacz rysunek). Wtedy:'
+    choices:
+      - {label: "A", latex: '|OK|=6'}
+      - {label: "B", latex: '|OK|=8'}
+      - {label: "C", latex: '|OK|=10'}
+      - {label: "D", latex: '|OK|=12'}
+    figure: "Dwa rozłączne okręgi (większy po lewej o środku O, mniejszy po prawej o środku P), wspólna styczna wewnętrzna AB przecina odcinek OP w punkcie K; promienie OA i PB poprowadzone do punktów styczności."
+    answer: "C"
+    key:
+      - "Trójkąty prostokątne $OAK$ i $PBK$ są podobne (kąty proste i kąty wierzchołkowe przy $K$), więc $\\dfrac{|OK|}{|KP|}=\\dfrac{5}{3}$."
+      - "Z $|OK|+|KP|=16$ mamy $|OK|=\\dfrac{5}{8}\\cdot 16=10$."
+    solve_rate: null
+  - number: "16"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.rhombus_diagonal_angle
+    skills: {main: [plan.area.quadrilateral, plan.quadrilateral.parallelograms], sub: [trig.right.special_angles]}
+    statement: 'Dany jest romb o boku długości 4 i kącie rozwartym $150^\circ$. Pole tego rombu jest równe:'
+    choices:
+      - {label: "A", latex: '8'}
+      - {label: "B", latex: '12'}
+      - {label: "C", latex: '8\sqrt{3}'}
+      - {label: "D", latex: '16'}
+    figure: null
+    answer: "A"
+    key:
+      - "Kąt ostry rombu ma $30^\\circ$, wysokość $h=4\\sin 30^\\circ=2$, pole $P=4\\cdot 2=8$ (lub $P=4^2\\sin 30^\\circ$)."
+    solve_rate: null
+  - number: "17"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.line_relations
+    skills: {main: [coord.line.parallel], sub: [func.linear.coefficients, eq.linear.solutions]}
+    statement: 'Proste o równaniach $y=(2m+2)x-2019$ oraz $y=(3m-3)x+2019$ są równoległe, gdy:'
+    choices:
+      - {label: "A", latex: 'm=-1'}
+      - {label: "B", latex: 'm=0'}
+      - {label: "C", latex: 'm=1'}
+      - {label: "D", latex: 'm=5'}
+    figure: null
+    answer: "D"
+    key:
+      - "Proste są równoległe, gdy współczynniki kierunkowe są równe: $2m+2=3m-3$, stąd $m=5$ (wyrazy wolne są różne)."
+    solve_rate: null
+  - number: "18"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.line_relations
+    skills: {main: [coord.line.perpendicular], sub: [coord.line.equations, eq.linear.solutions]}
+    statement: 'Prosta o równaniu $y=ax+b$ jest prostopadła do prostej o równaniu $y=-4x+1$ i przechodzi przez punkt $P=\left(\frac{1}{2},\,0\right)$, gdy:'
+    choices:
+      - {label: "A", latex: 'a=-4\ \text{i}\ b=-2'}
+      - {label: "B", latex: 'a=\dfrac{1}{4}\ \text{i}\ b=-\dfrac{1}{8}'}
+      - {label: "C", latex: 'a=-4\ \text{i}\ b=2'}
+      - {label: "D", latex: 'a=\dfrac{1}{4}\ \text{i}\ b=\dfrac{1}{2}'}
+    figure: null
+    answer: "B"
+    key:
+      - "Prostopadłość: $a\\cdot(-4)=-1$, więc $a=\\dfrac{1}{4}$."
+      - "Punkt $P$: $0=\\dfrac{1}{4}\\cdot\\dfrac{1}{2}+b$, stąd $b=-\\dfrac{1}{8}$."
+    solve_rate: null
+  - number: "19"
+    points: 1
+    format: choice
+    category: func_props
+    types: [graph_reading]
+    family: func.graph_transformations
+    skills: {main: [func.transform.reflection], sub: [func.linear.formula, func.graph.reading]}
+    statement: 'Na rysunku przedstawiony jest fragment wykresu funkcji liniowej $f$. Na wykresie tej funkcji leżą punkty $A=(0,4)$ i $B=(2,2)$. Obrazem prostej $AB$ w symetrii względem początku układu współrzędnych jest wykres funkcji $g$ określonej wzorem:'
+    choices:
+      - {label: "A", latex: 'g(x)=x+4'}
+      - {label: "B", latex: 'g(x)=x-4'}
+      - {label: "C", latex: 'g(x)=-x-4'}
+      - {label: "D", latex: 'g(x)=-x+4'}
+    figure: "Układ współrzędnych z malejącą prostą przechodzącą przez punkty A=(0, 4) i B=(2, 2) (przecina oś Ox w punkcie (4, 0))."
+    answer: "C"
+    key:
+      - "Prosta $AB$: $f(x)=-x+4$. Symetria względem początku układu: $g(x)=-f(-x)=-(x+4)=-x-4$."
+      - "Inaczej: obrazy punktów $A'=(0,-4)$, $B'=(-2,-2)$ leżą na prostej $y=-x-4$."
+    solve_rate: null
+  - number: "20"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.distance_two_points
+    skills: {main: [coord.segment.length], sub: [plan.circle.incircle_circumcircle]}
+    statement: 'Dane są punkty o współrzędnych $A=(-2,5)$ oraz $B=(4,-1)$. Średnica okręgu wpisanego w kwadrat o boku $AB$ jest równa:'
+    choices:
+      - {label: "A", latex: '12'}
+      - {label: "B", latex: '6'}
+      - {label: "C", latex: '6\sqrt{2}'}
+      - {label: "D", latex: '2\sqrt{6}'}
+    figure: null
+    answer: "C"
+    key:
+      - "$|AB|=\\sqrt{6^2+(-6)^2}=6\\sqrt{2}$. Średnica okręgu wpisanego w kwadrat jest równa jego bokowi: $6\\sqrt{2}$."
+    solve_rate: null
+  - number: "21"
+    points: 1
+    format: choice
+    category: stereo
+    types: []
+    family: stereo.cube_diagonal
+    skills: {main: [stereo.prism.diagonals], sub: [real.roots.operations]}
+    statement: 'Pudełko w kształcie prostopadłościanu ma wymiary $5\ \text{dm}\times 3\ \text{dm}\times 2\ \text{dm}$ (zobacz rysunek). Przekątna $KL$ tego prostopadłościanu jest – z dokładnością do 0,01 dm – równa:'
+    choices:
+      - {label: "A", latex: '5{,}83\ \text{dm}'}
+      - {label: "B", latex: '6{,}16\ \text{dm}'}
+      - {label: "C", latex: '3{,}61\ \text{dm}'}
+      - {label: "D", latex: '5{,}39\ \text{dm}'}
+    figure: "Prostopadłościan 5 dm x 3 dm x 2 dm z zaznaczoną przekątną KL (od dolnego przedniego lewego wierzchołka K do górnego tylnego prawego L)."
+    answer: "B"
+    key:
+      - "$|KL|=\\sqrt{5^2+3^2+2^2}=\\sqrt{38}\\approx 6{,}16$ dm."
+    solve_rate: null
+  - number: "22"
+    points: 1
+    format: choice
+    category: stereo
+    types: []
+    family: stereo.cone_sphere_surface
+    skills: {main: [stereo.cone.measures, stereo.sphere.measures], sub: [eq.linear.solutions]}
+    statement: 'Promień kuli i promień podstawy stożka są równe 4. Pole powierzchni kuli jest równe polu powierzchni całkowitej stożka. Długość tworzącej stożka jest równa:'
+    choices:
+      - {label: "A", latex: '8'}
+      - {label: "B", latex: '4'}
+      - {label: "C", latex: '16'}
+      - {label: "D", latex: '12'}
+    figure: null
+    answer: "D"
+    key:
+      - "Pole kuli: $4\\pi\\cdot 16=64\\pi$. Pole całkowite stożka: $\\pi r^2+\\pi r l=16\\pi+4\\pi l$."
+      - "$64\\pi=16\\pi+4\\pi l$, stąd $l=12$."
+    solve_rate: null
+  - number: "23"
+    points: 1
+    format: choice
+    category: prob
+    types: []
+    family: prob.median_unknown_value
+    skills: {main: [prob.stats.median], sub: [eq.linear.solutions]}
+    statement: 'Mediana zestawu sześciu danych liczb: 4, 8, 21, $a$, 16, 25, jest równa 14. Zatem:'
+    choices:
+      - {label: "A", latex: 'a=7'}
+      - {label: "B", latex: 'a=12'}
+      - {label: "C", latex: 'a=14'}
+      - {label: "D", latex: 'a=20'}
+    figure: null
+    answer: "B"
+    key:
+      - "Mediana sześciu liczb to średnia dwóch środkowych. Mediana 14 oznacza, że $a$ leży między 8 a 16, a środkowe wyrazy to $a$ i 16."
+      - "$\\dfrac{a+16}{2}=14$, stąd $a=12$."
+    solve_rate: null
+  - number: "24"
+    points: 1
+    format: choice
+    category: comb
+    types: []
+    family: comb.rule_product_digits
+    skills: {main: [comb.rules.digits, comb.rules.product], sub: []}
+    statement: 'Wszystkich liczb pięciocyfrowych, w których występują wyłącznie cyfry 0, 2, 5, jest:'
+    choices:
+      - {label: "A", latex: '12'}
+      - {label: "B", latex: '36'}
+      - {label: "C", latex: '162'}
+      - {label: "D", latex: '243'}
+    figure: null
+    answer: "C"
+    key:
+      - "Pierwsza cyfra nie może być zerem: 2 możliwości, każda z czterech pozostałych cyfr: 3 możliwości."
+      - "$2\\cdot 3^4=162$."
+    solve_rate: null
+  - number: "25"
+    points: 1
+    format: choice
+    category: prob
+    types: []
+    family: prob.classical_colored_balls
+    skills: {main: [prob.classical.definition], sub: [sp.fractions.operations]}
+    statement: 'W pudełku jest 40 kul. Wśród nich jest 35 kul białych, a pozostałe to kule czerwone. Prawdopodobieństwo wylosowania każdej kuli jest takie samo. Z pudełka losujemy jedną kulę. Prawdopodobieństwo zdarzenia polegającego na tym, że otrzymamy kulę czerwoną, jest równe:'
+    choices:
+      - {label: "A", latex: '\dfrac{1}{8}'}
+      - {label: "B", latex: '\dfrac{1}{5}'}
+      - {label: "C", latex: '\dfrac{1}{40}'}
+      - {label: "D", latex: '\dfrac{1}{35}'}
+    figure: null
+    answer: "A"
+    key:
+      - "Kul czerwonych jest $40-35=5$, więc $P=\\dfrac{5}{40}=\\dfrac{1}{8}$."
+    solve_rate: null
+  - number: "26"
+    points: 2
+    format: open
+    category: eq
+    types: []
+    family: eq.cubic_by_factoring
+    skills: {main: [eq.polynomial.factored], sub: [expr.short_mult.cube, eq.quadratic.formula]}
+    statement: 'Rozwiąż równanie $(x^3-8)(x^2-4x-5)=0$.'
+    choices: []
+    figure: null
+    answer: "x = -1, x = 2 lub x = 5"
+    key:
+      - "1 pkt: rozwiązanie jednego z równań $x^3-8=0$ lub $x^2-4x-5=0$ (odpowiednio $x=2$ albo $x=-1$ i $x=5$)."
+      - "2 pkt: poprawna odpowiedź: $x=-1$, $x=2$, $x=5$."
+      - "Uwaga: rozkład $x^3-8=(x-2)(x^2+2x+4)$ wymaga wzoru na różnicę sześcianów, który nie należy do wymagań formuły 2023."
+    in_scope: false
+    solve_rate: null
+  - number: "27"
+    points: 2
+    format: open
+    category: eq
+    types: []
+    family: eq.quadratic_inequality
+    skills: {main: [eq.quadratic.inequality], sub: [eq.quadratic.formula, real.sets.intervals]}
+    statement: 'Rozwiąż nierówność $3x^2-16x+16>0$.'
+    choices: []
+    figure: null
+    answer: '$x\in(-\infty;\,\frac{4}{3})\cup(4;\,+\infty)$'
+    key:
+      - "1 pkt: $\\Delta=256-192=64$, pierwiastki $x_1=\\dfrac{4}{3}$, $x_2=4$ (lub poprawny szkic paraboli z tymi miejscami zerowymi)."
+      - "2 pkt: zbiór rozwiązań $\\left(-\\infty;\\,\\dfrac{4}{3}\\right)\\cup(4;\\,+\\infty)$ (parabola z ramionami w górę, szukamy wartości dodatnich)."
+    solve_rate: null
+  - number: "28"
+    points: 2
+    format: proof
+    category: expr
+    types: [proof]
+    family: expr.inequality_proof_squares
+    skills: {main: [expr.short_mult.proofs], sub: [expr.short_mult.square]}
+    statement: 'Wykaż, że dla dowolnych liczb rzeczywistych $a$ i $b$ prawdziwa jest nierówność $3a^2-2ab+3b^2\ge 0$.'
+    choices: []
+    figure: null
+    answer: "Dowód: 3a^2 - 2ab + 3b^2 = (a - b)^2 + 2a^2 + 2b^2 >= 0, bo każdy składnik jest nieujemny."
+    key:
+      - "1 pkt: przekształcenie do postaci $(a-b)^2+2a^2+2b^2$ albo potraktowanie wyrażenia jako trójmianu zmiennej $a$ z $\\Delta=4b^2-36b^2=-32b^2\\le 0$."
+      - "2 pkt: uzasadnienie, że suma kwadratów jest nieujemna (równość tylko dla $a=b=0$)."
+    solve_rate: null
+  - number: "29"
+    points: 2
+    format: proof
+    category: plan
+    types: [proof]
+    family: plan.isosceles_angles_proof
+    skills: {main: [plan.proofs.geometric], sub: [plan.triangle.special, plan.circle.angles]}
+    statement: 'Dany jest okrąg o środku w punkcie $S$ i promieniu $r$. Na przedłużeniu cięciwy $AB$ poza punkt $B$ odłożono odcinek $BC$ równy promieniowi danego okręgu. Przez punkty $C$ i $S$ poprowadzono prostą. Prosta $CS$ przecina dany okrąg w punktach $D$ i $E$ (zobacz rysunek). Wykaż, że jeżeli miara kąta $ACS$ jest równa $\alpha$, to miara kąta $ASD$ jest równa $3\alpha$.'
+    choices: []
+    figure: "Okrąg o środku S, cięciwa AB przedłużona poza B do punktu C (|BC|=r); prosta CS przecina okrąg w D i E (D po stronie A); zaznaczone odcinki o długości r: SA, SB, BC, SD, SE."
+    answer: "Dowód: trójkąt SBC jest równoramienny, więc kąt BSC = alfa, a kąt zewnętrzny ABS = 2 alfa; trójkąt ASB jest równoramienny, więc kąt SAB = 2 alfa; kąt ASD jest kątem zewnętrznym trójkąta ASC, więc równa się alfa + 2 alfa = 3 alfa."
+    key:
+      - "1 pkt: trójkąt $SBC$ jest równoramienny ($|BC|=|BS|=r$), więc $\\angle BSC=\\angle BCS=\\alpha$ i kąt zewnętrzny $\\angle ABS=2\\alpha$."
+      - "2 pkt: trójkąt $ASB$ jest równoramienny, więc $\\angle SAB=2\\alpha$; kąt $ASD$ jest kątem zewnętrznym trójkąta $ASC$, więc $\\angle ASD=\\angle SAC+\\angle ACS=2\\alpha+\\alpha=3\\alpha$."
+    solve_rate: null
+  - number: "30"
+    points: 2
+    format: open
+    category: prob
+    types: []
+    family: prob.classical_two_draws
+    skills: {main: [prob.classical.two_stage, prob.classical.definition], sub: [comb.rules.product]}
+    statement: 'Ze zbioru liczb $\{1, 2, 3, 4, 5\}$ losujemy dwa razy po jednej liczbie ze zwracaniem. Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na wylosowaniu liczb, których iloczyn jest liczbą nieparzystą.'
+    choices: []
+    figure: null
+    answer: '$P(A)=\frac{9}{25}$'
+    key:
+      - "1 pkt: $|\\Omega|=5\\cdot 5=25$ oraz opis zdarzeń sprzyjających: iloczyn jest nieparzysty, gdy obie liczby są nieparzyste (1, 3, 5)."
+      - "2 pkt: $|A|=3\\cdot 3=9$, $P(A)=\\dfrac{9}{25}$."
+    solve_rate: null
+  - number: "31"
+    points: 2
+    format: open
+    category: plan
+    types: []
+    family: plan.right_trapezoid_diagonal
+    skills: {main: [plan.quadrilateral.trapezoids], sub: [trig.right.special_angles, sp.geometry.pythagoras]}
+    statement: 'W trapezie prostokątnym $ABCD$ dłuższa podstawa $AB$ ma długość 8. Przekątna $AC$ tego trapezu ma długość 4 i tworzy z krótszą podstawą trapezu kąt o mierze $30^\circ$ (zobacz rysunek). Oblicz długość przekątnej $BD$ tego trapezu.'
+    choices: []
+    figure: "Trapez prostokątny ABCD: bok AD prostopadły do podstaw, krótsza podstawa DC u góry, dłuższa AB=8 na dole; przekątna AC=4, kąt ACD = 30 stopni."
+    answer: '$|BD|=2\sqrt{17}$'
+    key:
+      - "1 pkt: wysokość trapezu z trójkąta prostokątnego $ADC$ (kąt prosty przy $D$): $|AD|=|AC|\\sin 30^\\circ=2$."
+      - "2 pkt: z twierdzenia Pitagorasa w trójkącie $ABD$ (kąt prosty przy $A$): $|BD|=\\sqrt{8^2+2^2}=\\sqrt{68}=2\\sqrt{17}$."
+    solve_rate: null
+  - number: "32"
+    points: 4
+    format: open
+    category: seq
+    types: []
+    family: seq.arithmetic_mean_of_terms
+    skills: {main: [seq.arithmetic.sum, seq.arithmetic.general_term], sub: [seq.arithmetic.mean, eq.linear.solutions]}
+    statement: 'Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\ge 1$. Różnicą tego ciągu jest liczba $r=-4$, a średnia arytmetyczna początkowych sześciu wyrazów tego ciągu: $a_1, a_2, a_3, a_4, a_5, a_6$, jest równa 16. a) Oblicz pierwszy wyraz tego ciągu. b) Oblicz liczbę $k$, dla której $a_k=-78$.'
+    choices: []
+    figure: null
+    answer: "a) a_1 = 26; b) k = 27"
+    key:
+      - "a) Średnia sześciu wyrazów to $\\dfrac{S_6}{6}=\\dfrac{2a_1+5r}{2}=16$, stąd $2a_1-20=32$ i $a_1=26$."
+      - "b) $a_k=26+(k-1)\\cdot(-4)=-78$, stąd $k-1=26$, więc $k=27$."
+      - "Punktacja: po 2 pkt za część a) i b) (1 pkt za poprawne równanie, 1 pkt za wynik)."
+    solve_rate: null
+  - number: "33"
+    points: 4
+    format: open
+    category: coord
+    types: []
+    family: coord.point_symmetric_to_line
+    skills: {main: [coord.symmetry.axial], sub: [coord.line.perpendicular, coord.segment.midpoint, sys.linear.substitution]}
+    statement: 'Dany jest punkt $A=(-18,\,10)$. Prosta o równaniu $y=3x$ jest symetralną odcinka $AB$. Wyznacz współrzędne punktu $B$.'
+    choices: []
+    figure: null
+    answer: '$B=\left(\frac{102}{5},\,-\frac{14}{5}\right)$'
+    key:
+      - "Prosta $AB$ jest prostopadła do $y=3x$, więc ma współczynnik $-\\dfrac{1}{3}$ i przechodzi przez $A$: $y=-\\dfrac{1}{3}x+4$."
+      - "Punkt przecięcia z symetralną: $-\\dfrac{1}{3}x+4=3x$, stąd $x=\\dfrac{6}{5}$, $y=\\dfrac{18}{5}$; to środek odcinka $AB$."
+      - "Ze wzoru na środek: $B=\\left(2\\cdot\\dfrac{6}{5}+18,\\;2\\cdot\\dfrac{18}{5}-10\\right)=\\left(\\dfrac{102}{5},\\,-\\dfrac{14}{5}\\right)$."
+      - "Inna metoda: układ równań (środek odcinka leży na prostej, $AB$ prostopadła do prostej)."
+    solve_rate: null
+  - number: "34"
+    points: 5
+    format: open
+    category: stereo
+    types: []
+    family: stereo.pyramid_regular_trig
+    skills: {main: [stereo.pyramid.volume_area, stereo.pyramid.angles], sub: [real.roots.operations, trig.right.ratios]}
+    statement: 'Długość krawędzi podstawy ostrosłupa prawidłowego czworokątnego jest równa 6. Pole powierzchni całkowitej tego ostrosłupa jest cztery razy większe od pola jego podstawy. Kąt $\alpha$ jest kątem nachylenia krawędzi bocznej tego ostrosłupa do płaszczyzny podstawy (zobacz rysunek). Oblicz cosinus kąta $\alpha$.'
+    choices: []
+    figure: "Ostrosłup prawidłowy czworokątny ABCDS, podstawa ABCD o boku 6, wierzchołek S; zaznaczony kąt alfa przy wierzchołku A między krawędzią boczną AS a przekątną podstawy AC."
+    answer: '$\cos\alpha=\frac{\sqrt{5}}{5}$'
+    key:
+      - "Pole podstawy $P_p=36$, pole całkowite $4\\cdot 36=144$, pole boczne $108$, pole jednej ściany $27$."
+      - "Wysokość ściany bocznej: $\\dfrac12\\cdot 6\\cdot h=27$, stąd $h=9$."
+      - "Krawędź boczna: $b=\\sqrt{h^2+3^2}=\\sqrt{90}=3\\sqrt{10}$; połowa przekątnej podstawy: $3\\sqrt{2}$."
+      - "$\\cos\\alpha=\\dfrac{3\\sqrt{2}}{3\\sqrt{10}}=\\dfrac{1}{\\sqrt{5}}=\\dfrac{\\sqrt{5}}{5}$."
+    solve_rate: null

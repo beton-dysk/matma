@@ -1,12 +1,14 @@
 # CKE task corpus
 
-Official exam tasks of the Polish matura in mathematics, basic level (formula 2023), transcribed with
+Official exam tasks of the Polish matura in mathematics, basic level (formula 2023, plus older formula 2015 sheets), transcribed with
 their keys. The app pivots to these tasks: later work turns each task *family* into a generator.
 The texts are public exam materials published by CKE (cke.gov.pl); every exam file lists its source URLs.
 
 ## Layout
 
 - `exams/<year>-<month>.yaml`: every task of one sheet, in CKE numbering (subtasks like `12.1`).
+  Top-level `formula` is `2015` for old-formula sheets (default `2023`). A task has `in_scope: false` when its topic is
+  outside the current (2023) matura podstawowa requirements (default `true`; e.g. the difference of cubes).
   Fields: `number`, `points`, `format` (`choice`, `true_false`, `matching`, `open`, `proof`), `category`
   (id from `categories.yaml`), `types` (list of task type ids from `categories.yaml`, may be empty), `family`, `skills` (`main` = what the task is about, `sub` = supporting steps),
   `statement` (Polish, math as `$...$` LaTeX in Polish notation), `choices` (label + latex), `figure`
@@ -34,7 +36,12 @@ or a mapping, `open` and `proof` a short text.
 | 2026-05 | `MMAP-P0-100-A-2605-arkusz.pdf` | `MMAP-P0-100-2605-zasady.pdf` |
 | diag-2023-12 | `MMAP-P0-100-A-2312-arkusz.pdf` | `MMAP-P0-100-200-300-400-660-Q00-K00-MMAU-100-2312-zasady.pdf` |
 | diag-2024-12 | `MMAP-P0-100-A-2412-arkusz.pdf` | `MMAP-P0-100-200-300-400-700-Q00-K00-MMAU-2412-zasady.pdf` |
+| 2019-05 (formula 2015) | `MMA-P1_1P-192.pdf` | `MMA-P1_1P-192_model.pdf` |
 | trial-2026-03 | `MMAP-P0-100-A-2601-arkusz.pdf` | `MMAP-P0-100-2601-zasady.pdf` |
+
+Formula 2015 sheets (`formula: 2015`) are under `_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/<year>/`; they have
+50 points (closed tasks 1-25, open 26-34) and keys for versions I and II (we use version I). The PDF text extraction
+loses most math, so render the pages to images (e.g. with `pymupdf`) when transcribing.
 
 Only the standard `100` sheets (version A) are used, not the adapted `660` ones.
 Exam ids: `<year>-<month>` for real sessions, `diag-<year>-<month>` for CKE diagnostic tests and `trial-<year>-<month>`
@@ -76,3 +83,16 @@ file names were not found on those pages, so look them up there.
 "termin poprawkowy") sessions of 2023-2026 do not appear on cke.gov.pl: `arkusze/2023-2/`, `2024-2/`, `2025-2/` and
 `2026-2/` only list the May main session, and guessed file names (`...2406...`, `...2408...`) return 404. When CKE
 publishes them, add them as `<year>-06` and `<year>-08`.
+
+### Formula 2015 sheets not yet curated
+
+Only the May 2019 sheet is done so far. The other May main sessions of formula 2015 are still to curate (pages
+`https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2015/arkusze/<year>-2/`; paths relative to
+`https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/`). Mark tasks outside the 2023
+requirements with `in_scope: false`.
+
+| Exam id | Sheet | Key |
+|---|---|---|
+| `2020-05` | on the `2020-2` page (look up the file names) | same page |
+| `2021-05` | on the `2021-2` page (look up the file names) | same page |
+| `2022-05` | `2022/Matematyka/poziom_podstawowy/EMAP-P0-100-2205.pdf` | `2022/Zasady_oceniania/EMAP-P0-100-2205-zasady.pdf` |
