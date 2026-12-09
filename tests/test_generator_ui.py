@@ -1,65 +1,49 @@
-"""The generator screen: tag chips, random selection, preview and saving."""
+"""The generator screen: category -> family -> variant, preview and saving."""
 import json
-import random
 import re
 
 import pytest
 
 from app import content as curriculum
 from app.generator import answers, core
-from app.generator import tags as tag_rules
 from app.services import skills, worksheets
 
-POWERS = "real.powers.evaluate"
-ROOTS = "real.roots.rationalize_denominator"
-EXTENDED = "real.powers.test_extended"
+POWERS = "real.example_powers"
+ROOTS = "real.example_rationalize"
+EXTENDED = "real.test_extended"
 HTMX = {"HX-Request": "true"}
 
 
 @pytest.fixture
-def extended_template(monkeypatch):
-    """A template of the extended scope; no real one exists in every chapter."""
-    core.load_templates()
-    item = core.Template(
+def extended_family(monkeypatch):
+    """A family on an extended skill; hidden everywhere because only matura podstawowa is offered."""
+    core.load_families()
+    item = core.Family(
         id=EXTENDED,
         title="Zadanie z rozszerzenia",
-        chapter_skills=("real.powers.integer_exponent",),
+        category="real",
         builder=lambda ctx: core.Draft(
             statement="Udowodnij.", answer=answers.self_check(), solution=["Dowód."]
         ),
-        answer_kind="self_check",
-        base_difficulty=3,
+        main_skills=("real.abs.inequalities",),
+        sub_skills=(),
+        sources=(),
+        variants=("a",),
         formats=("self_check",),
-        scope="extended",
+        answer_kind="self_check",
+        difficulty=3,
     )
     monkeypatch.setitem(core._REGISTRY, item.id, item)
     return item
 
 
-def add_student(connection, name="Ola", scope="basic", statuses=None) -> int:
+def add_student(connection, name="Ola", scope="basic", chapter="real-numbers") -> int:
     with connection:
-        student_id = connection.execute(
+        return connection.execute(
             "INSERT INTO student (name, scope, paths, current_chapter, created_at) "
-            "VALUES (?, ?, ?, 'real-numbers', ?)",
-            (name, scope, json.dumps(["basic"]), skills.utc_now()),
+            "VALUES (?, ?, ?, ?, ?)",
+            (name, scope, json.dumps(["matura-basic"]), chapter, skills.utc_now()),
         ).lastrowid
-    for skill_id, status in (statuses or {}).items():
-        skills.set_status(connection, student_id, skill_id, status)
-    return student_id
-
-
-def chip(html: str, tag_id: str) -> tuple[str, str]:
-    """The checkbox of a tag chip and the whole chip."""
-    for label in re.findall(r'<label class="chip.*?</label>', html, re.S):
-        if f'value="{tag_id}"' in label:
-            return re.search(r"<input[^>]*?hx-get", label, re.S).group(0), label
-    raise AssertionError(f"no chip for {tag_id}")
-
-
-def checked(html: str) -> set[str]:
-    return {
-        value for value in re.findall(r'value="([a-z_]+)"[^>]*? checked', html)
-    }
 
 
 def keys_of(html: str) -> list[str]:
@@ -67,177 +51,120 @@ def keys_of(html: str) -> list[str]:
 
 
 def preview(tutor, **fields):
-    data = {"szablon": POWERS, f"count:{POWERS}": "3", f"format:{POWERS}": "open", **fields}
+    data = {"rodzina": POWERS, f"count:{POWERS}": "3", f"format:{POWERS}": "open", **fields}
     return tutor.post("/generator/podglad", data=data, headers=HTMX)
 
 
 # --- screen ----------------------------------------------------------------------------------
 
 
-def test_screen_lists_templates_of_the_chapter(tutor):
-    html = tutor.get("/generator?sciezka=basic&dzial=real-numbers").text
-    assert "Wartość wyrażenia z potęgami" in html
-    assert "Usuwanie niewymierności z mianownika" in html
-    assert "Przykład:" in html and "podstawowy" in html
-    assert "Dobierz pod ucznia" not in html
+def test_screen_lists_the_families_of_a_category(tutor):
+    html = tutor.get("/generator?kategoria=real").text
+    assert "Przykład: działania na potęgach o tej samej podstawie" in html
+    assert "Przykład: usuwanie niewymierności z mianownika" in html
+    assert 'name="rodzina"' in html
+    # variants, with a random one first, and formats
+    assert '<option value="">losowy</option>' in html
+    assert '<option value="iloczyn">iloczyn</option>' in html
+    assert '<option value="jeden_pierwiastek">jeden pierwiastek</option>' in html
+    assert f'name="wariant:{POWERS}"' in html and f'name="format:{POWERS}"' in html
+    assert "Bez zadania CKE" in html  # the examples have no sources
 
 
-def test_chapter_catalog_uses_chapter_skills():
+def test_screen_shows_the_cke_sources_of_a_family(tutor, monkeypatch):
+    item = core.get_family(POWERS)
+    monkeypatch.setitem(core._REGISTRY, POWERS, core.Family(**{**vars(item), "sources": ("2023-05/2",)}))
+    html = tutor.get("/generator?kategoria=real").text
+    assert "Zadania CKE" in html and "2023-05/2" in html
+
+
+def test_screen_has_no_tag_ui(tutor):
+    html = tutor.get("/generator?kategoria=real").text.lower()
+    assert "tag" not in html and "chip" not in html
+    assert "ćwicz luki" not in html and "dobierz pod ucznia" not in html
+
+
+def test_categories_are_the_areas_of_the_matura_path(tutor):
     content = curriculum.load_content()
-    found = {t.id for t in worksheets.chapter_templates(content, "basic", "real-numbers")}
+    areas = {area.id for area in worksheets.matura_areas(content)}
+    assert "real" in areas
+    html = tutor.get("/generator").text
+    for area in worksheets.matura_areas(content):
+        assert f'<option value="{area.id}"' in html
+    # The default category is the first one that has families.
+    assert re.search(r'<option value="real" selected>', html)
+
+
+def test_category_families_use_the_category_and_main_skills():
+    content = curriculum.load_content()
+    found = {item.id for item in worksheets.category_families(content, "real")}
     assert {POWERS, ROOTS} <= found
-    other = worksheets.chapter_templates(content, "basic", "statistics")
-    assert POWERS not in {t.id for t in other}
+    assert not worksheets.category_families(content, "comb") or POWERS not in {
+        item.id for item in worksheets.category_families(content, "comb")
+    }
+    chapter = {item.id for item in worksheets.chapter_families(content, "matura-basic", "real-numbers")}
+    assert {POWERS, ROOTS} <= chapter
+    other = worksheets.chapter_families(content, "matura-basic", "probability-statistics")
+    assert POWERS not in {item.id for item in other}
 
 
-def test_empty_chapter_and_foreign_chapter(tutor):
-    assert tutor.get("/generator?sciezka=basic&dzial=statistics").status_code == 200
-    assert tutor.get("/generator?sciezka=basic&dzial=nope").status_code == 200
-    assert tutor.get("/generator?sciezka=nope").status_code == 400
+def test_unknown_category_student_and_empty_category(tutor):
+    assert tutor.get("/generator?kategoria=nope").status_code == 400
+    assert tutor.get("/generator?kategoria=comb").status_code == 200
     assert tutor.get("/generator?uczen=99").status_code == 400
     assert tutor.get("/generator?uczen=abc").status_code == 400
 
 
-def test_extended_templates_are_hidden_for_basic_scope(tutor, connection, extended_template):
-    basic = add_student(connection, "Ola", "basic")
+def test_a_student_starts_at_the_category_of_their_chapter(tutor, connection):
+    student = add_student(connection, chapter="combinatorics")
+    html = tutor.get(f"/generator?uczen={student}").text
+    assert re.search(r'<option value="comb" selected>', html)
+
+
+def test_extended_families_are_hidden(tutor, connection, extended_family):
+    content = curriculum.load_content()
+    assert not worksheets.is_basic(content, extended_family)
     extended = add_student(connection, "Jan", "extended")
-    url = "/generator?sciezka=basic&dzial=real-numbers"
-    assert EXTENDED in tutor.get(url).text
-    assert EXTENDED in tutor.get(f"{url}&uczen={extended}").text
-    html = tutor.get(f"{url}&uczen={basic}").text
-    assert EXTENDED not in html
-    assert POWERS in html
-    assert "Dobierz pod ucznia" in html and "ćwicz luki" in html
-
-
-# --- tag chips -------------------------------------------------------------------------------
-
-
-def test_conflicting_tag_is_disabled_with_a_reason(tutor, monkeypatch):
-    template = core.get_template(POWERS)
-    monkeypatch.setitem(
-        core._REGISTRY, POWERS,
-        core.Template(**{**vars(template), "conflicts": (("neg", "frac"),)}),
-    )
-    response = tutor.get(
-        "/generator/tagi", params={"szablon": POWERS, f"tags:{POWERS}": "neg"}, headers=HTMX
-    )
-    assert response.status_code == 200
-    checkbox, label = chip(response.text, "frac")
-    assert "disabled" in checkbox and "checked" not in checkbox
-    assert "nie łączy się z: liczby ujemne" in label
-    assert checked(response.text) == {"neg"}
-
-
-def test_required_tag_is_added_automatically(tutor):
-    response = tutor.get(
-        "/generator/tagi", params={"szablon": POWERS, f"tags:{POWERS}": "pow_frac"}, headers=HTMX
-    )
-    checkbox, label = chip(response.text, "roots")
-    assert "checked" in checkbox and "disabled" in checkbox
-    assert "wymagany przez: potęgi o wykładniku wymiernym" in label
-    assert checked(response.text) == {"pow_frac", "roots"}
-    # Base 1, pow_frac 2, roots 1.
-    assert "★★★★☆" in response.text
-
-
-@pytest.mark.parametrize("params", [
-    {"szablon": "nope"},
-    {"szablon": POWERS, f"tags:{POWERS}": "nope"},
-    {"szablon": ROOTS, f"tags:{ROOTS}": "neg"},
-])
-def test_chips_reject_unknown_ids(tutor, params):
-    assert tutor.get("/generator/tagi", params=params).status_code == 400
-
-
-# --- random and student-aware selection ------------------------------------------------------
-
-
-def test_random_tags_aim_at_the_target_difficulty():
-    template = core.get_template(POWERS)
-    rng = random.Random(1)
-    for target in range(1, 6):
-        combination = worksheets.random_tags(template, target, rng)
-        assert combination in tag_rules.valid_combinations(template)
-        assert tag_rules.difficulty(template, combination) == target
-
-
-def test_student_selection_excludes_gaps_and_prefers_learning():
-    template = core.get_template(POWERS)
-    statuses = {"sp.fractions.operations": "gap", "expr.factor.common_factor": "learning"}
-    preference = worksheets.student_preference(template, statuses)
-    rng = random.Random(2)
-    for target in (1, 2, 3, 4, 5) * 8:
-        combination = worksheets.random_tags(template, target, rng, preference)
-        assert "frac" not in combination
-        assert "factor_out" in combination
-
-
-def test_practising_gaps_includes_them():
-    template = core.get_template(POWERS)
-    statuses = {"sp.fractions.operations": "gap", "expr.factor.common_factor": "learning"}
-    preference = worksheets.student_preference(template, statuses, practice_gaps=True)
-    rng = random.Random(3)
-    for target in (2, 3, 4) * 8:
-        assert "frac" in worksheets.random_tags(template, target, rng, preference)
-
-
-def test_gap_in_a_required_tag_excludes_the_dependent_one():
-    template = core.get_template(POWERS)
-    preference = worksheets.student_preference(template, {"real.roots.operations": "gap"})
-    rng = random.Random(4)
-    for _ in range(40):
-        combination = worksheets.random_tags(template, 4, rng, preference)
-        assert not {"roots", "pow_frac"} & set(combination)
-
-
-def test_random_endpoint_fits_the_student(tutor, connection):
-    student = add_student(connection, statuses={
-        "sp.fractions.operations": "gap", "expr.factor.common_factor": "learning",
-    })
-    params = {"szablon": POWERS, "tryb": "uczen", "uczen": student, f"target:{POWERS}": "3"}
-    for _ in range(5):
-        chosen = checked(tutor.get("/generator/losuj", params=params).text)
-        assert "factor_out" in chosen and "frac" not in chosen
-    gaps = tutor.get("/generator/losuj", params={**params, "cwicz_luki": "1"})
-    assert "frac" in checked(gaps.text)
-
-
-@pytest.mark.parametrize("params", [
-    {"szablon": "nope"},
-    {"szablon": POWERS, f"target:{POWERS}": "9"},
-    {"szablon": POWERS, "tryb": "uczen"},
-    {"szablon": POWERS, "tryb": "uczen", "uczen": "99"},
-    {"szablon": POWERS, "tryb": "inaczej"},
-])
-def test_random_endpoint_rejects_invalid_requests(tutor, params):
-    assert tutor.get("/generator/losuj", params=params).status_code == 400
+    for url in ("/generator?kategoria=real", f"/generator?kategoria=real&uczen={extended}"):
+        html = tutor.get(url).text
+        assert EXTENDED not in html
+        assert POWERS in html
+    assert EXTENDED not in {
+        item.id for item in worksheets.chapter_families(content, "matura-basic", "real-numbers")
+    }
 
 
 # --- preview ---------------------------------------------------------------------------------
 
 
 def test_preview_generates_the_requested_problems(tutor):
-    response = preview(tutor, **{f"tags:{POWERS}": "pow_frac", f"format:{POWERS}": "choice"})
+    response = preview(tutor, **{f"wariant:{POWERS}": "iloraz", f"format:{POWERS}": "choice"})
     assert response.status_code == 200
     keys = keys_of(response.text)
     assert len(keys) == 3 and len(set(keys)) == 3
     for key in keys:
-        template_id, tags, _, fmt = key.split("|")
-        assert (template_id, tags, fmt) == (POWERS, "roots,pow_frac", "choice")
+        family_id, variant, _, fmt = key.split("|")
+        assert (family_id, variant, fmt) == (POWERS, "iloraz", "choice")
     assert 'class="options"' in response.text
     assert "Zapisz zestaw" in response.text
+    assert "wariant: iloraz" in response.text
 
 
-def test_preview_without_a_template_explains_what_to_do(tutor):
+def test_a_random_variant_is_drawn_per_problem(tutor):
+    response = preview(tutor, **{f"count:{POWERS}": "20"})
+    variants = {key.split("|")[1] for key in keys_of(response.text)}
+    assert variants == {"iloczyn", "iloraz"}
+
+
+def test_preview_without_a_family_explains_what_to_do(tutor):
     response = tutor.post("/generator/podglad", data={"uczen": ""}, headers=HTMX)
     assert response.status_code == 200
-    assert "Zaznacz co najmniej jeden" in response.text
+    assert "Zaznacz co najmniej jedną rodzinę" in response.text
 
 
 def test_preview_limits_the_set_size(tutor):
     response = tutor.post("/generator/podglad", data={
-        "szablon": [POWERS, ROOTS, ], f"count:{POWERS}": "20", f"count:{ROOTS}": "20",
+        "rodzina": [POWERS, ROOTS], f"count:{POWERS}": "20", f"count:{ROOTS}": "20",
     })
     assert len(keys_of(response.text)) == 40
 
@@ -251,9 +178,9 @@ def test_preview_explains_a_wrong_count(tutor, count):
 
 
 @pytest.mark.parametrize("fields", [
-    {"szablon": "nope"},
-    {f"tags:{POWERS}": "nope"},
-    {f"tags:{POWERS}": "conjugate"},
+    {"rodzina": "nope"},
+    {f"wariant:{POWERS}": "nope"},
+    {f"wariant:{POWERS}": "sprzezenie"},  # a variant of another family
     {f"format:{POWERS}": "true_false"},
     {"uczen": "99"},
 ])
@@ -282,7 +209,7 @@ def test_refresh_avoids_every_previewed_problem(tutor, monkeypatch):
 
 
 def test_refresh_changes_the_seed_only(tutor):
-    old = keys_of(preview(tutor, **{f"tags:{POWERS}": "neg"}).text)[0]
+    old = keys_of(preview(tutor, **{f"wariant:{POWERS}": "iloraz"}).text)[0]
     response = tutor.post("/generator/podglad/odswiez", data={"current": old}, headers=HTMX)
     assert response.status_code == 200
     (new,) = keys_of(response.text)
@@ -294,12 +221,14 @@ def test_refresh_changes_the_seed_only(tutor):
 
 BAD_KEYS = [
     "",
-    "nope||1|open",
+    "nope|iloczyn|1|open",
     f"{POWERS}|nope|1|open",
-    f"{POWERS}||-1|open",
-    f"{POWERS}||{2**64}|open",
-    f"{POWERS}||1|true_false",
-    f"{POWERS}||1",
+    f"{POWERS}|iloczyn|-1|open",
+    f"{POWERS}|iloczyn|{2**64}|open",
+    f"{POWERS}|iloczyn|1|true_false",
+    f"{POWERS}|iloczyn|1",
+    f"{POWERS}||1|open",  # a key always names its variant
+    "real.powers.evaluate||1|open",  # the key of a removed template
 ]
 
 
@@ -318,7 +247,7 @@ def test_invalid_keys_are_rejected(tutor, connection, key):
 
 def test_save_stores_the_previewed_problems(tutor, connection):
     student = add_student(connection)
-    keys = keys_of(preview(tutor, **{f"tags:{POWERS}": "frac"}).text)
+    keys = keys_of(preview(tutor, **{f"wariant:{POWERS}": "iloczyn"}).text)
     # One problem was removed from the preview.
     response = tutor.post("/generator/zapisz", data={
         "title": "  Potęgi   przed sprawdzianem ", "uczen": str(student), "key": keys[1:],
@@ -329,12 +258,14 @@ def test_save_stores_the_previewed_problems(tutor, connection):
     assert worksheet.student_id == student
     assert [worksheets.generation_key(item) for item in worksheet.items] == keys[1:]
     assert worksheet.items == [worksheets.problem_from_key(key) for key in keys[1:]]
-    assert [e["template_id"] for e in worksheet.spec["entries"]] == [POWERS, POWERS]
+    assert worksheet.spec["entries"] == [
+        {"family_id": POWERS, "variant": "iloczyn", "format": "open"}
+    ] * 2
 
 
 def test_save_needs_problems_and_a_known_student(tutor, connection):
     assert tutor.post("/generator/zapisz", data={"title": "X"}).status_code == 422
-    key = f"{POWERS}||1|open"
+    key = f"{POWERS}|iloczyn|1|open"
     assert tutor.post("/generator/zapisz", data={"key": key, "uczen": "7"}).status_code == 400
     long = tutor.post("/generator/zapisz", data={"key": key, "title": "x" * 121})
     assert long.status_code == 400
@@ -343,8 +274,6 @@ def test_save_needs_problems_and_a_known_student(tutor, connection):
 
 @pytest.mark.parametrize(("method", "url"), [
     ("get", "/generator"),
-    ("get", f"/generator/tagi?szablon={POWERS}"),
-    ("get", f"/generator/losuj?szablon={POWERS}"),
     ("post", "/generator/podglad"),
     ("post", "/generator/podglad/odswiez"),
     ("post", "/generator/zapisz"),
@@ -354,3 +283,8 @@ def test_generator_is_tutor_only(client, method, url):
     assert response.status_code == 303
     assert response.headers["location"] == "/login"
     assert client.request(method, url, headers=HTMX).status_code == 401
+
+
+@pytest.mark.parametrize("url", ["/generator/tagi", "/generator/losuj"])
+def test_the_tag_endpoints_are_gone(tutor, url):
+    assert tutor.get(url).status_code == 404

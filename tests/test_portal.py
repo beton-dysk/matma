@@ -8,13 +8,16 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 import pytest
 
 from app import content as curriculum
-from app.generator import core, mistakes
+from app.generator import answers, core, mistakes
+from app.generator.mistakes import Statement
 from app.routes.student_portal import CHECKS_PER_MINUTE
 from app.services import results, skills, training, worksheets
 
-TEMPLATE = "real.powers.evaluate"
+FAMILY = "real.example_powers"
+OTHER = "real.example_rationalize"
+COMPARE = "real.test_compare"
 SKILL = "real.powers.integer_exponent"
-KEY = f"{TEMPLATE}|factor_out|7|open"
+KEY = f"{FAMILY}|iloraz|7|open"
 
 
 def add_student(connection, name="Ola Nowak", token="token-a", **columns):
@@ -28,8 +31,35 @@ def add_student(connection, name="Ola Nowak", token="token-a", **columns):
         ).lastrowid
 
 
-def generated(fmt="open", template=TEMPLATE, tags=(), seed=7):
-    return core.generate(template, tags, seed, fmt).to_dict()
+@pytest.fixture(autouse=True)
+def compare_family(monkeypatch):
+    """A family with the true/false format, which no example family offers."""
+    core.load_families()
+
+    def builder(ctx):
+        big = ctx.rng.randint(5, 9)
+        return core.Draft(
+            statement="Która liczba jest większa?",
+            answer=answers.number(big),
+            claims=[(big, big)],
+            hints=["Porównaj."],
+            solution=["Porównaj liczby."],
+            true_statements=[Statement(f"${big} > {n}$", True) for n in range(1, 4)],
+            false_statements=[
+                Statement(f"${n} > {big}$", False, "near_miss") for n in range(1, 4)
+            ],
+        )
+
+    item = core.Family(
+        id=COMPARE, title="Porównywanie", category="real", builder=builder,
+        main_skills=("real.numbers.compare",), sub_skills=(), sources=(), variants=("a",),
+        formats=("choice", "true_false"), answer_kind="number", difficulty=2,
+    )
+    monkeypatch.setitem(core._REGISTRY, COMPARE, item)
+
+
+def generated(fmt="open", family=FAMILY, variant=None, seed=7):
+    return core.generate(family, variant, seed, fmt).to_dict()
 
 
 def handmade(kind, value, latex="", fmt="open"):
@@ -144,9 +174,10 @@ def test_bad_addresses_are_404(client, connection, student, path):
 
 
 @pytest.mark.parametrize("key", [
-    "", "x", "nope|" "|1|open", f"{TEMPLATE}|nope|1|open", f"{TEMPLATE}|frac,dec|1|open",
-    f"{TEMPLATE}||-1|open", f"{TEMPLATE}||1e3|open", f"{TEMPLATE}||{10**20}|open",
-    f"{TEMPLATE}||1|self_check", f"{TEMPLATE}||1|open|more", f"{TEMPLATE}|{'neg,' * 80}neg|1|open",
+    "", "x", "nope|" "|1|open", f"{FAMILY}|nope|1|open", f"{FAMILY}|sprzezenie|1|open",
+    f"{FAMILY}|iloraz|-1|open", f"{FAMILY}|iloraz|1e3|open", f"{FAMILY}|iloraz|{10**20}|open",
+    f"{FAMILY}|iloraz|1|self_check", f"{FAMILY}|iloraz|1|open|more", f"{FAMILY}||1|open",
+    f"{FAMILY}|{'iloraz,' * 80}iloraz|1|open", "real.powers.evaluate|frac|1|open",
 ])
 def test_forged_generation_keys_are_rejected(client, connection, student, key):
     query = urlencode({"klucz": key})
@@ -244,7 +275,7 @@ def test_choice_flow_names_the_mistake(client, connection, student):
 
 
 def test_true_false_flow(client, connection, student):
-    snapshot = generated("true_false", "real.numbers.compare")
+    snapshot = generated("true_false", COMPARE)
     right = {f"s{i}": "P" if s["value"] else "F" for i, s in enumerate(snapshot["statements"])}
     sheet = make_sheet(connection, student, snapshot)
     assert 'name="s2"' in client.get(f"/u/token-a/zestaw/{sheet}/A/0").text
@@ -335,16 +366,44 @@ def test_training_gives_an_exercise_that_can_be_solved(client, connection, stude
     assert (row["correct"], row["worksheet_id"], row["item_index"]) == (1, None, None)
 
 
-def test_similar_keeps_template_tags_and_format(client, connection, student):
-    old = generated("choice", tags=("factor_out",))
+def test_similar_keeps_family_variant_and_format(client, connection, student):
+    old = generated("choice", variant="iloraz")
     sheet = make_sheet(connection, student, old)
     item = urlencode({"zestaw": sheet, "wariant": "A", "nr": 0})
     for query in (item, urlencode({"klucz": worksheets.generation_key(old)})):
         new = worksheets.problem_from_key(key_of(client.get(f"/u/token-a/podobne?{query}")))
-        assert (new["template_id"], new["tags"], new["format"]) == (
-            old["template_id"], old["tags"], old["format"]
+        assert (new["family_id"], new["variant"], new["format"]) == (
+            old["family_id"], old["variant"], old["format"]
         )
         assert new["seed"] != old["seed"]
+
+
+def version_one_snapshot() -> dict:
+    """What engine version 1 stored: a template id and tags, no family fields."""
+    snapshot = generated()
+    for key in ("family_id", "variant", "category", "main_skills", "sub_skills", "sources"):
+        del snapshot[key]
+    return {**snapshot, "template_id": "real.powers.evaluate", "tags": ["frac"], "engine_version": 1}
+
+
+def test_old_snapshots_of_removed_templates_still_work(client, connection, student):
+    old = version_one_snapshot()
+    sheet = make_sheet(connection, student, old)
+    item = {"zestaw": sheet, "wariant": "A", "nr": 0}
+    page = client.get(f"/u/token-a/zestaw/{sheet}/A/0")
+    assert page.status_code == 200 and old["statement"] in page.text
+    assert client.get("/u/token-a").status_code == 200
+    # checking uses the stored answer; hints still come from the snapshot
+    answered = submit(client, sheet, odpowiedz=old["answer"]["value"])
+    assert answered.status_code == 303
+    assert follow(client, answered)
+    assert [row["correct"] for row in attempts(connection)] == [1]
+    assert client.post("/u/token-a/podpowiedz", data=item).status_code == 200
+    # "similar" has nothing to draw from, and says so
+    response = client.get(f"/u/token-a/podobne?{urlencode(item)}")
+    assert response.status_code == 200
+    assert "Nie udało się przygotować podobnego zadania" in response.text
+    assert client.get("/u/token-a").status_code == 200
 
 
 @pytest.mark.parametrize("series, level", [
@@ -357,13 +416,13 @@ def test_difficulty_follows_streaks(series, level):
 
 def test_training_difficulty_adapts_to_attempts(connection, student, monkeypatch):
     targets = []
-    original = worksheets.random_tags
+    original = training.pick_family
 
-    def spy(template, target, rng, preference):
-        targets.append(target)
-        return original(template, target, rng, preference)
+    def spy(families, statuses, rng, level):
+        targets.append(level)
+        return original(families, statuses, rng, level)
 
-    monkeypatch.setattr(worksheets, "random_tags", spy)
+    monkeypatch.setattr(training, "pick_family", spy)
     content = curriculum.load_content()
     row = connection.execute("SELECT * FROM student WHERE id = ?", (student,)).fetchone()
     for minute, correct in enumerate([True, True, True, False, False, False, False]):
@@ -373,25 +432,54 @@ def test_training_difficulty_adapts_to_attempts(connection, student, monkeypatch
     assert targets == [3, 2, 1]
 
 
-def test_training_leaves_out_gap_tags_and_extended_templates(connection, student):
-    skills.set_status(connection, student, "sp.fractions.operations", "gap")
+def test_training_draws_random_variants_of_chapter_families(connection, student):
     content = curriculum.load_content()
     row = connection.execute("SELECT * FROM student WHERE id = ?", (student,)).fetchone()
     rng = random.Random(3)
-    for _ in range(15):
+    seen = set()
+    for _ in range(40):
         problem = training.next_exercise(connection, content, row, rng)
-        assert "frac" not in problem["tags"]
-        assert core.get_template(problem["template_id"]).scope == "basic"
+        family = core.get_family(problem["family_id"])
+        assert worksheets.is_basic(content, family)
+        assert problem["variant"] in family.variants
+        assert "tags" not in problem
+        seen.add((problem["family_id"], problem["variant"]))
+    assert len(seen) >= 3
+
+
+def test_training_leaves_out_extended_families(connection, monkeypatch):
+    item = core.Family(
+        id="real.test_extended", title="Rozszerzenie", category="real",
+        builder=lambda ctx: None, main_skills=("real.abs.inequalities",), sub_skills=(),
+        sources=(), variants=("a",), formats=("open",), answer_kind="number", difficulty=3,
+    )
+    monkeypatch.setitem(core._REGISTRY, item.id, item)
+    student = add_student(connection, paths='["extended"]', scope="extended")
+    row = connection.execute("SELECT * FROM student WHERE id = ?", (student,)).fetchone()
+    content = curriculum.load_content()
+    assert "real.test_extended" not in {f.id for f in training.chapter_pool(content, row)}
+    assert "real.test_extended" not in {
+        f.id for f in worksheets.chapter_families(content, "extended", "real-numbers")
+    }
 
 
 def test_training_mixes_practice_and_review():
-    pool = [core.get_template(TEMPLATE), core.get_template("real.log.evaluate")]
-    statuses = {SKILL: "learning", "real.log.definition": "ok"}
+    pool = [core.get_family(FAMILY), core.get_family(OTHER)]
+    statuses = {SKILL: "learning", "real.roots.rationalize": "ok"}
     rng = random.Random(0)
-    picked = [training.pick_template(pool, statuses, rng).id for _ in range(1000)]
-    assert 650 < picked.count(TEMPLATE) < 750
+    picked = [training.pick_family(pool, statuses, rng).id for _ in range(1000)]
+    assert 650 < picked.count(FAMILY) < 750
     # with nothing to review, practice takes every turn
-    assert {training.pick_template(pool, {}, rng).id for _ in range(50)} == {p.id for p in pool}
+    assert {training.pick_family(pool, {}, rng).id for _ in range(50)} == {p.id for p in pool}
+
+
+def test_training_prefers_the_families_closest_to_the_level():
+    base = core.get_family(FAMILY)
+    easy = core.Family(**{**vars(base), "id": "real.test_easy", "difficulty": 1})
+    hard = core.Family(**{**vars(base), "id": "real.test_hard", "difficulty": 5})
+    rng = random.Random(1)
+    assert {training.pick_family([easy, hard], {}, rng, 1).id for _ in range(20)} == {"real.test_easy"}
+    assert {training.pick_family([easy, hard], {}, rng, 5).id for _ in range(20)} == {"real.test_hard"}
 
 
 def test_training_falls_back_when_the_chapter_has_no_templates(connection):
@@ -471,7 +559,7 @@ def test_results_tab_shows_attempts_and_ignores_old_ones_in_accuracy(tutor, conn
     found = results.accuracy(connection, student, {SKILL})
     assert [(item.correct, item.total) for item in found] == [(1, 1)]
     page = tutor.get(f"/uczniowie/{student}/wyniki").text
-    assert "Wartość wyrażenia z potęgami" in page and "trening" in page
+    assert "Przykład: działania na potęgach" in page and "trening" in page
     assert len(re.findall(r"<code>1</code>", page)) == 2
 
 

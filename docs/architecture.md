@@ -2,7 +2,7 @@
 
 matma is a math tutoring web app for one tutor (Polish secondary schools: liceum and technikum, matura podstawowa). It has three parts:
 
-1. **Exercise generator**: code-based templates; *tags* weave earlier skills into an exercise. Exercises cost 0 tokens.
+1. **Exercise generator**: code-based *task families*; one family is one CKE exam task type, with random values, layout variants and phrasings. Exercises cost 0 tokens.
 2. **Skill tracking**: a per-student checklist over a prerequisite skill graph, with gap analysis.
 3. **Student portal**: a private link per student; practice with automatic answer checking.
 
@@ -11,7 +11,7 @@ This document is the contract between the parts of the app.
 ## Language
 
 - English: developer-facing text (identifiers, comments, docs, commit messages, logs).
-- Polish: user-facing text (UI, exercise statements, hints, solutions, skill and tag names, help). Polish strings may live directly in Python templates, YAML content and Jinja files.
+- Polish: user-facing text (UI, exercise statements, hints, solutions, skill names, help). Polish strings may live directly in Python templates, YAML content and Jinja files.
 
 ## Polish math notation
 
@@ -57,33 +57,24 @@ chapters:
     skills: [real.numbers.classify, ...]
 ```
 
-`content/tags.yaml`, the tag catalog:
-
-```yaml
-frac:
-  label: "ułamki zwykłe"
-  description: "Liczby w zadaniu są ułamkami zwykłymi."
-  skills: [sp.fractions.operations]
-  weight: 1
-  requires: []
-  conflicts: [dec]
-```
-
 ## Generator (`app/generator/`)
 
-- **Template**: a Python builder registered with `@template(...)` in `app/generator/templates/*.py` (auto-discovered). Metadata:
-  - `id`, Polish `title`, `chapter_skills`;
-  - supported `tags`, plus `implied_tags`: tags inherent to the topic, which satisfy `requires`, are not selectable and add no weight;
-  - `formats` (`open`, `choice`, `true_false`, `self_check`), `answer_kind`, `base_difficulty`, `scope` (`basic`/`extended`), extra conflicts.
-- **Tags** change an exercise in three ways:
-  - number pools (fractions, surds, ...);
-  - presentation: the same math written so that it needs the skill, e.g. `3^{10}+3^{11}` needs factoring out;
-  - answer-form requirements checked by the checker, e.g. no root in the denominator.
+Writing a family: `docs/families.md`.
+
+- **Family**: a Python builder registered with `@family(...)` in `app/generator/families/*.py` (auto-discovered). One family is one CKE task type, solved the way the CKE key solves it. Metadata:
+  - `id` (`<category>.<name>`), Polish `title`;
+  - `category`: an area id of `content/skills/`;
+  - `main_skills`: the skill the task is about; `sub_skills`: the supporting steps;
+  - `sources`: CKE task references such as `2023-05/7` (empty for the example families);
+  - `variants`: layout variant names; `ctx.variant` tells the builder which one. A variant may add sub skills through `Draft.sub_skills`;
+  - `formats` (`open`, `choice`, `true_false`, `self_check`), `answer_kind`, `bounds`;
+  - `difficulty` (1-5), fixed per family or given per variant as a mapping.
+- **Phrasing**: `ctx.phrase(options)` picks one phrasing from a bank deterministically. It has its own random stream, so a new phrasing never shifts the drawn numbers.
 - **Answer-first**: pick a nice answer, then build the exercise backwards.
 - **Verification**: the builder returns *claims* (SymPy expressions that must equal zero, or pairs that must be equal) and the engine verifies them. On a failed claim or a niceness rejection it retries with the next seed (seed+1, ...), deterministically.
-- **Determinism**: `(template_id, tags, seed, format, engine_version)` always gives the same Problem.
-- **Difficulty**: `clamp(base + sum(tag weights), 1, 5)`, shown as stars.
-- **Valid tag combinations**: subsets of the template's tags that are closed under `requires` (implied tags count) and contain no `conflicts` pair. They are enumerated up to size 3 for tests and random picks.
+- **Determinism**: `(family_id, variant, seed, format, engine_version)` always gives the same Problem. `ENGINE_VERSION` is 2; bump it whenever a change alters existing output.
+- **Mistakes**: `mistakes.register(id, name, skill)` links a typical mistake to a skill. It is the evidence the Bayesian profile will use.
+- **Scope**: only matura podstawowa. A family is offered by the generator and training only when none of its main skills is extended.
 
 ### Problem snapshot
 
@@ -91,22 +82,28 @@ Stored in worksheets and attempts as JSON:
 
 ```json
 {
-  "template_id": "real.powers.evaluate",
-  "tags": ["factor_out"],
+  "family_id": "real.example_powers",
+  "variant": "iloraz",
   "seed": 48213,
   "format": "open",
-  "statement": "Oblicz wartość wyrażenia $\\frac{3^{10}+3^{11}}{4\\cdot 3^{9}}$.",
-  "answer": {"kind": "number", "value": "3", "latex": "3", "round_to": null, "form": []},
+  "category": "real",
+  "main_skills": ["real.powers.integer_exponent"],
+  "sub_skills": [],
+  "skills": ["real.powers.integer_exponent"],
+  "sources": [],
+  "statement": "Oblicz wartość wyrażenia $5^{7} : 5^{4}$.",
+  "answer": {"kind": "number", "value": "125", "latex": "125", "round_to": null, "form": []},
   "choices": null,
   "statements": null,
-  "hints": ["Wyłącz $3^{10}$ przed nawias w liczniku."],
-  "solution": ["$3^{10}+3^{11}=3^{10}\\cdot(1+3)=4\\cdot 3^{10}$", "..."],
-  "skills": ["real.powers.integer_exponent", "expr.factor.common_factor"],
+  "hints": ["Przy dzieleniu potęg o tej samej podstawie odejmujemy wykładniki."],
+  "solution": ["Przy dzieleniu potęg ...: $5^{7} : 5^{4} = 5^{7 - 4} = 5^{3}$.", "..."],
   "difficulty": 2,
-  "engine_version": 1
+  "engine_version": 2
 }
 ```
 
+- `skills` is the union of `main_skills` and `sub_skills` (kept for consumers such as the results page).
+- **Old snapshots**: a snapshot of engine version 1 has `template_id` and `tags` instead of the family fields. Snapshots of removed families are never regenerated: pages render them from the stored data, the answer is checked against the stored answer, and every regeneration path (generation key, version B, "similar exercise") skips them or answers 404 / "not found" instead of crashing. `Problem.from_dict` reads both shapes.
 - `answer.value` uses the safe-parser syntax (e.g. `-3/2`, `2*sqrt(3)`, `(-oo; 2] U (5; oo)`, `{-1; 3}`) and is only read back with the safe parser. Tests assert `parse(serialize(v)) == v`.
 - `answer.form` lists form requirements, e.g. `["rational_denominator"]`.
 - `choices`: `[{"label": "A", "latex": "...", "correct": true, "mistake_id": null}, ...]`.
@@ -123,7 +120,7 @@ Stored in worksheets and attempts as JSON:
 
 - Never use `eval`, `exec`, `sympify` or `parse_expr` on user input or stored data: SymPy's parsers execute Python. The whitelist tokenizer + recursive-descent parser builds SymPy objects directly.
 - Limits: 200 characters, nesting depth 20, numbers of at most 15 digits, |integer exponent| ≤ 1000, power towers of at most 3 levels.
-- The client never sends problem snapshots or answers back. The server identifies a problem by its worksheet item (worksheet id, variant, index) or by its generation key (template id, tags, seed, format), validates the key and regenerates the problem server-side.
+- The client never sends problem snapshots or answers back. The server identifies a problem by its worksheet item (worksheet id, variant, index) or by its generation key (`family_id|variant|seed|format`), validates the key and regenerates the problem server-side.
 - Checker: exact equivalence plus form checks; feedback messages in Polish.
 
 ## Data

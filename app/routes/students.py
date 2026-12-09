@@ -14,7 +14,7 @@ from app import content as curriculum
 from app.auth import new_link_token, require_tutor
 from app.db import get_db
 from app.generator import core, mistakes
-from app.services import results, skills
+from app.services import results, skills, worksheets
 from app.templating import templates
 
 router = APIRouter(dependencies=[Depends(require_tutor)])
@@ -378,10 +378,8 @@ def history(request: Request, db: Db, student: Student):
 
 def _attempt_view(row: sqlite3.Row) -> dict:
     problem = json.loads(row["problem"])
-    try:
-        title = core.get_template(problem["template_id"]).title
-    except KeyError:
-        title = problem["template_id"]
+    family = worksheets.snapshot_family(problem)
+    title = family.title if family else worksheets.snapshot_family_id(problem) or worksheets.FALLBACK_TITLE
     mistake = mistakes.MISTAKES.get(row["mistake_id"])
     return {
         "row": row,
@@ -394,7 +392,7 @@ def _attempt_view(row: sqlite3.Row) -> dict:
 @router.get("/uczniowie/{student_id}/wyniki", response_class=HTMLResponse)
 def results_tab(request: Request, db: Db, student: Student):
     known = curriculum.load_content().skills
-    core.load_templates()  # the templates register their mistakes
+    core.load_families()  # the families register their mistakes
     return _student_page(
         request, student, "results",
         suggestions=results.suggestions(db, student["id"], known),

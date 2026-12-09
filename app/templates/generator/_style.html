@@ -1,16 +1,8 @@
 {% include "worksheets/_style.html" %}
 <style>
-  .template-card { margin-bottom: var(--pico-spacing); }
-  .template-card:not(:has(input[name="szablon"]:checked)) .config { display: none; }
+  .family-card { margin-bottom: var(--pico-spacing); }
+  .family-card:not(:has(input[name="rodzina"]:checked)) .config { display: none; }
+  .family-card .sources { margin-bottom: 0.5rem; }
   .example { margin-bottom: 0.5rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: var(--pico-spacing); }
-  .chips .stars { flex-basis: 100%; margin: 0; }
-  .chip { display: inline-flex; flex-direction: column; margin: 0; padding: 0.35rem 0.75rem;
-          border: 1px solid var(--pico-muted-border-color); border-radius: 1.5rem; cursor: pointer; }
-  .chip span { display: flex; align-items: center; }
-  .chip input { margin: 0 0.4rem 0 0; }
-  .chip.selected { border-color: var(--pico-primary); background: var(--pico-primary-focus); }
-  .chip.disabled { cursor: default; color: var(--pico-muted-color); }
-  .chip small { font-size: 0.75rem; color: var(--pico-muted-color); }
   .preview-item .actions button { padding: 0.35rem 0.75rem; }
 </style>
