@@ -7,6 +7,7 @@ from sympy import Integer, Rational
 from app.generator import answers, figures, mistakes, render
 from app.generator.compare import VARIABLES, X
 from app.generator.core import Bounds, Ctx, Draft, family
+from app.generator.families.expr import _term
 from app.generator.mistakes import Candidate
 
 EXPONENTS_ADDED_IN_PRODUCT = mistakes.ADDED_EXPONENTS
@@ -1117,4 +1118,537 @@ def _points_from_percent(ctx: Ctx, p0: int) -> Draft:
         solution=solution,
         claims=[(Rational(p0) * q / 100, Integer(points))],
         mistakes=distractors,
+    )
+
+
+# --- divisibility proofs (CKE proof tasks 3, 5, 7) ----------------------------------------------------
+
+PROOF_CHECKING_HINT = (
+    "Sprawdzenie tezy dla kilku wybranych liczb nie jest dowodem: rozumowanie musi dotyczyć każdej liczby z założenia."
+)
+DIVISIBILITY_PHRASES = (
+    "Wykaż, że {domain} liczba ${expression}$ jest podzielna przez ${divisor}$.",
+    "Udowodnij, że {domain} liczba ${expression}$ dzieli się przez ${divisor}$.",
+    "Uzasadnij, że {domain} liczba ${expression}$ jest podzielna przez ${divisor}$.",
+    "Wykaż, że liczba ${expression}$ jest podzielna przez ${divisor}$ {domain_after}.",
+)
+REMAINDER_PHRASES = (
+    "Wykaż, że {domain} liczba ${expression}$ przy dzieleniu przez ${divisor}$ daje resztę ${remainder}$.",
+    "Udowodnij, że {domain} reszta z dzielenia liczby ${expression}$ przez ${divisor}$ jest równa ${remainder}$.",
+    "Uzasadnij, że {domain} liczba ${expression}$ daje przy dzieleniu przez ${divisor}$ resztę ${remainder}$.",
+)
+NUMBER_PHRASES = (
+    "Wykaż, że liczba ${expression}$ jest podzielna przez ${divisor}$.",
+    "Udowodnij, że liczba ${expression}$ dzieli się przez ${divisor}$ bez reszty.",
+    "Uzasadnij, że ${divisor}$ jest dzielnikiem liczby ${expression}$.",
+)
+N = VARIABLES["n"]
+L = VARIABLES["m"]  # the substitution n = 2l + 1 is written with `m` in the checks only
+
+
+def _domain(ctx: Ctx, odd: bool = False, minimum: int = 1) -> tuple[str, str]:
+    """(`dla każdej ... n`, the same sentence for the end of the statement)."""
+    if odd:
+        text = ctx.rng.choice(("nieparzystej liczby naturalnej $n$", "liczby całkowitej nieparzystej $n$"))
+        return f"dla każdej {text}", f"dla każdej {text}"
+    if ctx.rng.random() < 0.5:
+        text = f"dla każdej liczby naturalnej $n \\ge {minimum}$"
+    else:
+        text = "dla każdej liczby całkowitej $n$"
+    return text, text
+
+
+def _n_terms(*terms: tuple[int, int]) -> str:
+    """`3n^{2} + 2n + 7` from (coefficient, exponent) pairs."""
+    return render.signed_sum(*[_term(c, e, "n") for c, e in terms if c])
+
+
+def _parity_step(factor_a: str, factor_b: str) -> str:
+    return (
+        f"Liczby ${factor_a}$ i ${factor_b}$ różnią się o liczbę nieparzystą, więc mają różną parzystość: "
+        f"jedna z nich jest parzysta, a ich iloczyn jest liczbą parzystą."
+    )
+
+
+def _divisibility_proof_data(ctx: Ctx):
+    """(statement expression, divisor text, kind, steps, criteria, claims, model latex)."""
+    rng = ctx.rng
+    n = N
+    if ctx.variant == "roznica_kwadratow":
+        m, sign = rng.choice((1, 3, 5, 7)), rng.choice((1, -1))
+        inner = render.signed_sum("2n", sign * m)
+        expression = f"{render.power(render.paren(inner), 2)} - {m * m}"
+        value = (2 * n + sign * m) ** 2 - m * m
+        factored = 4 * n * (n + sign * m)
+        other = render.signed_sum("n", sign * m)
+        expanded = render.signed_sum("4n^{2}", _term(4 * sign * m, 1, "n"), m * m, -m * m)
+        steps = [
+            f"Rozwijamy kwadrat wzorem $(a \\pm b)^{{2}} = a^{{2}} \\pm 2ab + b^{{2}}$ i redukujemy: ${expression} = {expanded} = "
+            f"{render.signed_sum('4n^{2}', _term(4 * sign * m, 1, 'n'))} = 4n\\left({other}\\right)$.",
+            _parity_step("n", other) + f" Zapisujemy $n\\left({other}\\right) = 2k$ dla pewnej liczby całkowitej $k$.",
+            "Zatem liczba jest równa $4 \\cdot 2k = 8k$, czyli dzieli się przez $8$.",
+        ]
+        criteria = [
+            (f"Przekształcenie wyrażenia do postaci $4n\\left({other}\\right)$ (rozwinięcie kwadratu i redukcja wyrazów podobnych).", 1),
+            (f"Uzasadnienie, że iloczyn $n\\left({other}\\right)$ jest parzysty, i wniosek o podzielności przez $8$.", 1),
+        ]
+        d = 8
+        claims = [[sympy.expand(value - factored), 0], *_residue_claims(value, n, d, 0, range(1, 13))]
+        return expression, "8", "divisible", steps, criteria, claims, f"{expression} = 4n\\left({other}\\right)", None
+    if ctx.variant == "reszta_sumy_kwadratow":
+        form = rng.choice(("trzy_kolejne", "trzy_kolejne_srodek", "cztery_kolejne"))
+        if form == "trzy_kolejne":
+            shifts, d = (0, 1, 2), 3
+        elif form == "trzy_kolejne_srodek":
+            shifts, d = (-1, 0, 1), 3
+        else:
+            shifts, d = (0, 1, 2, 3), 4
+        value = sum((n + s) ** 2 for s in shifts)
+        poly = sympy.Poly(sympy.expand(value), n)
+        c2, c1, c0 = (poly.coeff_monomial(n**e) for e in (2, 1, 0))
+        remainder = int(c0 % d)
+        quotient_terms = [(int(c2 // d), 2), (int(c1 // d), 1), (int((c0 - remainder) // d), 0)]
+        parts = [render.power(render.paren(render.signed_sum("n", s)), 2) if s else "n^{2}" for s in shifts]
+        expression = render.signed_sum(*parts)
+        expanded_pieces = render.signed_sum(*[
+            _square_expanded(s) for s in shifts
+        ])
+        expanded = _n_terms((int(c2), 2), (int(c1), 1), (int(c0), 0))
+        quotient = _n_terms(*quotient_terms)
+        decomposition = f"{d}\\left({quotient}\\right) + {remainder}" if quotient else str(remainder)
+        steps = [
+            f"Rozwijamy kwadraty: ${expression} = {expanded_pieces} = {expanded}$.",
+            f"Wyrazy ${_n_terms((int(c2), 2))}$ i ${_n_terms((int(c1), 1)) if c1 else '0'}$ dzielą się przez ${d}$, "
+            f"a liczbę ${int(c0)}$ zapisujemy jako ${d} \\cdot {(int(c0) - remainder) // d} + {remainder}$: "
+            f"${expanded} = {decomposition}$.",
+            f"Wyrażenie w nawiasie jest liczbą całkowitą, więc liczba daje przy dzieleniu przez ${d}$ resztę ${remainder}$.",
+        ]
+        criteria = [
+            ("Rozwinięcie kwadratów i redukcja wyrazów podobnych: "
+             f"${expanded}$.", 1),
+            (f"Zapis liczby w postaci ${decomposition}$ (albo równoważne rozumowanie na resztach) "
+             f"i wniosek, że reszta jest równa ${remainder}$.", 1),
+        ]
+        return expression, str(d), "remainder", steps, criteria, [
+            [sympy.expand(value - (d * sum(c * n**e for c, e in quotient_terms) + remainder)), 0],
+            *_residue_claims(value, n, d, remainder, range(1, 13)),
+        ], f"{expression} = {decomposition}", remainder
+    if ctx.variant == "nieparzysta_podstawienie":
+        a, b = rng.choice((1, 2, 3, 5, 6, 7)), rng.choice((-4, -2, 2, 4, 6))
+        t = rng.randint(1, 5)
+        c = 4 * t - a - b
+        if c < 1 or c > 15:
+            ctx.reject("the constant term should be small and positive")
+        expression = _n_terms((a, 2), (b, 1), (c, 0))
+        value = a * n**2 + b * n + c
+        l = L
+        substituted = a * (2 * l + 1) ** 2 + b * (2 * l + 1) + c
+        q2, q1, q0 = a, a + b // 2, (a + b + c) // 4
+        quotient = render.signed_sum(*[_term(co, e, "l") for co, e in ((q2, 2), (q1, 1), (q0, 0)) if co])
+        pieces = render.signed_sum(
+            f"{a if a > 1 else ''}\\left(2l + 1\\right)^{{2}}",
+            f"{b}\\left(2l + 1\\right)" if abs(b) > 1 else ("\\left(2l + 1\\right)" if b > 0 else "-\\left(2l + 1\\right)"),
+            c,
+        )
+        expanded = render.signed_sum(_term(4 * a, 2, "l"), _term(4 * a + 2 * b, 1, "l"), a + b + c)
+        steps = [
+            f"Liczba $n$ jest nieparzysta, więc $n = 2l + 1$ dla pewnej liczby całkowitej $l$. Podstawiamy: ${pieces}$.",
+            f"Rozwijamy i redukujemy wyrazy podobne: ${expanded}$.",
+            f"Wyłączamy $4$ przed nawias: ${expanded} = 4\\left({quotient}\\right)$. Wyrażenie w nawiasie jest liczbą całkowitą, "
+            "więc liczba dzieli się przez $4$.",
+        ]
+        criteria = [
+            (f"Zapisanie $n = 2l + 1$ i przekształcenie wyrażenia do postaci ${expanded}$.", 1),
+            (f"Zapis w postaci $4\\left({quotient}\\right)$ i wniosek, że liczba dzieli się przez $4$ "
+             "(wyrażenie w nawiasie jest całkowite).", 1),
+        ]
+        claims = [
+            [sympy.expand(substituted - 4 * (q2 * l**2 + q1 * l + q0)), 0],
+            *_residue_claims(value, n, 4, 0, range(1, 40, 2)),
+        ]
+        return expression, "4", "odd", steps, criteria, claims, f"{expression} = 4\\left({quotient}\\right)", None
+    if ctx.variant == "wspolny_czynnik":
+        p, k, sign = rng.choice((3, 5, 7, 9, 11, 13)), rng.choice((1, 3, 5, 7)), rng.choice((1, -1))
+        expression = _n_terms((p, 2), (sign * p * k, 1))
+        value = p * n**2 + sign * p * k * n
+        other = render.signed_sum("n", sign * k)
+        steps = [
+            f"Wyłączamy ${p}n$ przed nawias: ${expression} = {p}n\\left({other}\\right)$.",
+            _parity_step("n", other) + f" Zapisujemy $n\\left({other}\\right) = 2k$ dla pewnej liczby całkowitej $k$.",
+            f"Zatem liczba jest równa ${p} \\cdot 2k = {2 * p}k$, czyli dzieli się przez ${2 * p}$.",
+        ]
+        criteria = [
+            (f"Wyłączenie czynnika przed nawias: ${p}n\\left({other}\\right)$.", 1),
+            (f"Uzasadnienie, że iloczyn $n\\left({other}\\right)$ jest parzysty, i wniosek o podzielności przez ${2 * p}$.", 1),
+        ]
+        claims = [
+            [sympy.expand(value - p * n * (n + sign * k)), 0],
+            *_residue_claims(value, n, 2 * p, 0, range(1, 25)),
+        ]
+        return expression, str(2 * p), "divisible", steps, criteria, claims, f"{expression} = {p}n\\left({other}\\right)", None
+    if ctx.variant == "potegi":
+        form = rng.choice(("trzy_kolejne", "podstawy_b_b2_b4"))
+        if form == "trzy_kolejne":
+            b, e = rng.choice((3, 5, 7)), rng.randint(12, 60)
+            total = b ** (e + 2) + b ** (e + 1) + b**e
+            expression = render.signed_sum(f"{b}^{{{e + 2}}}", f"{b}^{{{e + 1}}}", f"{b}^{{{e}}}")
+            d = b * b + b + 1
+            steps = [
+                f"Wyłączamy najmniejszą potęgę przed nawias: ${expression} = {b}^{{{e}}}\\left({b}^{{2}} + {b} + 1\\right) = "
+                f"{b}^{{{e}}} \\cdot {d}$.",
+                f"Liczba ${b}^{{{e}}}$ jest naturalna, więc cała liczba jest podzielna przez ${d}$.",
+            ]
+            criteria = [
+                (f"Wyłączenie wspólnego czynnika ${b}^{{{e}}}$ przed nawias.", 1),
+                (f"Zapis w postaci ${b}^{{{e}}} \\cdot {d}$ i wniosek o podzielności przez ${d}$.", 1),
+            ]
+            model = f"{expression} = {b}^{{{e}}} \\cdot {d}"
+            quotient = b**e
+        else:
+            b, j = rng.choice((2, 3)), rng.randint(8, 30)
+            total = b ** (4 * j + 4) + (b * b) ** (2 * j + 1) + (b**4) ** j
+            e = 4 * j
+            d = b**4 + b * b + 1
+            expression = render.signed_sum(
+                f"{b}^{{{4 * j + 4}}}", f"{b * b}^{{{2 * j + 1}}}", f"{b**4}^{{{j}}}"
+            )
+            steps = [
+                f"Sprowadzamy do podstawy ${b}$: ${b * b}^{{{2 * j + 1}}} = {b}^{{{4 * j + 2}}}$ oraz ${b**4}^{{{j}}} = {b}^{{{4 * j}}}$. "
+                f"Zatem ${expression} = {render.signed_sum(f'{b}^{{{4 * j + 4}}}', f'{b}^{{{4 * j + 2}}}', f'{b}^{{{4 * j}}}')}$.",
+                f"Wyłączamy ${b}^{{{4 * j}}}$ przed nawias: ${b}^{{{4 * j}}}\\left({b}^{{4}} + {b}^{{2}} + 1\\right) = {b}^{{{4 * j}}} \\cdot {d}$.",
+                f"Liczba ${b}^{{{4 * j}}}$ jest naturalna, więc cała liczba jest podzielna przez ${d}$.",
+            ]
+            criteria = [
+                (f"Sprowadzenie wszystkich składników do wspólnej podstawy ${b}$.", 1),
+                (f"Wyłączenie ${b}^{{{4 * j}}}$ i zapis w postaci ${b}^{{{4 * j}}} \\cdot {d}$, wniosek o podzielności przez ${d}$.", 1),
+            ]
+            model = f"{expression} = {b}^{{{e}}} \\cdot {d}"
+            quotient = b**e
+        claims = [[Integer(total % d), 0], [Integer(total), Integer(quotient * d)]]
+        return expression, str(d), "number", steps, criteria, claims, model, None
+    # roznica_czwartych_potegi
+    middle, delta = rng.choice((100, 200, 250, 500, 1000, 2000, 2500, 5000)), rng.randint(1, 3)
+    big, small = middle + delta, middle - delta
+    expression = f"{big}^{{4}} - {small}^{{4}}"
+    d = 4 * delta * middle
+    steps = [
+        f"Dwukrotnie stosujemy wzór $a^{{2}} - b^{{2}} = (a - b)(a + b)$: ${expression} = "
+        f"\\left({big}^{{2}} - {small}^{{2}}\\right)\\left({big}^{{2}} + {small}^{{2}}\\right)$.",
+        f"${big}^{{2}} - {small}^{{2}} = ({big} - {small})({big} + {small}) = {2 * delta} \\cdot {2 * middle} = {_grouped(d)}$.",
+        f"Zatem liczba jest równa ${_grouped(d)} \\cdot \\left({big}^{{2}} + {small}^{{2}}\\right)$, a drugi czynnik jest liczbą "
+        f"całkowitą. Liczba dzieli się więc przez ${_grouped(d)}$.",
+    ]
+    criteria = [
+        (f"Rozkład na iloczyn: $\\left({big}^{{2}} - {small}^{{2}}\\right)\\left({big}^{{2}} + {small}^{{2}}\\right)$.", 1),
+        (f"Obliczenie ${big}^{{2}} - {small}^{{2}} = {_grouped(d)}$ i zapis liczby w postaci ${_grouped(d)} \\cdot n$ "
+         "z liczbą całkowitą $n$.", 1),
+    ]
+    value = big**4 - small**4
+    claims = [[Integer(value % d), 0], [Integer(value), Integer(d * (big * big + small * small))]]
+    return expression, _grouped(d), "number", steps, criteria, claims, f"{expression} = {_grouped(d)} \\cdot \\left({big}^{{2}} + {small}^{{2}}\\right)", None
+
+
+def _square_expanded(shift: int) -> str:
+    """The square of `n + shift` written out: `n^{2} + 4n + 4`."""
+    return render.signed_sum("n^{2}", _term(2 * shift, 1, "n"), shift * shift) if shift else "n^{2}"
+
+
+def _residue_claims(value, symbol, divisor: int, remainder: int, samples) -> list:
+    """Spot checks that the claim is true (they are not the proof): the residue for some n."""
+    return [[Integer(int(value.subs(symbol, i)) % divisor), Integer(remainder)] for i in samples]
+
+
+@family(
+    id="real.divisibility_proof",
+    title="Dowód podzielności lub reszty z dzielenia",
+    category="real",
+    main_skills=("real.divisibility.proofs",),
+    sub_skills=("expr.short_mult.square", "expr.expand.polynomials", "expr.factor.common_factor"),
+    sources=("2023-05/3", "2024-05/3", "2025-05/5", "2026-05/7", "diag-2023-12/5", "diag-2024-12/3", "trial-2026-03/5"),
+    variants=(
+        "roznica_kwadratow", "reszta_sumy_kwadratow", "nieparzysta_podstawienie", "wspolny_czynnik",
+        "potegi", "roznica_czwartych_potegi",
+    ),
+    formats=("open",),
+    answer_kind="proof",
+    difficulty={
+        "roznica_kwadratow": 3, "reszta_sumy_kwadratow": 3, "nieparzysta_podstawienie": 3,
+        "wspolny_czynnik": 3, "potegi": 2, "roznica_czwartych_potegi": 2,
+    },
+    bounds=Bounds(max_abs=1000, max_denominator=1),
+)
+def divisibility_proof(ctx: Ctx) -> Draft:
+    expression, divisor, kind, steps, criteria, claims, model, remainder = _divisibility_proof_data(ctx)
+    numeric = kind == "number"
+    if numeric:
+        statement = ctx.phrase([_fill(t, expression=expression, divisor=divisor) for t in NUMBER_PHRASES])
+    else:
+        odd = kind == "odd"
+        before, after = _domain(ctx, odd=odd)
+        if kind == "remainder":
+            bank = [_fill(t, expression=expression, divisor=divisor, remainder=remainder, domain=before) for t in REMAINDER_PHRASES]
+        else:
+            bank = [
+                _fill(t, expression=expression, divisor=divisor, domain=before, domain_after=after)
+                for t in DIVISIBILITY_PHRASES
+            ]
+        statement = ctx.phrase(bank)
+    return Draft(
+        statement=statement,
+        answer=answers.proof(criteria, latex=model),
+        hints=[
+            "Przekształć wyrażenie algebraicznie (wzór skróconego mnożenia, wyłączenie przed nawias) do postaci, z której widać dzielnik.",
+            PROOF_CHECKING_HINT,
+        ],
+        solution=steps,
+        claims=claims,
+    )
+
+
+# --- quotient and remainder written as an expression (trial-2026-03/1) --------------------------------
+
+SWAPPED_QUOTIENT_REMAINDER = mistakes.register(
+    "quotient_remainder_swapped", "zamiana ilorazu z resztą w zapisie x = q · y + r",
+    "real.divisibility.remainders",
+)
+WRONG_DIVISOR = mistakes.register(
+    "remainder_wrong_divisor", "podzielenie reszty przez dzielną zamiast przez dzielnik",
+    "real.divisibility.remainders",
+)
+REMAINDER_NOT_DIVIDED = mistakes.register(
+    "remainder_not_divided", "pozostawienie reszty bez dzielenia przez dzielnik",
+    "real.divisibility.remainders", "sp.fractions.multiply_divide",
+)
+
+X_VAR, Y_VAR = VARIABLES["x"], VARIABLES["y"]
+REMAINDER_PHRASES_OF_X = (
+    "Liczby $x$ oraz $y$ są całkowite i dodatnie. W wyniku dzielenia liczby $x$ przez liczbę $y$ otrzymano iloraz ${q}$ "
+    "i resztę ${r}$. Liczba ${target}$ jest równa:",
+    "Liczby całkowite dodatnie $x$ i $y$ są takie, że przy dzieleniu $x$ przez $y$ iloraz jest równy ${q}$, a reszta ${r}$. "
+    "Liczba ${target}$ jest równa:",
+    "Dzieląc liczbę całkowitą dodatnią $x$ przez liczbę całkowitą dodatnią $y$, otrzymano iloraz ${q}$ i resztę ${r}$. "
+    "Liczba ${target}$ jest równa:",
+)
+REMAINDER_OPEN_PHRASES = (
+    "Liczby $x$ oraz $y$ są całkowite i dodatnie. W wyniku dzielenia liczby $x$ przez liczbę $y$ otrzymano iloraz ${q}$ "
+    "i resztę ${r}$. Zapisz liczbę ${target}$ w postaci sumy liczby całkowitej i ułamka zawierającego $y$.",
+    "Dzieląc liczbę całkowitą dodatnią $x$ przez liczbę całkowitą dodatnią $y$, otrzymano iloraz ${q}$ i resztę ${r}$. "
+    "Wyraź liczbę ${target}$ za pomocą $y$ (jako sumę całkowitej części i ułamka).",
+    "Liczba całkowita dodatnia $x$ daje przy dzieleniu przez liczbę całkowitą dodatnią $y$ iloraz ${q}$ i resztę ${r}$. "
+    "Zapisz ${target}$ w postaci $c + \\frac{d}{y}$ z liczbami całkowitymi $c$, $d$.",
+)
+
+
+def _sum_with_fraction(whole: int, numerator: int, denominator: str) -> str:
+    return f"{whole} + {render.frac(numerator, denominator)}"
+
+
+@family(
+    id="real.division_remainder_expression",
+    title="Iloraz i reszta z dzielenia zapisane jako wyrażenie",
+    category="real",
+    main_skills=("real.divisibility.remainders",),
+    sub_skills=("sp.fractions.multiply_divide",),
+    sources=("trial-2026-03/1",),
+    variants=("iloraz_dzielnej", "dzielna_powiekszona", "wielokrotnosc_dzielnej"),
+    formats=("choice", "open"),
+    answer_kind="expression",
+    difficulty={"iloraz_dzielnej": 2, "dzielna_powiekszona": 3, "wielokrotnosc_dzielnej": 3},
+    bounds=Bounds(max_abs=1000, max_denominator=1),
+)
+def division_remainder_expression(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    q, r = rng.randint(3, 40), rng.randint(2, 40)
+    if ctx.variant == "iloraz_dzielnej":
+        target, shift, factor = render.frac("x", "y"), 0, 1
+    elif ctx.variant == "dzielna_powiekszona":
+        shift = rng.randint(1, 9)
+        target, factor = render.frac(f"x + {shift}", "y"), 1
+    else:
+        factor = rng.randint(2, 5)
+        target, shift = render.frac(f"{factor}x", "y"), 0
+    whole, top = factor * q, factor * r + shift  # (factor x + shift) / y = whole + top / y
+    # top may exceed y; the expression is still correct: it is only rewritten, not reduced further
+    answer = whole + top / Y_VAR
+    shown = (factor * (q * Y_VAR + r) + shift) / Y_VAR  # x replaced by q y + r
+    y0 = r + rng.randint(1, 15)  # a concrete y larger than the remainder
+    x0 = q * y0 + r
+    numeric = Rational(factor * x0 + shift, y0)
+    bank = REMAINDER_OPEN_PHRASES if ctx.fmt == "open" else REMAINDER_PHRASES_OF_X
+    statement = ctx.phrase([_fill(t, q=q, r=r, target=target) for t in bank])
+    latex = _sum_with_fraction(whole, top, "y")
+    numerator = render.signed_sum(f"{factor * q}y", top)
+    steps = [
+        f"Z definicji dzielenia z resztą: $x = {q} \\cdot y + {r}$.",
+        f"Podstawiamy do wyrażenia: ${target} = {render.frac(factor_expression(factor, q, r, shift), 'y')}$"
+        + (f" $= {render.frac(numerator, 'y')}$." if factor > 1 or shift else "."),
+        f"Dzielimy każdy składnik licznika przez $y$: ${render.frac(numerator, 'y')} = {latex}$.",
+    ]
+    wrong = [
+        Candidate(top + whole / Y_VAR, SWAPPED_QUOTIENT_REMAINDER.id, latex=_sum_with_fraction(top, whole, "y")),
+        Candidate(whole + top / X_VAR, WRONG_DIVISOR.id, latex=_sum_with_fraction(whole, top, "x")),
+        Candidate(top + whole / X_VAR, SWAPPED_QUOTIENT_REMAINDER.id, latex=_sum_with_fraction(top, whole, "x")),
+        Candidate(Integer(whole) + 0 * Y_VAR, REMAINDER_NOT_DIVIDED.id, latex=str(whole)),
+    ]
+    return Draft(
+        statement=statement,
+        answer=answers.expression(answer, latex=latex),
+        hints=[
+            "Zapisz dzielenie z resztą w postaci $x = q \\cdot y + r$, gdzie $q$ jest ilorazem, a $r$ resztą.",
+            "Podstaw to wyrażenie za $x$ i podziel każdy składnik licznika przez $y$.",
+        ],
+        solution=[*steps, f"Odpowiedź: ${latex}$."],
+        claims=[(shown, answer), [numeric, answer.subs(Y_VAR, y0)]],
+        mistakes=wrong,
+    )
+
+
+def factor_expression(factor: int, q: int, r: int, shift: int) -> str:
+    """The numerator after replacing `x` by `qy + r`, as written (`2(20y + 26) + 3`)."""
+    inner = f"{q}y + {r}"
+    if factor > 1:
+        inner = f"{factor}\\left({inner}\\right)"
+    return render.signed_sum(inner, shift) if shift else inner
+
+
+# --- powers: divisibility and the number of digits (2026-05/5, 2019-05/2) -----------------------------
+
+POWERS_INTRO = (
+    "Oceń prawdziwość stwierdzeń dotyczących liczby naturalnej ${number}$. Wybierz P, jeśli stwierdzenie jest prawdziwe, "
+    "albo F, jeśli jest fałszywe.",
+    "Dana jest liczba naturalna $n = {number}$. Dla każdego zdania zdecyduj, czy jest prawdziwe (P), czy fałszywe (F).",
+    "Liczba naturalna $n$ jest równa ${number}$. Oceń prawdziwość poniższych zdań: wybierz P, jeśli zdanie jest prawdziwe, "
+    "albo F, jeśli jest fałszywe.",
+)
+DIVISIBLE_ROWS = (
+    "Liczba ${number}$ jest podzielna przez ${divisor}$.",
+    "Liczba ${number}$ dzieli się przez ${divisor}$ bez reszty.",
+    "Liczba ${divisor}$ jest dzielnikiem liczby ${number}$.",
+)
+DIGIT_ROWS = (
+    "Liczba ${number}$ w zapisie dziesiętnym jest liczbą ${digits}$-cyfrową.",
+    "Zapis dziesiętny liczby ${number}$ ma dokładnie ${digits}$ cyfr.",
+)
+ZEROS_ROWS = (
+    "Zapis dziesiętny liczby ${number}$ kończy się dokładnie ${zeros}$ zerami.",
+    "Liczba ${number}$ ma na końcu zapisu dziesiętnego dokładnie ${zeros}$ zer.",
+)
+
+
+def _power_pair(ctx: Ctx) -> tuple[int, int, str]:
+    """(exponent of 2, exponent of 5, the number as the statement writes it)."""
+    rng = ctx.rng
+    if ctx.variant == "czworka_i_piatka":
+        k = rng.randint(4, 16)
+        m = 2 * k + rng.choice((-1, 0, 0, 1, 2))
+        return 2 * k, m, render.product(render.power(4, k), render.power(5, m))
+    if ctx.variant == "potegi_dwojki_i_piatki":
+        a = rng.randint(8, 24)
+        b = a + rng.choice((-2, -1, 1, 2, 3))
+        if rng.random() < 0.5:
+            return a, b, render.product(render.power(2, a), render.power(5, b))
+        return a, b, render.product(render.power(5, b), render.power(2, a))
+    bases = rng.choice(((8, 3, 25, 2), (16, 4, 25, 2), (4, 2, 125, 3), (8, 3, 125, 3)))
+    k = rng.randint(3, 9)
+    a = bases[1] * k
+    m = max(1, round(a / bases[3]) + rng.choice((-1, 0, 0, 1)))
+    b = bases[3] * m
+    if abs(a - b) > 3:
+        ctx.reject("the leftover factor would be too large")
+    return a, b, render.product(render.power(bases[0], k), render.power(bases[2], m))
+
+
+@family(
+    id="real.powers_divisibility_digits",
+    title="Potęgi: podzielność i liczba cyfr",
+    category="real",
+    main_skills=("real.powers.integer_exponent",),
+    sub_skills=("real.notation.scientific", "real.numbers.arithmetic"),
+    sources=("2026-05/5", "2019-05/2"),
+    variants=("czworka_i_piatka", "potegi_dwojki_i_piatki", "podstawy_zlozone"),
+    formats=("open",),
+    answer_kind="matching",
+    difficulty={"czworka_i_piatka": 3, "potegi_dwojki_i_piatki": 2, "podstawy_zlozone": 3},
+    bounds=Bounds(max_abs=1000, max_denominator=1),
+)
+def powers_divisibility_digits(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    a, b, shown = _power_pair(ctx)
+    number = 2**a * 5**b
+    low = min(a, b)
+    leftover = 2 ** (a - low) * 5 ** (b - low)  # a power of 2 or of 5 (or 1)
+    digits = len(str(number))
+    # statement 1: divisibility
+    wanted = rng.random() < 0.5
+    pool = [
+        (str(d), d) for d in (4, 8, 16, 20, 25, 40, 50, 100, 125, 200, 250, 500, 1000, 2000, 5000)
+    ] + [
+        (render.power(10, low + 1), 10 ** (low + 1)),
+        (render.power(10, low), 10**low),
+        (render.power(2, a + 1), 2 ** (a + 1)),
+        (render.power(5, b + 1), 5 ** (b + 1)),
+        (render.product(render.power(2, a), 5), 2**a * 5),
+    ]
+    options = [(text, value) for text, value in pool if (number % value == 0) is wanted]
+    if not options:
+        ctx.reject("no divisor of the wanted kind")
+    divisor_text, divisor = options[rng.randrange(len(options))]
+    first_true = number % divisor == 0
+    # statement 2: the number of digits or of trailing zeros
+    ask_zeros = rng.random() < 0.35
+    second_true = rng.random() < 0.5
+    real_count = low if ask_zeros else digits
+    shown_count = real_count if second_true else max(1, real_count + rng.choice((-1, 1, 2)))
+    if shown_count == real_count and not second_true:
+        ctx.reject("the false count equals the true one")
+    bank = ZEROS_ROWS if ask_zeros else DIGIT_ROWS
+    rows = [
+        ctx.phrase([_fill(t, number=shown, divisor=divisor_text) for t in DIVISIBLE_ROWS]),
+        ctx.phrase([_fill(t, number=shown, digits=shown_count, zeros=shown_count) for t in bank]),
+    ]
+    statement = ctx.phrase([_fill(t, number=shown) for t in POWERS_INTRO])
+    values = [first_true, shown_count == real_count]
+    # the working
+    both = render.product(render.power(2, a), render.power(5, b))
+    conversion = []
+    if ctx.variant == "czworka_i_piatka":
+        k = a // 2
+        conversion = [f"Sprowadzamy podstawę $4$ do $2$: ${render.power(4, k)} = {render.power(render.paren(render.power(2, 2)), k)} = "
+                      f"{render.power(2, a)}$, zatem $n = {both}$."]
+    elif ctx.variant == "podstawy_zlozone":
+        conversion = [f"Zapisujemy każdą podstawę jako potęgę liczby $2$ albo $5$ i mnożymy wykładniki: $n = {both}$."]
+    rest = render.power(2, a - low) if a > low else (render.power(5, b - low) if b > low else "1")
+    ten_form = render.power(10, low) if leftover == 1 else render.product(rest, render.power(10, low))
+    divisible_word = "dzieli się" if first_true else "nie dzieli się"
+    reason = (
+        "rozkład dzielnika zawiera nie więcej dwójek i piątek niż liczba $n$"
+        if first_true
+        else "rozkład dzielnika zawiera więcej dwójek lub piątek, niż ma liczba $n$"
+    )
+    steps = [
+        *conversion,
+        f"Wyodrębniamy potęgę dziesięciu ze wzoru $2^{{k}} \\cdot 5^{{k}} = 10^{{k}}$: $n = {both} = {ten_form}$.",
+        f"Podzielność: w rozkładzie liczby $n$ jest ${a}$ dwójek i ${b}$ piątek, a {reason}, więc $n$ {divisible_word} "
+        f"przez ${divisor_text}$: {'P' if first_true else 'F'}.",
+        (
+            f"Zera na końcu: czynnik ${leftover}$ nie dzieli się przez $10$, więc zapis $n$ kończy się dokładnie ${low}$ zerami: "
+            f"{'P' if values[1] else 'F'}."
+            if ask_zeros else
+            f"Liczba cyfr: ${leftover} \\cdot {render.power(10, low)}$ to liczba ${leftover}$ z dopisanymi ${low}$ zerami, czyli "
+            f"${digits}$ cyfr: {'P' if values[1] else 'F'}."
+        ),
+    ]
+    return Draft(
+        statement=statement,
+        answer=answers.true_false_pairs(values, rows),
+        hints=[
+            "Zapisz liczbę jako iloczyn potęg liczb $2$ i $5$ i wyodrębnij potęgę dziesięciu: $2^{k} \\cdot 5^{k} = 10^{k}$.",
+            "Liczba $c \\cdot 10^{k}$ ma tyle cyfr, ile cyfr ma $c$, powiększone o $k$.",
+        ],
+        solution=steps,
+        claims=[
+            [Integer(len(str(number))), Integer(digits)],
+            [Integer(1 if number % divisor == 0 else 0), Integer(1 if first_true else 0)],
+            [Integer(len(str(number)) - len(str(number).rstrip("0"))), Integer(low)],
+        ],
     )

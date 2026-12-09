@@ -34,7 +34,7 @@ families:
     sub_skills: [expr.short_mult.square, expr.expand.polynomials, expr.factor.common_factor]
     sources: ["2023-05/3", "2024-05/3", "2025-05/5", "2026-05/7", "diag-2023-12/5", "diag-2024-12/3", "trial-2026-03/5"]
     variants: ["podzielność przez 8 wyrażenia (2n + 1)^2 - 1", "reszta 2 z dzielenia przez 3 sumy trzech kwadratów kolejnych liczb", "kwadrat nieparzystej liczby, wyrażenie 3n^2 + 2n + 7 i podzielność przez 4", "wyrażenie 7n^2 + 21n i podzielność przez 14 (podzielność przez 2 i przez 7)"]
-    status: planned
+    status: implemented
   - id: real.log_value
     title: "Obliczanie wartości logarytmu"
     category: real
@@ -404,7 +404,7 @@ families:
     sub_skills: [expr.factor.common_factor, expr.factor.short_mult]
     sources: ["2025-05/8", "diag-2023-12/7", "diag-2024-12/6", "trial-2026-03/6"]
     variants: ["iloczyn (x^2 + x)/(x + 2)^2 i (x + 2)/x, wybór postaci"]
-    status: planned
+    status: implemented
   - id: eq.quadratic_inequality
     title: "Nierówność kwadratowa"
     category: eq
@@ -544,7 +544,7 @@ families:
     sub_skills: [real.notation.scientific, real.numbers.arithmetic]
     sources: ["2026-05/5", "2019-05/2"]
     variants: ["4^12 · 5^24: podzielna przez 20 i 25-cyfrowa (prawda/fałsz)"]
-    status: planned
+    status: implemented
   - id: plan.inscribed_equilateral_triangle
     title: "Trójkąt równoboczny wpisany w okrąg"
     category: plan
@@ -580,11 +580,11 @@ families:
     category: expr
     types: []
     method: "Jeśli W(x) = (x - a) · Q(x), to W(a) = 0 (twierdzenie Bézouta). Podstawiamy a do wzoru wielomianu i wyznaczamy parametr z równania liniowego."
-    main_skills: [expr.polynomial.remainder_theorem]
-    sub_skills: [expr.polynomial.factorization, eq.linear.solutions]
+    main_skills: [eq.linear.solutions]
+    sub_skills: [expr.polynomial.remainder_theorem, expr.polynomial.factorization]
     sources: ["diag-2023-12/8"]
     variants: ["wielomian trzeciego stopnia z parametrem k i czynnikiem (x + 1)"]
-    status: planned
+    status: implemented
   - id: func.linear_zero_and_intercept
     title: "Miejsce zerowe i punkt przecięcia z osią Oy funkcji liniowej"
     category: func_linear
@@ -784,7 +784,7 @@ families:
     sub_skills: [sp.fractions.multiply_divide]
     sources: ["trial-2026-03/1"]
     variants: ["iloraz 20 i reszta 26, wartość ułamka x/y"]
-    status: planned
+    status: implemented
   - id: func.quadratic_triangle_area
     title: "Pole trójkąta z wierzchołka paraboli i miejsc zerowych"
     category: func_quadratic
@@ -984,7 +984,7 @@ families:
     sub_skills: [expr.short_mult.square]
     sources: ["2019-05/28"]
     variants: ["3a^2 - 2ab + 3b^2 >= 0 dla dowolnych a, b"]
-    status: planned
+    status: implemented
   - id: plan.isosceles_angles_proof
     title: "Dowód o kątach z trójkątów równoramiennych i kąta zewnętrznego"
     category: plan

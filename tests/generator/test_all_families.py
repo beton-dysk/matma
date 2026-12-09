@@ -79,10 +79,17 @@ def _check_generation(item: core.Family, variant: str, fmt: str, seed: int) -> N
     answer = problem.answer
     assert answer.kind == item.answer_kind
     assert tuple(data["answer"]["form"]) == answer.form
-    if answer.kind != "self_check":
+    if answer.kind == "proof":
+        # a proof has no value: the student ticks the criteria of the CKE key (all of them here)
+        assert answer.criteria and all(c.text.strip() and c.points >= 1 for c in answer.criteria)
+        _assert_nice_latex(answer.latex)
+        ticked = checker.proof_raw(list(range(len(answer.criteria))))
+        assert checker.check(answer, ticked).correct
+    elif answer.kind != "self_check":
         value = answer.parsed()
-        assert serialize(value) == answer.value
-        assert parser.parse_answer(answer.kind, serialize(value)) == value
+        if answer.kind != "matching":  # a matching is stored as `1-P;2-F`, not as its parsed pairs
+            assert serialize(value) == answer.value
+            assert parser.parse_answer(answer.kind, serialize(value)) == value
         if isinstance(value, sympy.Basic):
             assert not value.atoms(sympy.Float)
         assert core.within_bounds(value, item.bounds)

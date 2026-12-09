@@ -29,7 +29,12 @@ def test_every_seed_generates_a_checked_problem(family_id, variant, fmt):
             assert not PLACEHOLDER.search(text), text
         assert problem.solution and problem.hints
         # the stored answer parses back and is accepted by the checker (claims were verified by the engine)
-        raw = next(c.label for c in problem.choices if c.correct) if fmt == "choice" else problem.answer.value
+        if fmt == "choice":
+            raw = next(c.label for c in problem.choices if c.correct)
+        elif problem.answer.kind == "proof":
+            raw = checker.proof_raw(list(range(len(problem.answer.criteria))))
+        else:
+            raw = problem.answer.value
         assert checker.check_problem(problem, raw).correct, problem.statement
         if fmt == "choice":
             wrong = [c for c in problem.choices if not c.correct]
