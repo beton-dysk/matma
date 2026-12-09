@@ -453,7 +453,8 @@ def strengths(request: Request, db: Db, student: Student):
     return _render(
         request, "profile.html", student, content=content,
         strong=found.strengths(), weak=found.to_improve[:WEAK_LIMIT],
-        categories=[c for c in found.categories if c.enough], practised=found.attempts,
+        categories=[c for c in found.categories if c.enough],
+        types=[t for t in found.types if t.enough], practised=found.attempts,
     )
 
 

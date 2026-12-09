@@ -12,7 +12,7 @@
     Uczeń (opcjonalnie)
     {# A new student starts at the category of their current chapter. #}
     <select name="uczen" autocomplete="off"
-            onchange="this.form.kategoria.disabled = true; this.form.submit()">
+            onchange="this.form.kategoria.disabled = true; this.form.typ.disabled = true; this.form.submit()">
       <option value="">— bez ucznia —</option>
       {% for row in students %}
       <option value="{{ row.id }}"{% if student and row.id == student.id %} selected{% endif %}>{{ row.name }}</option>
@@ -21,10 +21,22 @@
   </label>
   <label>
     Kategoria
-    <select name="kategoria" autocomplete="off" onchange="this.form.submit()">
-      {% for area in areas %}
-      <option value="{{ area.id }}"{% if area.id == category %} selected{% endif %}>
-        {{- area.section }}. {{ area.title }} ({{ counts[area.id] }})
+    <select name="kategoria" autocomplete="off" onchange="this.form.typ.disabled = true; this.form.submit()">
+      {% if task_type %}<option value="" selected>— wg typu zadania —</option>{% endif %}
+      {% for item in categories %}
+      <option value="{{ item.id }}"{% if item.id == category %} selected{% endif %}>
+        {{- item.title }} ({{ counts[item.id] }})
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    Typ zadania
+    <select name="typ" autocomplete="off" onchange="this.form.kategoria.disabled = true; this.form.submit()">
+      <option value=""{% if not task_type %} selected{% endif %}>— dowolny —</option>
+      {% for item in types %}
+      <option value="{{ item.id }}"{% if item.id == task_type %} selected{% endif %}>
+        {{- item.title }} ({{ type_counts[item.id] }})
       </option>
       {% endfor %}
     </select>

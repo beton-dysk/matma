@@ -25,7 +25,8 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 
 from app.content import Content, topological_order
-from app.services.worksheets import MATURA_PATH, matura_areas
+from app import cke
+from app.services.worksheets import MATURA_PATH, matura_categories
 
 # --- parameters ------------------------------------------------------------------------------
 
@@ -66,6 +67,7 @@ class Attempt:
     format: str = "open"
     choices: int = 0  # number of options of a choice task
     mistake_skills: tuple[str, ...] = ()  # skills of the registered mistake behind a wrong answer
+    types: tuple[str, ...] = ()  # task types of the family of the task (proof, optimization, ...)
 
     @property
     def skills(self) -> tuple[str, ...]:
@@ -187,6 +189,8 @@ class Replay:
     blame_sub: Counter = field(default_factory=Counter)  # blamed as a sub skill of a task
     mains_blamed_with: dict[str, Counter] = field(default_factory=dict)  # sub -> its tasks' mains
     touched: list[frozenset[str]] = field(default_factory=list)  # the skills of each attempt
+    touched_types: list[tuple[str, ...]] = field(default_factory=list)  # task types of each
+    touched_correct: list[bool] = field(default_factory=list)  # outcome of each
 
 
 def replay(initial: Mapping[str, float], attempts: Iterable[Attempt]) -> Replay:
@@ -202,6 +206,8 @@ def replay(initial: Mapping[str, float], attempts: Iterable[Attempt]) -> Replay:
         if not after:
             continue
         result.touched.append(frozenset(after))
+        result.touched_types.append(attempt.types)
+        result.touched_correct.append(attempt.correct)
         for skill_id in after:
             result.evidence[skill_id] += 1
             if not attempt.correct:
@@ -248,7 +254,7 @@ class SkillProfile:
 
 @dataclass(frozen=True)
 class CategoryProfile:
-    area_id: str
+    category_id: str
     title: str
     mastery: float
     margin: float  # half-width of the ~90% interval; 0 without evidence
@@ -259,6 +265,22 @@ class CategoryProfile:
     @property
     def enough(self) -> bool:
         """False when there are too few attempts to say anything ("za mało danych")."""
+        return self.attempts >= MIN_CATEGORY_ATTEMPTS
+
+
+@dataclass(frozen=True)
+class TypeProfile:
+    """Mastery of a cross-cutting task type (proof, optimization, ...), from the attempts of it."""
+
+    type_id: str
+    title: str
+    mastery: float  # 0 without attempts
+    margin: float
+    attempts: int
+    correct: int
+
+    @property
+    def enough(self) -> bool:
         return self.attempts >= MIN_CATEGORY_ATTEMPTS
 
 
@@ -279,6 +301,7 @@ class Profile:
     categories: list[CategoryProfile]
     to_improve: list[Improve]
     attempts: int
+    types: list[TypeProfile] = field(default_factory=list)
 
     def mastery(self, skill_id: str, default: float = STATUS_PRIOR["unknown"]) -> float:
         found = self.skills.get(skill_id)
@@ -291,25 +314,47 @@ class Profile:
         return sorted(found, key=lambda s: (-s.mastery, -s.evidence, s.skill_id))[:limit]
 
 
-def _category(content: Content, area_id: str, title: str, skill_ids: Sequence[str],
+def _weighted(skill_ids: Sequence[str], weights: Mapping[str, float],
+              mastery: Mapping[str, float]) -> tuple[float, float] | None:
+    """Evidence-weighted mean mastery and its ~90% margin; None when there is no evidence."""
+    total = sum(weights[s] for s in skill_ids)
+    if not total:
+        return None
+    mean = sum(weights[s] * mastery[s] for s in skill_ids) / total
+    variance = sum(
+        weights[s] ** 2 * mastery[s] * (1 - mastery[s]) for s in skill_ids
+    ) / total**2
+    return mean, MARGIN_Z * math.sqrt(variance)
+
+
+def _category(category_id: str, title: str, skill_ids: Sequence[str],
               result: Replay, initial: Mapping[str, float]) -> CategoryProfile:
-    weights = {s: result.evidence[s] for s in skill_ids}
-    total = sum(weights.values())
     chosen = set(skill_ids)
     attempts = sum(1 for touched in result.touched if touched & chosen)
-    if total:
-        mastery = sum(weights[s] * result.mastery[s] for s in skill_ids) / total
-        variance = sum(
-            weights[s] ** 2 * result.mastery[s] * (1 - result.mastery[s]) for s in skill_ids
-        ) / total**2
-        margin = MARGIN_Z * math.sqrt(variance)
+    found = _weighted(skill_ids, {s: result.evidence[s] for s in skill_ids}, result.mastery)
+    if found:
+        mastery, margin = found
     else:
         mastery = sum(initial[s] for s in skill_ids) / len(skill_ids) if skill_ids else 0.0
         margin = 0.0
     return CategoryProfile(
-        area_id, title, mastery, margin, attempts, len(skill_ids),
+        category_id, title, mastery, margin, attempts, len(skill_ids),
         sum(1 for s in skill_ids if result.evidence[s]),
     )
+
+
+def _task_type(type_id: str, title: str, result: Replay) -> TypeProfile:
+    """Mastery over the skills of the attempts with this type, weighted by how often they came up."""
+    weights: Counter = Counter()
+    correct = attempts = 0
+    for touched, types, ok in zip(result.touched, result.touched_types, result.touched_correct):
+        if type_id in types:
+            attempts += 1
+            correct += ok
+            weights.update(touched)
+    found = _weighted(list(weights), weights, result.mastery)
+    mastery, margin = found if found else (0.0, 0.0)
+    return TypeProfile(type_id, title, mastery, margin, attempts, correct)
 
 
 def _to_improve(result: Replay) -> list[Improve]:
@@ -347,11 +392,19 @@ def build_profile(content: Content, statuses: Mapping[str, str],
         {s for chapter in path.chapters for s in chapter.skills if s in content.skills}
         if path else set()
     )
+    taxonomy = cke.load_taxonomy()
     categories = []
-    for area in matura_areas(content):
-        ids = [s for s in area.skills if s in in_path and content.skills[s].scope == "basic"]
-        categories.append(_category(content, area.id, area.title, ids, result, initial))
-    return Profile(skills, categories, _to_improve(result), len(result.touched))
+    for category in matura_categories(content):
+        ids = [s for s in in_path
+               if content.skills[s].scope == "basic" and category.covers(s)]
+        categories.append(_category(category.id, category.title, sorted(ids), result, initial))
+    types = [_task_type(t.id, t.title, result) for t in taxonomy.types]
+    return Profile(skills, categories, _to_improve(result), len(result.touched), types)
+
+
+def family_types_of(family_id: str) -> tuple[str, ...]:
+    """Task types of the family of an attempt, from the CKE catalog."""
+    return cke.family_types().get(family_id, ())
 
 
 # --- database wrapper --------------------------------------------------------------------------
@@ -375,6 +428,7 @@ def attempt_from_row(row: Mapping, mistake_skills: Mapping[str, Sequence[str]]) 
         format=str(problem.get("format") or "open"),
         choices=len(problem.get("choices") or ()),
         mistake_skills=() if correct else blamed,
+        types=family_types_of(str(problem.get("family_id") or "")),
     )
 
 

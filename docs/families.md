@@ -67,7 +67,7 @@ uv run python -c "from app.generator import core; print(core.generate('real.perc
 |---|---|
 | `id` | `<category>.<name>`. Stored in worksheets and attempts, so never rename it. Matches the id in `content/cke/families.yaml`. |
 | `title` | Polish name shown to the tutor. |
-| `category` | An area id of `content/skills/` (`real`, `expr`, `eq`, ...). The generator groups families by it. |
+| `category` | An area id of `content/skills/` (`real`, `expr`, `eq`, ...); it names the module and the id prefix. The generator screen and the profile group families by the *CKE category* instead: the `category` of the catalog entry in `content/cke/families.yaml` (an id of `content/cke/categories.yaml`), else the category of the first main skill. Task types (`proof`, `optimization`, ...) also come from the catalog entry. |
 | `main_skills` | The skills the task is about, e.g. arithmetic sequences. At least one; every one must exist. A family whose main skill is extended is hidden (only matura podstawowa is offered). |
 | `sub_skills` | Supporting steps, e.g. factoring out. Must not repeat a main skill. |
 | `sources` | CKE task references `<exam>/<number>` such as `2023-05/7` or `2023-05/12.1`; they must exist in `content/cke/exams/`. Empty for the example families. |

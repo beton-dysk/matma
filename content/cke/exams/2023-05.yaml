@@ -11,6 +11,7 @@ tasks:
     points: 1
     format: choice
     category: real
+    types: [graph_reading]
     family: real.abs_inequality_axis
     skills: {main: [real.abs.inequalities], sub: [real.sets.intervals]}
     statement: 'Na osi liczbowej zaznaczono sumę przedziałów $(-\infty;\,-2\rangle\cup\langle 5;\,+\infty)$. Zbiór zaznaczony na osi jest zbiorem wszystkich rozwiązań nierówności:'
@@ -29,6 +30,7 @@ tasks:
     points: 1
     format: choice
     category: real
+    types: []
     family: real.powers_roots_laws
     skills: {main: [real.roots.operations, real.roots.odd_degree], sub: [sp.fractions.multiply_divide]}
     statement: 'Liczba $\sqrt[3]{-\dfrac{27}{16}}\cdot\sqrt[3]{2}$ jest równa:'
@@ -47,6 +49,7 @@ tasks:
     points: 2
     format: proof
     category: real
+    types: [proof]
     family: real.divisibility_proof
     skills: {main: [real.divisibility.proofs], sub: [expr.short_mult.square, expr.factor.common_factor]}
     statement: 'Wykaż, że dla każdej liczby naturalnej $n\ge 1$ liczba $(2n+1)^2-1$ jest podzielna przez $8$.'
@@ -63,6 +66,7 @@ tasks:
     points: 1
     format: choice
     category: real
+    types: []
     family: real.log_value
     skills: {main: [real.log.properties], sub: [real.log.definition]}
     statement: 'Liczba $\log_9 27+\log_9 3$ jest równa:'
@@ -81,6 +85,7 @@ tasks:
     points: 1
     format: choice
     category: expr
+    types: []
     family: expr.short_mult_expression
     skills: {main: [expr.short_mult.square], sub: [expr.short_mult.difference_of_squares, expr.expand.polynomials]}
     statement: 'Dla każdej liczby rzeczywistej $a$ wyrażenie $(2a-3)^2-(2a+3)^2$ jest równe:'
@@ -99,6 +104,7 @@ tasks:
     points: 1
     format: choice
     category: eq
+    types: []
     family: eq.linear_inequality
     skills: {main: [eq.linear.inequality], sub: [sp.fractions.operations, real.sets.intervals]}
     statement: 'Zbiorem wszystkich rozwiązań nierówności $-2(x+3)\le \dfrac{2-x}{3}$ jest przedział:'
@@ -117,6 +123,7 @@ tasks:
     points: 1
     format: choice
     category: eq
+    types: []
     family: eq.factored_roots
     skills: {main: [eq.quadratic.zero_product], sub: [eq.polynomial.factored]}
     statement: 'Jednym z rozwiązań równania $\sqrt{3}\,(x^2-2)(x+3)=0$ jest liczba:'
@@ -135,6 +142,7 @@ tasks:
     points: 1
     format: choice
     category: eq
+    types: []
     family: eq.rational_zero_numerator
     skills: {main: [eq.polynomial.factored], sub: [expr.rational.domain]}
     statement: 'Równanie $\dfrac{(x+1)(x-1)^2}{(x-1)(x+1)^2}=0$ w zbiorze liczb rzeczywistych:'
@@ -153,6 +161,7 @@ tasks:
     points: 3
     format: open
     category: eq
+    types: []
     family: eq.cubic_by_factoring
     skills: {main: [eq.polynomial.factored, expr.factor.grouping], sub: [expr.factor.common_factor, expr.short_mult.difference_of_squares]}
     statement: 'Rozwiąż równanie $3x^3-2x^2-12x+8=0$. Zapisz obliczenia.'
@@ -170,6 +179,7 @@ tasks:
     points: 1
     format: choice
     category: sys
+    types: [graph_reading]
     family: sys.system_from_graph
     skills: {main: [sys.linear.geometric], sub: [func.linear.graph, func.linear.coefficients]}
     statement: 'Na rysunku przedstawiono interpretację geometryczną w układzie współrzędnych $(x,y)$ jednego z układów równań A–D. Układem równań, którego interpretację przedstawiono na rysunku, jest:'
@@ -189,6 +199,7 @@ tasks:
     points: 2
     format: matching
     category: sys
+    types: [word_problem]
     family: sys.system_from_text
     skills: {main: [sys.linear.word_problems], sub: [eq.linear.word_problems]}
     statement: 'Dany jest prostokąt o bokach długości $a$ i $b$, gdzie $a>b$. Obwód tego prostokąta jest równy $30$. Jeden z boków prostokąta jest o $5$ krótszy od drugiego. Wybierz dwa układy równań, w których poprawnie zapisano zależności między długościami boków tego prostokąta.'
@@ -209,7 +220,8 @@ tasks:
   - number: "12.1"
     points: 1
     format: choice
-    category: func
+    category: func_props
+    types: [graph_reading]
     family: func.read_graph_properties
     skills: {main: [func.graph.reading, func.basics.domain], sub: [real.sets.intervals]}
     statement: 'Dany jest wykres funkcji $y=f(x)$ (zobacz rysunek). Dziedziną funkcji $f$ jest zbiór:'
@@ -226,7 +238,8 @@ tasks:
   - number: "12.2"
     points: 1
     format: choice
-    category: func
+    category: func_props
+    types: [graph_reading]
     family: func.read_graph_properties
     skills: {main: [func.graph.reading], sub: [func.graph.properties]}
     statement: 'Dla funkcji $f$ z rysunku do zadania 12 największa wartość funkcji $f$ w przedziale $\langle -4;\,1\rangle$ jest równa:'
@@ -243,7 +256,8 @@ tasks:
   - number: "12.3"
     points: 1
     format: choice
-    category: func
+    category: func_props
+    types: [graph_reading]
     family: func.read_graph_properties
     skills: {main: [func.graph.properties], sub: [func.graph.reading]}
     statement: 'Dla funkcji $f$ z rysunku do zadania 12 funkcja $f$ jest malejąca w zbiorze:'
@@ -260,7 +274,8 @@ tasks:
   - number: "13"
     points: 1
     format: choice
-    category: func
+    category: func_linear
+    types: [graph_reading]
     family: func.linear_coefficients
     skills: {main: [func.linear.coefficients], sub: [func.linear.graph]}
     statement: 'Funkcja liniowa $f$ jest określona wzorem $f(x)=ax+b$, gdzie $a$ i $b$ są pewnymi liczbami rzeczywistymi. Na rysunku przedstawiono fragment wykresu funkcji $f$. Liczby $a$ oraz $b$ spełniają warunki:'
@@ -278,7 +293,8 @@ tasks:
   - number: "14"
     points: 1
     format: choice
-    category: func
+    category: func_quadratic
+    types: []
     family: func.quadratic_symmetry
     skills: {main: [func.quadratic.properties], sub: [func.quadratic.graph]}
     statement: 'Jednym z miejsc zerowych funkcji kwadratowej $f$ jest liczba $(-5)$. Pierwsza współrzędna wierzchołka paraboli, będącej wykresem funkcji $f$, jest równa $3$. Drugim miejscem zerowym funkcji $f$ jest liczba:'
@@ -297,6 +313,7 @@ tasks:
     points: 1
     format: choice
     category: seq
+    types: []
     family: seq.general_term_value
     skills: {main: [seq.basics.general_term], sub: []}
     statement: 'Ciąg $(a_n)$ jest określony wzorem $a_n=2^n\cdot(n+1)$ dla każdej liczby naturalnej $n\ge 1$. Wyraz $a_4$ jest równy:'
@@ -314,6 +331,7 @@ tasks:
     points: 1
     format: choice
     category: seq
+    types: []
     family: seq.geometric_property
     skills: {main: [seq.geometric.mean], sub: [seq.geometric.recognize, eq.linear.solutions]}
     statement: 'Trzywyrazowy ciąg $(27,\ 9,\ a-1)$ jest geometryczny. Liczba $a$ jest równa:'
@@ -332,6 +350,7 @@ tasks:
     points: 2
     format: open
     category: seq
+    types: [word_problem]
     family: seq.arithmetic_sum
     skills: {main: [seq.arithmetic.sum, seq.mixed.applications], sub: [eq.linear.solutions]}
     statement: 'Pan Stanisław spłacił pożyczkę w wysokości $8910$ zł w osiemnastu ratach. Każda kolejna rata była mniejsza od poprzedniej o $30$ zł. Oblicz kwotę pierwszej raty. Zapisz obliczenia.'
@@ -348,6 +367,7 @@ tasks:
     points: 1
     format: choice
     category: trig
+    types: [graph_reading]
     family: trig.definition_from_point
     skills: {main: [trig.angles.obtuse, trig.right.ratios], sub: [coord.segment.length]}
     statement: 'W układzie współrzędnych $(x,y)$ zaznaczono kąt $\alpha$ o wierzchołku $O=(0,0)$. Jedno z ramion kąta pokrywa się z dodatnią półosią $Ox$, a drugie przechodzi przez punkt $P=(-3,1)$. Tangens kąta $\alpha$ jest równy:'
@@ -366,6 +386,7 @@ tasks:
     points: 1
     format: choice
     category: trig
+    types: []
     family: trig.pythagorean_simplify
     skills: {main: [trig.identities.pythagorean, trig.identities.simplify], sub: [expr.factor.common_factor]}
     statement: 'Dla każdego kąta ostrego $\alpha$ wyrażenie $\sin^4\alpha+\sin^2\alpha\cdot\cos^2\alpha$ jest równe:'
@@ -384,6 +405,7 @@ tasks:
     points: 1
     format: choice
     category: plan
+    types: []
     family: plan.quadrilateral_area_sine
     skills: {main: [plan.quadrilateral.parallelograms, plan.area.quadrilateral], sub: [trig.right.special_angles, real.roots.operations]}
     statement: 'W rombie o boku długości $6\sqrt{2}$ kąt rozwarty ma miarę $150^\circ$. Iloczyn długości przekątnych tego rombu jest równy:'
@@ -402,6 +424,7 @@ tasks:
     points: 1
     format: choice
     category: plan
+    types: []
     family: plan.inscribed_central_angle
     skills: {main: [plan.circle.angles], sub: [plan.triangle.classification, plan.angles.relations]}
     statement: 'Punkty $A$, $B$, $C$ leżą na okręgu o środku w punkcie $O$. Kąt $ACO$ ma miarę $70^\circ$ (zobacz rysunek). Miara kąta ostrego $ABC$ jest równa:'
@@ -420,6 +443,7 @@ tasks:
     points: 2
     format: open
     category: plan
+    types: []
     family: plan.similarity_scale
     skills: {main: [plan.similarity.areas, plan.similarity.criteria], sub: [sp.geometry.pythagoras]}
     statement: 'Trójkąty prostokątne $T_1$ i $T_2$ są podobne. Przyprostokątne trójkąta $T_1$ mają długości $5$ i $12$. Przeciwprostokątna trójkąta $T_2$ ma długość $26$. Oblicz pole trójkąta $T_2$. Zapisz obliczenia.'
@@ -435,6 +459,7 @@ tasks:
     points: 1
     format: matching
     category: coord
+    types: []
     family: coord.line_relations
     skills: {main: [coord.line.perpendicular, coord.line.intersection], sub: [eq.linear.solutions]}
     statement: 'W układzie współrzędnych dane są proste $k: y=\frac{2}{3}x$ oraz $l: y=-\frac{3}{2}x+13$. Wybierz odpowiedź A albo B oraz odpowiedź 1., 2. albo 3. Proste $k$ oraz $l$ (A) są prostopadłe i przecinają się w punkcie $P$ o współrzędnych (1.) $(-6,-4)$, (2.) $(6,4)$, (3.) $(-6,4)$, albo (B) nie są prostopadłe.'
@@ -454,6 +479,7 @@ tasks:
     points: 1
     format: choice
     category: coord
+    types: []
     family: coord.line_relations
     skills: {main: [coord.line.parallel], sub: [coord.line.through_points, eq.linear.solutions]}
     statement: 'Dana jest prosta $k: y=-\frac{1}{3}x+2$. Prosta o równaniu $y=ax+b$ jest równoległa do prostej $k$ i przechodzi przez punkt $P=(3,5)$, gdy:'
@@ -472,6 +498,7 @@ tasks:
     points: 1
     format: choice
     category: stereo
+    types: []
     family: stereo.prism_diagonal_angle
     skills: {main: [stereo.prism.diagonals, stereo.prism.angles], sub: [trig.right.ratios, real.roots.operations]}
     statement: 'Dany jest graniastosłup prawidłowy czworokątny, w którym krawędź podstawy ma długość $15$. Przekątna graniastosłupa jest nachylona do płaszczyzny podstawy pod kątem $\alpha$ takim, że $\cos\alpha=\dfrac{\sqrt{2}}{3}$. Długość przekątnej tego graniastosłupa jest równa:'
@@ -490,6 +517,7 @@ tasks:
     points: 4
     format: open
     category: stereo
+    types: []
     family: stereo.pyramid_regular_trig
     skills: {main: [stereo.pyramid.volume_area, stereo.pyramid.angles], sub: [trig.right.special_angles, real.roots.operations]}
     statement: 'Dany jest ostrosłup prawidłowy czworokątny. Wysokość ściany bocznej tego ostrosłupa jest nachylona do płaszczyzny podstawy pod kątem $30^\circ$ i ma długość równą $6$ (zobacz rysunek). Oblicz objętość i pole powierzchni całkowitej tego ostrosłupa. Zapisz obliczenia.'
@@ -507,6 +535,7 @@ tasks:
     points: 1
     format: choice
     category: stereo
+    types: []
     family: stereo.pyramid_vertices_edges
     skills: {main: [stereo.pyramid.volume_area], sub: [eq.transform.proportion]}
     statement: 'W pewnym ostrosłupie prawidłowym stosunek liczby $W$ wszystkich wierzchołków do liczby $K$ wszystkich krawędzi jest równy $\dfrac{W}{K}=\dfrac{3}{5}$. Podstawą tego ostrosłupa jest:'
@@ -525,6 +554,7 @@ tasks:
     points: 1
     format: choice
     category: comb
+    types: []
     family: comb.rule_product_digits
     skills: {main: [comb.rules.digits, comb.rules.product], sub: []}
     statement: 'Wszystkich liczb naturalnych pięciocyfrowych, w których zapisie dziesiętnym występują tylko cyfry $0$, $5$, $7$ (np. $57\,075$, $55\,555$), jest:'
@@ -543,6 +573,7 @@ tasks:
     points: 1
     format: matching
     category: prob
+    types: [graph_reading]
     family: prob.mean_median_diagram
     skills: {main: [prob.stats.median], sub: [func.graph.reading]}
     statement: 'Na diagramie przedstawiono ceny pomidorów w szesnastu wybranych sklepach (liczba sklepów dla ceny za 1 kg: 5,05; 5,60; 5,70; 6,00; 6,30 zł). Mediana ceny kilograma pomidorów w tych sklepach jest równa (wybierz A–E):'
@@ -562,6 +593,7 @@ tasks:
     points: 1
     format: matching
     category: prob
+    types: [graph_reading]
     family: prob.mean_median_diagram
     skills: {main: [prob.stats.weighted_mean], sub: [prob.stats.mean, func.graph.reading]}
     statement: 'Dla danych z diagramu do zadania 29: średnia cena kilograma pomidorów w tych sklepach jest równa (wybierz A–E, odpowiedzi jak w zadaniu 29.1):'
@@ -581,6 +613,7 @@ tasks:
     points: 2
     format: open
     category: prob
+    types: []
     family: prob.classical_two_draws
     skills: {main: [prob.classical.two_stage, prob.classical.definition], sub: [real.divisibility.remainders, comb.rules.product]}
     statement: 'Ze zbioru ośmiu liczb $\{2,3,4,5,6,7,8,9\}$ losujemy ze zwracaniem kolejno dwa razy po jednej liczbie. Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na tym, że iloczyn wylosowanych liczb jest podzielny przez $15$. Zapisz obliczenia.'
@@ -596,7 +629,8 @@ tasks:
   - number: "31.1"
     points: 1
     format: true_false
-    category: func
+    category: func_quadratic
+    types: [word_problem]
     family: func.value_from_formula
     skills: {main: [func.basics.values], sub: [func.quadratic.properties]}
     statement: 'Liczbę $L$ obsługiwanych klientów apteki $n$-tego dnia opisuje funkcja $L(n)=-n^2+22n+279$, gdzie $n$ jest liczbą naturalną, $1\le n\le 30$. Oceń prawdziwość stwierdzeń. (1) Łączna liczba klientów obsłużonych w czasie wszystkich analizowanych dni jest równa $L(30)$. (2) W trzecim dniu analizowanego okresu obsłużono $336$ klientów.'
@@ -610,7 +644,8 @@ tasks:
   - number: "31.2"
     points: 2
     format: open
-    category: func
+    category: func_quadratic
+    types: [optimization, word_problem]
     family: func.quadratic_optimization
     skills: {main: [func.quadratic.optimization, func.quadratic.extrema], sub: [func.quadratic.canonical]}
     statement: 'Dla funkcji $L(n)=-n^2+22n+279$ z zadania 31 ($n$ naturalne, $1\le n\le 30$): którego dnia analizowanego okresu w aptece obsłużono największą liczbę klientów? Oblicz liczbę klientów obsłużonych tego dnia. Zapisz obliczenia.'

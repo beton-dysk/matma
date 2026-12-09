@@ -6,12 +6,15 @@ from collections import Counter
 
 import pytest
 
-from app.cke import FORMATS, load_corpus
+from app.cke import FORMATS, load_corpus, load_taxonomy
 from app.content import load_content
 
 corpus = load_corpus()
 content = load_content()
+taxonomy = load_taxonomy()
 AREAS = {area.id for area in content.areas}
+CATEGORIES = {category.id for category in taxonomy.categories}
+TYPES = {task_type.id for task_type in taxonomy.types}
 TASKS = corpus.tasks()
 
 
@@ -42,7 +45,8 @@ def test_task_fields(task):
     assert task.key, "every task needs key steps"
     assert task.answer not in (None, "", [])
     assert task.main_skills, "every task needs a main skill"
-    assert task.category in AREAS
+    assert task.category in CATEGORIES
+    assert set(task.types) <= TYPES and len(set(task.types)) == len(task.types)
 
 
 @pytest.mark.parametrize("task", TASKS, ids=lambda t: t.ref)
@@ -79,8 +83,9 @@ def test_matching_answers_use_labels(task):
 
 @pytest.mark.parametrize("family", list(corpus.families.values()), ids=lambda f: f.id)
 def test_family(family):
-    assert family.id.split(".")[0] == family.category
-    assert family.category in AREAS
+    assert family.id.split(".")[0] in AREAS
+    assert family.category in CATEGORIES
+    assert set(family.types) <= TYPES and len(set(family.types)) == len(family.types)
     assert family.method and family.title
     assert family.sources, f"{family.id}: a family needs a source"
     assert family.main_skills
@@ -100,3 +105,51 @@ def test_family_sources_match_task_assignments(family):
 
 def test_ids_are_unique():
     assert len(corpus.families) == len({f.id for f in corpus.families.values()})
+
+
+# --- categories and task types ---------------------------------------------------------------
+
+
+def test_the_required_categories_and_types_exist():
+    assert {"func_linear", "func_quadratic", "func_other", "func_props", "stereo"} <= CATEGORIES
+    assert TYPES == {"proof", "optimization", "word_problem", "graph_reading"}
+    assert all(c.title and c.skills for c in taxonomy.categories)
+    assert all(t.title for t in taxonomy.types)
+    assert len(CATEGORIES) == len(taxonomy.categories) and len(TYPES) == len(taxonomy.types)
+
+
+def test_every_matura_basic_skill_maps_to_exactly_one_category():
+    path = content.paths["matura-basic"]
+    for chapter in path.chapters:
+        for skill_id in chapter.skills:
+            found = taxonomy.categories_of_skill(skill_id)
+            assert len(found) == 1, f"{skill_id}: categories {found}"
+
+
+def test_no_skill_belongs_to_two_categories():
+    for skill_id in content.skills:
+        assert len(taxonomy.categories_of_skill(skill_id)) <= 1, skill_id
+
+
+def test_category_entries_match_skills():
+    for category in taxonomy.categories:
+        for entry in category.skills:
+            prefix = entry[:-1] if entry.endswith("*") else entry
+            assert any(s.startswith(prefix) for s in content.skills), f"{category.id}: {entry}"
+
+
+def test_proofs_have_the_proof_type():
+    for task in TASKS:
+        assert (task.format == "proof") == ("proof" in task.types), task.ref
+
+
+def test_optimization_tasks_are_marked_in_their_families():
+    optimization = {t.family for t in TASKS if "optimization" in t.types}
+    assert optimization and all("optimization" in corpus.families[f].types for f in optimization)
+
+
+@pytest.mark.parametrize("family", list(corpus.families.values()), ids=lambda f: f.id)
+def test_family_category_and_types_match_its_tasks(family):
+    tasks = corpus.tasks_of_family(family.id)
+    assert {t.category for t in tasks} == {family.category}
+    assert set(family.types) == {kind for t in tasks for kind in t.types}

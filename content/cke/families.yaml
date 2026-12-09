@@ -8,6 +8,7 @@ families:
   - id: real.abs_inequality_axis
     title: "Nierówność z wartością bezwzględną a oś liczbowa"
     category: real
+    types: [graph_reading]
     method: "Interpretacja geometryczna |x - a| ≥ r (odległość od a co najmniej r) lub |x - a| ≤ r. Odczytujemy środek a i promień r zbioru z osi albo odwrotnie, rysujemy zbiór rozwiązań."
     main_skills: [real.abs.inequalities]
     sub_skills: [real.sets.intervals]
@@ -17,6 +18,7 @@ families:
   - id: real.powers_roots_laws
     title: "Działania na potęgach i pierwiastkach"
     category: real
+    types: []
     method: "Sprowadzamy czynniki do wspólnej podstawy lub wspólnego stopnia pierwiastka i stosujemy prawa działań na potęgach i pierwiastkach."
     main_skills: [real.powers.integer_exponent, real.powers.rational_exponent, real.roots.operations]
     sub_skills: [real.roots.odd_degree, sp.fractions.multiply_divide]
@@ -26,6 +28,7 @@ families:
   - id: real.divisibility_proof
     title: "Dowód podzielności lub reszty z dzielenia"
     category: real
+    types: [proof]
     method: "Przekształcamy wyrażenie (wzór skróconego mnożenia, wyłączenie przed nawias) do postaci, z której widać dzielnik lub resztę, i uzasadniamy własność czynnika (np. n(n + 1) jest parzyste). Sprawdzenie dla wybranych n nie jest dowodem."
     main_skills: [real.divisibility.proofs]
     sub_skills: [expr.short_mult.square, expr.expand.polynomials, expr.factor.common_factor]
@@ -35,6 +38,7 @@ families:
   - id: real.log_value
     title: "Obliczanie wartości logarytmu"
     category: real
+    types: []
     method: "Z własności logarytmów (suma logarytmów o tej samej podstawie) lub z definicji logarytmu sprowadzamy równanie do porównania wykładników."
     main_skills: [real.log.properties, real.log.definition]
     sub_skills: [real.roots.operations]
@@ -44,6 +48,7 @@ families:
   - id: expr.short_mult_expression
     title: "Wartość wyrażenia ze wzorów skróconego mnożenia"
     category: expr
+    types: []
     method: "Rozwijamy kwadraty sumy i różnicy lub stosujemy wzór na różnicę kwadratów, po czym redukujemy wyrazy podobne."
     main_skills: [expr.short_mult.square, expr.short_mult.difference_of_squares]
     sub_skills: [expr.expand.polynomials]
@@ -53,6 +58,7 @@ families:
   - id: eq.linear_inequality
     title: "Nierówność liniowa z ułamkami"
     category: eq
+    types: []
     method: "Usuwamy ułamki mnożąc przez wspólny mianownik, porządkujemy do postaci ax < b i dzielimy, zmieniając zwrot nierówności przy dzieleniu przez liczbę ujemną. Zapisujemy przedział."
     main_skills: [eq.linear.inequality]
     sub_skills: [sp.fractions.operations, real.sets.intervals]
@@ -62,6 +68,7 @@ families:
   - id: eq.factored_roots
     title: "Równanie wielomianowe w postaci iloczynowej"
     category: eq
+    types: []
     method: "Iloczyn jest równy zero, gdy któryś z czynników jest zerem. Rozwiązujemy każdy czynnik osobno (czynnik stały pomijamy) i wybieramy podaną liczbę."
     main_skills: [eq.quadratic.zero_product]
     sub_skills: [eq.polynomial.factored]
@@ -71,6 +78,7 @@ families:
   - id: eq.rational_zero_numerator
     title: "Równanie wymierne: licznik zerem, mianownik różny od zera"
     category: eq
+    types: []
     method: "Wyznaczamy dziedzinę (mianownik różny od zera), przyrównujemy licznik do zera i odrzucamy rozwiązania spoza dziedziny. Liczymy rozwiązania."
     main_skills: [eq.polynomial.factored]
     sub_skills: [expr.rational.domain]
@@ -80,6 +88,7 @@ families:
   - id: eq.cubic_by_factoring
     title: "Równanie trzeciego stopnia przez rozkład na czynniki"
     category: eq
+    types: []
     method: "Grupujemy wyrazy lub wyłączamy wspólny czynnik, otrzymując iloczyn czynników liniowych i kwadratowych (różnica kwadratów), i rozwiązujemy każdy czynnik. Nie dzielimy przez czynnik zawierający niewiadomą bez założenia."
     main_skills: [eq.polynomial.factored, expr.factor.grouping, expr.factor.common_factor]
     sub_skills: [expr.short_mult.difference_of_squares, expr.expand.polynomials]
@@ -89,6 +98,7 @@ families:
   - id: sys.system_from_graph
     title: "Układ równań a jego interpretacja geometryczna"
     category: sys
+    types: [graph_reading]
     method: "Odczytujemy z rysunku współczynnik kierunkowy i wyraz wolny każdej prostej (lub sprawdzamy punkt przecięcia) i dobieramy układ. Proste równoległe oznaczają układ sprzeczny."
     main_skills: [sys.linear.geometric, sys.linear.classification]
     sub_skills: [func.linear.coefficients, func.linear.graph]
@@ -98,6 +108,7 @@ families:
   - id: sys.system_from_text
     title: "Układ równań z zadania tekstowego (wybór modelu)"
     category: sys
+    types: [word_problem]
     method: "Wprowadzamy niewiadome, zapisujemy każdy warunek z treści jako równanie (obwód, różnica długości, procenty) i wybieramy poprawny układ. Procent z liczby to mnożenie przez ułamek."
     main_skills: [sys.linear.word_problems, sys.linear.percent_problems]
     sub_skills: [eq.linear.word_problems, real.percent.calculations]
@@ -106,7 +117,8 @@ families:
     status: planned
   - id: func.read_graph_properties
     title: "Odczytywanie własności funkcji z wykresu"
-    category: func
+    category: func_props
+    types: [graph_reading]
     method: "Z wykresu odczytujemy: dziedzinę (rzut na oś Ox), największą wartość w przedziale, przedziały monotoniczności, zbiór rozwiązań nierówności f(x) ≥ 0 (część wykresu nad osią Ox)."
     main_skills: [func.graph.reading, func.graph.properties, func.basics.domain]
     sub_skills: [real.sets.intervals]
@@ -115,7 +127,8 @@ families:
     status: planned
   - id: func.linear_coefficients
     title: "Znaki i warunki na współczynniki funkcji liniowej"
-    category: func
+    category: func_linear
+    types: [graph_reading]
     method: "Współczynnik a decyduje o monotoniczności (a > 0 rosnąca, a < 0 malejąca), współczynnik b to rzędna punktu przecięcia z osią Oy. Z wykresu odczytujemy znaki, z parametru zapisujemy nierówność na a."
     main_skills: [func.linear.coefficients, func.linear.properties]
     sub_skills: [func.linear.graph, eq.linear.inequality]
@@ -124,7 +137,8 @@ families:
     status: planned
   - id: func.linear_formula_conditions
     title: "Wzór funkcji liniowej z warunku na miejsce zerowe"
-    category: func
+    category: func_linear
+    types: []
     method: "Wyznaczamy miejsce zerowe jednej funkcji, podstawiamy je do drugiej i przyrównujemy wartość do zera, otrzymując równanie na szukany współczynnik."
     main_skills: [func.linear.formula, func.linear.coefficients]
     sub_skills: [eq.linear.solutions]
@@ -133,7 +147,8 @@ families:
     status: planned
   - id: func.quadratic_symmetry
     title: "Symetria paraboli: wierzchołek, miejsca zerowe, równe wartości"
-    category: func
+    category: func_quadratic
+    types: [graph_reading]
     method: "Oś symetrii paraboli to prosta x = p, gdzie p jest pierwszą współrzędną wierzchołka. Punkty o równych wartościach funkcji leżą symetrycznie względem p, a p jest średnią miejsc zerowych."
     main_skills: [func.quadratic.properties]
     sub_skills: [func.quadratic.graph, func.graph.reading]
@@ -142,7 +157,8 @@ families:
     status: planned
   - id: func.quadratic_formula_from_graph
     title: "Wzór funkcji kwadratowej z wykresu"
-    category: func
+    category: func_quadratic
+    types: [graph_reading]
     method: "Odczytujemy wierzchołek (p, q) i kierunek ramion, zapisujemy postać kanoniczną f(x) = a(x - p)^2 + q i sprawdzamy współczynnik a na dodatkowym punkcie."
     main_skills: [func.quadratic.canonical]
     sub_skills: [func.quadratic.graph, func.graph.reading]
@@ -151,7 +167,8 @@ families:
     status: planned
   - id: func.graph_transformations
     title: "Wykresy funkcji f(x + a) i f(-x)"
-    category: func
+    category: func_props
+    types: [graph_reading]
     method: "Wykres f(x + a) to wykres f przesunięty o a w lewo; wykres f(-x) to symetria względem osi Oy. Śledzimy wierzchołek i miejsca zerowe, dobierając rysunki."
     main_skills: [func.transform.translation, func.transform.reflection]
     sub_skills: [func.graph.reading]
@@ -160,7 +177,8 @@ families:
     status: planned
   - id: func.quadratic_optimization
     title: "Zadanie optymalizacyjne z funkcją kwadratową"
-    category: func
+    category: func_quadratic
+    types: [optimization, word_problem, graph_reading]
     method: "Zapisujemy wielkość do optymalizacji jako funkcję kwadratową jednej zmiennej (z warunku zadania eliminujemy drugą), ustalamy dziedzinę i znajdujemy wierzchołek paraboli (największa wartość przy ramionach w dół). Sprawdzamy, że p należy do dziedziny."
     main_skills: [func.quadratic.optimization, func.quadratic.extrema]
     sub_skills: [func.quadratic.canonical, eq.linear.solutions]
@@ -169,7 +187,8 @@ families:
     status: planned
   - id: func.value_from_formula
     title: "Wartość funkcji danej wzorem w kontekście"
-    category: func
+    category: func_quadratic
+    types: [word_problem]
     method: "Podstawiamy argument do wzoru funkcji i interpretujemy wynik; rozróżniamy wartość funkcji dla jednego argumentu od sumy wartości."
     main_skills: [func.basics.values]
     sub_skills: [func.quadratic.properties]
@@ -179,6 +198,7 @@ families:
   - id: seq.general_term_value
     title: "Wyrazy ciągu danego wzorem ogólnym"
     category: seq
+    types: []
     method: "Podstawiamy kolejne numery do wzoru ogólnego i porównujemy lub oceniamy otrzymane wartości (w tym znaki)."
     main_skills: [seq.basics.general_term, seq.basics.monotonicity]
     sub_skills: [real.numbers.arithmetic]
@@ -188,6 +208,7 @@ families:
   - id: seq.geometric_property
     title: "Ciąg geometryczny trzywyrazowy: nieznany wyraz"
     category: seq
+    types: []
     method: "Dla trzech kolejnych wyrazów ciągu geometrycznego b^2 = a · c, lub liczymy iloraz q i mnożymy. Z ilorazu wnioskujemy o monotoniczności."
     main_skills: [seq.geometric.mean, seq.geometric.recognize]
     sub_skills: [seq.basics.monotonicity, eq.linear.solutions]
@@ -197,6 +218,7 @@ families:
   - id: seq.arithmetic_sum
     title: "Suma wyrazów ciągu arytmetycznego"
     category: seq
+    types: [word_problem]
     method: "Zapisujemy wzór na n-ty wyraz i sumę S_n = (2a_1 + (n - 1)r)/2 · n i rozwiązujemy równanie lub układ równań na a_1 lub r."
     main_skills: [seq.arithmetic.sum, seq.arithmetic.general_term]
     sub_skills: [seq.mixed.applications, sys.linear.substitution, eq.linear.solutions]
@@ -206,6 +228,7 @@ families:
   - id: trig.definition_from_point
     title: "Funkcje trygonometryczne kąta rozwartego: definicja i znaki"
     category: trig
+    types: [graph_reading]
     method: "Dla kąta o ramieniu przechodzącym przez punkt (x, y): tg α = y/x. Dla kąta rozwartego sin α > 0, cos α < 0, a tg α = sin α / cos α."
     main_skills: [trig.angles.obtuse, trig.right.ratios, trig.identities.tangent]
     sub_skills: [coord.segment.length]
@@ -215,6 +238,7 @@ families:
   - id: trig.pythagorean_simplify
     title: "Upraszczanie wyrażenia z jedynką trygonometryczną"
     category: trig
+    types: []
     method: "Wyłączamy wspólny czynnik (sin^2 α lub sin α) przed nawias, wykorzystując sin^2 α + cos^2 α = 1."
     main_skills: [trig.identities.pythagorean, trig.identities.simplify]
     sub_skills: [expr.factor.common_factor]
@@ -224,6 +248,7 @@ families:
   - id: plan.quadrilateral_area_sine
     title: "Pole czworokąta z bokami i kątem (wzór z sinusem)"
     category: plan
+    types: []
     method: "Pole równoległoboku i rombu P = a · b · sin α, gdzie α jest kątem między bokami (sin α = sin(180° - α)). Dla rombu P = (1/2) d1 d2 daje iloczyn przekątnych."
     main_skills: [plan.area.quadrilateral, plan.quadrilateral.parallelograms]
     sub_skills: [trig.right.special_angles, trig.angles.obtuse, real.roots.operations]
@@ -233,6 +258,7 @@ families:
   - id: plan.inscribed_central_angle
     title: "Kąt wpisany i środkowy w okręgu"
     category: plan
+    types: []
     method: "Kąt środkowy ma miarę dwa razy większą niż kąt wpisany oparty na tym samym łuku. Trójkąt o dwóch bokach będących promieniami jest równoramienny."
     main_skills: [plan.circle.angles]
     sub_skills: [plan.triangle.classification, plan.angles.relations]
@@ -240,17 +266,29 @@ families:
     variants: ["dany kąt ACO między cięciwą a promieniem, szukany kąt wpisany ABC", "dany kąt wpisany ACB, szukany kąt BAS przy podstawie trójkąta ASB"]
     status: planned
   - id: plan.similarity_scale
-    title: "Podobieństwo: skala i stosunek pól lub objętości"
+    title: "Podobieństwo figur płaskich: skala i stosunek pól"
     category: plan
-    method: "Wyznaczamy skalę podobieństwa k z odpowiadających sobie wielkości. Stosunek pól jest równy k^2, stosunek objętości k^3."
-    main_skills: [plan.similarity.areas, plan.similarity.criteria, stereo.solids.similar]
-    sub_skills: [sp.geometry.pythagoras, real.powers.rational_exponent]
-    sources: ["2023-05/22", "2024-05/26"]
-    variants: ["trójkąty prostokątne podobne, skala z przeciwprostokątnych, pole", "ostrosłupy podobne, skala z objętości, stosunek pól powierzchni"]
+    types: []
+    method: "Wyznaczamy skalę podobieństwa k z odpowiadających sobie wielkości. Stosunek pól jest równy k^2."
+    main_skills: [plan.similarity.areas, plan.similarity.criteria]
+    sub_skills: [sp.geometry.pythagoras]
+    sources: ["2023-05/22"]
+    variants: ["trójkąty prostokątne podobne, skala z przeciwprostokątnych, pole"]
+    status: planned
+  - id: stereo.similar_solids
+    title: "Bryły podobne: skala, stosunek pól i objętości"
+    category: stereo
+    types: []
+    method: "Wyznaczamy skalę podobieństwa k z odpowiadających sobie wielkości. Stosunek pól powierzchni jest równy k^2, stosunek objętości k^3."
+    main_skills: [stereo.solids.similar]
+    sub_skills: [plan.similarity.areas, real.powers.rational_exponent]
+    sources: ["2024-05/26"]
+    variants: ["ostrosłupy podobne, skala z objętości, stosunek pól powierzchni"]
     status: planned
   - id: plan.angle_bisector_theorem
     title: "Twierdzenie o dwusiecznej kąta w trójkącie"
     category: plan
+    types: []
     method: "Dwusieczna kąta wewnętrznego dzieli przeciwległy bok w stosunku długości boków przyległych: |KN| : |NL| = |KM| : |LM|."
     main_skills: [plan.triangle.bisector]
     sub_skills: [eq.transform.proportion]
@@ -260,6 +298,7 @@ families:
   - id: coord.line_relations
     title: "Proste prostopadłe i równoległe w układzie współrzędnych"
     category: coord
+    types: []
     method: "Proste y = a1 x + b1 i y = a2 x + b2 są równoległe, gdy a1 = a2, i prostopadłe, gdy a1 · a2 = -1. Punkt przecięcia z układu równań, a równanie prostej przez punkt z podstawienia współrzędnych."
     main_skills: [coord.line.perpendicular, coord.line.parallel, coord.line.intersection]
     sub_skills: [eq.linear.solutions, func.linear.coefficients, coord.line.through_points]
@@ -269,6 +308,7 @@ families:
   - id: coord.parallelogram_vertices
     title: "Równoległobok w układzie współrzędnych: środek przekątnych"
     category: coord
+    types: []
     method: "Przekątne równoległoboku przecinają się w ich wspólnym środku. Z środka i jednego końca wyznaczamy drugi koniec, potem liczymy długość boku ze wzoru na odległość punktów."
     main_skills: [coord.segment.midpoint, coord.segment.length]
     sub_skills: [coord.figures.polygons, real.roots.extract_factor]
@@ -278,6 +318,7 @@ families:
   - id: stereo.prism_diagonal_angle
     title: "Graniastosłup: przekątna i kąt nachylenia do podstawy"
     category: stereo
+    types: []
     method: "Kąt między przekątną graniastosłupa a płaszczyzną podstawy to kąt między przekątną a jej rzutem na podstawę (przekątną podstawy). Rozwiązujemy trójkąt prostokątny z funkcją trygonometryczną."
     main_skills: [stereo.prism.diagonals, stereo.prism.angles]
     sub_skills: [trig.right.ratios, real.roots.operations, plan.polygon.regular]
@@ -287,6 +328,7 @@ families:
   - id: stereo.prism_face_area
     title: "Graniastosłup prawidłowy: pole ściany bocznej z pola podstawy"
     category: stereo
+    types: []
     method: "Z pola podstawy (wielokąt foremny) wyznaczamy długość krawędzi podstawy, a pole ściany bocznej to iloczyn krawędzi podstawy i wysokości."
     main_skills: [stereo.prism.volume_area]
     sub_skills: [real.roots.operations, plan.polygon.regular]
@@ -296,6 +338,7 @@ families:
   - id: stereo.pyramid_regular_trig
     title: "Ostrosłup prawidłowy: objętość i pole z kąta i wysokości ściany"
     category: stereo
+    types: []
     method: "W trójkącie prostokątnym utworzonym przez wysokość ostrosłupa, połowę krawędzi podstawy i wysokość ściany bocznej wyznaczamy H i a z sin i cos kąta. Potem V = (1/3) P_p H i P_c = P_p + 4 · (1/2) a h."
     main_skills: [stereo.pyramid.volume_area, stereo.pyramid.angles]
     sub_skills: [trig.right.special_angles, real.roots.operations]
@@ -305,6 +348,7 @@ families:
   - id: stereo.pyramid_vertices_edges
     title: "Ostrosłup: liczby wierzchołków i krawędzi"
     category: stereo
+    types: []
     method: "Ostrosłup o podstawie n-kąta ma n + 1 wierzchołków i 2n krawędzi. Z danego stosunku układamy równanie na n."
     main_skills: [stereo.pyramid.volume_area]
     sub_skills: [eq.transform.proportion]
@@ -314,6 +358,7 @@ families:
   - id: comb.rule_product_digits
     title: "Reguła mnożenia: liczby i kody z cyfr"
     category: comb
+    types: []
     method: "Liczymy możliwości dla kolejnych pozycji (pierwsza cyfra nie może być zerem; przy braku powtórzeń liczba możliwości maleje) i mnożymy."
     main_skills: [comb.rules.product, comb.rules.digits, comb.counting.listing]
     sub_skills: [comb.factorial.operations]
@@ -323,6 +368,7 @@ families:
   - id: prob.mean_median_diagram
     title: "Mediana i średnia z diagramu"
     category: prob
+    types: [graph_reading]
     method: "Z diagramu odczytujemy liczebności kolejnych wartości. Mediana to wyraz środkowy (lub średnia dwóch środkowych) uporządkowanych danych, a średnia to suma iloczynów wartości i liczebności podzielona przez liczbę danych."
     main_skills: [prob.stats.median, prob.stats.weighted_mean]
     sub_skills: [func.graph.reading, prob.stats.mean]
@@ -332,6 +378,7 @@ families:
   - id: prob.mean_property
     title: "Własność średniej arytmetycznej"
     category: prob
+    types: []
     method: "Z danej średniej wyznaczamy sumę liczb (średnia · liczba danych) i liczymy średnią nowego zbioru bez wyznaczania poszczególnych liczb."
     main_skills: [prob.stats.mean]
     sub_skills: [eq.linear.solutions]
@@ -341,6 +388,7 @@ families:
   - id: prob.classical_two_draws
     title: "Prawdopodobieństwo klasyczne: dwa losowania ze zwracaniem"
     category: prob
+    types: []
     method: "Model klasyczny: |Ω| = n · n. Wypisujemy lub zliczamy zdarzenia sprzyjające (tabela n × n lub drzewo) i dzielimy |A| przez |Ω|."
     main_skills: [prob.classical.two_stage, prob.classical.definition]
     sub_skills: [real.divisibility.remainders, comb.rules.product]

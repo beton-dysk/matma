@@ -84,15 +84,24 @@ def test_screen_has_no_tag_ui(tutor):
     assert "ćwicz luki" not in html and "dobierz pod ucznia" not in html
 
 
-def test_categories_are_the_areas_of_the_matura_path(tutor):
+def test_categories_come_from_the_cke_taxonomy(tutor):
     content = curriculum.load_content()
-    areas = {area.id for area in worksheets.matura_areas(content)}
-    assert "real" in areas
+    categories = {c.id for c in worksheets.matura_categories(content)}
+    assert {"real", "func_linear", "func_quadratic", "stereo"} <= categories
     html = tutor.get("/generator").text
-    for area in worksheets.matura_areas(content):
-        assert f'<option value="{area.id}"' in html
+    for category in categories:
+        assert f'<option value="{category}"' in html
     # The default category is the first one that has families.
     assert re.search(r'<option value="real" selected>', html)
+
+
+def test_the_screen_filters_by_task_type(tutor):
+    html = tutor.get("/generator?typ=optimization").text
+    assert '<option value="optimization" selected>' in html
+    assert tutor.get("/generator?typ=nope").status_code == 400
+    content = curriculum.load_content()
+    for item in worksheets.type_families(content, "proof"):
+        assert "proof" in worksheets.family_types(item)
 
 
 def test_category_families_use_the_category_and_main_skills():

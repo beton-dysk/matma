@@ -1,0 +1,65 @@
+# Matura podstawowa categories and cross-cutting task types.
+#
+# Categories are a mapping layer above the skill areas of content/skills/: the skill ids stay stable
+# forever, a category only lists which skills it covers. Every skill of the `matura-basic` path belongs
+# to exactly one category. An entry of `skills` is a skill id or a prefix ending in `*`
+# (`func.linear.*`). Categories are listed in curriculum order.
+# Every task and every family of content/cke/ has one category.
+categories:
+  - id: real
+    title: "Liczby rzeczywiste"
+    skills: [real.*, sp.numbers.*, sp.integers.*, sp.divisibility.*, sp.fractions.*, sp.decimals.*, sp.proportions.*, sp.percent.*, sp.powers.*, sp.roots.*, sp.units.*]
+  - id: expr
+    title: "Wyrażenia algebraiczne"
+    skills: [expr.*, sp.algebra.*]
+  - id: eq
+    title: "Równania i nierówności"
+    skills: [eq.*, sp.equations.*]
+  - id: sys
+    title: "Układy równań"
+    skills: [sys.*]
+  - id: func_props
+    title: "Funkcje – własności i wykresy"
+    skills: [func.basics.*, func.graph.*, func.transform.*, func.proofs.*]
+  - id: func_linear
+    title: "Funkcja liniowa"
+    skills: [func.linear.*]
+  - id: func_quadratic
+    title: "Funkcja kwadratowa"
+    skills: [func.quadratic.*]
+  - id: func_other
+    title: "Inne funkcje (wykładnicza, logarytmiczna, wymierna)"
+    skills: [func.rational.*, func.exponential.*, func.logarithmic.*, calc.*]
+  - id: seq
+    title: "Ciągi"
+    skills: [seq.*]
+  - id: trig
+    title: "Trygonometria"
+    skills: [trig.*]
+  - id: plan
+    title: "Planimetria"
+    skills: [plan.*, sp.geometry.angles, sp.geometry.triangles, sp.geometry.pythagoras, sp.geometry.quadrilaterals, sp.geometry.area_perimeter, sp.geometry.circle]
+  - id: coord
+    title: "Geometria analityczna"
+    skills: [coord.*, sp.geometry.coordinates]
+  - id: stereo
+    title: "Stereometria – bryły"
+    skills: [stereo.*, sp.geometry.volumes]
+  - id: comb
+    title: "Kombinatoryka"
+    skills: [comb.*]
+  - id: prob
+    title: "Prawdopodobieństwo i statystyka"
+    skills: [prob.*, sp.data.*]
+
+# Cross-cutting task types: a task or a family can have several (or none).
+# `optimization` tasks are usually the last task of a sheet and may be built on any category.
+types:
+  - id: proof
+    title: "Dowody"
+  - id: optimization
+    title: "Optymalizacja"
+  - id: word_problem
+    title: "Zadania tekstowe"
+  - id: graph_reading
+    title: "Odczyt z wykresu lub rysunku"
