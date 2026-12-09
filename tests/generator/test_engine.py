@@ -5,28 +5,29 @@ import pytest
 
 from app.generator import answers, core
 from app.generator.mistakes import Statement
-from app.generator.tags import TagError
 
-POWERS = "real.powers.evaluate"
-RATIONALIZE = "real.roots.rationalize_denominator"
+POWERS = "real.example_powers"
+RATIONALIZE = "real.example_rationalize"
 
 
 @pytest.fixture
 def register(monkeypatch):
-    """Register a throwaway template that disappears after the test."""
-    core.load_templates()
+    """Register a throwaway family that disappears after the test."""
+    core.load_families()
     monkeypatch.setattr(core, "_REGISTRY", dict(core._REGISTRY))
 
     def factory(builder, **options):
         meta = {
-            "id": "test.fake",
+            "id": "real.test_fake",
             "title": "Test",
-            "chapter_skills": ["real.powers.integer_exponent"],
+            "category": "real",
+            "main_skills": ["real.powers.integer_exponent"],
+            "variants": ["a"],
             "answer_kind": "number",
-            "base_difficulty": 1,
+            "difficulty": 1,
             **options,
         }
-        core.template(**meta)(builder)
+        core.family(**meta)(builder)
         return meta["id"]
 
     return factory
@@ -36,14 +37,18 @@ def draft(value, **fields):
     return core.Draft(statement="Test", answer=answers.number(value), claims=[(value, value)], **fields)
 
 
+def test_engine_version_is_two():
+    assert core.ENGINE_VERSION == 2
+
+
 def test_rejected_seeds_are_retried_deterministically(register):
     def builder(ctx):
         if ctx.seed < 13:
             ctx.reject("too small")
         return draft(ctx.seed)
 
-    template_id = register(builder)
-    report = core.generate_report(template_id, (), 10)
+    family_id = register(builder)
+    report = core.generate_report(family_id, "a", 10)
     assert report.attempts == 4
     assert report.problem.seed == 10  # the generation key keeps the requested seed
     assert report.problem.answer.value == "13"
@@ -56,9 +61,9 @@ def test_gives_up_after_fifty_attempts(register):
         seeds.append(ctx.seed)
         ctx.reject("never")
 
-    template_id = register(builder)
+    family_id = register(builder)
     with pytest.raises(core.GenerationError, match="never"):
-        core.generate(template_id, (), 1)
+        core.generate(family_id, "a", 1)
     assert seeds == list(range(1, 51))
 
 
@@ -69,14 +74,14 @@ def test_failed_claims_and_out_of_bounds_answers_are_retried(register):
             result.claims = [(1, 2)]
         return result
 
-    report = core.generate_report(register(builder), (), 0)
+    report = core.generate_report(register(builder), "a", 0)
     assert (report.attempts, report.failed_claims) == (3, 1)
 
 
 def test_claims_are_required(register):
-    template_id = register(lambda ctx: core.Draft(statement="Test", answer=answers.number(1)))
+    family_id = register(lambda ctx: core.Draft(statement="Test", answer=answers.number(1)))
     with pytest.raises(ValueError, match="no claims"):
-        core.generate(template_id, (), 1)
+        core.generate(family_id, "a", 1)
 
 
 def test_true_false_and_self_check_formats(register):
@@ -87,20 +92,29 @@ def test_true_false_and_self_check_formats(register):
             false_statements=[Statement("$1 = 2$", False), Statement("$1 = 3$", False)],
         )
 
-    template_id = register(builder, formats=("true_false", "self_check"))
-    problem = core.generate(template_id, (), 1)
+    family_id = register(builder, formats=("true_false", "self_check"))
+    problem = core.generate(family_id, "a", 1)
     assert problem.format == "true_false" and len(problem.statements) == 3
     assert core.Problem.from_dict(problem.to_dict()) == problem
-    assert core.generate(template_id, (), 1, "self_check").statements is None
+    assert core.generate(family_id, "a", 1, "self_check").statements is None
 
 
-def test_invalid_template_metadata(register):
+def test_invalid_family_metadata(register):
     for options in (
-        {"tags": ["pow_frac"]},  # requires an unsupported tag
-        {"tags": ["unknown"]},
+        {"category": "nope"},
+        {"main_skills": []},
+        {"main_skills": ["no.such.skill"]},
+        {"sub_skills": ["no.such.skill"]},
+        {"sub_skills": ["real.powers.integer_exponent"]},  # also a main skill
+        {"sources": ["2023/7"]},
+        {"variants": []},
+        {"variants": ["a", "a"]},
+        {"variants": ["Not Valid"]},
+        {"difficulty": 0},
+        {"difficulty": 6},
+        {"difficulty": {"b": 2}},  # does not match the variants
         {"formats": ("essay",)},
         {"id": POWERS},
-        {"chapter_skills": []},
         {"answer_kind": "true_false", "formats": ("choice",)},
     ):
         with pytest.raises(ValueError):
@@ -109,51 +123,102 @@ def test_invalid_template_metadata(register):
 
 def test_invalid_requests():
     with pytest.raises(KeyError):
-        core.generate("no.such.template", (), 1)
-    with pytest.raises(TagError):
-        core.generate(POWERS, ("pow_frac",), 1)
-    with pytest.raises(TagError):
-        core.generate(POWERS, ("dec",), 1)
+        core.generate("no.such.family", "a", 1)
     with pytest.raises(ValueError):
-        core.generate(POWERS, (), 1, "true_false")
+        core.generate(POWERS, "no_such_variant", 1)
+    with pytest.raises(ValueError):
+        core.generate(POWERS, "iloczyn", 1, "true_false")
     for seed in (-1, 1.5, "1", None):
         with pytest.raises(ValueError):
-            core.generate(POWERS, (), seed)
+            core.generate(POWERS, "iloczyn", seed)
+
+
+def test_the_first_variant_is_the_default():
+    assert core.generate(POWERS, None, 3) == core.generate(POWERS, "iloczyn", 3)
 
 
 def test_snapshot_shape():
-    data = core.generate(POWERS, ("factor_out",), 48213, "open").to_dict()
+    data = core.generate(RATIONALIZE, "sprzezenie", 48213, "open").to_dict()
     assert set(data) == {
-        "template_id", "tags", "seed", "format", "statement", "answer", "choices", "statements",
-        "hints", "solution", "skills", "difficulty", "engine_version",
+        "family_id", "variant", "category", "main_skills", "sub_skills", "skills", "sources",
+        "seed", "format", "statement", "answer", "choices", "statements", "hints", "solution",
+        "difficulty", "engine_version",
     }
     assert set(data["answer"]) == {"kind", "value", "latex", "round_to", "form"}
-    assert data["skills"] == ["real.powers.integer_exponent", "expr.factor.common_factor"]
-    assert data["difficulty"] == 2
-    assert data["engine_version"] == 1
+    assert data["family_id"] == RATIONALIZE and data["variant"] == "sprzezenie"
+    assert data["category"] == "real"
+    assert data["main_skills"] == ["real.roots.rationalize"]
+    assert data["sub_skills"] == ["expr.short_mult.square"]  # added by the variant
+    assert data["skills"] == ["real.roots.rationalize", "expr.short_mult.square"]
+    assert data["sources"] == []
+    assert data["difficulty"] == 3
+    assert data["engine_version"] == 2
 
 
-def test_template_skills_follow_tags():
-    powers = core.generate(POWERS, ("roots", "pow_frac"), 1)
-    assert "real.powers.rational_exponent" in powers.skills
-    assert "real.powers.rational_exponent" not in core.generate(POWERS, (), 1).skills
-    plain = core.generate(RATIONALIZE, (), 1)
+def test_a_variant_may_add_sub_skills():
+    plain = core.generate(RATIONALIZE, "jeden_pierwiastek", 1)
+    assert plain.sub_skills == ()
     assert plain.skills == ("real.roots.rationalize",)
     assert plain.answer.form == (answers.RATIONAL_DENOMINATOR,)
-    assert "real.roots.rationalize_conjugate" in core.generate(RATIONALIZE, ("conjugate",), 1).skills
+    assert core.generate(RATIONALIZE, "sprzezenie", 1).sub_skills == ("expr.short_mult.square",)
+
+
+def test_difficulty_may_depend_on_the_variant():
+    assert core.generate(POWERS, "iloczyn", 1).difficulty == 1
+    assert core.generate(POWERS, "iloraz", 1).difficulty == 2
+    assert core.get_family(POWERS).difficulty_of() == 2  # the typical one: the rounded mean
+
+
+def test_phrases_are_deterministic_and_do_not_shift_the_numbers(register):
+    seen = {}
+
+    def builder(ctx):
+        number = ctx.rng.randint(1, 100)
+        text = ctx.phrase(["first", "second", "third"])
+        seen[ctx.seed] = (number, text)
+        return core.Draft(statement=text, answer=answers.number(number), claims=[(number, number)])
+
+    family_id = register(builder)
+    first = core.generate(family_id, "a", 7)
+    assert core.generate(family_id, "a", 7) == first
+    assert first.statement == seen[7][1]
+    # phrasing has its own random stream: the number is what the plain generator would draw
+    assert seen[7][0] == random.Random(7).randint(1, 100)
+    texts = {core.generate(family_id, "a", seed).statement for seed in range(40)}
+    assert texts == {"first", "second", "third"}
+
+
+def test_phrase_needs_an_option():
+    with pytest.raises(ValueError):
+        core.Ctx(1).phrase([])
 
 
 def test_random_problem():
     first = core.random_problem(POWERS, random.Random(4))
     assert first == core.random_problem(POWERS, random.Random(4))
-    fixed = core.random_problem(RATIONALIZE, random.Random(4), tags=("conjugate",), fmt="choice")
-    assert (fixed.tags, fixed.format) == (("conjugate",), "choice")
+    fixed = core.random_problem(RATIONALIZE, random.Random(4), variant="sprzezenie", fmt="choice")
+    assert (fixed.variant, fixed.format) == ("sprzezenie", "choice")
+    variants = {core.random_problem(POWERS, random.Random(seed)).variant for seed in range(30)}
+    assert variants == {"iloczyn", "iloraz"}
+
+
+def test_snapshots_of_engine_version_one_still_load():
+    old = {
+        "template_id": "real.powers.evaluate", "tags": ["frac"], "seed": 3, "format": "open",
+        "statement": "Oblicz.", "answer": answers.number(4).to_dict(), "choices": None,
+        "statements": None, "hints": ["h"], "solution": ["s"], "skills": ["real.powers.integer_exponent"],
+        "difficulty": 2, "engine_version": 1,
+    }
+    problem = core.Problem.from_dict(old)
+    assert problem.family_id == "real.powers.evaluate"
+    assert (problem.variant, problem.main_skills, problem.sources) == ("", (), ())
+    assert problem.skills == ("real.powers.integer_exponent",)
 
 
 def test_twenty_problems_are_generated_quickly():
     rng = random.Random(0)
-    templates = core.all_templates()
+    families = core.all_families()
     started = time.perf_counter()
     for index in range(20):
-        core.random_problem(templates[index % len(templates)].id, rng)
+        core.random_problem(families[index % len(families)].id, rng)
     assert time.perf_counter() - started < 2

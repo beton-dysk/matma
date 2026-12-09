@@ -16,7 +16,7 @@ RAISE_AFTER = 3  # correct answers in a row
 LOWER_AFTER = 2  # wrong answers in a row
 HISTORY_LIMIT = 100  # attempts replayed to find the current difficulty
 AVOID_LIMIT = 20  # recent problems that should not come back
-TEMPLATE_TRIES = 3
+FAMILY_TRIES = 3
 
 
 def difficulty_level(results: Iterable[bool]) -> int:
@@ -48,26 +48,30 @@ def _chapters(content: Content, student: sqlite3.Row) -> list[tuple[CurriculumPa
     return sorted(chapters, key=lambda pair: pair[1].id != student["current_chapter"])
 
 
-def chapter_pool(content: Content, student: sqlite3.Row) -> list[core.Template]:
-    """The templates of the current chapter, else of the first chapter that has any."""
-    include_extended = worksheets.includes_extended(student)
+def chapter_pool(content: Content, student: sqlite3.Row) -> list[core.Family]:
+    """The families of the current chapter, else of the first chapter that has any."""
     for path, chapter in _chapters(content, student):
-        found = worksheets.chapter_templates(content, path.id, chapter.id, include_extended)
+        found = worksheets.chapter_families(content, path.id, chapter.id)
         if found:
             return found
     return []
 
 
-def pick_template(templates: Sequence[core.Template], statuses: Mapping[str, str],
-                  rng: random.Random) -> core.Template:
-    """Mostly a template on a skill being learned or unchecked, sometimes a review."""
+def pick_family(families: Sequence[core.Family], statuses: Mapping[str, str],
+                rng: random.Random, level: int = START_DIFFICULTY) -> core.Family:
+    """Mostly a family on a skill being learned or unchecked, sometimes a review.
+
+    Among the candidates the ones whose difficulty is closest to the student's level win.
+    """
     practice = [
-        t for t in templates
-        if any(statuses.get(s, "unknown") in ("unknown", "learning") for s in t.chapter_skills)
+        f for f in families
+        if any(statuses.get(s, "unknown") in ("unknown", "learning") for s in f.main_skills)
     ]
-    review = [t for t in templates if all(statuses.get(s) == "ok" for s in t.chapter_skills)]
+    review = [f for f in families if all(statuses.get(s) == "ok" for s in f.main_skills)]
     first, second = (practice, review) if rng.random() < PRACTICE_SHARE else (review, practice)
-    return rng.choice(first or second or list(templates))
+    candidates = first or second or list(families)
+    closest = min(abs(f.difficulty_of() - level) for f in candidates)
+    return rng.choice([f for f in candidates if abs(f.difficulty_of() - level) == closest])
 
 
 def _recent_signatures(db: sqlite3.Connection, student_id: int) -> set[tuple]:
@@ -80,21 +84,21 @@ def _recent_signatures(db: sqlite3.Connection, student_id: int) -> set[tuple]:
 
 def next_exercise(db: sqlite3.Connection, content: Content, student: sqlite3.Row,
                   rng: random.Random) -> dict | None:
-    """A new problem snapshot for the student, or None when there is nothing to practise."""
+    """A new problem snapshot for the student, or None when there is nothing to practise.
+
+    A task of a random variant of a family of the current chapter; the Bayesian profile will
+    replace this choice.
+    """
     pool = chapter_pool(content, student)
     statuses = {s: state.status for s, state in skills.get_states(db, student["id"]).items()}
     level = current_difficulty(db, student["id"])
     avoid = _recent_signatures(db, student["id"])
-    for _ in range(TEMPLATE_TRIES):
+    for _ in range(FAMILY_TRIES):
         if not pool:
             break
-        template = pick_template(pool, statuses, rng)
-        preference = worksheets.student_preference(template, statuses)
-        tags = worksheets.random_tags(template, level, rng, preference)
+        item = pick_family(pool, statuses, rng, level)
         try:
-            return worksheets.new_problem(
-                template.id, tags, rng.choice(template.formats), rng, avoid
-            )
+            return worksheets.new_problem(item.id, None, rng.choice(item.formats), rng, avoid)
         except worksheets.GenerationFailed:
-            pool = [t for t in pool if t.id != template.id]
+            pool = [f for f in pool if f.id != item.id]
     return None

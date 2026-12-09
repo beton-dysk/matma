@@ -1,12 +1,12 @@
 # matma
 
-Math tutoring: tag-based exercise generator and per-student skill tracking.
+Math tutoring: exercise generator built from CKE task families and per-student skill tracking.
 
 A web app for one tutor teaching Polish secondary school students (liceum and technikum, matura podstawowa). The user interface is Polish.
 
 ## What it does
 
-- Generates exercises from code templates, with *tags* that weave earlier skills into a new topic.
+- Generates exercises from code-based task families: one family is one CKE exam task type, with random values, layout variants and phrasings.
 - Tracks what each student can do on a checklist over a prerequisite skill graph.
 - Gives every student a private link for practice with automatic answer checking.
 
@@ -15,7 +15,7 @@ The current version is the skeleton: tutor login, the dashboard, the database sc
 ## Roadmap
 
 - [ ] **Skills**: curriculum content, students, checklist and gap analysis.
-- [ ] **Generator**: exercise engine, templates, tags and the generator screen.
+- [ ] **Generator**: exercise engine, task families and the generator screen.
 - [ ] **Worksheets**: saved sets, A/B variants and printing.
 - [ ] **Student portal**: practice behind a private link, answer checking and results.
 
@@ -61,7 +61,7 @@ CI runs the same command through `[test] cmd` in `lab.toml`.
 | Path | Purpose |
 |---|---|
 | `app/` | The application: `main.py`, `auth.py`, `db.py`, `routes/`, `services/`, `templates/`, `static/`. |
-| `content/` | Curriculum data (skills, paths, tags). |
+| `content/` | Curriculum data (skills, paths, CKE corpus). |
 | `migrations/` | SQLite schema. |
 | `docker/`, `Dockerfile`, `docker-compose.yml` | Image and service definition with the standard labels; never add `ports:`. |
 | `lab.toml`, `CLAUDE.md` | Agent tooling configuration and project rules. |
