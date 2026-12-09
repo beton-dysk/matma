@@ -1515,3 +1515,525 @@ def inverse_proportion_value(ctx: Ctx) -> Draft:
                "Oblicz stałą z pary, w której znasz obie wartości, i podziel ją przez znaną wartość z drugiej pary."],
         solution=solution, claims=[(Rational(known_pair[0] * known_pair[1], x2), answer_value)], mistakes=wrong,
     )
+
+
+# --- quadratic functions: symmetry, formula from a graph, vertex and a point (CKE tasks 12, 14) ---
+
+def _square(p) -> str:
+    """`(x-p)^2` as written at school (`x^2` for `p = 0`)."""
+    return render.power(render.paren(render.signed_sum("x", -p)), 2) if p != 0 else "x^{2}"
+
+
+def _canon(a, p, q) -> str:
+    """The canonical form `a(x-p)^2+q` (a coefficient of 1 and a zero `q` are not shown)."""
+    a = Rational(a)
+    head = {1: "", -1: "-"}.get(a)
+    first = (head + _square(p)) if head is not None else render.latex(a) + _square(p)
+    return render.signed_sum(first, q) if q != 0 else first
+
+
+def _vertex_form(p, q) -> str:
+    """`a(x-p)^2+q` with the unknown coefficient `a`."""
+    first = "a" + _square(p)
+    return render.signed_sum(first, q) if q != 0 else first
+
+
+def _poly(a, b, c) -> str:
+    """The general form `ax^2+bx+c` (zero terms skipped)."""
+    terms = [_coef(a, "x^{2}")]
+    if Rational(b) != 0:
+        terms.append(_coef(b, "x"))
+    if Rational(c) != 0:
+        terms.append(render.latex(Rational(c)))
+    return render.signed_sum(*terms)
+
+
+def _canon_expr(a, p, q):
+    return Rational(a) * (X - p) ** 2 + q
+
+
+def _vertex_figure(a, p, q, extra=(), title="Wykres funkcji kwadratowej f") -> str:
+    """A parabola with an integer vertex W; the view always contains both axes."""
+    ys = [q, 0, *(point[1] for point in extra)]
+    xs = [p, 0, *(point[0] for point in extra)]
+    low, high = min(ys) - 2, max(ys) + 2
+    if a > 0:
+        high = max(high, q + 5)
+    else:
+        low = min(low, q - 5)
+    return figures.coordinate_plane(
+        (min(xs) - 3, max(xs) + 3), (low, high),
+        graphs=[lambda x, a=float(a), p=p, q=q: a * (x - p) ** 2 + q],
+        points=[(p, q, "W"), *extra], title=title,
+    )
+
+
+def _signed(value) -> str:
+    return f"({value})" if value < 0 else str(value)
+
+
+SYMMETRY_ZERO_BANK = (
+    ("Jednym z miejsc zerowych funkcji kwadratowej $f$ jest liczba ${x1}$. Pierwsza współrzędna wierzchołka paraboli, "
+     "będącej wykresem funkcji $f$, jest równa ${p}$.", "Drugim miejscem zerowym funkcji $f$ jest liczba:"),
+    ("Funkcja kwadratowa $f$ ma dwa miejsca zerowe, z których jedno jest równe ${x1}$. Wierzchołek paraboli, "
+     "która jest wykresem funkcji $f$, ma pierwszą współrzędną równą ${p}$.",
+     "Drugie miejsce zerowe funkcji $f$ to liczba:"),
+    ("Liczba ${x1}$ jest miejscem zerowym funkcji kwadratowej $f$, a pierwsza współrzędna wierzchołka jej wykresu "
+     "jest równa ${p}$.", "Drugim miejscem zerowym funkcji $f$ jest:"),
+)
+SYMMETRY_EQUAL_BANK = (
+    ("Na rysunku przedstawiono fragment paraboli, która jest wykresem funkcji kwadratowej $f$. Wierzchołek paraboli "
+     "ma współrzędne $({p};\\ {q})$.", "Prawdziwa jest równość:"),
+    ("W kartezjańskim układzie współrzędnych narysowano parabolę o wierzchołku $W=({p};\\ {q})$, będącą wykresem "
+     "funkcji kwadratowej $f$.", "Dla funkcji $f$ prawdziwa jest równość:"),
+    ("Parabola przedstawiona na rysunku jest wykresem funkcji kwadratowej $f$. Jej wierzchołek to punkt "
+     "$({p};\\ {q})$.", "Wskaż równość, która jest prawdziwa:"),
+)
+SYMMETRY_AXIS_BANK = (
+    ("Wierzchołek paraboli, która jest wykresem funkcji kwadratowej $f$, ma współrzędne $({p};\\ {q})$ (rysunek).",
+     "Osią symetrii wykresu funkcji $f$ jest prosta o równaniu:"),
+    ("Na rysunku przedstawiono parabolę o wierzchołku $W=({p};\\ {q})$, która jest wykresem funkcji $f$.",
+     "Prosta będąca osią symetrii wykresu funkcji $f$ ma równanie:"),
+    ("W kartezjańskim układzie współrzędnych przedstawiono fragment wykresu funkcji kwadratowej $f$ "
+     "o wierzchołku $({p};\\ {q})$.", "Osią symetrii wykresu funkcji $f$ jest prosta:"),
+)
+
+
+@family(
+    id="func.quadratic_symmetry",
+    title="Symetria paraboli: wierzchołek, miejsca zerowe, równe wartości",
+    category="func",
+    main_skills=("func.quadratic.properties",),
+    sub_skills=("func.quadratic.graph", "func.graph.reading"),
+    sources=("2023-05/14", "2024-05/14.3", "2025-05/12.2", "2019-05/10"),
+    variants=("drugie_miejsce_zerowe", "rowne_wartosci_z_wykresu", "os_symetrii_z_wierzcholka"),
+    formats=("open",),
+    answer_kind="parts",
+    difficulty={"drugie_miejsce_zerowe": 2, "rowne_wartosci_z_wykresu": 2, "os_symetrii_z_wierzcholka": 1},
+    bounds=Bounds(max_abs=40, max_denominator=1),
+)
+def quadratic_symmetry(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    if ctx.variant == "drugie_miejsce_zerowe":
+        p = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4, 5, 6))
+        x1 = rng.choice((-9, -8, -7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 5, 7, 9))
+        x2 = 2 * p - x1
+        if x1 == p or abs(x2) > 15:
+            ctx.reject("degenerate zeros")
+        intro, question = _pick(ctx, SYMMETRY_ZERO_BANK)
+        answer, label = _choice_answer(
+            ctx, question, str(x2), [str(x1 + 2 * p), str(p - x1), str(-x2), str(x1 - 2 * p), str(x2 + 2)]
+        )
+        solution = [
+            f"Wierzchołek paraboli leży na osi symetrii, w połowie drogi między miejscami zerowymi: "
+            f"${render.frac('x_1 + x_2', 2)} = {p}$.",
+            f"Podstawiamy $x_1 = {x1}$: ${render.frac(render.signed_sum(x1, 'x_2'), 2)} = {p}$, stąd "
+            f"${render.signed_sum(x1, 'x_2')} = {2 * p}$.",
+            f"Zatem $x_2 = {2 * p} - {_signed(x1)} = {x2}$. Odpowiedź: {label}.",
+        ]
+        zero = sympy.solve((x1 + X) / 2 - p, X)[0]
+        return Draft(
+            statement=_fill_all(intro, x1=_signed(x1), p=p), answer=answer,
+            hints=["Parabola jest symetryczna względem prostej pionowej przechodzącej przez wierzchołek.",
+                   "Pierwsza współrzędna wierzchołka jest średnią arytmetyczną miejsc zerowych."],
+            solution=solution, claims=[(zero, Integer(x2))],
+        )
+    p = rng.choice((-3, -2, -1, 1, 2, 3, 4))
+    q = rng.choice((-5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7))
+    a = rng.choice((1, -1, 2, -2))
+    f = _canon_expr(a, p, q)
+    if ctx.variant == "os_symetrii_z_wierzcholka":
+        intro, question = _pick(ctx, SYMMETRY_AXIS_BANK)
+        answer, label = _choice_answer(ctx, question, f"x={p}", [f"x={-p}", f"y={q}", f"y={-q}"])
+        solution = [
+            f"Oś symetrii paraboli jest prostą pionową przechodzącą przez wierzchołek $W = ({p};\\ {q})$.",
+            f"Pionowa prosta przez punkt o pierwszej współrzędnej ${p}$ ma równanie $x = {p}$. Odpowiedź: {label}.",
+        ]
+        return Draft(
+            statement=_fill_all(intro, p=p, q=q), answer=answer,
+            hints=["Oś symetrii paraboli jest prostą pionową, więc jej równanie ma postać $x = \\ldots$.",
+                   "Prosta ta przechodzi przez wierzchołek paraboli."],
+            solution=solution,
+            claims=[(f.subs(X, p + 3) - f.subs(X, p - 3), Integer(0)), (sympy.solve(sympy.diff(f, X), X)[0], Integer(p))],
+            figure=_vertex_figure(a, p, q),
+        )
+    # rowne_wartosci_z_wykresu
+    d = rng.randint(2, 6)
+    u, v = p - d, p + d
+    intro, question = _pick(ctx, SYMMETRY_EQUAL_BANK)
+
+    def equality(w) -> str:
+        return f"f({u})=f({w})"
+
+    answer, label = _choice_answer(
+        ctx, question, equality(v), [equality(v + 1), equality(v - 1), equality(v + 2), equality(v - 2)]
+    )
+    solution = [
+        f"Parabola jest symetryczna względem prostej $x = {p}$ (pierwsza współrzędna wierzchołka).",
+        "Równe wartości funkcja przyjmuje dla argumentów położonych symetrycznie względem tej prostej, "
+        f"czyli takich, których średnia jest równa ${p}$.",
+        f"Dla $x = {u}$ drugi argument to $2 \\cdot {_signed(p)} - {_signed(u)} = {v}$. Odpowiedź: {label}.",
+    ]
+    return Draft(
+        statement=_fill_all(intro, p=p, q=q), answer=answer,
+        hints=["Parabola jest symetryczna względem prostej pionowej przechodzącej przez wierzchołek.",
+               "Argumenty o równych wartościach funkcji leżą po przeciwnych stronach osi symetrii w tej samej odległości."],
+        solution=solution, claims=[(f.subs(X, u) - f.subs(X, v), Integer(0))],
+        figure=_vertex_figure(a, p, q),
+    )
+
+
+# --- func.quadratic_formula_from_graph --------------------------------------------------------
+
+FORMULA_CHOICE_BANK = (
+    ("Na rysunku przedstawiono parabolę o wierzchołku $W=({p};\\ {q})$, będącą wykresem funkcji kwadratowej $f$.",
+     "Funkcja $f$ jest określona wzorem:"),
+    ("Wykresem funkcji kwadratowej $f$ jest parabola przedstawiona na rysunku. Jej wierzchołek ma współrzędne "
+     "$({p};\\ {q})$.", "Wzór funkcji $f$ ma postać:"),
+    ("Dla paraboli z rysunku (wierzchołek $({p};\\ {q})$) funkcja kwadratowa $f$ jest określona wzorem:",
+     "Wskaż poprawny wzór funkcji $f$."),
+)
+FORMULA_Y_BANK = (
+    "W kartezjańskim układzie współrzędnych przedstawiono fragment paraboli, która jest wykresem funkcji kwadratowej "
+    "$f$. Wierzchołek tej paraboli ma współrzędne $({p};\\ {q})$. Ta parabola przecina oś $Oy$ w punkcie o "
+    "współrzędnych $(0;\\ {c})$. Wyznacz wzór funkcji $f$ w postaci kanonicznej. Zapisz obliczenia.",
+    "Wykresem funkcji kwadratowej $f$ jest parabola o wierzchołku $W=({p};\\ {q})$ (rysunek). Parabola ta przechodzi "
+    "przez punkt $(0;\\ {c})$ leżący na osi $Oy$. Zapisz wzór funkcji $f$ w postaci kanonicznej.",
+    "Dana jest parabola o wierzchołku $({p};\\ {q})$, która przecina oś $Oy$ w punkcie $(0;\\ {c})$. Jest ona "
+    "wykresem funkcji kwadratowej $f$. Wyznacz wzór funkcji $f$ w postaci kanonicznej. Zapisz obliczenia.",
+)
+FORMULA_SHIFT_BANK = (
+    "W kartezjańskim układzie współrzędnych wykresem funkcji kwadratowej $f$ jest parabola o wierzchołku w punkcie "
+    "$W=({p};\\ {q})$. Funkcja kwadratowa $g$ jest określona za pomocą funkcji $f$ wzorem $g(x)=f(x{s})$. Jednym z "
+    "miejsc zerowych funkcji $g$ jest liczba ${z}$. Wyznacz wzór funkcji $f$ w postaci ogólnej. Zapisz obliczenia.",
+    "Parabola o wierzchołku $W=({p};\\ {q})$ jest wykresem funkcji kwadratowej $f$. Funkcja $g$ dana wzorem "
+    "$g(x)=f(x{s})$ ma miejsce zerowe równe ${z}$. Zapisz wzór funkcji $f$ w postaci ogólnej.",
+)
+
+
+def _nice_a(rng) -> Rational:
+    return Rational(rng.choice((1, -1, 2, -2, Rational(1, 2), Rational(-1, 2), Rational(1, 3), Rational(-1, 3), 3, -3)))
+
+
+@family(
+    id="func.quadratic_formula_from_graph",
+    title="Wzór funkcji kwadratowej z wykresu",
+    category="func",
+    main_skills=("func.quadratic.canonical",),
+    sub_skills=("func.quadratic.graph", "func.graph.reading"),
+    sources=("2024-05/14.2", "2025-05/12.1", "2026-05/14", "diag-2023-12/11.3"),
+    variants=("wybor_wzoru_kanonicznego", "kanoniczna_z_wierzcholka_i_punktu_oy", "ogolna_z_przesunietej_funkcji"),
+    formats=("open",),
+    answer_kind="parts",
+    difficulty={"wybor_wzoru_kanonicznego": 2, "kanoniczna_z_wierzcholka_i_punktu_oy": 3,
+                "ogolna_z_przesunietej_funkcji": 4},
+    bounds=Bounds(max_abs=60, max_denominator=12),
+)
+def quadratic_formula_from_graph(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    q = rng.choice((-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9))
+    p = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4, 5))
+    if ctx.variant == "wybor_wzoru_kanonicznego":
+        a = rng.choice((1, -1, 2, -2))
+        intro, question = _pick(ctx, FORMULA_CHOICE_BANK)
+
+        def text(sa, sp, sq) -> str:
+            return "f(x)=" + _canon(sa, sp, sq)
+
+        answer, label = _choice_answer(
+            ctx, question, text(a, p, q), [text(a, -p, q), text(a, p, -q), text(a, -p, -q), text(-a, p, q)]
+        )
+        direction = "w górę, więc $a > 0$" if a > 0 else "w dół, więc $a < 0$"
+        solution = [
+            f"Z rysunku odczytujemy wierzchołek $W = ({p};\\ {q})$, zatem $f(x) = {_vertex_form(p, q)}$.",
+            f"Ramiona paraboli są skierowane {direction}"
+            + (f"; z wykresu $a = {a}$." if abs(a) == 1 else "; z dodatkowego punktu na wykresie $a = " + str(a) + "$."),
+            f"Odpowiedź: {label}, czyli $f(x) = {_canon(a, p, q)}$.",
+        ]
+        f = _canon_expr(a, p, q)
+        return Draft(
+            statement=_fill_all(intro, p=p, q=q), answer=answer,
+            hints=["Postać kanoniczna funkcji kwadratowej to $f(x) = a(x - p)^2 + q$, gdzie $(p;\\ q)$ jest wierzchołkiem.",
+                   "Uważaj na znak przy $p$: w nawiasie stoi $x - p$. Znak $a$ wynika z kierunku ramion paraboli."],
+            solution=solution,
+            claims=[(sympy.solve(sympy.diff(f, X), X)[0], Integer(p)), (f.subs(X, p), Integer(q))],
+            figure=_vertex_figure(a, p, q),
+        )
+    if ctx.variant == "kanoniczna_z_wierzcholka_i_punktu_oy":
+        a = _nice_a(rng)
+        c = a * p * p + q
+        if not c.is_Integer or abs(c) > 20:
+            ctx.reject("the intercept should be an integer")
+        f = _canon_expr(a, p, q)
+        solution = [
+            f"Postać kanoniczna z wierzchołkiem $({p};\\ {q})$: $f(x) = {_vertex_form(p, q)}$.",
+            f"Punkt $(0;\\ {c})$ leży na wykresie, więc $f(0) = {c}$: ${render.signed_sum(f'a \\cdot {_signed(-p)}^{{2}}', q)} = {c}$, "
+            f"czyli ${render.signed_sum(f'{p * p}a', q)} = {c}$.",
+            f"Stąd ${p * p}a = {c - q}$ i $a = {render.latex(a)}$.",
+            f"Wzór: $f(x) = {_canon(a, p, q)}$.",
+        ]
+        return Draft(
+            statement=_fill_all(ctx.phrase(FORMULA_Y_BANK), p=p, q=q, c=c),
+            answer=answers.multi_part([answers.part(
+                "1", "Podaj wzór funkcji $f$ w postaci kanonicznej.", answers.expression(f, latex=_canon(a, p, q)))]),
+            hints=["Zapisz wzór w postaci $f(x) = a(x - p)^2 + q$ z podanym wierzchołkiem; niewiadomą jest tylko $a$.",
+                   "Podstaw do wzoru współrzędne punktu przecięcia z osią $Oy$, czyli $x = 0$, i wyznacz $a$."],
+            solution=solution, claims=[(f.subs(X, 0), c), (f.subs(X, p), Integer(q))],
+            figure=_vertex_figure(a, p, q, extra=[(0, c, "")]),
+        )
+    # ogolna_z_przesunietej_funkcji: g(x) = f(x + s) has the zero z, so f has the zero z + s
+    a = _nice_a(rng)
+    s = rng.choice((-3, -2, -1, 1, 2, 3))
+    d = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4))
+    q = -a * d * d
+    if not q.is_Integer or abs(q) > 9:
+        ctx.reject("the vertex should be an integer")
+    zero_f = p + d
+    z = zero_f - s
+    s_text = f"+{s}" if s > 0 else str(s)
+    f = _canon_expr(a, p, q)
+    general = _poly(a, -2 * a * p, a * p * p + q)
+    solution = [
+        f"Postać kanoniczna: $f(x) = {_vertex_form(p, q)}$.",
+        f"Zachodzi $g({z}) = f({z}{s_text}) = f({zero_f}) = 0$, więc liczba ${zero_f}$ jest miejscem zerowym funkcji $f$ "
+        f"(drugie miejsce zerowe to ${p - d}$, bo parabola jest symetryczna względem prostej $x = {p}$).",
+        f"Z warunku $f({zero_f}) = 0$: ${render.signed_sum(f'a \\cdot {_signed(d)}^{{2}}', q)} = 0$, "
+        f"stąd ${d * d}a = {-q}$ i $a = {render.latex(a)}$.",
+        f"Postać ogólna: $f(x) = {_canon(a, p, q)} = {general}$.",
+    ]
+    return Draft(
+        statement=_fill_all(ctx.phrase(FORMULA_SHIFT_BANK), p=p, q=q, s=s_text, z=z),
+        answer=answers.multi_part([answers.part(
+            "1", "Podaj wzór funkcji $f$ w postaci ogólnej.", answers.expression(f, latex=general))]),
+        hints=["Wykres $g(x) = f(x + s)$ powstaje z wykresu $f$ przez przesunięcie poziome; wyznacz miejsce zerowe samej funkcji $f$.",
+               "Zapisz $f$ w postaci kanonicznej z danym wierzchołkiem i podstaw znalezione miejsce zerowe, aby obliczyć $a$.",
+               "Na końcu opuść nawias, korzystając ze wzoru na kwadrat różnicy."],
+        solution=solution, claims=[(f.subs(X, X + s).subs(X, z), Integer(0))],
+    )
+
+
+# --- func.value_from_formula ------------------------------------------------------------------
+
+# (subject of the sentence, noun, total over all days, a single day)
+VALUE_CONTEXTS = (
+    ("Liczbę $L$ klientów obsłużonych w aptece $n$-tego dnia", "klientów",
+     "Łączna liczba klientów obsłużonych w czasie wszystkich analizowanych dni jest równa $L({N})$.",
+     "W {k}. dniu analizowanego okresu obsłużono ${v}$ klientów."),
+    ("Liczbę $L$ zamówień złożonych w sklepie internetowym $n$-tego dnia", "zamówień",
+     "Łączna liczba zamówień złożonych we wszystkich analizowanych dniach jest równa $L({N})$.",
+     "W {k}. dniu analizowanego okresu złożono ${v}$ zamówień."),
+    ("Liczbę $L$ gości odwiedzających kawiarnię $n$-tego dnia", "gości",
+     "Łączna liczba gości, którzy odwiedzili kawiarnię w czasie wszystkich analizowanych dni, jest równa $L({N})$.",
+     "W {k}. dniu analizowanego okresu kawiarnię odwiedziło ${v}$ gości."),
+    ("Liczbę $L$ czytelników odwiedzających bibliotekę $n$-tego dnia", "czytelników",
+     "Łączna liczba czytelników, którzy odwiedzili bibliotekę w czasie wszystkich analizowanych dni, jest równa $L({N})$.",
+     "W {k}. dniu analizowanego okresu bibliotekę odwiedziło ${v}$ czytelników."),
+)
+VALUE_ASK = ("Oceń prawdziwość stwierdzeń.", "Zdecyduj, które z poniższych stwierdzeń są prawdziwe.")
+VALUE_NUMBER_ASK = (
+    "Ilu {noun} było w {k}. dniu analizowanego okresu?",
+    "Oblicz, ile {noun} było w {k}. dniu analizowanego okresu.",
+    "Podaj liczbę {noun} w {k}. dniu analizowanego okresu.",
+)
+VALUE_DIFF_ASK = (
+    "O ile więcej {noun} było w {k}. dniu niż w {m}. dniu analizowanego okresu?",
+    "Oblicz różnicę między liczbą {noun} w {k}. dniu a liczbą {noun} w {m}. dniu analizowanego okresu.",
+)
+
+
+@family(
+    id="func.value_from_formula",
+    title="Wartość funkcji danej wzorem w kontekście",
+    category="func",
+    main_skills=("func.basics.values",),
+    sub_skills=("func.quadratic.properties",),
+    sources=("2023-05/31.1",),
+    variants=("prawda_falsz_wartosc_a_suma", "wartosc_w_wybranym_dniu", "roznica_wartosci_w_dwoch_dniach"),
+    formats=("open",),
+    answer_kind="parts",
+    difficulty={"prawda_falsz_wartosc_a_suma": 2, "wartosc_w_wybranym_dniu": 1, "roznica_wartosci_w_dwoch_dniach": 2},
+    bounds=Bounds(max_abs=1500, max_denominator=1),
+)
+def value_from_formula(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    b = rng.choice(range(14, 31, 2))
+    c = rng.randint(120, 420)
+    days = rng.choice((20, 24, 25, 28, 30))
+    if min(-n * n + b * n + c for n in range(1, days + 1)) < 30:
+        ctx.reject("values should stay positive")
+    formula = render.signed_sum("-n^{2}", f"{b}n", c)
+    subject, noun, total_text, day_text = rng.choice(VALUE_CONTEXTS)
+    L = -(X**2) + b * X + c
+
+    def value(n) -> int:
+        return -n * n + b * n + c
+
+    def substitute(n) -> str:
+        return f"$L({n}) = {render.signed_sum(f'-{n}^{{2}}', f'{b} \\cdot {n}', c)} = {value(n)}$"
+
+    intro = f"{subject} opisuje funkcja $L(n)={formula}$, gdzie $n$ jest liczbą naturalną, $1\\le n\\le {days}$."
+    k = rng.randint(2, days - 1)
+    if ctx.variant == "prawda_falsz_wartosc_a_suma":
+        shown = value(k) + rng.choice((0, 0, 0, 10, -10, 6, -6, 18, -18, 100))
+        last_day = rng.random() < 0.5
+        first = day_text.replace("{k}", str(days)).replace("{v}", str(value(days))) if last_day else \
+            total_text.replace("{N}", str(days))
+        second = day_text.replace("{k}", str(k)).replace("{v}", str(shown))
+        truths = [last_day, shown == value(k)]
+        solution = [
+            (f"$L({days}) = {value(days)}$ to liczba {noun} w {days}. dniu, więc stwierdzenie (1) jest prawdziwe."
+             if last_day else
+             f"$L({days})$ to liczba {noun} w {days}. dniu, a nie suma z wszystkich dni, więc stwierdzenie (1) jest fałszywe."),
+            f"Podstawiamy $n = {k}$: {substitute(k)}. "
+            + ("Zgadza się z podaną liczbą, więc stwierdzenie (2) jest prawdziwe." if truths[1]
+               else f"Różni się od ${shown}$, więc stwierdzenie (2) jest fałszywe."),
+        ]
+        return Draft(
+            statement=intro,
+            answer=_tf_answer(ctx.phrase(VALUE_ASK), truths, [f"(1) {first}", f"(2) {second}"]),
+            hints=["Wartość funkcji dla jednego argumentu to liczba z jednego dnia, a nie suma z kilku dni.",
+                   "Aby sprawdzić drugie stwierdzenie, podstaw odpowiednią liczbę w miejsce $n$ we wzorze."],
+            solution=solution, claims=[(L.subs(X, days), Integer(value(days))), (L.subs(X, k), Integer(value(k)))],
+        )
+    if ctx.variant == "wartosc_w_wybranym_dniu":
+        question = ctx.phrase(VALUE_NUMBER_ASK).replace("{noun}", noun).replace("{k}", str(k))
+        return Draft(
+            statement=intro, answer=answers.multi_part([answers.part("1", question, answers.number(value(k)))]),
+            hints=["Podstaw numer dnia w miejsce $n$ we wzorze funkcji.",
+                   "Uważaj na znak: $-n^{2}$ to liczba przeciwna do $n^{2}$."],
+            solution=[f"Podstawiamy $n = {k}$: {substitute(k)}."], claims=[(L.subs(X, k), Integer(value(k)))],
+        )
+    m = rng.randint(1, days)
+    if m == k:
+        ctx.reject("the days should differ")
+    question = ctx.phrase(VALUE_DIFF_ASK).replace("{noun}", noun).replace("{k}", str(k)).replace("{m}", str(m))
+    diff = value(k) - value(m)
+    return Draft(
+        statement=intro, answer=answers.multi_part([answers.part("1", question, answers.number(diff))]),
+        hints=["Oblicz osobno wartości funkcji dla obu numerów dni, a potem odejmij je w kolejności z pytania."],
+        solution=[f"{substitute(k)}, {substitute(m)}.", f"Różnica: ${value(k)} - {_signed(value(m))} = {diff}$."],
+        claims=[(L.subs(X, k) - L.subs(X, m), Integer(diff))],
+    )
+
+
+# --- func.quadratic_from_vertex_point ---------------------------------------------------------
+
+VERTEX_INTRO = (
+    "W kartezjańskim układzie współrzędnych $(x,y)$ wykresem funkcji kwadratowej $f$ jest parabola, której "
+    "wierzchołkiem jest punkt $({p};\\ {q})$. Ta parabola przechodzi przez punkt o współrzędnych $(0;\\ {c})$.",
+    "Parabola o wierzchołku $W=({p};\\ {q})$ jest wykresem funkcji kwadratowej $f$ i przechodzi przez punkt "
+    "$(0;\\ {c})$.",
+    "Funkcja kwadratowa $f$ ma wykres w kształcie paraboli. Wierzchołek tej paraboli to punkt $({p};\\ {q})$, "
+    "a punkt $(0;\\ {c})$ leży na wykresie funkcji $f$.",
+)
+VERTEX_MONOTONE = ("Funkcja $f$ jest {word} w przedziale:", "Wskaż przedział, w którym funkcja $f$ jest {word}:")
+VERTEX_CANONICAL = ("Wzór funkcji $f$ w postaci kanonicznej to:", "Postać kanoniczna funkcji $f$ to:")
+VERTEX_GENERAL = ("Wzór funkcji $f$ w postaci ogólnej to:", "Postać ogólna funkcji $f$ to:")
+VERTEX_SHIFT = (
+    "Funkcja kwadratowa $g$ jest określona za pomocą funkcji $f$ następująco: $g(x)=f(x){t}$. Oceń prawdziwość "
+    "stwierdzeń.",
+    "Dana jest funkcja $g$ określona wzorem $g(x)=f(x){t}$. Oceń prawdziwość stwierdzeń.",
+)
+
+
+def _zero_count(a, q_shifted) -> int:
+    if q_shifted == 0:
+        return 1
+    return 2 if a * q_shifted < 0 else 0
+
+
+def _zeros_text(count: int) -> str:
+    return {0: "nie ma miejsc zerowych", 1: "ma jedno miejsce zerowe", 2: "ma dwa miejsca zerowe"}[count]
+
+
+@family(
+    id="func.quadratic_from_vertex_point",
+    title="Funkcja kwadratowa z wierzchołka i punktu paraboli",
+    category="func",
+    main_skills=("func.quadratic.canonical", "func.quadratic.properties"),
+    sub_skills=("func.quadratic.formula", "func.quadratic.extrema", "func.transform.translation"),
+    sources=("diag-2024-12/12.1", "diag-2024-12/12.2", "diag-2024-12/12.3"),
+    variants=("wierzcholek_na_osi_ox", "wierzcholek_poza_osiami"),
+    formats=("open",),
+    answer_kind="parts",
+    difficulty={"wierzcholek_na_osi_ox": 3, "wierzcholek_poza_osiami": 3},
+    bounds=Bounds(max_abs=60, max_denominator=12),
+)
+def quadratic_from_vertex_point(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    p = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4))
+    q = 0 if ctx.variant == "wierzcholek_na_osi_ox" else rng.choice((-5, -4, -3, -2, -1, 1, 2, 3, 4, 5))
+    a = _nice_a(rng)
+    c = a * p * p + q
+    if not c.is_Integer or abs(c) > 20 or c == q:
+        ctx.reject("the point should have integer coordinates")
+    A, B, C = a, -2 * a * p, a * p * p + q
+    f = _canon_expr(a, p, q)
+    intro = _fill_all(ctx.phrase(VERTEX_INTRO), p=p, q=q, c=c)
+
+    # 1. monotonicity
+    increasing = rng.random() < 0.5
+    left, right = f"(-\\infty;\\ {p}\\rangle", f"\\langle {p};\\ +\\infty)"
+    zero_left, zero_right = "(-\\infty;\\ 0\\rangle", "\\langle 0;\\ +\\infty)"
+    correct_right = (a > 0) == increasing
+    correct, wrong = (right, [left, zero_left, zero_right]) if correct_right else (left, [right, zero_left, zero_right])
+    word = "rosnąca" if increasing else "malejąca"
+    part1_answer, label1 = _choice_answer(ctx, ctx.phrase(VERTEX_MONOTONE).replace("{word}", word), correct, wrong)
+    part1 = part1_answer.parts[0]
+
+    # 2. canonical and general form
+    def canonical(sa, sp, sq) -> str:
+        return "f(x)=" + _canon(sa, sp, sq)
+
+    def general(sa, sb, sc) -> str:
+        return "f(x)=" + _poly(sa, sb, sc)
+
+    canon_answer, canon_label = _choice_answer(
+        ctx, ctx.phrase(VERTEX_CANONICAL), canonical(a, p, q),
+        [canonical(a, -p, q), canonical(a, p, -q), canonical(-a, p, q), canonical(a, -p, -q), canonical(-a, -p, q)],
+    )
+    general_answer, general_label = _choice_answer(
+        ctx, ctx.phrase(VERTEX_GENERAL), general(A, B, C),
+        [general(A, -B, C), general(A, B, -C), general(A, -B, -C), general(A, B, q if q != C else C + 1)],
+    )
+    part2 = answers.part("2", canon_answer.parts[0].statement, canon_answer.parts[0].answer)
+    part3 = answers.part("3", general_answer.parts[0].statement, general_answer.parts[0].answer)
+
+    # 4. true/false about g(x) = f(x) + t
+    t = rng.choice((-3, -2, -1, 1, 2, 3))
+    t_text = f"+{t}" if t > 0 else str(t)
+    count = _zero_count(a, q + t)
+    shown_count = rng.choice((0, 1, 2))
+    shown_axis = rng.choice((p, p, -p, p + 1))
+    truths = [shown_count == count, shown_axis == p]
+    rows = [f"(1) Funkcja $g$ {_zeros_text(shown_count)}.",
+            f"(2) W kartezjańskim układzie współrzędnych osią symetrii wykresu funkcji $g$ jest prosta o równaniu $x={shown_axis}$."]
+    part4 = answers.part("4", ctx.phrase(VERTEX_SHIFT).replace("{t}", t_text),
+                         answers.true_false_part(truths, rows))
+    answer = answers.multi_part([
+        answers.part("1", part1.statement, part1.answer), part2, part3, part4,
+    ])
+    word_dir = "w górę" if a > 0 else "w dół"
+    solution = [
+        f"Z wierzchołka $({p};\\ {q})$: $f(x) = {_vertex_form(p, q)}$. Z punktu $(0;\\ {c})$: "
+        f"${render.signed_sum(f'{p * p}a', q)} = {c}$, więc $a = {render.latex(a)}$ (ramiona skierowane {word_dir}).",
+        f"Funkcja $f$ jest {'rosnąca' if a > 0 else 'malejąca'} w przedziale ${right}$ i {'malejąca' if a > 0 else 'rosnąca'} "
+        f"w przedziale ${left}$. Odpowiedź w części 1: {label1}.",
+        f"Postać kanoniczna: $f(x) = {_canon(a, p, q)}$ (część 2: {canon_label}). Po opuszczeniu nawiasu: "
+        f"$f(x) = {_poly(A, B, C)}$ (część 3: {general_label}).",
+        f"Wykres $g(x) = f(x){t_text}$ powstaje z wykresu $f$ przez przesunięcie pionowe, więc jego wierzchołek to "
+        f"$({p};\\ {q + t})$, a oś symetrii pozostaje prostą $x = {p}$ (stwierdzenie (2) jest {'prawdziwe' if truths[1] else 'fałszywe'}).",
+        f"Ramiona są skierowane {word_dir}, a wierzchołek leży {'powyżej' if q + t > 0 else 'poniżej' if q + t < 0 else 'na'} "
+        f"osi $Ox$, więc funkcja $g$ {_zeros_text(count)} (stwierdzenie (1) jest {'prawdziwe' if truths[0] else 'fałszywe'}).",
+    ]
+    g_roots = sympy.solveset(f + t, X, sympy.S.Reals)
+    return Draft(
+        statement=intro, answer=answer,
+        hints=["Zapisz wzór w postaci kanonicznej $f(x) = a(x - p)^2 + q$ z podanym wierzchołkiem i wyznacz $a$ z podanego punktu.",
+               "Monotoniczność odczytaj z kierunku ramion paraboli i położenia wierzchołka.",
+               "Przesunięcie pionowe nie zmienia osi symetrii; liczbę miejsc zerowych ustal z położenia wierzchołka względem osi $Ox$."],
+        solution=solution,
+        claims=[(f.subs(X, 0), c), (f.subs(X, p), Integer(q)),
+                (sympy.expand(f) - (A * X**2 + B * X + C), Integer(0)),
+                (Integer(len(g_roots)), Integer(count))],
+    )

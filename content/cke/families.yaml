@@ -154,7 +154,7 @@ families:
     sub_skills: [func.quadratic.graph, func.graph.reading]
     sources: ["2023-05/14", "2024-05/14.3", "2025-05/12.2", "2019-05/10"]
     variants: ["z miejsca zerowego i wierzchołka do drugiego miejsca zerowego", "z wykresu: która równość f(a) = f(b) jest prawdziwa", "oś symetrii paraboli z wierzchołka (3, 6)"]
-    status: planned
+    status: implemented
   - id: func.quadratic_formula_from_graph
     title: "Wzór funkcji kwadratowej z wykresu"
     category: func_quadratic
@@ -164,7 +164,7 @@ families:
     sub_skills: [func.quadratic.graph, func.graph.reading]
     sources: ["2024-05/14.2", "2025-05/12.1", "2026-05/14", "diag-2023-12/11.3"]
     variants: ["wybór wzoru w postaci kanonicznej spośród czterech", "postać kanoniczna z wierzchołka i punktu przecięcia z osią Oy", "postać ogólna z wierzchołka i miejsca zerowego przesuniętej funkcji g(x) = f(x + 1)"]
-    status: planned
+    status: implemented
   - id: func.graph_transformations
     title: "Wykresy funkcji f(x + a) i f(-x)"
     category: func_props
@@ -194,7 +194,7 @@ families:
     sub_skills: [func.quadratic.properties]
     sources: ["2023-05/31.1"]
     variants: ["prawda/fałsz: L(30) a suma z 30 dni, L(3) = 336"]
-    status: planned
+    status: implemented
   - id: seq.general_term_value
     title: "Wyrazy ciągu danego wzorem ogólnym"
     category: seq
@@ -704,7 +704,7 @@ families:
     sub_skills: [func.quadratic.formula, func.quadratic.extrema, func.transform.translation]
     sources: ["diag-2024-12/12.1", "diag-2024-12/12.2", "diag-2024-12/12.3"]
     variants: ["wierzchołek (3, 0) i punkt (0, -9): przedział monotoniczności, dwa wzory, własności g(x) = f(x) - 1"]
-    status: planned
+    status: implemented
   - id: func.logarithmic_function_properties
     title: "Własności funkcji logarytmicznej"
     category: func_other
