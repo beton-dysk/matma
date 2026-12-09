@@ -1,0 +1,670 @@
+# Matura podstawowa z matematyki, termin główny, maj 2026 (formuła 2023, arkusz MMAP-P0-100-A, wersja A).
+# Answers are the key of version A. Closed answers: a label ("B"); true_false: [first, second] with P/F;
+# matching: a mapping or a list of labels. `solve_rate` is null: the CKE keys do not publish it.
+exam: "2026-05"
+title: "Matura 2026 (maj), poziom podstawowy, formuła 2023"
+sources:
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Matematyka/poziom_podstawowy/MMAP-P0-100-A-2605-arkusz.pdf"
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne/2026/Matematyka/poziom_podstawowy/MMAP-P0-100-2605-zasady.pdf"
+tasks:
+  - number: "1"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.powers_roots_laws
+    skills: {main: [real.roots.operations, real.powers.integer_exponent], sub: [sp.fractions.multiply_divide]}
+    statement: 'Liczba $\sqrt{\dfrac{25}{8}\cdot 2}+2^{-1}$ jest równa:'
+    choices:
+      - {label: "A", latex: '1'}
+      - {label: "B", latex: '2'}
+      - {label: "C", latex: '3'}
+      - {label: "D", latex: '4'}
+    figure: null
+    answer: "C"
+    key:
+      - "Pod pierwiastkiem: 25/8 · 2 = 25/4, więc pierwiastek to 5/2."
+      - "2^(-1) = 1/2, suma 5/2 + 1/2 = 3."
+    solve_rate: null
+  - number: "2"
+    points: 1
+    format: choice
+    category: real
+    types: [word_problem]
+    family: real.compound_interest
+    skills: {main: [real.percent.compound], sub: [real.percent.calculations]}
+    statement: 'Klient wpłacił do banku $10\,000$ zł na lokatę dwuletnią. Po każdym rocznym okresie oszczędzania bank dolicza odsetki w wysokości $6\%$ od kwoty bieżącego kapitału znajdującego się na lokacie – zgodnie z procentem składanym. Po dwóch latach oszczędzania łączna wartość doliczonych odsetek na tej lokacie (bez uwzględniania podatków) jest równa:'
+    choices:
+      - {label: "A", latex: '1200\ \text{zł}'}
+      - {label: "B", latex: '1236\ \text{zł}'}
+      - {label: "C", latex: '1836\ \text{zł}'}
+      - {label: "D", latex: '3600\ \text{zł}'}
+    figure: null
+    answer: "B"
+    key:
+      - "Po dwóch latach kapitał to 10 000 · 1,06^2 = 11 236 zł."
+      - "Odsetki: 11 236 - 10 000 = 1236 zł (po pierwszym roku 600 zł, po drugim 636 zł)."
+    solve_rate: null
+  - number: "3"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.powers_roots_laws
+    skills: {main: [real.powers.rational_exponent, real.roots.operations], sub: []}
+    statement: 'Liczba $\sqrt{5\sqrt{5}}$ jest równa:'
+    choices:
+      - {label: "A", latex: '5^{\frac{1}{4}}'}
+      - {label: "B", latex: '5^{\frac{1}{2}}'}
+      - {label: "C", latex: '5^{\frac{3}{4}}'}
+      - {label: "D", latex: '5'}
+    figure: null
+    answer: "C"
+    key:
+      - "5√5 = 5^1 · 5^(1/2) = 5^(3/2)."
+      - "√(5^(3/2)) = 5^(3/4)."
+    solve_rate: null
+  - number: "4"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.log_value
+    skills: {main: [real.log.properties], sub: [real.log.definition]}
+    statement: 'Liczba $\log_8 4-\log_8 32$ jest równa:'
+    choices:
+      - {label: "A", latex: '(-2)'}
+      - {label: "B", latex: '(-1)'}
+      - {label: "C", latex: '1'}
+      - {label: "D", latex: '2'}
+    figure: null
+    answer: "B"
+    key:
+      - "log_8 4 - log_8 32 = log_8 (4/32) = log_8 (1/8)."
+      - "log_8 (1/8) = -1."
+    solve_rate: null
+  - number: "5"
+    points: 1
+    format: true_false
+    category: real
+    types: []
+    family: real.powers_divisibility_digits
+    skills: {main: [real.powers.integer_exponent], sub: [real.notation.scientific, real.numbers.arithmetic]}
+    statement: 'Oceń prawdziwość stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F, jeśli jest fałszywe. 1. Liczba naturalna $4^{12}\cdot 5^{24}$ jest podzielna przez $20$. 2. Liczba naturalna $4^{12}\cdot 5^{24}$ jest w zapisie dziesiętnym liczbą 25-cyfrową.'
+    choices: []
+    figure: null
+    answer: ["P", "P"]
+    key:
+      - "4^12 = 2^24, więc 4^12 · 5^24 = 2^24 · 5^24 = 10^24."
+      - "10^24 dzieli się przez 20 (10^24 = 20 · 5 · 10^22): P."
+      - "10^24 to jedynka z 24 zerami, czyli liczba 25-cyfrowa: P."
+    solve_rate: null
+  - number: "6"
+    points: 1
+    format: choice
+    category: expr
+    types: []
+    family: expr.short_mult_expression
+    skills: {main: [expr.short_mult.square], sub: [real.roots.short_mult]}
+    statement: 'Wartość wyrażenia $x^2+10x+25$ dla $x=\sqrt{2}-5$ jest równa:'
+    choices:
+      - {label: "A", latex: '2'}
+      - {label: "B", latex: '\sqrt{2}'}
+      - {label: "C", latex: '2-20\sqrt{2}'}
+      - {label: "D", latex: '62-10\sqrt{2}'}
+    figure: null
+    answer: "A"
+    key:
+      - "x^2 + 10x + 25 = (x + 5)^2."
+      - "x + 5 = √2, więc wartość wyrażenia to (√2)^2 = 2."
+    solve_rate: null
+  - number: "7"
+    points: 2
+    format: proof
+    category: real
+    types: [proof]
+    family: real.divisibility_proof
+    skills: {main: [real.divisibility.proofs], sub: [expr.factor.common_factor]}
+    statement: 'Wykaż, że dla każdej liczby całkowitej $n$ liczba $7n^2+21n$ jest podzielna przez $14$.'
+    choices: []
+    figure: null
+    answer: "Dowód: 7n^2 + 21n = 7n(n + 3); liczba n(n + 3) jest parzysta (jedna z liczb n, n + 3 jest parzysta), więc 7n(n + 3) dzieli się przez 7 · 2 = 14."
+    key:
+      - "Sposób I: liczba jest podzielna przez 7 jako suma liczb podzielnych przez 7; jest parzysta jako suma dwóch liczb o tej samej parzystości (n parzyste: obie składniki parzyste, n nieparzyste: obie nieparzyste); 2 i 7 są względnie pierwsze, więc dzieli się przez 14 (1 pkt za jedną z podzielności, 2 pkt za całość)."
+      - "Sposób II: 7n^2 + 21n = 7n(n + 3); jedna z liczb n, n + 3 jest parzysta, więc iloczyn dzieli się przez 7 · 2 = 14."
+      - "Sposób III: n = 2k daje 14(2k^2 + 3k), n = 2k + 1 daje 14(2k^2 + 5k + 2)."
+    solve_rate: null
+  - number: "8"
+    points: 1
+    format: choice
+    category: eq
+    types: []
+    family: eq.factored_roots
+    skills: {main: [eq.polynomial.factored], sub: [eq.linear.solutions]}
+    statement: 'Dane jest równanie $3(x+3)(x-m)(2x+4)=0$, gdzie $x$ jest niewiadomą, natomiast $m$ jest pewną liczbą rzeczywistą. Suma wszystkich rozwiązań tego równania jest równa $0$. Liczba $m$ jest równa:'
+    choices:
+      - {label: "A", latex: '(-7)'}
+      - {label: "B", latex: '2'}
+      - {label: "C", latex: '5'}
+      - {label: "D", latex: '7'}
+    figure: null
+    answer: "C"
+    key:
+      - "Rozwiązania: x = -3, x = m, x = -2 (z 2x + 4 = 0)."
+      - "Suma: -3 + m - 2 = 0, więc m = 5 (wtedy trzy różne rozwiązania, więc suma jest poprawnie policzona)."
+    solve_rate: null
+  - number: "9"
+    points: 1
+    format: choice
+    category: eq
+    types: []
+    family: eq.rational_proportion
+    skills: {main: [eq.rational.equations, eq.transform.proportion], sub: [expr.rational.domain]}
+    statement: 'Rozwiązaniem równania $\dfrac{x+2}{3x-1}=\dfrac{2}{5}$ jest liczba:'
+    choices:
+      - {label: "A", latex: '\dfrac{1}{3}'}
+      - {label: "B", latex: '\dfrac{8}{11}'}
+      - {label: "C", latex: '3'}
+      - {label: "D", latex: '12'}
+    figure: null
+    answer: "D"
+    key:
+      - "Dziedzina: x ≠ 1/3."
+      - "Mnożenie na krzyż: 5(x + 2) = 2(3x - 1), czyli 5x + 10 = 6x - 2, stąd x = 12."
+      - "x = 12 należy do dziedziny (3x - 1 = 35 ≠ 0)."
+    solve_rate: null
+  - number: "10"
+    points: 2
+    format: open
+    category: eq
+    types: []
+    family: eq.quadratic_inequality
+    skills: {main: [eq.quadratic.inequality], sub: [eq.quadratic.formula, real.sets.intervals]}
+    statement: 'Rozwiąż nierówność $3x^2+4x\ge 6x+8$. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "x ∈ (-∞; -4/3⟩ ∪ ⟨2; +∞)"
+    key:
+      - "Postać standardowa: 3x^2 - 2x - 8 ≥ 0, czyli (3x + 4)(x - 2) ≥ 0."
+      - "Pierwiastki: x1 = -4/3, x2 = 2 (1 pkt); Δ = 4 + 96 = 100."
+      - "Parabola ma ramiona w górę, wartości nieujemne na zewnątrz pierwiastków: x ∈ (-∞; -4/3⟩ ∪ ⟨2; +∞) (2 pkt)."
+    solve_rate: null
+  - number: "11"
+    points: 2
+    format: open
+    category: sys
+    types: [word_problem]
+    family: sys.system_from_text
+    skills: {main: [sys.linear.percent_problems, sys.linear.word_problems], sub: [real.percent.calculations]}
+    statement: 'Na przedstawienie w pewnym teatrze sprzedawano bilety według cennika: bilet normalny – $35$ zł, bilet ulgowy – $25$ zł. Na to przedstawienie sprzedano łącznie $200$ biletów. Po opłaceniu kosztów związanych z organizacją przedstawienia w wysokości $25\%$ wpływów ze sprzedaży biletów organizatorom pozostało $4665$ zł. Oblicz liczbę biletów ulgowych sprzedanych na to przedstawienie. Zapisz obliczenia.'
+    choices: []
+    figure: "Tabela cennika: Normalny 35 zł, Ulgowy 25 zł."
+    answer: "78 biletów ulgowych"
+    key:
+      - "x - liczba biletów normalnych, y - ulgowych: x + y = 200 oraz 0,75 · (35x + 25y) = 4665 (1 pkt)."
+      - "Wpływy: 4665 : 0,75 = 6220 zł, więc 35x + 25y = 6220."
+      - "Podstawienie x = 200 - y: 7000 - 10y = 6220, y = 78; x = 122 (2 pkt)."
+      - "Inna droga: gdyby wszystkie 200 biletów były ulgowe, wpływy byłyby 5000 zł; nadwyżka 1220 : 10 = 122 to liczba biletów normalnych, więc ulgowych 78."
+    solve_rate: null
+  - number: "12.1"
+    points: 2
+    format: open
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.graph.reading, func.basics.piecewise, func.basics.values], sub: []}
+    statement: 'Funkcja $f$ jest określona następująco: $f(x)=\begin{cases}x+2 & \text{dla } x\in\langle -4,2\rangle\\ -x+5 & \text{dla } x\in(2,5)\end{cases}$. Wykres funkcji $y=f(x)$ przedstawiono w kartezjańskim układzie współrzędnych. Uzupełnij zdania, wpisując odpowiednie liczby: 1. Rozwiązaniem równania $f(x)=3$ jest liczba ……… . 2. Największa wartość funkcji $f$ w przedziale $\langle 2,3\rangle$ jest równa ……… .'
+    choices: []
+    figure: "Wykres funkcji kawałkami liniowej: rosnący odcinek od (-4, -2) do (2, 4) oraz malejący odcinek od (2, 3) (otwarty koniec) do (5, 0) (koniec niezaznaczony)."
+    answer: "1. 1; 2. 4"
+    key:
+      - "f(x) = 3: x + 2 = 3 daje x = 1 ∈ ⟨-4; 2⟩; -x + 5 = 3 daje x = 2, ale 2 nie należy do drugiego przedziału (f(2) = 4), więc jedyne rozwiązanie to 1."
+      - "W przedziale ⟨2, 3⟩ funkcja f(2) = 4 (z pierwszej części), a dla x ∈ (2, 3⟩ wartości -x + 5 są mniejsze niż 3; największa wartość to 4."
+      - "Punktacja: po 1 pkt za każde zdanie."
+    solve_rate: null
+  - number: "12.2"
+    points: 2
+    format: open
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.graph.reading, func.graph.properties], sub: [real.sets.intervals]}
+    statement: 'Dla funkcji $f$ z zadania 12.1 uzupełnij zdania, wpisując odpowiednie przedziały: 1. Zbiorem wartości funkcji $f$ jest przedział ………………… . 2. Zbiorem wszystkich argumentów, dla których funkcja $f$ przyjmuje wartości większe od $1$, jest przedział ………………… .'
+    choices: []
+    figure: "Ten sam wykres co w zadaniu 12.1."
+    answer: "1. ⟨-2; 4⟩; 2. (-1; 4)"
+    key:
+      - "Najmniejsza wartość f(-4) = -2 (osiągana), największa f(2) = 4 (osiągana); druga część daje wartości z przedziału (0; 3), więc zbiór wartości to ⟨-2; 4⟩."
+      - "f(x) > 1: x + 2 > 1 daje x > -1 (w ⟨-4; 2⟩); -x + 5 > 1 daje x < 4 (w (2; 5)); razem (-1; 4)."
+      - "Punktacja: po 1 pkt za każde zdanie."
+    solve_rate: null
+  - number: "13.1"
+    points: 1
+    format: true_false
+    category: func_linear
+    types: [graph_reading]
+    family: func.linear_coefficients
+    skills: {main: [func.linear.coefficients, func.linear.properties], sub: [func.linear.graph]}
+    statement: 'Funkcja liniowa $f$ jest określona wzorem $f(x)=ax+b$, gdzie $a$ i $b$ są pewnymi liczbami rzeczywistymi. W kartezjańskim układzie współrzędnych przedstawiono fragment wykresu funkcji $f$. Każdy z punktów przecięcia wykresu funkcji $f$ z osiami układu współrzędnych ma obie współrzędne całkowite. Wykres funkcji $f$ jest nachylony do osi $Ox$ pod kątem o mierze $\alpha$ (zobacz rysunek). Oceń prawdziwość stwierdzeń. 1. Współczynnik $a$ we wzorze funkcji $f$ jest liczbą dodatnią. 2. Współczynnik $b$ we wzorze funkcji $f$ jest liczbą dodatnią.'
+    choices: []
+    figure: "Prosta malejąca przecinająca osie układu w punktach o współrzędnych całkowitych (ujemna rzędna punktu przecięcia z osią Oy, ujemna odcięta przecięcia z osią Ox); kąt α między prostą a dodatnim kierunkiem osi Ox jest rozwarty. Z klucza: tg α = -3/2, więc prosta ma nachylenie -3/2 (np. punkty (-2, 0) i (0, -3))."
+    answer: ["F", "F"]
+    key:
+      - "Prosta jest malejąca, więc a < 0: stwierdzenie 1 jest fałszywe."
+      - "Prosta przecina oś Oy poniżej początku układu, więc b < 0: stwierdzenie 2 jest fałszywe."
+      - "Odpowiedź jest poprawna tylko wtedy, gdy oba stwierdzenia są ocenione poprawnie (FF)."
+    solve_rate: null
+  - number: "13.2"
+    points: 1
+    format: choice
+    category: func_linear
+    types: [graph_reading]
+    family: func.linear_coefficients
+    skills: {main: [func.linear.properties, func.linear.coefficients], sub: [trig.angles.obtuse, func.linear.graph]}
+    statement: 'Dla funkcji $f$ z zadania 13.1 tangens kąta o mierze $\alpha$ jest równy:'
+    choices:
+      - {label: "A", latex: '\left(-\dfrac{3}{2}\right)'}
+      - {label: "B", latex: '\left(-\dfrac{2}{3}\right)'}
+      - {label: "C", latex: '\dfrac{2}{3}'}
+      - {label: "D", latex: '\dfrac{3}{2}'}
+    figure: "Ten sam wykres co w zadaniu 13.1."
+    answer: "A"
+    key:
+      - "Tangens kąta nachylenia prostej do osi Ox jest równy współczynnikowi kierunkowemu: tg α = a."
+      - "Z wykresu (przesunięcie o 2 w prawo odpowiada spadkowi o 3) a = -3/2, więc tg α = -3/2."
+    solve_rate: null
+  - number: "14"
+    points: 4
+    format: open
+    category: func_quadratic
+    types: []
+    family: func.quadratic_formula_from_graph
+    skills: {main: [func.quadratic.formula, func.quadratic.canonical], sub: [func.transform.translation, func.quadratic.properties]}
+    statement: 'W kartezjańskim układzie współrzędnych wykresem funkcji kwadratowej $f$ jest parabola o wierzchołku w punkcie $W=(3,-2)$. Funkcja kwadratowa $g$ jest określona za pomocą funkcji $f$ wzorem $g(x)=f(x+1)$. Jednym z miejsc zerowych funkcji $g$ jest liczba $0$. Wyznacz wzór funkcji $f$ w postaci ogólnej. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "f(x) = 1/2 x^2 - 3x + 5/2"
+    key:
+      - "f(x) = a(x - 3)^2 - 2 (1 pkt). Wykres g powstaje z wykresu f przez przesunięcie o 1 w lewo, więc wierzchołek g to (2, -2)."
+      - "Miejsce zerowe g równe 0 daje miejsce zerowe f równe 1 (g(0) = f(1) = 0) (1 pkt); drugie miejsce zerowe f to 5 (symetria względem x = 3)."
+      - "f(1) = 0: a · 4 - 2 = 0, więc a = 1/2 (3 pkt)."
+      - "Postać ogólna: f(x) = 1/2 (x - 3)^2 - 2 = 1/2 x^2 - 3x + 5/2 (4 pkt)."
+      - "Inna droga: f(x) = a(x - 1)(x - 5) i warunek f(3) = -2 daje a = 1/2; albo układ trzech równań na a, b, c."
+    solve_rate: null
+  - number: "15"
+    points: 3
+    format: open
+    category: seq
+    types: []
+    family: seq.geometric_property
+    skills: {main: [seq.geometric.mean], sub: [seq.arithmetic.general_term, eq.linear.solutions]}
+    statement: 'Ciąg $(a_n)$ jest określony wzorem $a_n=3n+5$ dla każdej liczby naturalnej $n\ge 1$. Trzywyrazowy ciąg $(a_1,\ a_9,\ a_k)$ jest geometryczny. Oblicz $k$. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "k = 41"
+    key:
+      - "a_1 = 8, a_9 = 32 (1 pkt)."
+      - "Własność ciągu geometrycznego: (a_9)^2 = a_1 · a_k, czyli 32^2 = 8 · a_k, stąd a_k = 128 (2 pkt). Wyrazy ciągu geometrycznego: (8, 32, 128), iloraz 4."
+      - "3k + 5 = 128, więc k = 41 (3 pkt)."
+    solve_rate: null
+  - number: "16"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.arithmetic_property
+    skills: {main: [seq.arithmetic.general_term], sub: [eq.linear.solutions]}
+    statement: 'Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\ge 1$. W tym ciągu $a_1=1$ oraz $a_5=17$. Dziewiąty wyraz ciągu $(a_n)$ jest równy:'
+    choices:
+      - {label: "A", latex: '29'}
+      - {label: "B", latex: '33'}
+      - {label: "C", latex: '34'}
+      - {label: "D", latex: '37'}
+    figure: null
+    answer: "B"
+    key:
+      - "a_5 = a_1 + 4r, więc 17 = 1 + 4r i r = 4."
+      - "a_9 = a_1 + 8r = 1 + 32 = 33 (równoważnie a_9 = 2a_5 - a_1)."
+    solve_rate: null
+  - number: "17"
+    points: 1
+    format: open
+    category: seq
+    types: []
+    family: seq.geometric_property
+    skills: {main: [seq.geometric.general_term], sub: [seq.geometric.mean]}
+    statement: 'Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\ge 1$. Wyrazy trzeci i szósty tego ciągu spełniają warunek $a_3\cdot a_6=18$. Uzupełnij zdanie: iloczyn $a_2\cdot a_7$ jest równy ……… .'
+    choices: []
+    figure: null
+    answer: "18"
+    key:
+      - "a_3 · a_6 = a_1 q^2 · a_1 q^5 = a_1^2 q^7 oraz a_2 · a_7 = a_1 q · a_1 q^6 = a_1^2 q^7."
+      - "Sumy wskaźników są równe (3 + 6 = 2 + 7), więc iloczyny są równe: 18."
+    solve_rate: null
+  - number: "18"
+    points: 1
+    format: choice
+    category: trig
+    types: []
+    family: trig.right_triangle_ratios
+    skills: {main: [trig.right.ratios], sub: [sp.geometry.pythagoras]}
+    statement: 'Dany jest trójkąt prostokątny $ABC$, w którym bok $AC$ jest przeciwprostokątną oraz $|BC|=2$ i $|AC|=2\sqrt{10}$. Oznaczmy kąt $BCA$ przez $\gamma$ (zobacz rysunek). Sinus kąta $\gamma$ jest równy:'
+    choices:
+      - {label: "A", latex: '\dfrac{1}{\sqrt{10}}'}
+      - {label: "B", latex: '\dfrac{1}{3}'}
+      - {label: "C", latex: '\dfrac{3}{\sqrt{10}}'}
+      - {label: "D", latex: '\dfrac{\sqrt{10}}{\sqrt{11}}'}
+    figure: "Trójkąt prostokątny ABC z kątem prostym przy B; przeciwprostokątna AC; przyprostokątna BC ma długość 2; kąt γ przy wierzchołku C."
+    answer: "C"
+    key:
+      - "|AB|^2 = |AC|^2 - |BC|^2 = 40 - 4 = 36, więc |AB| = 6."
+      - "sin γ = |AB| / |AC| = 6 / (2√10) = 3/√10."
+    solve_rate: null
+  - number: "19"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.inscribed_central_angle
+    skills: {main: [plan.circle.angles], sub: [plan.angles.relations]}
+    statement: 'Punkty $A$, $B$, $C$ oraz $D$ leżą na okręgu o środku w punkcie $O$. Punkt $B$ leży na krótszym łuku $AC$. Kąt $CDA$ ma miarę $50^\circ$, a kąt $COB$ ma miarę $30^\circ$ (zobacz rysunek). Miara kąta ostrego $BOA$ jest równa:'
+    choices:
+      - {label: "A", latex: '50^\circ'}
+      - {label: "B", latex: '60^\circ'}
+      - {label: "C", latex: '70^\circ'}
+      - {label: "D", latex: '100^\circ'}
+    figure: "Okrąg ze środkiem O i punktami A, B, C, D; punkt B na krótszym łuku AC; zaznaczony kąt wpisany CDA = 50° oraz kąt środkowy COB = 30°."
+    answer: "C"
+    key:
+      - "Kąt środkowy COA oparty na łuku AC (ten sam co kąt wpisany CDA) ma miarę 2 · 50° = 100°."
+      - "Punkt B leży na krótszym łuku AC, więc kąt BOA = kąt COA - kąt COB = 100° - 30° = 70°."
+    solve_rate: null
+  - number: "20"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.similarity_scale
+    skills: {main: [plan.similarity.thales, plan.similarity.criteria], sub: [eq.transform.proportion]}
+    statement: 'Na płaszczyźnie dane są cztery proste: $k$, $l$, $m$ oraz $n$. Proste $k$ oraz $l$ są równoległe. Prosta $m$ przecina proste $k$ oraz $l$ w punktach – odpowiednio – $A$ oraz $C$. Prosta $n$ przecina proste $k$ oraz $l$ w punktach – odpowiednio – $D$ oraz $B$. Odcinki $AC$ i $BD$ przecinają się w punkcie $O$. Ponadto $|OA|=12$, $|OB|=6$ oraz $|OC|=8$ (zobacz rysunek). Odcinek $OD$ ma długość:'
+    choices:
+      - {label: "A", latex: '4'}
+      - {label: "B", latex: '9'}
+      - {label: "C", latex: '10'}
+      - {label: "D", latex: '16'}
+    figure: "Dwie proste równoległe k i l oraz dwie przecinające je proste m i n przecinające się w punkcie O między k i l; A, D na prostej k, C, B na prostej l; |OA| = 12, |OB| = 6, |OC| = 8."
+    answer: "B"
+    key:
+      - "Trójkąty OAD i OCB są podobne (kąty naprzemianległe przy prostych równoległych i kąty wierzchołkowe)."
+      - "|OA| / |OC| = |OD| / |OB|, czyli 12/8 = |OD|/6, stąd |OD| = 9."
+    solve_rate: null
+  - number: "21"
+    points: 2
+    format: proof
+    category: plan
+    types: [proof]
+    family: plan.angle_bisector_theorem
+    skills: {main: [plan.triangle.bisector, plan.proofs.geometric], sub: [trig.laws.area, plan.area.triangle]}
+    statement: 'Dany jest trójkąt $KLM$, w którym $|KM|=a$ oraz $|LM|=b$. Dwusieczna kąta $LMK$ przecina bok $KL$ w punkcie $N$ (zobacz rysunek). Wykaż, że stosunek pola trójkąta $KNM$ do pola trójkąta $NLM$ jest równy $\dfrac{a}{b}$.'
+    choices: []
+    figure: "Trójkąt KLM z |KM| = a, |LM| = b; odcinek MN to dwusieczna kąta LMK, N leży na boku KL."
+    answer: "Dowód: z |∠KMN| = |∠NML| = α mamy P(KNM) : P(NLM) = (1/2 · a · |MN| · sin α) : (1/2 · b · |MN| · sin α) = a/b."
+    key:
+      - "Sposób I: |∠LMK| = 2α, dwusieczna daje |∠KMN| = |∠LMN| = α."
+      - "P(KNM) = 1/2 · a · |MN| · sin α oraz P(NLM) = 1/2 · b · |MN| · sin α (1 pkt)."
+      - "Iloraz pól to a/b po skróceniu 1/2, |MN| i sin α (2 pkt)."
+      - "Sposób II: punkt N jest równoodległy od ramion kąta, więc wysokości trójkątów KNM i NLM poprowadzone z N są równe d; P(KNM)/P(NLM) = (1/2 · a · d)/(1/2 · b · d) = a/b."
+      - "Sposób III: z wysokością h z M na KL: P(KNM)/P(NLM) = |KN|/|NL|, a z twierdzenia o dwusiecznej |KN|/|NL| = a/b."
+    solve_rate: null
+  - number: "22"
+    points: 1
+    format: open
+    category: plan
+    types: []
+    family: plan.inscribed_equilateral_triangle
+    skills: {main: [plan.circle.incircle_circumcircle, plan.polygon.regular], sub: [trig.laws.sine]}
+    statement: 'W okrąg $\mathcal{O}$ o promieniu $9\sqrt{3}$ wpisano trójkąt równoboczny $\mathcal{T}$. Uzupełnij zdanie: bok trójkąta $\mathcal{T}$ ma długość ……… .'
+    choices: []
+    figure: null
+    answer: "27"
+    key:
+      - "Promień okręgu opisanego na trójkącie równobocznym o boku a to R = a√3/3 (R = 2/3 wysokości)."
+      - "a = R · 3/√3 = R√3 = 9√3 · √3 = 27."
+      - "Inna droga: twierdzenie sinusów a / sin 60° = 2R daje a = 2 · 9√3 · √3/2 = 27."
+    solve_rate: null
+  - number: "23"
+    points: 1
+    format: choice
+    category: trig
+    types: []
+    family: trig.pythagorean_simplify
+    skills: {main: [trig.identities.tangent, trig.identities.simplify], sub: [eq.linear.solutions]}
+    statement: 'Kąt $\alpha$ jest ostry i spełnia warunek $\dfrac{3\sin\alpha+4\cos\alpha}{4\cos\alpha}=6$. Tangens kąta $\alpha$ jest równy:'
+    choices:
+      - {label: "A", latex: '\dfrac{5}{8}'}
+      - {label: "B", latex: '\dfrac{8}{3}'}
+      - {label: "C", latex: '\dfrac{32}{5}'}
+      - {label: "D", latex: '\dfrac{20}{3}'}
+    figure: null
+    answer: "D"
+    key:
+      - "Rozdzielamy ułamek: 3 sin α / (4 cos α) + 1 = 6, czyli (3/4) tg α = 5."
+      - "tg α = 20/3."
+    solve_rate: null
+  - number: "24.1"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.right_triangle_properties
+    skills: {main: [coord.figures.polygons, coord.segment.length], sub: [plan.area.triangle]}
+    statement: 'W kartezjańskim układzie współrzędnych punkty $A=(0,-3)$, $B=(2,1)$ oraz $C=(0,2)$ są wierzchołkami trójkąta prostokątnego. Pole trójkąta $ABC$ jest równe:'
+    choices:
+      - {label: "A", latex: '3'}
+      - {label: "B", latex: '5'}
+      - {label: "C", latex: '6'}
+      - {label: "D", latex: '10'}
+    figure: null
+    answer: "B"
+    key:
+      - "Punkty A i C leżą na osi Oy, |AC| = 5; wysokość z B na oś Oy to odległość B od osi, równa 2."
+      - "P = 1/2 · 5 · 2 = 5."
+    solve_rate: null
+  - number: "24.2"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.right_triangle_properties
+    skills: {main: [coord.segment.midpoint, coord.figures.properties], sub: [plan.circle.incircle_circumcircle]}
+    statement: 'Dla trójkąta z zadania 24.1 środek okręgu opisanego na trójkącie $ABC$ ma współrzędne:'
+    choices:
+      - {label: "A", latex: '\left(\dfrac{2}{3},\,0\right)'}
+      - {label: "B", latex: '\left(-\dfrac{1}{2},\,0\right)'}
+      - {label: "C", latex: '\left(0,\,-\dfrac{2}{3}\right)'}
+      - {label: "D", latex: '\left(0,\,-\dfrac{1}{2}\right)'}
+    figure: null
+    answer: "D"
+    key:
+      - "Kąt prosty jest przy wierzchołku B (BA · BC = (-2)(-2) + (-4)(1) = 0)."
+      - "Środek okręgu opisanego na trójkącie prostokątnym to środek przeciwprostokątnej AC: ((0 + 0)/2, (-3 + 2)/2) = (0, -1/2)."
+    solve_rate: null
+  - number: "25"
+    points: 1
+    format: true_false
+    category: coord
+    types: []
+    family: coord.circle_equation
+    skills: {main: [coord.circle.equation], sub: [coord.segment.length]}
+    statement: 'W kartezjańskim układzie współrzędnych dany jest okrąg $\mathcal{O}$ o środku w punkcie $S=(1,-3)$ i o promieniu $5$. Oceń prawdziwość stwierdzeń. 1. Punkt $A=(4,-7)$ leży na okręgu $\mathcal{O}$. 2. Okrąg $\mathcal{O}$ jest określony równaniem $(x-1)^2+(y+3)^2=5$.'
+    choices: []
+    figure: null
+    answer: ["P", "F"]
+    key:
+      - "|SA|^2 = (4 - 1)^2 + (-7 + 3)^2 = 9 + 16 = 25 = r^2, więc A leży na okręgu: P."
+      - "Równanie okręgu ma po prawej stronie r^2 = 25, a nie 5: F."
+    solve_rate: null
+  - number: "26"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.line_relations
+    skills: {main: [coord.line.parallel, coord.line.equations], sub: [func.linear.formula]}
+    statement: 'W kartezjańskim układzie współrzędnych dana jest prosta $k$ o równaniu $y=-\dfrac{1}{3}x+2$. Prosta $l$ jest równoległa do prostej $k$ i przechodzi przez punkt $(2,-2)$. Prosta $l$ przecina oś $Oy$ w punkcie:'
+    choices:
+      - {label: "A", latex: '(0,-3)'}
+      - {label: "B", latex: '\left(0,-\dfrac{1}{2}\right)'}
+      - {label: "C", latex: '(0,-1)'}
+      - {label: "D", latex: '\left(0,-\dfrac{4}{3}\right)'}
+    figure: null
+    answer: "D"
+    key:
+      - "Prosta l ma ten sam współczynnik kierunkowy: y = -1/3 x + b."
+      - "Punkt (2, -2): -2 = -2/3 + b, więc b = -4/3. Punkt przecięcia z osią Oy: (0, -4/3)."
+    solve_rate: null
+  - number: "27"
+    points: 2
+    format: open
+    category: stereo
+    types: []
+    family: stereo.pyramid_regular_trig
+    skills: {main: [stereo.pyramid.angles, stereo.pyramid.volume_area], sub: [trig.right.special_angles, plan.polygon.regular]}
+    statement: 'Dany jest ostrosłup prawidłowy czworokątny, w którym przekątna podstawy ma długość $8\sqrt{3}$. Krawędź boczna tego ostrosłupa jest nachylona do płaszczyzny podstawy pod kątem $30^\circ$. Oblicz objętość tego ostrosłupa. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "V = 128"
+    key:
+      - "Rzut krawędzi bocznej na podstawę to połowa przekątnej podstawy, 4√3; wysokość H = 4√3 · tg 30° = 4 (1 pkt)."
+      - "Bok podstawy a = 8√3/√2 = 4√6, pole podstawy P = a^2 = 96 (1 pkt)."
+      - "V = 1/3 · 96 · 4 = 128 (2 pkt)."
+    solve_rate: null
+  - number: "28"
+    points: 1
+    format: choice
+    category: stereo
+    types: []
+    family: stereo.solid_volume_ratio
+    skills: {main: [stereo.cone.measures, stereo.cylinder.measures], sub: []}
+    statement: 'Stożek i walec mają równe wysokości. Promień podstawy stożka jest dwa razy większy od promienia podstawy walca. Stosunek objętości stożka do objętości walca jest równy:'
+    choices:
+      - {label: "A", latex: '\dfrac{1}{12}'}
+      - {label: "B", latex: '\dfrac{1}{6}'}
+      - {label: "C", latex: '\dfrac{2}{3}'}
+      - {label: "D", latex: '\dfrac{4}{3}'}
+    figure: null
+    answer: "D"
+    key:
+      - "Walec: promień r, wysokość H, V_w = π r^2 H. Stożek: promień 2r, wysokość H, V_s = 1/3 π (2r)^2 H = 4/3 π r^2 H."
+      - "V_s : V_w = 4/3."
+    solve_rate: null
+  - number: "29"
+    points: 1
+    format: choice
+    category: comb
+    types: []
+    family: comb.rule_product_digits
+    skills: {main: [comb.rules.digits, comb.rules.product], sub: []}
+    statement: 'Wszystkich liczb naturalnych trzycyfrowych nieparzystych, w których zapisie dziesiętnym występują tylko cyfry $0, 1, 2, 3, 4, 5, 6$ (np.: $321$, $555$), jest:'
+    choices:
+      - {label: "A", latex: '6\cdot 7\cdot 3'}
+      - {label: "B", latex: '6\cdot 7\cdot 7'}
+      - {label: "C", latex: '7\cdot 7\cdot 3'}
+      - {label: "D", latex: '7\cdot 7\cdot 7'}
+    figure: null
+    answer: "A"
+    key:
+      - "Cyfra setek: 1–6, czyli 6 możliwości (nie 0)."
+      - "Cyfra dziesiątek: 0–6, czyli 7 możliwości."
+      - "Cyfra jedności musi być nieparzysta: 1, 3, 5, czyli 3 możliwości. Razem 6 · 7 · 3."
+    solve_rate: null
+  - number: "30"
+    points: 2
+    format: open
+    category: prob
+    types: []
+    family: prob.classical_two_draws
+    skills: {main: [prob.classical.two_stage, prob.classical.definition], sub: [real.divisibility.remainders, comb.rules.product]}
+    statement: 'Dane są dwa zbiory cyfr: $X=\{1,3,5,7,9\}$ oraz $Y=\{0,2,4,6,8\}$. Losujemy jedną cyfrę ze zbioru $X$, a następnie losujemy jedną cyfrę ze zbioru $Y$. Następnie zapisujemy liczbę dwucyfrową w ten sposób, że cyfra wylosowana ze zbioru $X$ jest cyfrą dziesiątek, a cyfra wylosowana ze zbioru $Y$ jest cyfrą jedności tej liczby dwucyfrowej. Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na tym, że otrzymana w ten sposób liczba dwucyfrowa będzie podzielna przez $6$. Zapisz obliczenia.'
+    choices: []
+    figure: null
+    answer: "P(A) = 9/25"
+    key:
+      - "|Ω| = 5 · 5 = 25 (1 pkt za podanie lub wypisanie zdarzeń elementarnych)."
+      - "Liczba parzysta (cyfra jedności ze zbioru Y), więc podzielność przez 6 wymaga podzielności przez 3: suma cyfr dzieli się przez 3."
+      - "Sprzyjające liczby: 12, 18, 30, 36, 54, 72, 78, 90, 96, czyli |A| = 9."
+      - "P(A) = 9/25 (2 pkt)."
+    solve_rate: null
+  - number: "31"
+    points: 1
+    format: true_false
+    category: prob
+    types: [graph_reading]
+    family: prob.mean_median_diagram
+    skills: {main: [prob.stats.mean, prob.stats.median], sub: [func.graph.reading]}
+    statement: 'Nauczyciel matematyki po każdym sprawdzianie porównuje wyniki uzyskane przez uczniów dwóch klas: klasy IV A oraz klasy IV B. Na dwóch diagramach przedstawiono wyniki sprawdzianu ze statystyki, jakie uzyskali uczniowie tych klas. Na osiach poziomych podano oceny, które uzyskali uczniowie tych klas, a na osiach pionowych podano liczbę uczniów, którzy otrzymali daną ocenę. Oceń prawdziwość stwierdzeń. 1. Średnia arytmetyczna ocen uzyskanych ze sprawdzianu ze statystyki przez uczniów klasy IV A jest równa średniej arytmetycznej ocen uzyskanych z tego sprawdzianu przez uczniów klasy IV B. 2. Mediana ocen uzyskanych ze sprawdzianu ze statystyki przez uczniów klasy IV A jest równa medianie ocen uzyskanych z tego sprawdzianu przez uczniów klasy IV B.'
+    choices: []
+    figure: "Dwa diagramy słupkowe (klasa IV A i klasa IV B): oś pozioma to oceny 1–6, oś pionowa (0–7) to liczba uczniów. Wysokości słupków nie dały się odczytać z tekstu arkusza; z klucza oba rozkłady mają równe średnie i równe mediany."
+    answer: ["P", "P"]
+    key:
+      - "Odczytujemy z diagramów liczby uczniów z każdą oceną i liczymy średnią ważoną oraz medianę dla obu klas."
+      - "Średnie ocen w obu klasach są równe: P. Mediany ocen w obu klasach są równe: P."
+      - "Odpowiedź jest poprawna tylko wtedy, gdy oba stwierdzenia są ocenione poprawnie (PP)."
+    solve_rate: null
+  - number: "32"
+    points: 1
+    format: choice
+    category: prob
+    types: []
+    family: prob.mean_property
+    skills: {main: [prob.stats.mean], sub: [prob.stats.weighted_mean]}
+    statement: 'Średnia arytmetyczna trzech liczb: $a, b, c$ jest równa $2$. Średnia arytmetyczna czterech liczb: $d, e, f, g$ jest równa $5{,}5$. Średnia arytmetyczna siedmiu liczb: $a, b, c, d, e, f, g$ jest równa:'
+    choices:
+      - {label: "A", latex: '3{,}5'}
+      - {label: "B", latex: '3{,}75'}
+      - {label: "C", latex: '4'}
+      - {label: "D", latex: '4{,}25'}
+    figure: null
+    answer: "C"
+    key:
+      - "a + b + c = 3 · 2 = 6 oraz d + e + f + g = 4 · 5,5 = 22."
+      - "Średnia siedmiu liczb: (6 + 22)/7 = 28/7 = 4."
+    solve_rate: null
+  - number: "33.1"
+    points: 1
+    format: choice
+    category: func_quadratic
+    types: [word_problem]
+    family: func.quadratic_in_context
+    skills: {main: [func.quadratic.applications, func.quadratic.factored], sub: [eq.quadratic.incomplete]}
+    statement: 'W chwili $t=0$ z poziomu ziemi wyrzucono piłeczkę pionowo do góry. Przyjmijmy, że wysokość $h$, na której znajduje się piłeczka w danej chwili $t$, jest określona wzorem $h(t)=-4{,}9t^2+14{,}7t$, gdzie czas $t$ jest wyrażony w sekundach i zmienia się od $0$ do chwili pierwszego uderzenia piłeczki o ziemię, a wysokość $h$ jest wyrażona w metrach i jest liczona względem poziomu ziemi. Wyrzucona piłeczka po raz pierwszy uderzy w ziemię w chwili:'
+    choices:
+      - {label: "A", latex: 't=1{,}5\ \text{s}'}
+      - {label: "B", latex: 't=2\ \text{s}'}
+      - {label: "C", latex: 't=2{,}5\ \text{s}'}
+      - {label: "D", latex: 't=3\ \text{s}'}
+    figure: null
+    answer: "D"
+    key:
+      - "Uderzenie w ziemię: h(t) = 0, czyli -4,9t(t - 3) = 0."
+      - "t = 0 (moment wyrzucenia) lub t = 3 s; piłeczka uderzy w ziemię w chwili t = 3 s."
+    solve_rate: null
+  - number: "33.2"
+    points: 1
+    format: choice
+    category: func_quadratic
+    types: [word_problem]
+    family: func.quadratic_in_context
+    skills: {main: [func.quadratic.extrema, func.quadratic.applications], sub: [func.quadratic.properties]}
+    statement: 'Dla piłeczki z zadania 33.1: wyrzucona piłeczka osiągnęła największą wysokość w chwili:'
+    choices:
+      - {label: "A", latex: 't=1{,}5\ \text{s}'}
+      - {label: "B", latex: 't=2\ \text{s}'}
+      - {label: "C", latex: 't=2{,}5\ \text{s}'}
+      - {label: "D", latex: 't=3\ \text{s}'}
+    figure: null
+    answer: "A"
+    key:
+      - "Największa wysokość jest w wierzchołku paraboli (ramiona w dół): t = -14,7 / (2 · (-4,9)) = 1,5 s."
+      - "Równoważnie: wierzchołek leży w połowie między miejscami zerowymi 0 i 3."
+    solve_rate: null

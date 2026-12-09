@@ -19,7 +19,7 @@ USER_AGENT = "Mozilla/5.0 (compatible; matma-corpus-fetch)"
 
 _BASE = "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacyjne"
 
-# name -> list of (file name, url). Only 2023-05 and 2024-05 are curated so far.
+# name -> list of (file name, url). The May main sessions 2023-2026 are curated.
 SOURCES: dict[str, list[tuple[str, str]]] = {
     "2023-05": [
         ("arkusz.pdf", f"{_BASE}/2023/Matematyka/poziom_podstawowy/MMAP-P0-100-2305.pdf"),
@@ -29,7 +29,6 @@ SOURCES: dict[str, list[tuple[str, str]]] = {
         ("arkusz.pdf", f"{_BASE}/2024/Matematyka/poziom_podstawowy/MMAP-P0-100-A-2405-arkusz.pdf"),
         ("zasady.pdf", f"{_BASE}/2024/Matematyka/poziom_podstawowy/MMAP-P0-100-2405-zasady.pdf"),
     ],
-    # Listed for later curation.
     "2025-05": [
         ("arkusz.pdf", f"{_BASE}/2025/Matematyka/poziom_podstawowy/MMAP-P0-100-A-2505-arkusz.pdf"),
         ("zasady.pdf", f"{_BASE}/2025/zasady_oceniania/MMAP-P0-100-2505-zasady.pdf"),

@@ -30,9 +30,11 @@ or a mapping, `open` and `proof` a short text.
 |---|---|---|
 | 2023-05 | `MMAP-P0-100-2305.pdf` | `MMAP-P0-100-2305-zasady.pdf` |
 | 2024-05 | `MMAP-P0-100-A-2405-arkusz.pdf` | `MMAP-P0-100-2405-zasady.pdf` |
+| 2025-05 | `MMAP-P0-100-A-2505-arkusz.pdf` | `MMAP-P0-100-2505-zasady.pdf` |
+| 2026-05 | `MMAP-P0-100-A-2605-arkusz.pdf` | `MMAP-P0-100-2605-zasady.pdf` |
 
 Only the standard `100` sheets (version A) are used, not the adapted `660` ones.
-`tools/cke_fetch.py` also lists the 2025 and 2026 sheets and the CKE task collection for later curation.
+`tools/cke_fetch.py` also lists the CKE task collection for later curation.
 
 ## Adding an exam
 
