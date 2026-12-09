@@ -9,7 +9,7 @@ from app.generator import checker, core, mistakes
 
 SEEDS = 200
 CATALOG = Path(__file__).resolve().parents[2] / "content" / "cke" / "families.yaml"
-PLACEHOLDER = re.compile(r"\{[a-z_]{3,}\}")  # `{expression}`; one-letter `^{x}` is LaTeX
+PLACEHOLDER = re.compile(r"(?<!\\begin)(?<!\\end)\{[a-z_]{3,}\}")  # `{expression}`; one-letter `^{x}` and `\begin{cases}` are LaTeX
 
 
 def _cases():
@@ -33,6 +33,8 @@ def test_every_seed_generates_a_checked_problem(family_id, variant, fmt):
             raw = next(c.label for c in problem.choices if c.correct)
         elif problem.answer.kind == "proof":
             raw = checker.proof_raw(list(range(len(problem.answer.criteria))))
+        elif problem.answer.kind == "parts":
+            raw = checker.parts_raw({part.label: part.answer.value for part in problem.answer.parts})
         else:
             raw = problem.answer.value
         assert checker.check_problem(problem, raw).correct, problem.statement
