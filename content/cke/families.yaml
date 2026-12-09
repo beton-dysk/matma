@@ -134,7 +134,7 @@ families:
     sub_skills: [func.linear.graph, eq.linear.inequality]
     sources: ["2023-05/13", "2024-05/12", "2025-05/13", "2026-05/13.1", "2026-05/13.2", "diag-2024-12/11"]
     variants: ["znaki a i b z wykresu", "warunek na parametr k, dla którego funkcja jest malejąca", "brak miejsca zerowego dla parametru w współczynniku kierunkowym", "znaki a i b z wykresu o całkowitych punktach przecięcia z osiami", "tangens kąta nachylenia prostej do osi Ox jako współczynnik kierunkowy"]
-    status: planned
+    status: implemented
   - id: func.linear_formula_conditions
     title: "Wzór funkcji liniowej z warunku na miejsce zerowe"
     category: func_linear
@@ -144,7 +144,7 @@ families:
     sub_skills: [eq.linear.solutions]
     sources: ["2024-05/13", "trial-2026-03/10"]
     variants: ["wspólne miejsce zerowe dwóch funkcji liniowych"]
-    status: planned
+    status: implemented
   - id: func.quadratic_symmetry
     title: "Symetria paraboli: wierzchołek, miejsca zerowe, równe wartości"
     category: func_quadratic
@@ -594,7 +594,7 @@ families:
     sub_skills: [eq.linear.solutions]
     sources: ["diag-2023-12/10", "2019-05/7"]
     variants: ["wzór z ułamkami, dwa stwierdzenia prawda/fałsz"]
-    status: planned
+    status: implemented
   - id: func.exponential_value
     title: "Wartość funkcji wykładniczej w kontekście"
     category: func_other
@@ -604,7 +604,7 @@ families:
     sub_skills: [func.basics.values, real.powers.rational_exponent]
     sources: ["diag-2023-12/12"]
     variants: ["stygnięcie naparu T(x) = 78 · 2^(-0,05x) + 22 po 20 minutach"]
-    status: planned
+    status: implemented
   - id: seq.sum_formula_terms
     title: "Wyrazy ciągu z wzoru na sumę początkowych wyrazów"
     category: seq
@@ -714,7 +714,7 @@ families:
     sub_skills: [func.basics.values]
     sources: ["diag-2024-12/13"]
     variants: ["f(x) = log_6 x: wartość dla 36 i monotoniczność"]
-    status: planned
+    status: implemented
   - id: trig.cos_from_sin_obtuse
     title: "Cosinus kąta rozwartego ze znanego sinusa"
     category: trig
@@ -804,7 +804,7 @@ families:
     sub_skills: [sp.proportions.direct]
     sources: ["trial-2026-03/13"]
     variants: ["tabela z dwiema parami (18, 9) i (24, a)"]
-    status: planned
+    status: implemented
   - id: seq.arithmetic_sum_recursive
     title: "Suma początkowych wyrazów ciągu danego rekurencyjnie"
     category: seq

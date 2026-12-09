@@ -207,7 +207,9 @@ def test_student_can_open_hint_check_and_see_feedback(tutor, student, key):
     ok(tutor.get(f"{base}/podobne", params={"klucz": key}), allowed=(200, 303))
 
 
-def test_student_worksheet_flow_and_profile(tutor, student, connection):
+def test_student_worksheet_flow_and_profile(tutor, student, connection, monkeypatch):
+    # One answer check per family: the flow must not depend on the per-minute production limit.
+    monkeypatch.setattr("app.routes.student_portal.CHECKS_PER_MINUTE", 10_000)
     student_id, token = student
     keys = [f"{item.id}|{item.variants[0]}|3|{item.formats[0]}" for item in core.all_families()]
     redirect(tutor.post("/generator/zapisz", data={"title": "Ćwiczenia", "key": keys, "uczen": str(student_id)}))

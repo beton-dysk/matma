@@ -4,9 +4,10 @@ from __future__ import annotations
 import sympy
 from sympy import Integer, Interval, Rational, S
 
-from app.generator import answers, figures, render
+from app.generator import answers, figures, mistakes, render
 from app.generator.core import Bounds, Ctx, Draft, family
 from app.generator.compare import X
+from app.generator.mistakes import Candidate
 
 # --- shared helpers --------------------------------------------------------------------------
 
@@ -623,4 +624,894 @@ def graph_transformations(ctx: Ctx) -> Draft:
         statement=fill(ctx.phrase(VERTICAL_INTRO), t=t), answer=answers.multi_part(parts), hints=hints,
         solution=solution, claims=[[claim_set, zeros], [claim_sum, 2 * p]],
         figure=_parabola_figure(a, p, q, p - d, p + d),
+    )
+
+
+# --- linear, exponential, logarithmic and inverse proportion functions (CKE tasks 10-13) -----
+
+LINEAR_SIGN_MIXED = mistakes.register(
+    "linear_sign_mixed", "pomylenie znaku współczynnika a ze znakiem wyrazu wolnego b", "func.linear.coefficients"
+)
+MONOTONICITY_REVERSED = mistakes.register(
+    "linear_monotonicity_reversed", "odwrócenie monotoniczności (a > 0 uznane za malejącą)", "func.linear.properties"
+)
+PARAMETER_NOT_FLIPPED = mistakes.register(
+    "parameter_inequality_not_flipped", "brak zmiany kierunku nierówności przy dzieleniu przez liczbę ujemną",
+    "eq.linear.inequality",
+)
+PARAMETER_SIGN = mistakes.register(
+    "linear_parameter_sign", "błąd znaku przy wyznaczaniu wartości parametru", "eq.linear.solutions"
+)
+SLOPE_RECIPROCAL_TG = mistakes.register(
+    "slope_reciprocal", "tangens kąta nachylenia zapisany jako odwrotność współczynnika kierunkowego",
+    "func.linear.coefficients",
+)
+TRIANGLE_AREA_NO_HALF = mistakes.register(
+    "triangle_area_no_half", "pole trójkąta prostokątnego obliczone bez czynnika ½", "plan.area.triangle"
+)
+ZERO_SIGN = mistakes.register("zero_sign", "błąd znaku miejsca zerowego", "eq.linear.solutions")
+ZERO_VS_INTERCEPT = mistakes.register(
+    "zero_vs_intercept", "pomylenie współczynnika kierunkowego z rzędną punktu przecięcia z osią Oy", "func.linear.graph"
+)
+CONSTANT_TERM_ONLY = mistakes.register(
+    "exponential_constant_only", "pominięcie składnika z potęgą we wzorze funkcji wykładniczej", "func.basics.values"
+)
+EXPONENT_SIGN_LOST = mistakes.register(
+    "exponent_sign_lost", "pominięcie minusa w wykładniku potęgi", "real.powers.integer_exponent"
+)
+POWER_TERM_ONLY = mistakes.register(
+    "exponential_power_term_only", "pominięcie stałego składnika we wzorze funkcji wykładniczej", "func.basics.values"
+)
+LOG_VALUE_AS_QUOTIENT = mistakes.register(
+    "log_value_as_quotient", "obliczenie logarytmu jako ilorazu liczby logarytmowanej i podstawy", "real.log.definition"
+)
+INVERSE_AS_DIRECT = mistakes.register(
+    "inverse_as_direct", "potraktowanie wielkości odwrotnie proporcjonalnych jak wprost proporcjonalnych",
+    "func.rational.inverse",
+)
+INVERSE_AS_DIFFERENCE = mistakes.register(
+    "inverse_as_difference", "przyjęcie stałej różnicy zamiast stałego iloczynu", "func.rational.inverse"
+)
+
+
+def _coef(coef, var: str) -> str:
+    coef = Rational(coef)
+    if coef == 1:
+        return var
+    if coef == -1:
+        return "-" + var
+    return render.latex(coef) + var
+
+
+def _lin(a, b, var: str = "x") -> str:
+    """`ax+b` as written in school notation (zero terms skipped)."""
+    parts = []
+    if Rational(a) != 0:
+        parts.append(_coef(a, var))
+    if Rational(b) != 0 or not parts:
+        parts.append(render.latex(Rational(b)))
+    return render.signed_sum(*parts)
+
+
+def _pick(ctx: Ctx, bank: tuple) -> object:
+    """One entry of a bank of tuples (the phrasing stream picks the index)."""
+    return bank[int(ctx.phrase([str(index) for index in range(len(bank))]))]
+
+
+def _rename(ctx: Ctx, *texts: str) -> tuple[str, ...]:
+    """The same texts with the function letter `f` replaced by a random one (for statements without numbers)."""
+    letter = ctx.phrase(["f", "g", "h", "p"])
+    return tuple(text.replace("$f$", f"${letter}$").replace("$f(", f"${letter}(") for text in texts)
+
+
+def _fill_all(text: str, **values) -> str:
+    for key, value in values.items():
+        text = text.replace("{" + key + "}", str(value))
+    return text
+
+
+def _letters(ctx: Ctx, correct: str, wrong: list[str]) -> tuple[str, list[tuple[str, str]]]:
+    unique = [text for text in dict.fromkeys(wrong) if text != correct]
+    if len(unique) < 3:
+        ctx.reject("not enough distinct wrong options")
+    pool = [(correct, True), *((text, False) for text in unique[:3])]
+    ctx.rng.shuffle(pool)
+    options = [("ABCD"[index], text) for index, (text, _) in enumerate(pool)]
+    return next(label for label, text in options if text == correct), options
+
+
+def _choice_answer(ctx: Ctx, question: str, correct: str, wrong: list[str]):
+    """A one-part answer with four options; returns the answer and the label of the correct one."""
+    label, options = _letters(ctx, correct, wrong)
+    part = answers.part("1", question, answers.with_choices(answers.choice(label), options))
+    return answers.multi_part([part], latex=rf"\text{{{label}}}:\ {correct}"), label
+
+
+def _tf_text(values: list[bool]) -> str:
+    return ", ".join("P" if value else "F" for value in values)
+
+
+def _tf_answer(question: str, values: list[bool], rows: list[str]):
+    part = answers.part("1", question, answers.true_false_part(values, rows))
+    return answers.multi_part([part], latex=_tf_text(values))
+
+
+def _line_figure(a, b, z=None) -> str:
+    """The graph of y = ax + b in a 12 x 12 view, with the axis intercepts marked."""
+    a, b = float(a), float(b)
+    points = [(0.0, b, "")]
+    if z is not None:
+        points.append((float(z), 0.0, ""))
+    return figures.coordinate_plane(
+        (-6, 6), (-6, 6), graphs=[lambda x: a * x + b], points=points, title="Wykres funkcji liniowej f"
+    )
+
+
+def _word(value, positive: str, negative: str) -> str:
+    return positive if value > 0 else negative
+
+
+def _ray(k0, left: bool) -> Interval:
+    return Interval.open(-sympy.oo, k0) if left else Interval.open(k0, sympy.oo)
+
+
+def _ray_latex(ray: Interval) -> str:
+    return render.interval(ray.start, ray.end, False, False)
+
+
+def _slope_disagreements(ray: sympy.Set, m, c, decreasing: bool, k0) -> Integer:
+    """How many sample values of k around k0 disagree between `ray` and the sign of m*k + c."""
+    wrong = 0
+    for k in (k0 - 3, k0 - 1, k0 - Rational(1, 2), k0, k0 + Rational(1, 2), k0 + 1, k0 + 3):
+        holds = (m * k + c < 0) if decreasing else (m * k + c > 0)
+        wrong += int(bool(ray.contains(k)) != holds)
+    return Integer(wrong)
+
+
+# --- func.linear_coefficients ----------------------------------------------------------------
+
+SIGNS_GRAPH_BANK = (
+    ("Funkcja liniowa $f$ jest określona wzorem $f(x)=ax+b$, gdzie $a$ i $b$ są pewnymi liczbami rzeczywistymi. "
+     "Na rysunku przedstawiono fragment wykresu funkcji $f$.", "Liczby $a$ oraz $b$ spełniają warunki:"),
+    ("Dana jest funkcja liniowa $f(x)=ax+b$, w której $a$ oraz $b$ są liczbami rzeczywistymi. Na rysunku narysowano "
+     "fragment jej wykresu.", "Znaki współczynników $a$ i $b$ są następujące:"),
+    ("Wykres funkcji liniowej $f$ o wzorze $f(x)=ax+b$ (gdzie $a,b\\in\\mathbb{R}$) przedstawiono na rysunku.",
+     "Dla współczynników $a$ i $b$ prawdziwe jest zestawienie:"),
+)
+PARAM_MONOTONE_BANK = (
+    ("Funkcja liniowa $f$ jest określona wzorem $f(x)={formula}$, gdzie $k\\in\\mathbb{R}$.",
+     "Funkcja $f$ jest {word} dla każdej liczby $k$ należącej do przedziału:"),
+    ("Dla każdej liczby rzeczywistej $k$ wzór $f(x)={formula}$ opisuje funkcję liniową $f$.",
+     "Funkcja $f$ jest {word} dla każdego $k$ z przedziału:"),
+    ("Wzór $f(x)={formula}$, gdzie $k\\in\\mathbb{R}$, określa funkcję liniową $f$.",
+     "Funkcja $f$ jest {word} wtedy i tylko wtedy, gdy $k$ należy do przedziału:"),
+)
+NO_ZERO_BANK = (
+    ("Funkcja liniowa $f$ jest określona wzorem $f(x)={formula}$.", "Funkcja $f$ nie ma miejsca zerowego dla $m$ równego:"),
+    ("Dana jest funkcja liniowa $f(x)={formula}$, gdzie $m$ jest parametrem.",
+     "Funkcja $f$ nie ma żadnego miejsca zerowego dla $m$ równego:"),
+    ("Wzór $f(x)={formula}$ opisuje funkcję liniową zależną od parametru $m$.",
+     "Funkcja $f$ nie ma miejsc zerowych, gdy $m$ jest równe:"),
+)
+INTEGER_SIGNS_PHRASES = (
+    "Funkcja liniowa $f$ jest określona wzorem $f(x)=ax+b$, gdzie $a$ i $b$ są pewnymi liczbami rzeczywistymi. "
+    "W kartezjańskim układzie współrzędnych przedstawiono fragment wykresu funkcji $f$. Każdy z punktów przecięcia "
+    "wykresu z osiami układu współrzędnych ma obie współrzędne całkowite.",
+    "Wykres funkcji liniowej $f(x)=ax+b$ (gdzie $a,b\\in\\mathbb{R}$) przecina osie układu współrzędnych w punktach "
+    "o współrzędnych całkowitych (zobacz rysunek).",
+    "Na rysunku przedstawiono fragment wykresu funkcji liniowej $f(x)=ax+b$. Punkty przecięcia wykresu z osiami "
+    "układu mają współrzędne całkowite.",
+)
+SIGN_ROWS = (
+    "Współczynnik ${letter}$ we wzorze funkcji $f$ jest liczbą {word}.",
+    "Liczba ${letter}$ we wzorze funkcji $f$ jest {word}.",
+)
+AREA_PHRASES = (
+    "Miejscem zerowym funkcji liniowej $f$ jest liczba ${z}$, a punkt przecięcia wykresu funkcji $f$ z osią $Oy$ ma "
+    "współrzędne $(0;\\ {b})$ (zobacz rysunek).",
+    "Wykres funkcji liniowej $f$ przecina oś $Ox$ w punkcie $({z};\\ 0)$, a oś $Oy$ w punkcie $(0;\\ {b})$ "
+    "(zobacz rysunek).",
+    "Funkcja liniowa $f$ ma miejsce zerowe ${z}$, a jej wykres przecina oś $Oy$ w punkcie $(0;\\ {b})$ (zobacz "
+    "rysunek).",
+)
+SLOPE_ROWS = (
+    "Współczynnik kierunkowy prostej, która jest wykresem funkcji $f$, jest równy ${a}$.",
+    "Wykres funkcji $f$ ma współczynnik kierunkowy równy ${a}$.",
+)
+AREA_ROWS = (
+    "Pole trójkąta ograniczonego osiami układu współrzędnych oraz wykresem funkcji $f$ jest równe ${s}$.",
+    "Trójkąt utworzony przez osie układu współrzędnych i wykres funkcji $f$ ma pole równe ${s}$.",
+)
+TANGENT_BANK = (
+    ("Funkcja liniowa $f$ ma wykres przedstawiony na rysunku. Każdy z punktów przecięcia wykresu z osiami układu ma "
+     "obie współrzędne całkowite. Wykres jest nachylony do osi $Ox$ pod kątem o mierze $\\alpha$.",
+     "Tangens kąta $\\alpha$ jest równy:"),
+    ("Na rysunku przedstawiono wykres funkcji liniowej $f$, który przecina osie układu w punktach o współrzędnych "
+     "całkowitych. Kąt nachylenia tego wykresu do osi $Ox$ ma miarę $\\alpha$.",
+     "Wtedy $\\operatorname{tg}\\alpha$ jest równy:"),
+    ("Wykres funkcji liniowej $f$ (zobacz rysunek) przecina osie układu współrzędnych w punktach o współrzędnych "
+     "całkowitych i tworzy z osią $Ox$ kąt $\\alpha$.", "Wartość $\\operatorname{tg}\\alpha$ wynosi:"),
+)
+JUDGE = "Oceń prawdziwość stwierdzeń."
+
+
+def _axes(ctx: Ctx) -> tuple[int, int, Rational]:
+    """Integer axis intercepts: the zero z, the intercept b and the slope a = -b/z."""
+    values = (-5, -4, -3, -2, -1, 1, 2, 3, 4, 5)
+    z, b = ctx.rng.choice(values), ctx.rng.choice(values)
+    return z, b, Rational(-b, z)
+
+
+def _signs_from_graph(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    a = rng.choice((-3, -2, -1, Rational(-1, 2), Rational(1, 2), 1, 2, 3))
+    b = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4))
+    options = [("a>0 \\text{ i } b>0", 1, 1), ("a>0 \\text{ i } b<0", 1, -1),
+               ("a<0 \\text{ i } b>0", -1, 1), ("a<0 \\text{ i } b<0", -1, -1)]
+    sa, sb = (1 if a > 0 else -1), (1 if b > 0 else -1)
+    label = next("ABCD"[index] for index, (_, x, y) in enumerate(options) if (x, y) == (sa, sb))
+    intro, question = _rename(ctx, *_pick(ctx, SIGNS_GRAPH_BANK))
+    part = answers.part("1", question, answers.with_choices(
+        answers.choice(label), [("ABCD"[index], text) for index, (text, _, _) in enumerate(options)]))
+    solution = [
+        f"Prosta jest {_word(a, 'rosnąca', 'malejąca')}, więc $a {_word(a, '>', '<')} 0$.",
+        f"Wykres przecina oś $Oy$ w punkcie $(0;\\ b)$ {_word(b, 'powyżej', 'poniżej')} początku układu "
+        f"współrzędnych, więc $b {_word(b, '>', '<')} 0$.",
+        f"Odpowiedź: {label}.",
+    ]
+    f = lambda x: Rational(a) * x + b  # noqa: E731
+    return Draft(
+        statement=intro, answer=answers.multi_part([part], latex=label),
+        hints=["Współczynnik $a$ decyduje o tym, czy funkcja rośnie, czy maleje.",
+               "Współczynnik $b$ to druga współrzędna punktu przecięcia wykresu z osią $Oy$."],
+        solution=solution,
+        claims=[((f(2) - f(0)) / 2, Rational(a)), (f(0), Integer(b))],
+        figure=_line_figure(a, b),
+    )
+
+
+def _monotone_parameter(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    m = rng.choice((-3, -2, 2, 3))
+    k0 = Rational(rng.choice((-5, -4, -3, -2, -1, 1, 2, 3, 4, 5)), abs(m))
+    c = -m * k0
+    d = rng.choice((-3, -2, -1, 1, 2, 3))
+    e = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4))
+    decreasing = rng.random() < 0.65
+    left = (m > 0) == decreasing
+    correct_ray = _ray(k0, left)
+    intercept = _lin(d, e, "k")
+    formula = f"({_lin(m, c, 'k')})x" + ("" if intercept.startswith("-") else "+") + intercept
+    word = "malejąca" if decreasing else "rosnąca"
+    intro, question = _pick(ctx, PARAM_MONOTONE_BANK)
+    correct = _ray_latex(correct_ray)
+    wrong = [_ray_latex(_ray(k0, not left)), _ray_latex(_ray(-k0, left)), _ray_latex(_ray(-k0, not left))]
+    answer, label = _choice_answer(ctx, _fill_all(question, word=word), correct, wrong)
+    sign = "<" if decreasing else ">"
+    solution = [
+        f"Funkcja liniowa jest {word}, gdy jej współczynnik kierunkowy jest {'ujemny' if decreasing else 'dodatni'}: "
+        f"${_lin(m, c, 'k')} {sign} 0$.",
+        f"Stąd ${_coef(m, 'k')} {sign} {render.latex(-c)}$"
+        + (", a dzielenie przez liczbę ujemną zmienia zwrot nierówności" if m < 0 else "")
+        + f", czyli $k {'<' if left else '>'} {render.latex(k0)}$.",
+        f"Odpowiedź: {label}, $k\\in {correct}$.",
+    ]
+    return Draft(
+        statement=_fill_all(intro, formula=formula), answer=answer,
+        hints=["Monotoniczność funkcji liniowej zależy od znaku współczynnika kierunkowego.",
+               "Zapisz nierówność na współczynnik przy $x$ i rozwiąż ją względem $k$."],
+        solution=solution, claims=[(_slope_disagreements(correct_ray, m, c, decreasing, k0), Integer(0))],
+    )
+
+
+def _no_zero(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    u = rng.choice((-2, -1, 1, 2))
+    m0 = rng.choice((-5, -4, -3, -2, -1, 1, 2, 3, 4, 5))
+    v = -u * m0
+    b = rng.choice((-6, -5, -4, -3, -2, 2, 3, 4, 5, 6))
+    slope = _lin(u, v, "m")
+    formula = f"({slope})x" + ("" if b < 0 else "+") + str(b)
+    wrong = [-m0, 0, v, m0 + rng.choice((-1, 1))]
+    correct = render.latex(m0)
+    intro, question = _pick(ctx, NO_ZERO_BANK)
+    answer, label = _choice_answer(ctx, question, correct, [render.latex(w) for w in wrong])
+    solution = [
+        "Funkcja liniowa nie ma miejsca zerowego, gdy jej współczynnik kierunkowy jest równy $0$, a wyraz wolny nie "
+        "jest równy $0$.",
+        f"${slope} = 0$, więc $m = {m0}$; wtedy $f(x) = {b}$ jest funkcją stałą różną od zera, bez miejsc zerowych.",
+        f"Odpowiedź: {label}, $m = {m0}$.",
+    ]
+    return Draft(
+        statement=_fill_all(intro, formula=formula), answer=answer,
+        hints=["Równanie $ax+b=0$ z $a=0$ i $b\\neq 0$ jest sprzeczne.", "Przyrównaj współczynnik przy $x$ do zera."],
+        solution=solution, claims=[(Integer(u * m0 + v), Integer(0))],
+    )
+
+
+def _integer_signs(ctx: Ctx) -> Draft:
+    z, b, a = _axes(ctx)
+    rng = ctx.rng
+    rows, values = [], []
+    for letter, actual in (("a", a), ("b", Rational(b))):
+        asked_positive = rng.random() < 0.5
+        word = "dodatnią" if asked_positive else "ujemną"
+        rows.append(ctx.phrase([_fill_all(t, letter=letter, word=word) for t in SIGN_ROWS]))
+        values.append((actual > 0) == asked_positive)
+    solution = [
+        f"Wykres przechodzi przez punkty $({z};\\ 0)$ i $(0;\\ {b})$, więc współczynnik kierunkowy jest równy "
+        f"$a = {render.frac(f'{b} - 0', f'0 - ({z})')} = {render.latex(a)}$.",
+        f"Prosta jest {_word(a, 'rosnąca', 'malejąca')}, więc $a {_word(a, '>', '<')} 0$.",
+        f"Punkt przecięcia z osią $Oy$ to $(0;\\ b)$, więc $b = {b}$ i $b {_word(b, '>', '<')} 0$.",
+        f"Odpowiedzi: {_tf_text(values)}.",
+    ]
+    return Draft(
+        statement=_rename(ctx, ctx.phrase(INTEGER_SIGNS_PHRASES) + " " + JUDGE)[0],
+        answer=_tf_answer(JUDGE, values, [_rename(ctx, row)[0] for row in rows]),
+        hints=["Współczynnik $a$ jest dodatni, gdy prosta rośnie, a ujemny, gdy maleje.",
+               "Współczynnik $b$ to druga współrzędna punktu przecięcia z osią $Oy$."],
+        solution=solution, claims=[(Rational(0 - b, z - 0), a), (Integer(1 if a > 0 else -1), Integer(1 if b * z < 0 else -1))],
+        figure=_line_figure(a, b, z),
+    )
+
+
+def _slope_and_area(ctx: Ctx) -> Draft:
+    z, b, a = _axes(ctx)
+    rng = ctx.rng
+    area = Rational(abs(z * b), 2)
+    slope_true, area_true = rng.random() < 0.5, rng.random() < 0.5
+    shown_a = a if slope_true else rng.choice((-a, 1 / a))
+    shown_s = area if area_true else rng.choice((2 * area, area + 1))
+    if (shown_a == a) != slope_true or (shown_s == area) != area_true:
+        ctx.reject("the false value equals the true one")
+    a_text = f"({render.latex(shown_a)})" if shown_a < 0 else render.latex(shown_a)
+    rows = [ctx.phrase([_fill_all(t, a=a_text) for t in SLOPE_ROWS]),
+            ctx.phrase([_fill_all(t, s=render.latex(shown_s)) for t in AREA_ROWS])]
+    values = [slope_true, area_true]
+    solution = [
+        f"Współczynnik kierunkowy: $a = \\frac{{y_2 - y_1}}{{x_2 - x_1}} = {render.frac(f'0 - ({b})', f'{z} - 0')} = {render.latex(a)}$: "
+        f"{'P' if slope_true else 'F'}.",
+        f"Trójkąt ma przyprostokątne długości ${abs(z)}$ i ${abs(b)}$, więc jego pole to "
+        f"$\\frac{{1}}{{2}} \\cdot {abs(z)} \\cdot {abs(b)} = {render.latex(area)}$: {'P' if area_true else 'F'}.",
+    ]
+    return Draft(
+        statement=_fill_all(ctx.phrase(AREA_PHRASES), z=z, b=b) + " " + JUDGE,
+        answer=_tf_answer(JUDGE, values, rows),
+        hints=["Współczynnik kierunkowy prostej przechodzącej przez dwa punkty to iloraz przyrostu $y$ przez przyrost $x$.",
+               "Trójkąt ograniczony osiami i prostą jest prostokątny; jego przyprostokątne to odcinki na osiach."],
+        solution=solution,
+        claims=[(Rational(0 - b, z - 0), a), (Rational(abs(z)) * abs(b) / 2, area)],
+        figure=_line_figure(a, b, z),
+    )
+
+
+def _tangent(ctx: Ctx) -> Draft:
+    z, b, a = _axes(ctx)
+    if abs(a) == 1:
+        ctx.reject("the options would repeat")
+    intro, question = _rename(ctx, *_pick(ctx, TANGENT_BANK))
+    answer, label = _choice_answer(
+        ctx, question, render.latex(a), [render.latex(-a), render.latex(1 / a), render.latex(-1 / a)]
+    )
+    solution = [
+        "Tangens kąta nachylenia prostej do osi $Ox$ jest równy współczynnikowi kierunkowemu prostej: "
+        "$\\operatorname{tg}\\alpha = a$.",
+        f"Wykres przechodzi przez punkty $({z};\\ 0)$ i $(0;\\ {b})$, więc "
+        f"$a = {render.frac(f'{b} - 0', f'0 - ({z})')} = {render.latex(a)}$.",
+        f"Odpowiedź: {label}, $\\operatorname{{tg}}\\alpha = {render.latex(a)}$.",
+    ]
+    return Draft(
+        statement=intro, answer=answer,
+        hints=["Tangens kąta nachylenia prostej do osi $Ox$ to jej współczynnik kierunkowy.",
+               "Oblicz współczynnik kierunkowy z dwóch punktów przecięcia z osiami."],
+        solution=solution, claims=[(Rational(0 - b, z - 0), a)], figure=_line_figure(a, b, z),
+    )
+
+
+@family(
+    id="func.linear_coefficients",
+    title="Znaki i warunki na współczynniki funkcji liniowej",
+    category="func",
+    main_skills=("func.linear.coefficients", "func.linear.properties"),
+    sub_skills=("func.linear.graph", "eq.linear.inequality"),
+    sources=("2023-05/13", "2024-05/12", "2025-05/13", "2026-05/13.1", "2026-05/13.2", "diag-2024-12/11"),
+    variants=(
+        "znaki_a_i_b_z_wykresu",
+        "monotonicznosc_dla_parametru_k",
+        "brak_miejsca_zerowego_dla_parametru",
+        "znaki_a_i_b_przy_calkowitych_przeciecich",
+        "wspolczynnik_kierunkowy_i_pole_trojkata",
+        "tangens_kata_nachylenia",
+    ),
+    formats=("open",),
+    answer_kind="parts",
+    difficulty={
+        "znaki_a_i_b_z_wykresu": 1, "monotonicznosc_dla_parametru_k": 2, "brak_miejsca_zerowego_dla_parametru": 2,
+        "znaki_a_i_b_przy_calkowitych_przeciecich": 2, "wspolczynnik_kierunkowy_i_pole_trojkata": 2,
+        "tangens_kata_nachylenia": 3,
+    },
+    bounds=Bounds(max_abs=40, max_denominator=12),
+)
+def linear_coefficients(ctx: Ctx) -> Draft:
+    return {
+        "znaki_a_i_b_z_wykresu": _signs_from_graph,
+        "monotonicznosc_dla_parametru_k": _monotone_parameter,
+        "brak_miejsca_zerowego_dla_parametru": _no_zero,
+        "znaki_a_i_b_przy_calkowitych_przeciecich": _integer_signs,
+        "wspolczynnik_kierunkowy_i_pole_trojkata": _slope_and_area,
+        "tangens_kata_nachylenia": _tangent,
+    }[ctx.variant](ctx)
+
+
+# --- func.linear_formula_conditions ----------------------------------------------------------
+
+COMMON_ZERO_BANK = (
+    ("Funkcje liniowe $f$ oraz $g$, określone wzorami $f(x)={f}$ oraz $g(x)={g}$, mają to samo miejsce zerowe.",
+     "Współczynnik $a$ we wzorze funkcji $g$ jest równy:"),
+    ("Dane są funkcje liniowe $f(x)={f}$ oraz $g(x)={g}$. Obie funkcje mają to samo miejsce zerowe.",
+     "Liczba $a$ jest równa:"),
+    ("Miejsce zerowe funkcji liniowej $f(x)={f}$ jest takie samo jak miejsce zerowe funkcji liniowej $g(x)={g}$.",
+     "Współczynnik $a$ jest równy:"),
+)
+PARAM_ROWS_INTRO = (
+    "Funkcja liniowa $f$ jest określona wzorem $f(x)={formula}$, gdzie $k$ jest liczbą rzeczywistą.",
+    "Dla każdej liczby rzeczywistej $k$ wzór $f(x)={formula}$ opisuje funkcję liniową $f$.",
+    "Wzór $f(x)={formula}$, gdzie $k\\in\\mathbb{R}$, określa funkcję liniową $f$.",
+)
+DECREASING_ROWS = (
+    "Funkcja $f$ jest malejąca dla każdej liczby $k$ należącej do przedziału $(-\\infty;\\ {t})$.",
+    "Dla każdego $k\\in(-\\infty;\\ {t})$ funkcja $f$ jest malejąca.",
+)
+POINT_ROWS = (
+    "W kartezjańskim układzie współrzędnych $(x,y)$ wykres funkcji $f$ przechodzi przez punkt $(0;\\ {y})$ dla $k={k}$.",
+    "Dla $k={k}$ wykres funkcji $f$ przechodzi przez punkt o współrzędnych $(0;\\ {y})$.",
+)
+
+
+def _common_zero(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    p = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4, 5))
+    z = rng.choice((-5, -4, -3, -2, -1, 2, 3, 4, 5))
+    q = -p * z
+    c = rng.choice((-9, -7, -5, -4, -3, -2, 2, 3, 4, 5, 7, 9))
+    a = Rational(-c, z)
+    if abs(a) == 1:
+        ctx.reject("the options would repeat")
+    f_text, g_text = _lin(p, q), f"ax{'+' if c > 0 else ''}{c}"
+    intro, question = _pick(ctx, COMMON_ZERO_BANK)
+    zero = sympy.solve(Integer(p) * X + q, X)[0]
+    answer, label = _choice_answer(
+        ctx, question, render.latex(a), [render.latex(-a), render.latex(1 / a), render.latex(-1 / a)]
+    )
+    solution = [
+        f"Miejsce zerowe funkcji $f(x)={_lin(p, q)}$: ${_lin(p, q)} = 0$, stąd $x = {z}$.",
+        f"Funkcja $g(x)=ax{'+' if c > 0 else ''}{c}$ ma to samo miejsce zerowe, więc $g({z}) = 0$: "
+        f"${render.signed_sum(_coef(z, 'a') if z != 1 else 'a', str(c))} = 0$.",
+        f"Stąd $a = {render.latex(a)}$. Odpowiedź: {label}.",
+    ]
+    return Draft(
+        statement=_fill_all(intro, f=f_text, g=g_text), answer=answer,
+        hints=["Funkcje mają to samo miejsce zerowe, więc wystarczy wyznaczyć je dla funkcji, której wzór jest znany.",
+               "Podstaw znalezione miejsce zerowe do wzoru drugiej funkcji i przyrównaj wartość do zera."],
+        solution=solution, claims=[(a * zero + c, Integer(0))],
+    )
+
+
+def _parameter_conditions(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    u = rng.choice((-3, -2, -1, 1, 2, 3))
+    w = rng.choice((-5, -4, -3, -2, -1, 1, 2, 3, 4, 5))
+    k0 = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4, 5))
+    t_true = rng.random() < 0.5
+    t = rng.choice((-u, -u - 1)) if t_true else rng.choice((-u + 1, -u + 2, *((u,) if u > 0 else ())))
+    y_true = rng.random() < 0.5
+    y = k0 + w if y_true else rng.choice((k0 - w, k0 + w + 1, k0 + w - 1))
+    if (t <= -u) != t_true or (y == k0 + w) != y_true:
+        ctx.reject("a false value equals the true one")
+    formula = f"({_lin(1, u, 'k')})x" + ("" if (_lin(1, w, "k")).startswith("-") else "+") + _lin(1, w, "k")
+    rows = [ctx.phrase([_fill_all(r, t=t) for r in DECREASING_ROWS]),
+            ctx.phrase([_fill_all(r, y=y, k=k0) for r in POINT_ROWS])]
+    values = [t <= -u, y == k0 + w]
+    # the first statement holds exactly when every k below t gives a negative slope k + u
+    decreasing = all(sample + u < 0 for sample in (t - Rational(1, 2), t - 1, t - 2, t - 10))
+    solution = [
+        f"Funkcja jest malejąca, gdy ${_lin(1, u, 'k')} < 0$, czyli $k < {-u}$. Przedział $(-\\infty;\\ {t})$ "
+        f"{'jest zawarty w' if values[0] else 'nie jest zawarty w'} $(-\\infty;\\ {-u})$: {'P' if values[0] else 'F'}.",
+        f"Wykres przechodzi przez punkt $(0;\\ f(0))$, a $f(0) = {_lin(1, w, 'k')}$; dla $k = {k0}$ mamy "
+        f"$f(0) = {k0 + w}$, więc punkt $(0;\\ {y})$ {'leży' if values[1] else 'nie leży'} na wykresie: "
+        f"{'P' if values[1] else 'F'}.",
+    ]
+    return Draft(
+        statement=_fill_all(ctx.phrase(PARAM_ROWS_INTRO), formula=formula) + " " + JUDGE,
+        answer=_tf_answer(JUDGE, values, rows),
+        hints=["Funkcja liniowa jest malejąca, gdy jej współczynnik kierunkowy jest ujemny.",
+               "Wykres przechodzi przez punkt $(0;\\ y)$, gdy wartość funkcji dla argumentu $0$ jest równa $y$."],
+        solution=solution,
+        claims=[(Integer(int(decreasing)), Integer(int(values[0]))), (Integer(k0 + w), Integer(y) if values[1] else Integer(k0 + w))],
+    )
+
+
+@family(
+    id="func.linear_formula_conditions",
+    title="Wzór funkcji liniowej z warunku na miejsce zerowe",
+    category="func",
+    main_skills=("func.linear.formula", "func.linear.coefficients"),
+    sub_skills=("eq.linear.solutions",),
+    sources=("2024-05/13", "trial-2026-03/10"),
+    variants=("wspolne_miejsce_zerowe_dwoch_funkcji", "warunki_zalezne_od_parametru_k"),
+    formats=("open",),
+    answer_kind="parts",
+    difficulty={"wspolne_miejsce_zerowe_dwoch_funkcji": 2, "warunki_zalezne_od_parametru_k": 3},
+    bounds=Bounds(max_abs=40, max_denominator=6),
+)
+def linear_formula_conditions(ctx: Ctx) -> Draft:
+    if ctx.variant == "wspolne_miejsce_zerowe_dwoch_funkcji":
+        return _common_zero(ctx)
+    return _parameter_conditions(ctx)
+
+
+# --- func.linear_zero_and_intercept ----------------------------------------------------------
+
+FRACTION_INTRO = (
+    "Funkcja liniowa $f$ jest określona wzorem $f(x)={formula}$.",
+    "Dana jest funkcja liniowa $f(x)={formula}$.",
+    "Wzór $f(x)={formula}$ opisuje funkcję liniową $f$.",
+)
+ZERO_ROWS = (
+    "Miejscem zerowym funkcji $f$ jest liczba ${t}$.",
+    "Funkcja $f$ ma miejsce zerowe równe ${t}$.",
+)
+INTERCEPT_ROWS = (
+    "Punkt przecięcia wykresu funkcji $f$ z osią $Oy$ ma współrzędne $(0;\\ {y})$.",
+    "Wykres funkcji $f$ przecina oś $Oy$ w punkcie o współrzędnych $(0;\\ {y})$.",
+)
+
+def _fractions_zero(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    a = Rational(rng.choice((-3, -2, -1, 1, 2, 3)), rng.choice((2, 3, 4, 5, 6)))
+    z = rng.choice((-8, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 8))
+    b = -a * z
+    if abs(b) > 6 or b == 0 or a == b or a.q == 1:
+        ctx.reject("the formula is not nice")
+    zero_true, y_true = rng.random() < 0.5, rng.random() < 0.5
+    t = z if zero_true else rng.choice((-z, z + rng.choice((-1, 1, 2))))
+    y = b if y_true else rng.choice((a, -b))
+    if (t == z) != zero_true or (y == b) != y_true:
+        ctx.reject("a false value equals the true one")
+    rows = [ctx.phrase([_fill_all(r, t=render.latex(t)) for r in ZERO_ROWS]),
+            ctx.phrase([_fill_all(r, y=render.latex(y)) for r in INTERCEPT_ROWS])]
+    values = [t == z, y == b]
+    formula = _lin(a, b)
+    solution = [
+        f"Miejsce zerowe: $f(x) = 0$, czyli ${formula} = 0$, stąd ${_coef(a, 'x')} = {render.latex(-b)}$ i $x = {z}$: "
+        f"{'P' if values[0] else 'F'}.",
+        f"Punkt przecięcia z osią $Oy$ to $(0;\\ f(0))$, a $f(0) = {render.latex(b)}$, więc ma on współrzędne "
+        f"$(0;\\ {render.latex(b)})$: {'P' if values[1] else 'F'}.",
+    ]
+    return Draft(
+        statement=_fill_all(_pick(ctx, tuple((t,) for t in FRACTION_INTRO))[0], formula=formula) + " " + JUDGE,
+        answer=_tf_answer(JUDGE, values, rows),
+        hints=["Miejsce zerowe to argument, dla którego wartość funkcji jest równa $0$.",
+               "Punkt przecięcia z osią $Oy$ ma pierwszą współrzędną $0$: oblicz $f(0)$."],
+        solution=solution, claims=[(a * z + b, Integer(0)), (Integer(0) * a + b, b)],
+        figure=_line_figure(a, b, z) if abs(a) <= 3 and abs(z) <= 5 else None,
+    )
+
+
+ROOT_ZERO_PHRASES = (
+    "Miejscem zerowym funkcji liniowej $f$ określonej wzorem $f(x)={formula}$ jest liczba:",
+    "Funkcja liniowa $f$ jest dana wzorem $f(x)={formula}$. Jej miejscem zerowym jest liczba:",
+    "Liczba $x_0$ jest miejscem zerowym funkcji liniowej $f(x)={formula}$. Zatem $x_0$ jest równe:",
+)
+
+
+def _root_zero(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    p = rng.choice((2, 3, 4))
+    t = rng.choice((1, 2, 3))
+    r = rng.choice((2, 3, 5, 6, 7))
+    s = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4))
+    q = p * t
+    zero = t * sympy.sqrt(r) - s
+    inner = render.signed_sum("x", str(s)) if s > 0 else render.signed_sum("x", str(s))
+    formula = f"{p}({inner})-{q}\\sqrt{{{r}}}"
+    correct = render.latex(zero)
+    wrong = [render.latex(t * sympy.sqrt(r) + s), render.latex(q * sympy.sqrt(r) - s),
+             render.latex(t * sympy.sqrt(r) - p * s)]
+    answer, label = _choice_answer(ctx, "Wskaż poprawną odpowiedź.", correct, wrong)
+    solution = [
+        f"Przyrównujemy wartość funkcji do zera: ${formula} = 0$.",
+        f"Stąd ${p}({inner}) = {q}\\sqrt{{{r}}}$, więc ${inner} = {t if t != 1 else ''}\\sqrt{{{r}}}$.",
+        f"Zatem $x = {correct}$. Odpowiedź: {label}.",
+    ]
+    return Draft(
+        statement=ctx.phrase([_fill_all(text, formula=formula) for text in ROOT_ZERO_PHRASES]), answer=answer,
+        hints=["Miejsce zerowe wyznaczasz z równania $f(x)=0$.",
+               "Podziel obie strony równania przez współczynnik stojący przed nawiasem, zanim opuścisz nawias."],
+        solution=solution, claims=[sympy.expand(p * (zero + s) - q * sympy.sqrt(r))],
+    )
+
+
+@family(
+    id="func.linear_zero_and_intercept",
+    title="Miejsce zerowe i punkt przecięcia z osią Oy funkcji liniowej",
+    category="func",
+    main_skills=("func.linear.properties", "func.linear.graph"),
+    sub_skills=("eq.linear.solutions",),
+    sources=("diag-2023-12/10", "2019-05/7"),
+    variants=("wzor_z_ulamkami_dwa_stwierdzenia", "miejsce_zerowe_z_pierwiastkiem_w_nawiasie"),
+    formats=("open",),
+    answer_kind="parts",
+    difficulty={"wzor_z_ulamkami_dwa_stwierdzenia": 2, "miejsce_zerowe_z_pierwiastkiem_w_nawiasie": 2},
+    bounds=Bounds(max_abs=40, max_denominator=8),
+)
+def linear_zero_and_intercept(ctx: Ctx) -> Draft:
+    if ctx.variant == "wzor_z_ulamkami_dwa_stwierdzenia":
+        return _fractions_zero(ctx)
+    return _root_zero(ctx)
+
+
+# --- func.exponential_value ------------------------------------------------------------------
+
+COOLING_PHRASES = (
+    "Proces stygnięcia {subject} w otoczeniu o stałej temperaturze ${T0}^\\circ\\text{C}$ opisuje funkcja wykładnicza "
+    "$T(x)={formula}$, gdzie $T(x)$ to temperatura {gen} wyrażona w stopniach Celsjusza po $x$ minutach liczonych od "
+    "momentu $x=0$, w którym {start}. Temperatura {gen} po ${X}$ minutach od tego momentu jest równa:",
+    "Temperatura {gen} stygnącego w pomieszczeniu o temperaturze ${T0}^\\circ\\text{C}$ zależy od czasu według wzoru "
+    "$T(x)={formula}$, gdzie $x$ to liczba minut od chwili $x=0$, w której {start}, a $T(x)$ – temperatura w stopniach "
+    "Celsjusza. Po ${X}$ minutach temperatura {gen} wynosi:",
+    "Funkcja wykładnicza $T(x)={formula}$ opisuje stygnięcie {gen} w otoczeniu o stałej temperaturze "
+    "${T0}^\\circ\\text{C}$ ($x$ – czas w minutach od momentu, w którym {start}, $T(x)$ – temperatura w stopniach "
+    "Celsjusza). Temperatura {gen} po ${X}$ minutach jest równa:",
+)
+COOLING_SUBJECTS = (
+    ("naparu z ziół", "naparu", "zioła zalano wrzątkiem"),
+    ("herbaty", "herbaty", "herbatę zalano wrzątkiem"),
+    ("zupy", "zupy", "zupę zdjęto z kuchenki"),
+    ("kawy", "kawy", "kawę zaparzono"),
+)
+GROWTH_PHRASES = (
+    "Liczbę bakterii w pewnej hodowli, wyrażoną w tysiącach, opisuje po $x$ godzinach od rozpoczęcia obserwacji "
+    "funkcja wykładnicza $N(x)={formula}$. Po ${X}$ godzinach w hodowli jest (w tysiącach):",
+    "Populacja pewnych organizmów (w tysiącach sztuk) rośnie zgodnie ze wzorem $N(x)={formula}$, gdzie $x$ to czas "
+    "w godzinach od początku badania. Po ${X}$ godzinach liczebność populacji, wyrażona w tysiącach, jest równa:",
+    "Funkcja wykładnicza $N(x)={formula}$ opisuje liczbę komórek (w tysiącach) po $x$ godzinach od rozpoczęcia "
+    "doświadczenia. Po ${X}$ godzinach liczba komórek wynosi (w tysiącach):",
+)
+KS = (Rational(1, 20), Rational(1, 10), Rational(1, 5), Rational(1, 4), Rational(1, 2))
+EXPONENT_UNITS = {Rational(1, 20): 20, Rational(1, 10): 10, Rational(1, 5): 5, Rational(1, 4): 4, Rational(1, 2): 2}
+EXPONENT_AS_FACTOR = mistakes.register(
+    "exponent_as_factor", "pomnożenie podstawy przez wykładnik zamiast potęgowania", "real.powers.integer_exponent"
+)
+
+
+def _decimal(value) -> str:
+    return render.decimal(Rational(value))
+
+
+@family(
+    id="func.exponential_value",
+    title="Wartość funkcji wykładniczej w kontekście",
+    category="func",
+    main_skills=("func.exponential.applications",),
+    sub_skills=("func.basics.values", "real.powers.rational_exponent"),
+    sources=("diag-2023-12/12",),
+    variants=("stygniecie_potega_o_ujemnym_wykladniku", "stygniecie_podstawa_ulamkowa", "wzrost_wykladniczy"),
+    formats=("open", "choice"),
+    answer_kind="number",
+    difficulty={"stygniecie_potega_o_ujemnym_wykladniku": 2, "stygniecie_podstawa_ulamkowa": 2, "wzrost_wykladniczy": 2},
+    bounds=Bounds(max_abs=2000, max_denominator=1),
+)
+def exponential_value(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    k = rng.choice(KS)
+    e = rng.choice((1, 2, 3))
+    x_value = e * EXPONENT_UNITS[k]
+    base = rng.choice((2, 3, 4, 5)) if e == 1 else rng.choice((2, 3))
+    if ctx.variant == "wzrost_wykladniczy":
+        a = rng.randint(2, 12)
+        value = a * base**e
+        formula = f"{a}\\cdot {base}^{{{_decimal(k)}x}}"
+        statement = ctx.phrase([_fill_all(t, formula=formula, X=x_value) for t in GROWTH_PHRASES])
+        steps = [
+            f"Podstawiamy $x = {x_value}$: $N({x_value}) = {render.product(a, render.power(base, f'{_decimal(k)} \\cdot {x_value}'))}$.",
+            f"Wykładnik: ${_decimal(k)} \\cdot {x_value} = {e}$, więc $N({x_value}) = {render.product(a, render.power(base, e))} = {render.product(a, base**e)} = {value}$.",
+        ]
+        wrong = [Candidate(a, mistakes.NEAR_MISS.id), Candidate(a * base * e, EXPONENT_AS_FACTOR.id),
+                 Candidate(a + base**e, mistakes.NEAR_MISS.id), Candidate(a * e**base, EXPONENT_AS_FACTOR.id)]
+        claim = a * Rational(base) ** (k * x_value)
+        const = 0
+    else:
+        const = rng.choice((10, 12, 15, 18, 20, 22, 24, 25))
+        m = rng.randint(2, 40 if base == 2 else 20)
+        a = m * base**e
+        value = m + const
+        if ctx.variant == "stygniecie_potega_o_ujemnym_wykladniku":
+            formula = f"{a}\\cdot {base}^{{-{_decimal(k)}x}}+{const}"
+            power_text = render.power(base, f"-{_decimal(k)} \\cdot {x_value}")
+            claim = a * Rational(base) ** (-k * x_value) + const
+        else:
+            formula = f"{a}\\cdot \\left(\\frac{{1}}{{{base}}}\\right)^{{{_decimal(k)}x}}+{const}"
+            power_text = render.power(render.frac(1, base), f"{_decimal(k)} \\cdot {x_value}")
+            claim = a * Rational(1, base) ** (k * x_value) + const
+        subject, gen, start = rng.choice(COOLING_SUBJECTS)
+        statement = ctx.phrase(COOLING_PHRASES)
+        statement = _fill_all(statement, subject=subject, gen=gen, start=start, T0=const, formula=formula, X=x_value)
+        negative = ctx.variant == "stygniecie_potega_o_ujemnym_wykladniku"
+        steps = [
+            f"Podstawiamy $x = {x_value}$: $T({x_value}) = {a} \\cdot {power_text} + {const}$.",
+            f"Wykładnik: ${'-' if negative else ''}{_decimal(k)} \\cdot {x_value} = {'-' if negative else ''}{e}$, więc "
+            f"$T({x_value}) = {a} \\cdot {render.power(base, -e) if negative else render.power(render.frac(1, base), e)} + {const}$.",
+            f"Potęga: ${render.power(base, -e)} = {render.frac(1, base**e)}$, stąd $T({x_value}) = {render.frac(a, base**e)} + {const} = {m} + {const} = {value}$.",
+        ]
+        wrong = [Candidate(const, CONSTANT_TERM_ONLY.id), Candidate(m, POWER_TERM_ONLY.id),
+                 Candidate(a * base**e + const, EXPONENT_SIGN_LOST.id), Candidate(a + const, mistakes.NEAR_MISS.id)]
+    return Draft(
+        statement=statement,
+        answer=answers.number(value),
+        hints=["Podstaw podaną liczbę minut w miejsce $x$ i najpierw oblicz wykładnik potęgi.",
+               "Potęga o wykładniku ujemnym: $a^{-n} = \\frac{1}{a^{n}}$."],
+        solution=steps, claims=[(claim, Integer(value))], mistakes=wrong,
+    )
+
+
+# --- func.logarithmic_function_properties ----------------------------------------------------
+
+LOG_INTRO = (
+    "Funkcja logarytmiczna $f$ jest określona wzorem $f(x)={formula}$ dla każdej dodatniej liczby rzeczywistej $x$.",
+    "Dana jest funkcja logarytmiczna $f(x)={formula}$, której dziedziną jest zbiór liczb dodatnich.",
+    "Wzór $f(x)={formula}$, gdzie $x>0$, określa funkcję logarytmiczną $f$.",
+)
+LOG_VALUE_ROWS = (
+    "Wartość funkcji $f$ dla argumentu ${N}$ jest równa ${v}$.",
+    "Funkcja $f$ dla argumentu ${N}$ przyjmuje wartość ${v}$.",
+)
+LOG_MONOTONE_ROWS = (
+    "Funkcja $f$ jest {word}.",
+    "Funkcja $f$ jest {word} w całej swojej dziedzinie.",
+)
+
+
+@family(
+    id="func.logarithmic_function_properties",
+    title="Własności funkcji logarytmicznej",
+    category="func",
+    main_skills=("func.logarithmic.graph", "real.log.definition"),
+    sub_skills=("func.basics.values",),
+    sources=("diag-2024-12/13",),
+    variants=("podstawa_wieksza_od_1", "podstawa_ulamkowa_mniejsza_od_1"),
+    formats=("open",),
+    answer_kind="parts",
+    difficulty={"podstawa_wieksza_od_1": 2, "podstawa_ulamkowa_mniejsza_od_1": 3},
+    bounds=Bounds(max_abs=2000, max_denominator=1),
+)
+def logarithmic_properties(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    fractional = ctx.variant == "podstawa_ulamkowa_mniejsza_od_1"
+    a = rng.choice((2, 3, 4, 5, 6, 7, 10))
+    e = rng.choice((2, 3, 4)) if a <= 6 else 2
+    base = Rational(1, a) if fractional else Rational(a)
+    big_argument = fractional and rng.random() < 0.5  # log_{1/a} a^e = -e, log_{1/a} (1/a)^e = e
+    argument = Rational(a) ** e if (not fractional or big_argument) else Rational(1, a) ** e
+    value = Integer(-e) if big_argument else Integer(e)
+    value_true, word_true = rng.random() < 0.5, rng.random() < 0.5
+    shown = value if value_true else rng.choice((Integer(a), value + 1, -value, Integer(argument / a) if argument > a else value + 2))
+    if (shown == value) != value_true:
+        ctx.reject("a false value equals the true one")
+    increasing = not fractional
+    word = ("rosnąca" if increasing else "malejąca") if word_true else ("malejąca" if increasing else "rosnąca")
+    base_text = render.frac(1, a) if fractional else str(a)
+    formula = render.log(base_text, "x")
+    rows = [ctx.phrase([_fill_all(r, N=render.latex(argument), v=render.latex(shown)) for r in LOG_VALUE_ROWS]),
+            ctx.phrase([_fill_all(r, word=word) for r in LOG_MONOTONE_ROWS])]
+    values = [shown == value, word_true]
+    arg_text = render.latex(argument)
+    base_value = render.latex(base)
+    solution = [
+        f"Z definicji logarytmu: $f({arg_text}) = \\log_{{{base_text}}} {arg_text} = y$ oznacza ${render.power(base, 'y')} = {arg_text}$; "
+        f"stąd $y = {render.latex(value)}$, więc stwierdzenie 1 jest {'prawdziwe' if values[0] else 'fałszywe'} "
+        f"({'P' if values[0] else 'F'}).",
+        f"Podstawa logarytmu ${base_value}$ jest {'większa' if increasing else 'mniejsza'} od $1$, więc funkcja jest "
+        f"{'rosnąca' if increasing else 'malejąca'}; stwierdzenie 2: {'P' if values[1] else 'F'}.",
+    ]
+    bigger = sympy.N(sympy.log(argument * a, base) - sympy.log(argument, base)) > 0
+    return Draft(
+        statement=_fill_all(ctx.phrase(LOG_INTRO), formula=formula) + " " + JUDGE,
+        answer=_tf_answer(JUDGE, values, rows),
+        hints=["Wartość $\\log_a b$ to wykładnik $y$, dla którego $a^{y} = b$.",
+               "Funkcja logarytmiczna jest rosnąca, gdy podstawa jest większa od $1$, a malejąca, gdy leży w przedziale $(0;\\ 1)$."],
+        solution=solution,
+        claims=[(base**value, argument), (Integer(int(bool(bigger))), Integer(int(increasing)))],
+    )
+
+
+# --- func.inverse_proportion_value -----------------------------------------------------------
+
+TABLE_BANK = (
+    ("Wielkości $x$ oraz $y$ zestawione w tabeli są odwrotnie proporcjonalne: dla $x={x1}$ mamy $y={y1}$, "
+     "dla $x={x2}$ mamy $y=a$.", "Liczba $a$ jest równa:"),
+    ("Wielkości $x$ i $y$ są odwrotnie proporcjonalne. Wiadomo, że dla $x={x1}$ wartość $y$ wynosi ${y1}$, "
+     "a dla $x={x2}$ wartość $y$ jest równa $a$.", "Liczba $a$ jest równa:"),
+    ("W tabeli podano dwie pary odpowiadających sobie wartości odwrotnie proporcjonalnych wielkości $x$ i $y$: "
+     "$({x1};\\ {y1})$ oraz $({x2};\\ a)$.", "Wartość $a$ wynosi:"),
+)
+UNKNOWN_X_BANK = (
+    ("Wielkości $x$ oraz $y$ są odwrotnie proporcjonalne: dla $y={y1}$ mamy $x={x1}$, a dla $y={y2}$ mamy $x=a$.",
+     "Liczba $a$ jest równa:"),
+    ("Odwrotnie proporcjonalne wielkości $x$ i $y$ przyjmują wartości: $x={x1}$ dla $y={y1}$ oraz $x=a$ dla $y={y2}$.",
+     "Liczba $a$ wynosi:"),
+)
+CONTEXT_BANK = (
+    ("Czas wykonania pewnej pracy jest odwrotnie proporcjonalny do liczby robotników. {x1} robotników wykonuje tę "
+     "pracę w ${y1}$ godz.", "Ile godzin zajmie wykonanie tej pracy {x2} robotnikom? Wynik:"),
+    ("Czas przejazdu trasy jest odwrotnie proporcjonalny do średniej prędkości. Przy prędkości ${x1}$ km/h przejazd "
+     "trwa ${y1}$ godz.", "Ile godzin potrwa przejazd tej trasy z prędkością ${x2}$ km/h?"),
+    ("Czas napełniania zbiornika jest odwrotnie proporcjonalny do liczby pracujących pomp. {x1} pomp napełnia "
+     "zbiornik w ${y1}$ godz.", "W ile godzin zbiornik napełni {x2} pomp?"),
+)
+CONTEXT_COUNTS = ("robotników", "pomp")
+
+
+def _decimal_or_fraction(value: Rational) -> str:
+    return render.decimal(value) if value.q in (1, 2, 4, 5, 8, 10, 20, 25) else render.latex(value)
+
+
+@family(
+    id="func.inverse_proportion_value",
+    title="Wielkości odwrotnie proporcjonalne: brakująca wartość",
+    category="func",
+    main_skills=("func.rational.inverse",),
+    sub_skills=("sp.proportions.direct",),
+    sources=("trial-2026-03/13",),
+    variants=("tabela_dwie_pary", "szukana_wartosc_x", "zadanie_o_czasie_wykonania"),
+    formats=("open", "choice"),
+    answer_kind="number",
+    difficulty={"tabela_dwie_pary": 2, "szukana_wartosc_x": 2, "zadanie_o_czasie_wykonania": 2},
+    bounds=Bounds(max_abs=500, max_denominator=5),
+)
+def inverse_proportion_value(ctx: Ctx) -> Draft:
+    rng = ctx.rng
+    x1, y1 = rng.randint(4, 30), rng.randint(3, 20)
+    product = x1 * y1
+    options = [x for x in range(2, 41) if x != x1 and (Rational(product, x)).q in (1, 2, 4, 5) and Rational(product, x) != y1]
+    if not options:
+        ctx.reject("no nice second value")
+    x2 = rng.choice(options)
+    answer_value = Rational(product, x2)
+    if answer_value > 200:
+        ctx.reject("the answer is too large")
+    if ctx.variant == "szukana_wartosc_x":
+        # the unknown is the x-value: swap the roles, the product still stays constant
+        intro, question = _pick(ctx, UNKNOWN_X_BANK)
+        statement = _fill_all(intro, x1=x1, y1=y1, y2=x2) + " " + question
+        names = ("y", "x")
+        known_pair = (y1, x1)
+    elif ctx.variant == "tabela_dwie_pary":
+        intro, question = _pick(ctx, TABLE_BANK)
+        statement = _fill_all(intro, x1=x1, y1=y1, x2=x2) + " " + question
+        names = ("x", "y")
+        known_pair = (x1, y1)
+    else:
+        bank_index = int(ctx.phrase(["0", "1", "2"]))
+        intro, question = CONTEXT_BANK[bank_index]
+        statement = _fill_all(intro, x1=x1, y1=y1) + " " + _fill_all(question, x2=x2)
+        names = ("x", "y")
+        known_pair = (x1, y1)
+    first, second = names
+    solution = [
+        f"Dla wielkości odwrotnie proporcjonalnych iloczyn ${first} \\cdot {second}$ jest stały: ${x1} \\cdot {y1} = {product}$.",
+        f"Dla drugiej pary: ${x2} \\cdot a = {product}$, więc $a = {render.frac(product, x2)} = {render.decimal(answer_value)}$.",
+    ]
+    direct = Rational(y1 * x2, x1)
+    wrong = [
+        Candidate(direct, INVERSE_AS_DIRECT.id, latex=_decimal_or_fraction(direct)),
+        Candidate(y1 + (x2 - x1), INVERSE_AS_DIFFERENCE.id),
+        Candidate(y1 - (x2 - x1), INVERSE_AS_DIFFERENCE.id),
+        Candidate(Rational(x1 * x2, y1), mistakes.RECIPROCAL.id, latex=_decimal_or_fraction(Rational(x1 * x2, y1))),
+    ]
+    return Draft(
+        statement=statement, answer=answers.number(answer_value, latex=render.decimal(answer_value)),
+        hints=["Przy odwrotnej proporcjonalności nie zmienia się iloczyn odpowiadających sobie wartości.",
+               "Oblicz stałą z pary, w której znasz obie wartości, i podziel ją przez znaną wartość z drugiej pary."],
+        solution=solution, claims=[(Rational(known_pair[0] * known_pair[1], x2), answer_value)], mistakes=wrong,
     )
