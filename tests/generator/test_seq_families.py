@@ -34,11 +34,7 @@ def test_sum_formula_uses_difference_of_sums(seed):
     assert "S_n - S_{n-1}" in problem.solution[0]
 
 
-def test_recursive_arithmetic_variant_is_arithmetic_not_geometric():
-    problem = core.generate("seq.recursive_definition", "stala_roznica", 3, "true_false")
-    by_text = {s.text: s.value for s in problem.statements}
-    for text, value in by_text.items():
-        if "arytmetyczny" in text:
-            assert value is True
-        if "geometryczny" in text:
-            assert value is False
+def test_recursive_arithmetic_variant_shows_equal_differences():
+    problem = core.generate("seq.recursive_definition", "stala_roznica", 3, "open")
+    assert any("jest arytmetyczny" in line for line in problem.solution)
+    assert any("nie jest geometryczny" in line for line in problem.solution)
