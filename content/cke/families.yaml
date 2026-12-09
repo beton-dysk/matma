@@ -10,11 +10,11 @@ families:
     category: real
     types: [graph_reading]
     method: "Interpretacja geometryczna |x - a| ≥ r (odległość od a co najmniej r) lub |x - a| ≤ r. Odczytujemy środek a i promień r zbioru z osi albo odwrotnie, rysujemy zbiór rozwiązań."
-    main_skills: [real.abs.inequalities]
-    sub_skills: [real.sets.intervals]
+    main_skills: [real.abs.definition]
+    sub_skills: [real.sets.intervals, real.abs.equations]
     sources: ["2023-05/1", "2024-05/1", "diag-2023-12/4"]
     variants: ["z osi do nierówności (4 nierówności do wyboru)", "z nierówności do osi (4 rysunki do wyboru)"]
-    status: planned
+    status: implemented
   - id: real.powers_roots_laws
     title: "Działania na potęgach i pierwiastkach"
     category: real
@@ -534,7 +534,7 @@ families:
     sub_skills: [real.percent.calculations]
     sources: ["2026-05/2", "diag-2023-12/3", "diag-2024-12/5"]
     variants: ["10 000 zł, 6% rocznie przez 2 lata, łączne odsetki"]
-    status: planned
+    status: implemented
   - id: real.powers_divisibility_digits
     title: "Potęgi: podzielność i liczba cyfr"
     category: real
@@ -674,7 +674,7 @@ families:
     sub_skills: [real.abs.definition]
     sources: ["diag-2024-12/1"]
     variants: ["|x + 4| = 7, suma dwóch różnych rozwiązań"]
-    status: planned
+    status: implemented
   - id: real.log_sum_expression
     title: "Zapis sumy logarytmów jako jednego logarytmu"
     category: real
@@ -684,7 +684,7 @@ families:
     sub_skills: [real.log.definition]
     sources: ["diag-2024-12/4"]
     variants: ["log_7 x + 6 log_7 y, wybór równego wyrażenia spośród czterech"]
-    status: planned
+    status: implemented
   - id: sys.system_parameters_from_solution
     title: "Parametry układu równań z jego rozwiązania"
     category: sys
@@ -914,7 +914,7 @@ families:
     sub_skills: [real.percent.calculations]
     sources: ["2019-05/3"]
     variants: ["obniżka prowizji z 4% o 1 punkt procentowy, o ile procent spadła"]
-    status: planned
+    status: implemented
   - id: eq.fraction_equation_unknown_denominator
     title: "Równanie z niewiadomą w mianowniku jednego ułamka"
     category: eq

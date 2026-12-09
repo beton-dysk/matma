@@ -27,7 +27,7 @@ ENGINE_VERSION = 2
 MAX_ATTEMPTS = 50
 MAX_SEED = 2**63 - 1
 FORMATS = ("open", "choice", "true_false", "self_check")
-SOURCE_RE = re.compile(r"\d{4}-\d{2}/\d+(\.\d+)?")  # a CKE task reference such as 2023-05/7 or 2023-05/12.1
+SOURCE_RE = re.compile(r"(?:(?:diag|trial)-)?\d{4}-\d{2}/\d+(\.\d+)?")  # a CKE task reference such as 2023-05/7, 2023-05/12.1 or diag-2024-12/4
 VARIANT_RE = re.compile(r"[a-z][a-z0-9_]*")
 
 log = logging.getLogger(__name__)

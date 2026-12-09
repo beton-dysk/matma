@@ -47,10 +47,10 @@ def test_catalog_status_matches_the_registered_families():
     assert implemented == {item.id for item in core.all_families()}
 
 
-def test_families_cover_both_years_and_state_their_sources():
+def test_families_state_their_cke_sources():
     for item in core.all_families():
-        years = {source.split("/")[0] for source in item.sources}
-        assert years == {"2023-05", "2024-05"}, item.id
+        assert item.sources, item.id
+        assert len(set(item.sources)) == len(item.sources), item.id
 
 
 def test_every_family_has_a_phrasing_bank_and_registered_distractors():
