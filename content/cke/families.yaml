@@ -170,8 +170,8 @@ families:
     category: func_props
     types: [graph_reading]
     method: "Wykres f(x + a) to wykres f przesunięty o a w lewo; wykres f(-x) to symetria względem osi Oy. Śledzimy wierzchołek i miejsca zerowe, dobierając rysunki."
-    main_skills: [func.transform.translation, func.transform.reflection]
-    sub_skills: [func.graph.reading]
+    main_skills: [func.transform.translation]
+    sub_skills: [func.graph.reading, func.transform.reflection]
     sources: ["2024-05/14.4", "2025-05/12.3", "diag-2023-12/11.4", "2019-05/19"]
     variants: ["dobór dwóch wykresów z sześciu: przesunięcie i odbicie", "przesunięcie pionowe o 3 w dół i suma miejsc zerowych"]
     status: implemented
@@ -690,8 +690,8 @@ families:
     category: sys
     types: []
     method: "Podstawiamy znaną parę (x, y) do obu równań i wyznaczamy parametry z równań liniowych, a następnie obliczamy żądane wyrażenie."
-    main_skills: [sys.parameter.linear]
-    sub_skills: [sys.linear.substitution, eq.linear.solutions]
+    main_skills: [sys.linear.substitution]
+    sub_skills: [sys.parameter.linear, eq.linear.solutions]
     sources: ["diag-2024-12/7", "2019-05/5"]
     variants: ["układ z parametrami a i b, wartość iloczynu a · b"]
     status: implemented
