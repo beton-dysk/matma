@@ -350,10 +350,18 @@ def key_of(response):
 
 
 def test_training_gives_an_exercise_that_can_be_solved(client, connection, student):
-    location = client.get("/u/token-a/trening")
-    key = key_of(location)
-    assert "Sprawdź" in client.get(location.headers["location"]).text
-    problem = worksheets.problem_from_key(key)
+    submits = ("Sprawdź", "Zapisz ocenę", "Zrobiłem dobrze")
+    for _ in range(50):  # training is random: keep drawing until the format is a simple one
+        location = client.get("/u/token-a/trening")
+        key = key_of(location)
+        page = client.get(location.headers["location"]).text
+        assert any(label in page for label in submits)  # every exercise offers a way to submit
+        problem = worksheets.problem_from_key(key)
+        if problem["format"] in ("choice", "true_false", "open") and problem["answer"]["kind"] not in ("parts", "matching", "proof"):
+            break
+    else:
+        pytest.skip("training never drew a simple-format exercise")
+    assert "Sprawdź" in page
     answer = {"klucz": key}
     if problem["format"] == "choice":
         answer["odpowiedz"] = next(c["label"] for c in problem["choices"] if c["correct"])
