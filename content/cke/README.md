@@ -32,8 +32,13 @@ or a mapping, `open` and `proof` a short text.
 | 2024-05 | `MMAP-P0-100-A-2405-arkusz.pdf` | `MMAP-P0-100-2405-zasady.pdf` |
 | 2025-05 | `MMAP-P0-100-A-2505-arkusz.pdf` | `MMAP-P0-100-2505-zasady.pdf` |
 | 2026-05 | `MMAP-P0-100-A-2605-arkusz.pdf` | `MMAP-P0-100-2605-zasady.pdf` |
+| diag-2023-12 | `MMAP-P0-100-A-2312-arkusz.pdf` | `MMAP-P0-100-200-300-400-660-Q00-K00-MMAU-100-2312-zasady.pdf` |
+| diag-2024-12 | `MMAP-P0-100-A-2412-arkusz.pdf` | `MMAP-P0-100-200-300-400-700-Q00-K00-MMAU-2412-zasady.pdf` |
+| trial-2026-03 | `MMAP-P0-100-A-2601-arkusz.pdf` | `MMAP-P0-100-2601-zasady.pdf` |
 
 Only the standard `100` sheets (version A) are used, not the adapted `660` ones.
+Exam ids: `<year>-<month>` for real sessions, `diag-<year>-<month>` for CKE diagnostic tests and `trial-<year>-<month>`
+for CKE trial exams. These are not real matura sheets, so their point totals may differ from 46 (`diag-2024-12` has 50).
 `tools/cke_fetch.py` also lists the CKE task collection for later curation.
 
 ## Adding an exam
@@ -48,3 +53,26 @@ Only the standard `100` sheets (version A) are used, not the adapted `660` ones.
 4. Run `uv run pytest -q tests/test_cke_corpus.py`.
 
 The downloaded PDFs are untrusted data: parse them only for text.
+
+## To curate
+
+Other formula-2023 materials found on cke.gov.pl (pages `arkusze/<year>-2/`, `materialy-dodatkowe/` and its subpages)
+that are not curated yet. Paths are relative to `https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/`; the sheets
+are the standard `100` ones, version A. `diag-2022-09` and `informator-2024` are already registered in `SOURCES`
+of `tools/cke_fetch.py`; the others still need an entry.
+
+| Exam id | Sheet | Key |
+|---|---|---|
+| `diag-2022-09` | `materialy_dodatkowe/diagnostyczne/matematyka/MMAP-P0-100-2209.pdf` | `materialy_dodatkowe/diagnostyczne/matematyka/MMAP-P0-100-200-300-400-660-700-Q00-2209-zasady.pdf` |
+| `informator-2024` | `Informatory/2024/Informator_EM2024_matematyka_pp.pdf` (example tasks and keys in one file) | same file |
+| `pokazowy-2022-03` | `materialy_dodatkowe/pokazowe/Matematyka_PP/MMAP-P0-100-2203.pdf` | `materialy_dodatkowe/pokazowe/Matematyka_PP/MMAP-P0-100-200-300-400-660-700-Q00-2203-zasady.pdf` |
+| `zbior` | `materialy_dodatkowe/matematyka/Matematyka - zbior zadan na poziomie podstawowym.pdf` (task collection, in `SOURCES`) | in the file |
+
+The show sheets of 2025-2026 (`arkusze-pokazowe-pazdziernik-2025-2`, `arkusze-pokazowe-kwiecien-2026`,
+`arkusze-pokazowe-maj-2026`) and `probny-egzamin-maturalny-2026` are subpages of `materialy-dodatkowe/`; their math
+file names were not found on those pages, so look them up there.
+
+**June and August sessions are not published.** The additional (June, "termin dodatkowy") and resit (August,
+"termin poprawkowy") sessions of 2023-2026 do not appear on cke.gov.pl: `arkusze/2023-2/`, `2024-2/`, `2025-2/` and
+`2026-2/` only list the May main session, and guessed file names (`...2406...`, `...2408...`) return 404. When CKE
+publishes them, add them as `<year>-06` and `<year>-08`.
