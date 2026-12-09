@@ -74,7 +74,7 @@ families:
     sub_skills: [eq.polynomial.factored]
     sources: ["2023-05/7", "2025-05/7", "2026-05/8", "trial-2026-03/7"]
     variants: ["czynnik stały √3, czynnik kwadratowy x^2 - 2 i liniowy", "czynnik x^2 + 25 bez rozwiązań rzeczywistych, liczba rozwiązań", "parametr m z warunku na sumę rozwiązań równania iloczynowego"]
-    status: planned
+    status: implemented
   - id: eq.rational_zero_numerator
     title: "Równanie wymierne: licznik zerem, mianownik różny od zera"
     category: eq
@@ -84,17 +84,17 @@ families:
     sub_skills: [expr.rational.domain]
     sources: ["2023-05/8", "2024-05/7", "2019-05/6"]
     variants: ["zera licznika wypadają z dziedziny, brak rozwiązań", "jedno zero licznika należy do dziedziny"]
-    status: planned
+    status: implemented
   - id: eq.cubic_by_factoring
     title: "Równanie trzeciego stopnia przez rozkład na czynniki"
     category: eq
     types: []
     method: "Grupujemy wyrazy lub wyłączamy wspólny czynnik, otrzymując iloczyn czynników liniowych i kwadratowych (różnica kwadratów), i rozwiązujemy każdy czynnik. Nie dzielimy przez czynnik zawierający niewiadomą bez założenia."
-    main_skills: [eq.polynomial.factored, expr.factor.grouping, expr.factor.common_factor]
-    sub_skills: [expr.short_mult.difference_of_squares, expr.expand.polynomials]
+    main_skills: [eq.polynomial.factored, expr.factor.common_factor]
+    sub_skills: [expr.factor.grouping, expr.short_mult.difference_of_squares, expr.expand.polynomials]
     sources: ["2023-05/9", "2024-05/8", "2024-05/9", "diag-2023-12/9", "2019-05/26"]
     variants: ["grupowanie dające x^2 - 4 (pierwiastki całkowite i ułamek 2/3)", "grupowanie dające x^2 - 3 (pierwiastki niewymierne)", "wyłączenie wspólnego czynnika 3x, test prawda/fałsz"]
-    status: planned
+    status: implemented
   - id: sys.system_from_graph
     title: "Układ równań a jego interpretacja geometryczna"
     category: sys
@@ -414,17 +414,17 @@ families:
     sub_skills: [eq.quadratic.formula, real.sets.intervals]
     sources: ["2025-05/10", "2026-05/10", "diag-2024-12/9", "trial-2026-03/8", "2019-05/27"]
     variants: ["3(2x^2 + 1) < 11x, wynik przedział otwarty", "3x^2 + 4x ≥ 6x + 8, wynik suma dwóch promieni domkniętych"]
-    status: planned
+    status: implemented
   - id: eq.rational_proportion
     title: "Równanie wymierne jako proporcja"
     category: eq
     types: []
     method: "Zapisujemy dziedzinę (mianownik różny od zera), mnożymy na krzyż, rozwiązujemy równanie liniowe i sprawdzamy, czy rozwiązanie należy do dziedziny."
-    main_skills: [eq.rational.equations, eq.transform.proportion]
-    sub_skills: [expr.rational.domain]
+    main_skills: [eq.transform.proportion]
+    sub_skills: [expr.rational.domain, eq.rational.equations]
     sources: ["2026-05/9", "diag-2024-12/8"]
     variants: ["(x + 2)/(3x - 1) = 2/5, wybór rozwiązania z czterech liczb"]
-    status: planned
+    status: implemented
   - id: seq.recursive_definition
     title: "Ciąg określony rekurencyjnie"
     category: seq
@@ -924,7 +924,7 @@ families:
     sub_skills: [sp.fractions.operations]
     sources: ["2019-05/4"]
     variants: ["suma 1/4 + 1/5 + 1/a = 1"]
-    status: planned
+    status: implemented
   - id: seq.arithmetic_sum_from_terms
     title: "Suma wyrazów ciągu arytmetycznego z pierwszego i ostatniego wyrazu"
     category: seq
