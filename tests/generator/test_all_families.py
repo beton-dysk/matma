@@ -85,6 +85,17 @@ def _check_generation(item: core.Family, variant: str, fmt: str, seed: int) -> N
         _assert_nice_latex(answer.latex)
         ticked = checker.proof_raw(list(range(len(answer.criteria))))
         assert checker.check(answer, ticked).correct
+    elif answer.kind == "parts":
+        assert answer.parts and len({part.label for part in answer.parts}) == len(answer.parts)
+        assert core.within_bounds(answer.parsed(), item.bounds)
+        _assert_nice_latex(answer.latex)
+        for part in answer.parts:
+            assert part.statement.strip() and part.answer.kind != "parts"
+            assert part.statement.count("$") % 2 == 0, f"unpaired $: {part.statement}"
+            _assert_nice_latex(part.statement)
+        full = checker.parts_raw({part.label: part.answer.value for part in answer.parts})
+        result = checker.check(answer, full)
+        assert result.correct and result.form_ok, result
     elif answer.kind != "self_check":
         value = answer.parsed()
         if answer.kind != "matching":  # a matching is stored as `1-P;2-F`, not as its parsed pairs

@@ -104,7 +104,7 @@ families:
     sub_skills: [func.linear.coefficients, func.linear.graph]
     sources: ["2023-05/10", "2024-05/11"]
     variants: ["proste przecinające się, jedno rozwiązanie", "proste równoległe, układ sprzeczny"]
-    status: planned
+    status: implemented
   - id: sys.system_from_text
     title: "Układ równań z zadania tekstowego (wybór modelu)"
     category: sys
@@ -114,7 +114,7 @@ families:
     sub_skills: [eq.linear.word_problems, real.percent.calculations]
     sources: ["2023-05/11", "2024-05/10", "2025-05/9", "2026-05/11"]
     variants: ["geometria: obwód prostokąta i różnica boków, wybór dwóch układów", "procenty: dwa sady, ubytek drzew i stosunek pozostałych", "procenty: dwa zespoły, łączna kwota i łączne wykorzystanie (zadanie otwarte)", "bilety normalny i ulgowy, koszty jako procent wpływów (zadanie otwarte)"]
-    status: planned
+    status: implemented
   - id: func.read_graph_properties
     title: "Odczytywanie własności funkcji z wykresu"
     category: func_props
@@ -124,7 +124,7 @@ families:
     sub_skills: [real.sets.intervals]
     sources: ["2023-05/12.1", "2023-05/12.2", "2023-05/12.3", "2024-05/14.1", "2025-05/11", "2026-05/12.1", "2026-05/12.2", "diag-2023-12/11.1", "diag-2023-12/11.2", "diag-2024-12/10", "trial-2026-03/11.1", "trial-2026-03/11.2", "trial-2026-03/11.3", "2019-05/8", "2019-05/9"]
     variants: ["dziedzina", "największa wartość w przedziale domkniętym", "przedział monotoniczności", "rozwiązanie nierówności f(x) ≥ 0 jako przedział", "funkcja kawałkami liniowa: dziedzina, zbiór wartości, f(x) > 0 i f(x) = 3 jako przedziały", "równanie f(x) = k i największa wartość w przedziale", "zbiór wartości i rozwiązanie nierówności f(x) > 1"]
-    status: planned
+    status: implemented
   - id: func.linear_coefficients
     title: "Znaki i warunki na współczynniki funkcji liniowej"
     category: func_linear
@@ -174,7 +174,7 @@ families:
     sub_skills: [func.graph.reading]
     sources: ["2024-05/14.4", "2025-05/12.3", "diag-2023-12/11.4", "2019-05/19"]
     variants: ["dobór dwóch wykresów z sześciu: przesunięcie i odbicie", "przesunięcie pionowe o 3 w dół i suma miejsc zerowych"]
-    status: planned
+    status: implemented
   - id: func.quadratic_optimization
     title: "Zadanie optymalizacyjne z funkcją kwadratową"
     category: func_quadratic
@@ -574,7 +574,7 @@ families:
     sub_skills: []
     sources: ["diag-2023-12/6", "trial-2026-03/9"]
     variants: ["układ w postaci ogólnej, wybór pary spośród czterech"]
-    status: planned
+    status: implemented
   - id: expr.polynomial_parameter_divisible
     title: "Parametr wielomianu z warunku podzielności przez dwumian"
     category: expr
@@ -694,7 +694,7 @@ families:
     sub_skills: [sys.linear.substitution, eq.linear.solutions]
     sources: ["diag-2024-12/7", "2019-05/5"]
     variants: ["układ z parametrami a i b, wartość iloczynu a · b"]
-    status: planned
+    status: implemented
   - id: func.quadratic_from_vertex_point
     title: "Funkcja kwadratowa z wierzchołka i punktu paraboli"
     category: func_quadratic
