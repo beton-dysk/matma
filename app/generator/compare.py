@@ -1,13 +1,18 @@
-"""Exact equivalence of SymPy numbers, expressions in x and sets of real numbers.
+"""Exact equivalence of SymPy numbers, expressions in x (or a, b, c, m, n, y) and sets of real numbers.
 
 Never pass strings to these functions: SymPy would try to parse them.
 """
 from __future__ import annotations
 
+import math
+
 import sympy
 from sympy import Float, Rational, S
 
-X = sympy.Symbol("x")
+# The only variables an answer may contain. `x` stays the default one.
+VARIABLE_NAMES = ("a", "b", "c", "m", "n", "x", "y")
+VARIABLES = {name: sympy.Symbol(name) for name in VARIABLE_NAMES}
+X = VARIABLES["x"]
 
 PRECISION = 120
 MAX_PRECISION = 1000
@@ -26,6 +31,9 @@ SAMPLE_POINTS = tuple(
 MIN_SAMPLES = 3
 # Larger differences are decided numerically: simplifying them could take very long.
 MAX_SIMPLIFY_OPS = 80
+# With several variables an exact expansion grows fast: it is attempted only when the estimated
+# number of monomials stays below this.
+MAX_MONOMIALS = 3000
 UNDEFINED = (S.ComplexInfinity, S.NaN, S.Infinity, S.NegativeInfinity)
 
 
@@ -67,9 +75,18 @@ def sign(expr: sympy.Expr) -> int:
 
 
 def _cheap_to_simplify(expr: sympy.Expr) -> bool:
-    if sympy.count_ops(expr) > MAX_SIMPLIFY_OPS:
+    ops = sympy.count_ops(expr)
+    if ops > MAX_SIMPLIFY_OPS:
         return False
-    return all(abs(power.exp) <= 20 for power in expr.atoms(sympy.Pow) if power.exp.is_Rational)
+    powers = [p.exp for p in expr.atoms(sympy.Pow) if p.exp.is_Rational]
+    if any(abs(exp) > 20 for exp in powers):
+        return False
+    variables = len(expr.free_symbols)
+    if variables > 1:
+        # A rough upper bound of the degree: the exponents plus the products and sums.
+        degree = sum(abs(exp) for exp in powers) + ops // 4
+        return math.comb(int(degree) + variables, variables) <= MAX_MONOMIALS
+    return True
 
 
 def numbers_equal(a: sympy.Expr, b: sympy.Expr) -> bool:
@@ -95,7 +112,7 @@ def numbers_equal(a: sympy.Expr, b: sympy.Expr) -> bool:
 
 
 def expressions_equal(a: sympy.Expr, b: sympy.Expr) -> bool:
-    """Equality of two expressions in x (compared where both are defined)."""
+    """Equality of two expressions in the whitelisted variables (compared where both are defined)."""
     if not (a.free_symbols or b.free_symbols):
         return numbers_equal(a, b)
     if a == b:
@@ -113,10 +130,16 @@ def expressions_equal(a: sympy.Expr, b: sympy.Expr) -> bool:
             reduced = difference
         if reduced.is_Rational:
             return reduced == 0
+    symbols = sorted(a.free_symbols | b.free_symbols, key=lambda symbol: symbol.name)
     samples = 0
-    for point in SAMPLE_POINTS:
-        left = _complex_value(a, {X: point}, 60)
-        right = _complex_value(b, {X: point}, 60)
+    for index in range(len(SAMPLE_POINTS)):
+        # Each variable walks the sample points with its own offset (5 is coprime to 12).
+        point = {
+            symbol: SAMPLE_POINTS[(index + 5 * position) % len(SAMPLE_POINTS)]
+            for position, symbol in enumerate(symbols)
+        }
+        left = _complex_value(a, point, 60)
+        right = _complex_value(b, point, 60)
         if left is None or right is None:
             continue
         if abs(left[1]) > ZERO_TOLERANCE or abs(right[1]) > ZERO_TOLERANCE:

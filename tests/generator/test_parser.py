@@ -254,7 +254,7 @@ def test_serialized_syntax():
     with pytest.raises(TypeError):
         serialize(0.5)
     with pytest.raises(ValueError):
-        serialize(Symbol("y"))
+        serialize(Symbol("z"))
 
 
 def test_choice_and_true_false():

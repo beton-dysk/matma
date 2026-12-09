@@ -26,6 +26,8 @@ An `unknown` skill with prerequisites starts at `0.3 × (1 − 0.5 × (1 − s))
 
 An attempt row has a problem snapshot (`main_skills`, `sub_skills`, `format`, `choices`; see `docs/architecture.md`), `correct`, `mistake_id` and `hints_used`. Old snapshots only have `skills`, which then all count as main skills. Snapshots with no skills are ignored.
 
+A `parts` task (CKE 11.1, 11.2, ...) is not one observation: every **answered** part is its own observation with the skills of that part (the problem's skills when the part has none), the correctness of that part, the hints of the attempt and the guess rate of the part's format. Skipped parts give no evidence. The part correctness is recomputed from the stored snapshot and raw answer (`attempts_from_row`). `matching` and `proof` stay one observation, correct only for full marks; a tutor review of a proof updates `attempt.correct`.
+
 The task *requires* all its skills (main and sub). With `slip` and `guess`:
 
 - `P(correct | all required skills mastered) = 1 − slip`, with slip 0.1 (0.2 when hints were used);

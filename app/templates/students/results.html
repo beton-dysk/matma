@@ -59,10 +59,31 @@
     </span>
   </p>
   <p>{{ item.statement }}</p>
+  {% set composite = item.composite %}
+  {% if composite %}
+  <p class="muted">
+    Punkty: <strong>{{ composite.earned }} z {{ composite.total }}</strong> · podpowiedzi: {{ item.row.hints_used }}
+  </p>
+  {% if composite.kind == "proof" %}
+  <form method="post" action="/uczniowie/{{ student.id }}/proby/{{ item.row.id }}/ocena">
+    <fieldset>
+      <legend>{{ "Ocena korepetytora" if composite.reviewed else "Samoocena ucznia" }} (kryteria oceniania):</legend>
+      {% for criterion in composite.criteria %}
+      <label>
+        <input type="checkbox" name="kryterium" value="{{ loop.index0 }}"{% if criterion.accepted %} checked{% endif %}>
+        {{ criterion.text }} ({{ criterion.points }} pkt)
+      </label>
+      {% endfor %}
+    </fieldset>
+    <button type="submit" class="secondary">Zapisz ocenę</button>
+  </form>
+  {% endif %}
+  {% else %}
   <p class="muted">
     Odpowiedź: <code>{{ item.row.answer_raw }}</code> · podpowiedzi: {{ item.row.hints_used }}
     {% if item.mistake %}· prawdopodobny błąd: {{ item.mistake }}{% endif %}
   </p>
+  {% endif %}
 </article>
 {% endfor %}
 {% else %}

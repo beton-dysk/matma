@@ -16,7 +16,7 @@ import sympy
 from sympy import Integer, Rational, S
 
 from app.generator import compare, render
-from app.generator.compare import X
+from app.generator.compare import VARIABLE_NAMES, VARIABLES
 
 MAX_LENGTH = 200
 MAX_DEPTH = 20
@@ -31,7 +31,7 @@ MAX_RADICAND_BITS = 400
 
 DIGITS = "0123456789"
 # Longest names first: a run of letters is split greedily into these.
-NAMES = ("sqrt", "cbrt", "log", "inf", "pi", "ln", "oo", "x", "u", "U", "R")
+NAMES = ("sqrt", "cbrt", "log", "inf", "pi", "ln", "oo", *VARIABLE_NAMES, "u", "U", "R")
 ALIASES = {
     "−": "-",
     "–": "-",
@@ -240,7 +240,7 @@ class _Parser:
                 token = self.advance()
                 divisor = self.factor()
                 factors.append(self.reciprocal(divisor, token))
-            elif kind in ("x", "pi", "π", "(", "√", "∛", "sqrt", "cbrt", "log", "ln"):
+            elif kind in VARIABLES or kind in ("pi", "π", "(", "√", "∛", "sqrt", "cbrt", "log", "ln"):
                 factors.append(self.power())  # implicit multiplication
             else:
                 break
@@ -330,11 +330,11 @@ class _Parser:
             self.advance()
             whole, _, fraction = token.text.replace(",", ".").partition(".")
             return Rational(int(whole + fraction), 10 ** len(fraction))
-        if kind == "x":
+        if kind in VARIABLES:
             if not self.allow_variable:
-                raise self.error("W odpowiedzi nie powinna występować zmienna x.")
+                raise self.error(f"W odpowiedzi nie powinna występować zmienna {kind}.")
             self.advance()
-            return X
+            return VARIABLES[kind]
         if kind in ("pi", "π"):
             self.advance()
             return sympy.pi
@@ -531,6 +531,32 @@ def _parse_choice(text: str) -> ParsedInput:
     return ParsedInput(label)
 
 
+MAX_PAIRS = 26
+_PAIR = re.compile(r"(\d{1,2})\s*[-:=.)]?\s*([A-Za-z])")
+_PAIR_GAP = re.compile(r"[\s;,]*")
+
+
+def _parse_matching(text: str) -> ParsedInput:
+    """Pairs of an item number and an option letter: `1-B; 2-A`, `1B 2A` or `1:B,2:A`."""
+    if len(text) > MAX_LENGTH:
+        raise ParseError(f"Odpowiedź jest za długa (maksymalnie {MAX_LENGTH} znaków).", MAX_LENGTH)
+    text = text.replace("−", "-").replace("–", "-").replace("—", "-")
+    pairs: dict[int, str] = {}
+    position = 0
+    for found in _PAIR.finditer(text):
+        if not _PAIR_GAP.fullmatch(text[position:found.start()]):
+            break
+        position = found.end()
+        number, label = int(found.group(1)), found.group(2).upper()
+        if pairs.setdefault(number, label) != label:
+            raise ParseError(f"Pozycja {number} ma dwie różne odpowiedzi.", found.start())
+        if len(pairs) > MAX_PAIRS:
+            raise ParseError("Za dużo par w odpowiedzi.", found.start())
+    if not pairs or not _PAIR_GAP.fullmatch(text[position:]):
+        raise ParseError("Zapisz pary numer–litera, np. 1-B; 2-A; 3-D.")
+    return ParsedInput(tuple(sorted(pairs.items())))
+
+
 def _parse_true_false(text: str) -> ParsedInput:
     if len(text) > MAX_LENGTH:
         raise ParseError(f"Odpowiedź jest za długa (maksymalnie {MAX_LENGTH} znaków).", MAX_LENGTH)
@@ -549,6 +575,7 @@ _KINDS: dict[str, Callable[[str], ParsedInput]] = {
     "interval": _parse_interval,
     "choice": _parse_choice,
     "true_false": _parse_true_false,
+    "matching": _parse_matching,
     "self_check": lambda text: ParsedInput(text.strip()),
 }
 
@@ -586,6 +613,8 @@ def to_latex(parsed) -> str:
     """Preview of a parsed answer."""
     if isinstance(parsed, str):
         return parsed
+    if isinstance(parsed, tuple) and parsed and isinstance(parsed[0], tuple):
+        return r",\ ".join(rf"{number}\text{{–}}{label}" for number, label in parsed)
     if isinstance(parsed, tuple):
         return r",\ ".join(r"\text{P}" if value else r"\text{F}" for value in parsed)
     if isinstance(parsed, (int, Integer)):

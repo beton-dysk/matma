@@ -410,6 +410,53 @@ def family_types_of(family_id: str) -> tuple[str, ...]:
 # --- database wrapper --------------------------------------------------------------------------
 
 
+def _part_attempts(row: Mapping, problem: Mapping, main: tuple[str, ...], sub: tuple[str, ...],
+                   types: tuple[str, ...]) -> list[Attempt]:
+    """One observation per part of a ``parts`` problem, with the skills of that part.
+
+    The correctness of each part is recomputed from the stored snapshot and raw answer. A part the
+    student skipped is not an observation (no answer, no evidence). A part without skills of its
+    own inherits those of the problem.
+    """
+    from app.generator import checker
+    from app.generator.answers import Answer
+
+    answer = Answer.from_dict(problem["answer"])
+    result = checker.check(answer, row["answer_raw"])
+    if not result.valid_input:
+        return []
+    attempts = []
+    for part, item in zip(answer.parts, result.items):
+        if not item.answered:
+            continue
+        if part.main_skills or part.sub_skills:
+            part_main, part_sub = part.main_skills, part.sub_skills
+        else:
+            part_main, part_sub = main, sub
+        if not part_main and not part_sub:
+            continue
+        attempts.append(Attempt(
+            main=part_main, sub=tuple(s for s in part_sub if s not in part_main),
+            correct=item.correct, hints_used=row["hints_used"] or 0,
+            format=part.answer.kind if part.answer.kind in ("choice", "true_false") else "open",
+            choices=len(part.answer.options) if part.answer.kind == "choice" else 0,
+            types=types,
+        ))
+    return attempts
+
+
+def attempts_from_row(row: Mapping, mistake_skills: Mapping[str, Sequence[str]]) -> list[Attempt]:
+    """The observations of an ``attempt`` row: one, or one per answered part of a ``parts`` problem."""
+    found = attempt_from_row(row, mistake_skills)
+    if found is None:
+        return []
+    problem = json.loads(row["problem"])
+    answer = problem.get("answer")
+    if isinstance(answer, dict) and answer.get("kind") == "parts":
+        return _part_attempts(row, problem, found.main, found.sub, found.types)
+    return [found]
+
+
 def attempt_from_row(row: Mapping, mistake_skills: Mapping[str, Sequence[str]]) -> Attempt | None:
     """The model's view of an ``attempt`` row, or None when the snapshot cannot be read."""
     try:
@@ -439,11 +486,11 @@ def load_attempts(db: sqlite3.Connection, student_id: int) -> list[Attempt]:
     core.load_families()
     catalog = {m.id: m.skills for m in mistakes.MISTAKES.values()}
     rows = db.execute(
-        "SELECT problem, correct, mistake_id, hints_used FROM attempt "
+        "SELECT problem, answer_raw, correct, mistake_id, hints_used FROM attempt "
         "WHERE student_id = ? ORDER BY at, id",
         (student_id,),
     )
-    return [a for a in (attempt_from_row(row, catalog) for row in rows) if a]
+    return [a for row in rows for a in attempts_from_row(row, catalog)]
 
 
 def student_profile(db: sqlite3.Connection, content: Content, student_id: int) -> Profile:

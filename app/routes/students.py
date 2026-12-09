@@ -13,7 +13,8 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Resp
 from app import content as curriculum
 from app.auth import new_link_token, require_tutor
 from app.db import get_db
-from app.generator import core, mistakes
+from app.generator import checker, core, mistakes
+from app.generator.answers import COMPOSITE_KINDS
 from app.services import profile as bayes
 from app.services import results, skills, worksheets
 from app.templating import templates
@@ -403,12 +404,28 @@ def _attempt_view(row: sqlite3.Row) -> dict:
     family = worksheets.snapshot_family(problem)
     title = family.title if family else worksheets.snapshot_family_id(problem) or worksheets.FALLBACK_TITLE
     mistake = mistakes.MISTAKES.get(row["mistake_id"])
-    return {
+    view = {
         "row": row,
         "title": title,
         "statement": problem["statement"],
         "mistake": mistake.label_pl if mistake else None,
+        "composite": None,
     }
+    answer = problem.get("answer") or {}
+    if answer.get("kind") in COMPOSITE_KINDS:
+        result = checker.check(answer, row["answer_raw"])
+        if result.valid_input:
+            view["composite"] = {
+                "kind": answer["kind"],
+                "earned": result.earned,
+                "total": result.total,
+                "criteria": [
+                    {"text": item.message_pl, "points": item.points, "accepted": bool(item.earned)}
+                    for item in result.items
+                ] if answer["kind"] == "proof" else [],
+                "reviewed": answer["kind"] == "proof" and '"tutor"' in row["answer_raw"],
+            }
+    return view
 
 
 @router.get("/uczniowie/{student_id}/wyniki", response_class=HTMLResponse)
@@ -422,6 +439,15 @@ def results_tab(request: Request, db: Db, student: Student):
         attempts=[_attempt_view(row) for row in results.recent_attempts(db, student["id"])],
         days=results.ACCURACY_DAYS,
     )
+
+
+@router.post("/uczniowie/{student_id}/proby/{attempt_id}/ocena")
+def review_proof_attempt(db: Db, student: Student, attempt_id: int,
+                         kryterium: Annotated[list[int] | None, Form()] = None):
+    """The tutor's verdict on a proof: which scoring criteria the solution meets."""
+    if not results.review_proof(db, student["id"], attempt_id, kryterium or []):
+        raise HTTPException(status_code=404, detail="Nie ma takiej próby.")
+    return _redirect(f"/uczniowie/{student['id']}/wyniki")
 
 
 def suggested_status(status: str = Form("")) -> str:

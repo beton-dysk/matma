@@ -19,7 +19,7 @@ import sympy
 
 from app import content as curriculum
 from app.generator import compare, mistakes, pools
-from app.generator.answers import KINDS, Answer
+from app.generator.answers import COMPOSITE_KINDS, KINDS, Answer
 from app.generator.mistakes import Candidate, Choice, Statement
 from app.generator.parser import ParseError
 
@@ -262,6 +262,8 @@ def _validate(item: Family) -> None:
         problems.append(f"formats must be a non-empty subset of {FORMATS}")
     if "choice" in item.formats and item.answer_kind in ("choice", "true_false", "self_check"):
         problems.append(f"the choice format cannot be built from a {item.answer_kind!r} answer")
+    if item.answer_kind in COMPOSITE_KINDS and any(f in ("choice", "true_false") for f in item.formats):
+        problems.append(f"a {item.answer_kind!r} answer has its own form: use the open format")
     if problems:
         raise ValueError(f"family {item.id!r}: " + "; ".join(problems))
 
@@ -325,6 +327,8 @@ def get_family(family_id: str) -> Family:
 
 def within_bounds(value, bounds: Bounds) -> bool:
     """Whether an answer value respects the template's niceness limits."""
+    if isinstance(value, (tuple, list)):  # true/false values, matching pairs, the parts of an answer
+        return all(within_bounds(item, bounds) for item in value)
     if isinstance(value, sympy.Set):
         parts = compare.set_parts(value)
         if parts is None:
@@ -359,7 +363,7 @@ def _assemble(item: Family, ctx: Ctx, seed: int, draft: Draft) -> Problem:
         value = answer.parsed()
     except ParseError as error:
         raise Reject(f"the answer cannot be read back: {error.message_pl}") from error
-    if answer.kind != "self_check" and not within_bounds(value, item.bounds):
+    if answer.kind not in ("self_check", "proof") and not within_bounds(value, item.bounds):
         raise Reject("the answer is out of bounds")
     choices = statements = None
     if ctx.fmt == "choice":
@@ -409,7 +413,7 @@ def generate_report(family_id: str, variant: str | None, seed: int, fmt: str | N
         ctx = Ctx(seed + attempt, variant, fmt)
         try:
             draft = item.builder(ctx)
-            if item.answer_kind != "self_check" and not draft.claims:
+            if item.answer_kind not in ("self_check", "proof") and not draft.claims:
                 raise ValueError(f"family {item.id!r} returned no claims")
             if not all(verify_claim(claim) for claim in draft.claims):
                 failed_claims += 1

@@ -73,7 +73,7 @@ uv run python -c "from app.generator import core; print(core.generate('real.perc
 | `sources` | CKE task references `<exam>/<number>` such as `2023-05/7` or `2023-05/12.1`; they must exist in `content/cke/exams/`. Empty for the example families. |
 | `variants` | Non-empty tuple of layout variant names, written in lower-case ASCII Polish words with underscores (`iloczyn`, `jeden_pierwiastek`): the tutor sees them in the generator with the underscores replaced by spaces. A family with one layout still needs one name. |
 | `formats` | Any of `open`, `choice`, `true_false`, `self_check`; the first one is the default. |
-| `answer_kind` | `number`, `expression`, `set`, `interval`, `choice`, `true_false` or `self_check`. |
+| `answer_kind` | `number`, `expression`, `set`, `interval`, `choice`, `true_false`, `self_check` or a composite kind: `parts`, `matching`, `proof` (open format only, see `docs/architecture.md`). |
 | `difficulty` | 1-5, fixed for the family. A mapping `{variant: level}` (one entry per variant) makes it depend on the variant. |
 | `bounds` | `Bounds(max_abs, max_denominator)`: limits for the numbers in the answer. |
 
@@ -107,7 +107,7 @@ Use only exact SymPy values (`Integer`, `Rational`, `sqrt`, `pi`, `log`). Floats
 
 ### Claims
 
-`claims` prove that the exercise and the answer match. Each claim is either an expression that must equal zero or a pair `(a, b)` that must be equal (numbers, expressions in `x`, or sets). At least one claim is required except for `self_check` answers.
+`claims` prove that the exercise and the answer match. Each claim is either an expression that must equal zero or a pair `(a, b)` that must be equal (numbers, expressions in `x`, or sets). At least one claim is required except for `self_check` and `proof` answers.
 
 Compute the claimed value **from the numbers shown in the statement**, not from the steps that produced the answer. A claim that repeats the construction proves nothing. A failed claim is retried, but the test harness treats it as a bug.
 
@@ -118,11 +118,14 @@ Build them with `app/generator/answers.py`:
 | Function | Kind |
 |---|---|
 | `answers.number(value, round_to=None, form=())` | exact number, or rounded to `round_to` decimals |
-| `answers.expression(value, form=())` | expression in `x` (`from app.generator.compare import X`) |
+| `answers.expression(value, form=())` | expression in `x` or in `a, b, c, m, n, y` (`from app.generator.compare import X, VARIABLES`) |
 | `answers.finite_set([a, b])` | finite set |
 | `answers.interval(sympy_set)` | union of intervals, e.g. `Union(Interval(-oo, 2), Interval.open(5, oo))` |
 | `answers.choice("B")`, `answers.true_false([...])` | exercises that are choices by nature |
 | `answers.self_check(latex)` | proofs: the student compares with the model answer |
+| `answers.multi_part([answers.part(label, statement, answer, points=1)])` | sub-answers (11.1, 11.2, ...), partial credit |
+| `answers.matching(pairs, rows, options)`, `answers.true_false_pairs(values, rows)` | pairs such as 1-B, 2-A or P/F, checked per item |
+| `answers.proof([Criterion(text, points)])` | a proof with the CKE scoring criteria as a checklist |
 
 The value is stored in the safe-parser syntax and read back only by that parser, so it must fit the parser's limits (200 characters). Pass `latex=` when the default rendering is not what you want to show.
 

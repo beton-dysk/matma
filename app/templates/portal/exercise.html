@@ -1,6 +1,7 @@
 {# One exercise per screen. Hints and the solution are only in the page once the student may
    see them (a self-check shows the model solution on request). #}
 {% extends "base_student.html" %}
+{% from "portal/_fields.html" import field with context %}
 
 {% block title %}{{ title }} – matma{% endblock %}
 {% block head %}{% include "portal/_style.html" %}{% endblock %}
@@ -25,7 +26,40 @@
 <p>Poprawne oceny:
   {% for statement in problem.statements %}{{ loop.index }} – <strong>{{ "P" if statement.value else "F" }}</strong>{{ ", " if not loop.last }}{% endfor %}
 </p>
+{% elif mode == "parts" %}
+<p>Poprawne odpowiedzi:
+  {% for part in problem.answer.parts %}{{ part.label }} – ${{ part.answer.latex }}${{ "; " if not loop.last }}{% endfor %}
+</p>
+{% elif mode == "matching" %}
+<p>Poprawne dopasowanie: ${{ problem.answer.latex }}$</p>
+{% elif mode == "proof" %}
+<p>Kryteria oceny:</p>
+<ul>
+  {% for criterion in problem.answer.criteria %}
+  <li>{{ criterion.text }} ({{ criterion.points }} pkt)</li>
+  {% endfor %}
+</ul>
 {% endif %}
+{% endmacro %}
+
+{% macro entries(feedback) %}
+<ul class="entries">
+  {% for entry in feedback.entries %}
+  <li class="{{ entry.verdict }}">
+    {% if feedback.mode == "proof" %}
+    <span role="img" aria-label="{{ 'zaliczone' if entry.earned else 'niezaliczone' }}">{{ "✅" if entry.earned else "❌" }}</span>
+    {{ entry.text }} <span class="muted">({{ entry.earned }}/{{ entry.points }} pkt)</span>
+    {% else %}
+    <strong>{{ entry.label }}.</strong> {{ entry.text }}
+    <br>
+    {% if entry.answered %}
+    {% if entry.latex %}${{ entry.latex }}${% else %}<code>{{ entry.answer }}</code>{% endif %}
+    {% endif %}
+    <span class="muted">{{ entry.message }}{% if feedback.mode == "parts" %} ({{ entry.earned }}/{{ entry.points }} pkt){% endif %}</span>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
 {% endmacro %}
 
 {% block content %}
@@ -56,9 +90,14 @@
 {% if feedback %}
 <article id="wynik" class="verdict {{ feedback.verdict }}" role="status">
   <p><strong>{{ feedback.message }}</strong></p>
+  {% if feedback.entries is defined %}
+  {% if feedback.total %}<p>Punkty: <strong>{{ feedback.earned }} z {{ feedback.total }}</strong></p>{% endif %}
+  {{ entries(feedback) }}
+  {% else %}
   <p>Twoja odpowiedź:
     {% if feedback.latex %}${{ feedback.latex }}${% else %}<code>{{ feedback.answer }}</code>{% endif %}
   </p>
+  {% endif %}
   {% if feedback.mistake %}<p>Prawdopodobny błąd: {{ feedback.mistake }}.</p>{% endif %}
   <details>
     <summary>Pełne rozwiązanie</summary>
@@ -81,6 +120,24 @@
     {{ hidden() }}
     <button type="submit" name="ocena" value="dobrze">Zrobiłem dobrze</button>
     <button type="submit" name="ocena" value="blad" class="secondary">Miałem błąd</button>
+  </form>
+</details>
+{% elif mode == "proof" %}
+<details{% if typed %} open{% endif %}>
+  <summary role="button" class="secondary">Pokaż rozwiązanie wzorcowe i oceń się</summary>
+  {{ solution() }}
+  <form method="post" action="{{ home }}/sprawdz">
+    {{ hidden() }}
+    <fieldset class="criteria">
+      <legend>Zaznacz kryteria, które spełnia Twoje rozwiązanie:</legend>
+      {% for criterion in problem.answer.criteria %}
+      <label>
+        <input type="checkbox" name="kryterium" value="{{ loop.index0 }}">
+        {{ criterion.text }} <span class="muted">({{ criterion.points }} pkt)</span>
+      </label>
+      {% endfor %}
+    </fieldset>
+    <button type="submit">Zapisz ocenę</button>
   </form>
 </details>
 {% else %}
@@ -114,6 +171,17 @@
     </fieldset>
     {% endfor %}
   </div>
+  {% elif mode == "matching" %}
+  {{ field(problem.answer, "", typed, true) }}
+  {% elif mode == "parts" %}
+  <p class="muted">Możesz zostawić podpunkt bez odpowiedzi; punkty liczone są osobno za każdy podpunkt.</p>
+  {% for part in problem.answer.parts %}
+  <fieldset class="part">
+    <legend>{{ part.label }}{% if part.points > 1 %} <span class="muted">({{ part.points }} pkt)</span>{% endif %}</legend>
+    <p>{{ part.statement }}</p>
+    {{ field(part.answer, "p%d"|format(loop.index0), typed, false) }}
+  </fieldset>
+  {% endfor %}
   {% else %}
   {% set kind = problem.answer.kind %}
   <label for="answer">Twoja odpowiedź</label>
