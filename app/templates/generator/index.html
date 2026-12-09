@@ -45,6 +45,7 @@
     <label>
       <input type="checkbox" name="rodzina" value="{{ family.id }}" autocomplete="off">
       <strong>{{ family.title }}</strong>
+      {% if card.focus %}<span class="badge">ćwiczy: {{ focus.name }}</span>{% endif %}
     </label>
     <p class="muted sources">
       {% if family.sources %}Zadania CKE:
