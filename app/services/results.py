@@ -74,6 +74,39 @@ def recent_attempts(db: sqlite3.Connection, student_id: int,
     ).fetchall()
 
 
+def review_proof(db: sqlite3.Connection, student_id: int, attempt_id: int,
+                 accepted: Collection[int]) -> bool:
+    """The tutor's verdict on a proof self-check: `accepted` are the criteria (0-based) they accept.
+
+    It replaces the student's own ticks (which stay in the stored answer) and changes whether
+    the attempt counts as correct. False when the attempt is not the student's or not a proof.
+    """
+    from app.generator import checker
+    from app.generator.answers import Answer
+
+    row = db.execute(
+        "SELECT problem, answer_raw FROM attempt WHERE id = ? AND student_id = ?",
+        (attempt_id, student_id),
+    ).fetchone()
+    if row is None:
+        return False
+    try:
+        answer = Answer.from_dict(json.loads(row["problem"])["answer"])
+        ticked = json.loads(row["answer_raw"]).get("ticked", [])
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return False
+    if answer.kind != "proof":
+        return False
+    raw = checker.proof_raw(ticked, sorted(accepted))
+    result = checker.check_proof(answer, raw)
+    if not result.valid_input:
+        return False
+    with db:
+        db.execute("UPDATE attempt SET answer_raw = ?, correct = ? WHERE id = ?",
+                   (raw, int(bool(result.correct)), attempt_id))
+    return True
+
+
 def suggestions(db: sqlite3.Connection, student_id: int, content: Content,
                 known: Collection[str] | None = None) -> list[Suggestion]:
     """Status changes that the mastery profile supports, ordered by skill id."""

@@ -26,6 +26,15 @@
   .verdict.ok { border-color: #2a9d46; }
   .verdict.form { border-color: #d99a00; }
   .verdict.wrong { border-color: #c83232; }
+  .verdict.partial { border-color: #d99a00; }
+  .entries { list-style: none; padding: 0; }
+  .entries li { padding: 0.4rem 0.6rem; margin-bottom: 0.35rem; border-left: 4px solid var(--pico-muted-border-color); }
+  .entries li.ok { border-color: #2a9d46; }
+  .entries li.form { border-color: #d99a00; }
+  .entries li.wrong { border-color: #c83232; }
+  fieldset.part, fieldset.criteria { margin-bottom: var(--pico-spacing); }
+  fieldset.part legend { font-weight: bold; }
+  .match-options { list-style: none; padding: 0; }
   .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
   .pager [role="button"] { text-align: center; }
 </style>

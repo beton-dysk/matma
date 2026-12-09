@@ -26,6 +26,7 @@ from app import content as curriculum
 from app.auth import LoginThrottle, student_by_token
 from app.db import get_db
 from app.generator import checker, core, mistakes, parser
+from app.generator.answers import COMPOSITE_KINDS
 from app.routes.students import format_datetime
 from app.services import profile as bayes
 from app.services import skills, training, worksheets
@@ -194,8 +195,10 @@ def _exercise(db: sqlite3.Connection, student: sqlite3.Row,
 
 
 def input_mode(problem: Mapping) -> str:
-    """How the student answers: text, choice, true_false or self_check."""
+    """How the student answers: text, choice, true_false, self_check, parts, matching or proof."""
     kind = problem["answer"]["kind"]
+    if kind in COMPOSITE_KINDS:
+        return kind
     if problem["format"] == "self_check" or kind == "self_check":
         return "self_check"
     if (problem["format"] == "choice" and problem.get("choices")) or kind == "choice":
@@ -238,8 +241,69 @@ def _chosen_mistake(problem: Mapping, mode: str, raw: str) -> str | None:
     return None
 
 
+def _field_name(key: str, letter: str, number: int) -> str:
+    return f"{key}_{letter}{number}" if key else f"{letter}{number}"
+
+
+def _widget_raw(answer: Mapping, fields: FormData, key: str, *, blank_ok: bool) -> str:
+    """The raw input of one answer widget (`key` is "" for the answer of the whole problem).
+
+    A widget left completely empty gives "" when `blank_ok` (a part the student skipped);
+    one that is half filled is always unreadable.
+    """
+    kind = answer["kind"]
+    if kind == "true_false":
+        values = [str(fields.get(_field_name(key, "s", i), "")) for i in range(len(answer["rows"]))]
+        allowed, incomplete = ("P", "F"), "Oceń wszystkie zdania (P lub F)."
+        raw = ";".join(values)
+    elif kind == "matching":
+        values = [str(fields.get(_field_name(key, "m", i), "")) for i in range(1, len(answer["rows"]) + 1)]
+        allowed, incomplete = [o["label"] for o in answer["options"]], "Dopasuj wszystkie pozycje."
+        raw = ";".join(f"{number}-{value}" for number, value in enumerate(values, start=1))
+    else:
+        raw = str(fields.get(key or "odpowiedz", "")).strip()
+        if not raw and not blank_ok:
+            raise Unreadable("Wybierz odpowiedź." if kind == "choice" else "Wpisz odpowiedź.")
+        return raw
+    if not any(values):
+        if blank_ok:
+            return ""
+        raise Unreadable(incomplete)
+    if any(value not in allowed for value in values):
+        raise Unreadable(incomplete)
+    return raw
+
+
+def _assess_composite(problem: Mapping, mode: str, fields: FormData) -> Outcome:
+    answer = problem["answer"]
+    if mode == "proof":
+        count = len(answer["criteria"])
+        ticked = [str(value) for value in fields.getlist("kryterium")]
+        if any(not (v.isascii() and v.isdigit() and int(v) < count) for v in ticked):
+            raise Unreadable("Nieprawidłowa ocena.")
+        raw = checker.proof_raw([int(v) for v in ticked])
+    elif mode == "matching":
+        raw = _widget_raw(answer, fields, "", blank_ok=False)
+    else:
+        texts = {}
+        for index, part in enumerate(answer["parts"]):
+            try:
+                texts[part["label"]] = _widget_raw(part["answer"], fields, f"p{index}", blank_ok=True)
+            except Unreadable as problem_in_part:
+                raise Unreadable(f"{part['label']}: {problem_in_part}") from None
+        if not any(texts.values()):
+            raise Unreadable("Wpisz odpowiedź w co najmniej jednym podpunkcie.")
+        raw = checker.parts_raw(texts)
+    result = checker.check_problem(core.Problem.from_dict(problem), raw)
+    if not result.valid_input:
+        raise Unreadable(result.message_pl)
+    return Outcome(raw, bool(result.correct))
+
+
 def _assess(problem: Mapping, fields: FormData) -> Outcome:
     mode = input_mode(problem)
+    if mode in COMPOSITE_KINDS:
+        return _assess_composite(problem, mode, fields)
     if mode == "self_check":
         grade = str(fields.get("ocena", ""))
         if grade not in SELF_ASSESSMENT:
@@ -261,10 +325,72 @@ def _assess(problem: Mapping, fields: FormData) -> Outcome:
     return Outcome(raw, correct, None if correct else _chosen_mistake(problem, mode, raw))
 
 
+def _item_verdict(item: checker.ItemResult) -> str:
+    if item.correct:
+        return "ok"
+    return "form" if item.answered and not item.form_ok else "wrong"
+
+
+def _entries(problem: Mapping, mode: str, result: checker.CheckResult, raw: str) -> list[dict]:
+    """One line per part, matched item or criterion for the feedback of a composite answer."""
+    answer = problem["answer"]
+    given: Mapping = {}
+    if not result.items:
+        return []
+    if mode == "parts":
+        loaded = json.loads(raw)
+        given = loaded if isinstance(loaded, dict) else {}
+    elif mode == "matching":
+        given = dict(parser.parse_answer("matching", raw))
+    entries = []
+    for index, item in enumerate(result.items):
+        entry = {
+            "label": item.label,
+            "verdict": _item_verdict(item),
+            "message": item.message_pl,
+            "points": item.points,
+            "earned": item.earned,
+            "latex": item.parsed_latex,
+            "answered": item.answered,
+            "text": "",
+            "answer": "",
+        }
+        if mode == "parts":
+            entry["text"] = answer["parts"][index]["statement"]
+            entry["answer"] = given.get(item.label, "")
+        elif mode == "matching":
+            entry["text"] = answer["rows"][index]
+            entry["answer"] = given.get(index + 1, "")
+        else:
+            entry["text"] = item.message_pl
+        entries.append(entry)
+    return entries
+
+
 def _feedback(exercise: Exercise, attempt: sqlite3.Row) -> dict:
     """What the student sees after a check, rebuilt from the stored attempt."""
     parsed_latex = None
-    if input_mode(exercise.problem) == "self_check":
+    mode = input_mode(exercise.problem)
+    if mode in COMPOSITE_KINDS:
+        result = checker.check_problem(core.Problem.from_dict(exercise.problem), attempt["answer_raw"])
+        verdict = "ok" if attempt["correct"] else ("partial" if result.partial else "wrong")
+        message = result.message_pl
+        if mode == "proof":
+            message = ("Świetnie!" if attempt["correct"]
+                       else f"Zaliczone punkty: {result.earned} z {result.total}. "
+                            "Przeanalizuj rozwiązanie i spróbuj znowu.")
+        return {
+            "verdict": verdict,
+            "message": message,
+            "answer": "",
+            "latex": None,
+            "mistake": None,
+            "mode": mode,
+            "earned": result.earned,
+            "total": result.total,
+            "entries": _entries(exercise.problem, mode, result, attempt["answer_raw"]),
+        }
+    if mode == "self_check":
         verdict = "ok" if attempt["correct"] else "wrong"
         message = "Świetnie!" if attempt["correct"] else "Przeanalizuj rozwiązanie i spróbuj znowu."
     else:

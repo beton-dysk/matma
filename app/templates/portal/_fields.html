@@ -1,0 +1,58 @@
+{# Input widgets for the answer kinds without live preview: choice, true/false and matching.
+   `key` is "" for the answer of the whole problem and "p0", "p1", ... for the parts of a problem
+   (the field names are built like `_field_name` in student_portal.py). `typed` holds the values
+   of the last submit, `required` makes every question mandatory. #}
+{% macro field(answer, key, typed, required) %}
+{% set base = key ~ "_" if key else "" %}
+{% if answer.kind == "choice" %}
+{% set name = key or "odpowiedz" %}
+<div class="options">
+  {% for option in answer.options %}
+  <label>
+    <input type="radio" name="{{ name }}" value="{{ option.label }}"{% if typed.get(name) == option.label %} checked{% endif %}{% if required %} required{% endif %}>
+    <span><strong>{{ option.label }}.</strong> {{ option.text }}</span>
+  </label>
+  {% endfor %}
+</div>
+{% elif answer.kind == "true_false" %}
+<div class="statements">
+  {% for text in answer.rows %}
+  {% set name = base ~ "s" ~ loop.index0 %}
+  <fieldset>
+    <p>{{ loop.index }}. {{ text }}</p>
+    {% for value, word in [("P", "prawda"), ("F", "fałsz")] %}
+    <label title="{{ word }}">
+      <input type="radio" name="{{ name }}" value="{{ value }}"{% if typed.get(name) == value %} checked{% endif %}{% if required %} required{% endif %}>
+      {{ value }}
+    </label>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+</div>
+{% elif answer.kind == "matching" %}
+{% if answer.options|selectattr("label", "ne", "P")|list|length == answer.options|length %}
+<ul class="match-options">
+  {% for option in answer.options %}<li><strong>{{ option.label }}.</strong> {{ option.text }}</li>{% endfor %}
+</ul>
+{% endif %}
+<div class="statements">
+  {% for text in answer.rows %}
+  {% set name = base ~ "m" ~ loop.index %}
+  <fieldset>
+    <p>{{ loop.index }}. {{ text }}</p>
+    {% for option in answer.options %}
+    <label>
+      <input type="radio" name="{{ name }}" value="{{ option.label }}"{% if typed.get(name) == option.label %} checked{% endif %}{% if required %} required{% endif %}>
+      {{ option.label }}
+    </label>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+</div>
+{% else %}
+{% set name = key or "odpowiedz" %}
+<input type="text" name="{{ name }}" value="{{ typed.get(name, '') }}" maxlength="{{ parser_limit }}"
+       autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+       aria-label="Odpowiedź"{% if required %} required{% endif %}>
+{% endif %}
+{% endmacro %}

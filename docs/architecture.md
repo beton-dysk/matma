@@ -119,16 +119,33 @@ Stored in worksheets and attempts as JSON:
 - `statements` (true/false): `[{"text": "...", "value": true, "mistake_id": null}, ...]`.
 - Answer kinds:
   - `number`: exact, with an optional `round_to` (decimals);
-  - `expression`: in x;
+  - `expression`: in the variables `a, b, c, m, n, x, y` (`x` is the default one), compared by symbolic equivalence;
   - `set`: a finite set of numbers;
   - `interval`: a union of intervals, incl. ±∞;
   - `choice`, `true_false`;
-  - `self_check`: proofs, no automatic checking.
+  - `self_check`: proofs, no automatic checking;
+  - composite kinds (`parts`, `matching`, `proof`), see below.
+
+### Composite answers
+
+Built with `answers.multi_part`, `answers.matching` / `answers.true_false_pairs` and `answers.proof`. They use the open (or `self_check`) format; a family with a composite `answer_kind` cannot offer `choice` or `true_false`. A `proof` family needs no claims. The snapshot only gets the extra keys that are set, so the older kinds keep their shape.
+
+- `parts`: sub-answers of one task (CKE 11.1, 11.2, ...). `answer.parts` is `[{"label": "11.1", "statement": "...", "answer": {...}, "points": 1, "main_skills": [], "sub_skills": []}]`. Every part has its own non-composite answer kind (`choice` parts carry `options`, `true_false` parts carry `rows`, a part may be a `matching`). Part skills replace the skills of the problem for that part; both empty means it inherits them.
+- `matching`: `value` is `1-B;2-A;3-C` (item number from 1, option letter), `rows` are the items and `options` the labelled choices (`[{"label": "A", "text": "..."}]`). P/F pairs are a matching with the options `P` and `F`. Input formats: `1-B; 2-A`, `1B 2A`, `1:B,2:A`.
+- `proof`: `criteria` is the CKE scoring checklist `[{"text": "...", "points": 1}]`. The student ticks the criteria the solution meets; the tutor can review the attempt and override.
+- Scoring: `checker.check` returns a `CheckResult` with `items` (one `ItemResult` per part, matched item or criterion), `earned` and `total` points; `correct` is true only for full marks. A part left empty counts as not answered (no points); unreadable input in a filled part makes the whole check invalid and nothing is stored.
+- Raw answers in the `attempt` row (no migration; the correctness of every item is recomputed from the stored snapshot and raw answer, which is deterministic):
+  - `parts`: JSON object part label -> raw input of the part (`{"11.1": "32", "11.2": "x^2+1"}`);
+  - `matching`: `1-B;2-A;3-C`;
+  - `proof`: `{"ticked": [0, 2]}`, plus `"tutor": [0, 1]` once the tutor has reviewed it (the tutor's list replaces the ticks; `attempt.correct` follows it).
+- Portal form fields: `p<i>` for a text or choice part, `p<i>_s<j>` true/false row, `p<i>_m<n>` matching row; a top-level matching uses `m<n>`, a proof `kryterium` (criterion indexes). Tutor review: `POST /uczniowie/{id}/proby/{attempt_id}/ocena` with `kryterium` values.
+- Profile: a `parts` attempt gives one observation per answered part, with the skills of that part (`services/profile.attempts_from_row`). `matching` and `proof` stay one observation (correct = full marks).
 
 ## Student input (`parser.py`, `checker.py`)
 
 - Never use `eval`, `exec`, `sympify` or `parse_expr` on user input or stored data: SymPy's parsers execute Python. The whitelist tokenizer + recursive-descent parser builds SymPy objects directly.
 - Limits: 200 characters, nesting depth 20, numbers of at most 15 digits, |integer exponent| ≤ 1000, power towers of at most 3 levels.
+- Variables: only `a, b, c, m, n, x, y` (`compare.VARIABLE_NAMES`), and only in `expression` answers; other letters are unreadable. With several variables an exact expansion is attempted only below a monomial budget (`compare.MAX_MONOMIALS`), otherwise expressions are compared at sample points.
 - The client never sends problem snapshots or answers back. The server identifies a problem by its worksheet item (worksheet id, variant, index) or by its generation key (`family_id|variant|seed|format`), validates the key and regenerates the problem server-side.
 - Checker: exact equivalence plus form checks; feedback messages in Polish.
 
