@@ -13,11 +13,11 @@ from app.generator.mistakes import Statement
 from app.routes.student_portal import CHECKS_PER_MINUTE
 from app.services import results, skills, training, worksheets
 
-FAMILY = "real.example_powers"
-OTHER = "real.example_rationalize"
+FAMILY = "real.powers_roots_laws"
+OTHER = "real.log_value"
 COMPARE = "real.test_compare"
 SKILL = "real.powers.integer_exponent"
-KEY = f"{FAMILY}|iloraz|7|open"
+KEY = f"{FAMILY}|pierwiastki_trzeciego_stopnia|7|open"
 
 
 def add_student(connection, name="Ola Nowak", token="token-a", **columns):
@@ -174,10 +174,10 @@ def test_bad_addresses_are_404(client, connection, student, path):
 
 
 @pytest.mark.parametrize("key", [
-    "", "x", "nope|" "|1|open", f"{FAMILY}|nope|1|open", f"{FAMILY}|sprzezenie|1|open",
-    f"{FAMILY}|iloraz|-1|open", f"{FAMILY}|iloraz|1e3|open", f"{FAMILY}|iloraz|{10**20}|open",
-    f"{FAMILY}|iloraz|1|self_check", f"{FAMILY}|iloraz|1|open|more", f"{FAMILY}||1|open",
-    f"{FAMILY}|{'iloraz,' * 80}iloraz|1|open", "real.powers.evaluate|frac|1|open",
+    "", "x", "nope|" "|1|open", f"{FAMILY}|nope|1|open", f"{FAMILY}|podstawa_niewymierna|1|open",
+    f"{FAMILY}|pierwiastki_trzeciego_stopnia|-1|open", f"{FAMILY}|pierwiastki_trzeciego_stopnia|1e3|open", f"{FAMILY}|pierwiastki_trzeciego_stopnia|{10**20}|open",
+    f"{FAMILY}|pierwiastki_trzeciego_stopnia|1|self_check", f"{FAMILY}|pierwiastki_trzeciego_stopnia|1|open|more", f"{FAMILY}||1|open",
+    f"{FAMILY}|{'pierwiastki_trzeciego_stopnia,' * 80}pierwiastki_trzeciego_stopnia|1|open", "real.powers.evaluate|frac|1|open",
 ])
 def test_forged_generation_keys_are_rejected(client, connection, student, key):
     query = urlencode({"klucz": key})
@@ -367,7 +367,7 @@ def test_training_gives_an_exercise_that_can_be_solved(client, connection, stude
 
 
 def test_similar_keeps_family_variant_and_format(client, connection, student):
-    old = generated("choice", variant="iloraz")
+    old = generated("choice", variant="pierwiastki_trzeciego_stopnia")
     sheet = make_sheet(connection, student, old)
     item = urlencode({"zestaw": sheet, "wariant": "A", "nr": 0})
     for query in (item, urlencode({"klucz": worksheets.generation_key(old)})):
@@ -465,7 +465,7 @@ def test_training_leaves_out_extended_families(connection, monkeypatch):
 
 def test_training_mixes_practice_and_review():
     pool = [core.get_family(FAMILY), core.get_family(OTHER)]
-    statuses = {SKILL: "learning", "real.roots.rationalize": "ok"}
+    statuses = {SKILL: "learning", "real.log.properties": "ok", "real.log.definition": "ok"}
     rng = random.Random(0)
     picked = [training.pick_family(pool, statuses, rng).id for _ in range(1000)]
     assert 650 < picked.count(FAMILY) < 750
@@ -559,7 +559,7 @@ def test_results_tab_shows_attempts_and_ignores_old_ones_in_accuracy(tutor, conn
     found = results.accuracy(connection, student, {SKILL})
     assert [(item.correct, item.total) for item in found] == [(1, 1)]
     page = tutor.get(f"/uczniowie/{student}/wyniki").text
-    assert "Przykład: działania na potęgach" in page and "trening" in page
+    assert "Działania na potęgach i pierwiastkach" in page and "trening" in page
     assert len(re.findall(r"<code>1</code>", page)) == 2
 
 

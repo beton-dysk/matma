@@ -1,7 +1,9 @@
 # Catalog of task families. A family is one way of solving; it joins tasks of different years that
 # are built slightly differently. Ids (`<area>.<name>`) are stable forever.
 # `sources` are task references `<exam>/<number>` that must exist in content/cke/exams/.
-# `status`: planned (no generator yet) | done (a generator template exists).
+# `status`: planned (no generator yet) | implemented (a generator family with this id exists).
+# The generator variants of an implemented family may differ slightly from the CKE layouts listed here
+# (for example two-variable expressions are drawn with x only); `sources` stay the CKE tasks of the type.
 families:
   - id: real.abs_inequality_axis
     title: "Nierówność z wartością bezwzględną a oś liczbowa"
@@ -20,7 +22,7 @@ families:
     sub_skills: [real.roots.odd_degree, sp.fractions.multiply_divide]
     sources: ["2023-05/2", "2024-05/2"]
     variants: ["iloczyn pierwiastków trzeciego stopnia z ułamków", "iloczyn potęg o różnych podstawach będących potęgami 2"]
-    status: planned
+    status: implemented
   - id: real.divisibility_proof
     title: "Dowód podzielności lub reszty z dzielenia"
     category: real
@@ -38,7 +40,7 @@ families:
     sub_skills: [real.roots.operations]
     sources: ["2023-05/4", "2024-05/4"]
     variants: ["suma dwóch logarytmów o podstawie 9", "logarytm o podstawie niewymiernej (√3) z liczby 9"]
-    status: planned
+    status: implemented
   - id: expr.short_mult_expression
     title: "Wartość wyrażenia ze wzorów skróconego mnożenia"
     category: expr
@@ -47,7 +49,7 @@ families:
     sub_skills: [expr.expand.polynomials]
     sources: ["2023-05/5", "2024-05/5"]
     variants: ["jedna zmienna, różnica kwadratów dwumianów (2a - 3) i (2a + 3)", "dwie zmienne, (2a + b) i (2a - b)"]
-    status: planned
+    status: implemented
   - id: eq.linear_inequality
     title: "Nierówność liniowa z ułamkami"
     category: eq
@@ -56,7 +58,7 @@ families:
     sub_skills: [sp.fractions.operations, real.sets.intervals]
     sources: ["2023-05/6", "2024-05/6"]
     variants: ["nawias i jeden ułamek po prawej stronie", "ułamki po obu stronach"]
-    status: planned
+    status: implemented
   - id: eq.factored_roots
     title: "Równanie wielomianowe w postaci iloczynowej"
     category: eq
@@ -191,7 +193,7 @@ families:
     sub_skills: [seq.basics.monotonicity, eq.linear.solutions]
     sources: ["2023-05/16", "2024-05/16"]
     variants: ["znajdź a w ciągu (27, 9, a - 1)", "znajdź m i rozstrzygnij monotoniczność ciągu (12, 6, 2m - 1)"]
-    status: planned
+    status: implemented
   - id: seq.arithmetic_sum
     title: "Suma wyrazów ciągu arytmetycznego"
     category: seq
@@ -200,7 +202,7 @@ families:
     sub_skills: [seq.mixed.applications, sys.linear.substitution, eq.linear.solutions]
     sources: ["2023-05/17", "2024-05/17"]
     variants: ["raty malejące co 30 zł, szukana pierwsza rata", "dany a_3 i S_15, szukana różnica"]
-    status: planned
+    status: implemented
   - id: trig.definition_from_point
     title: "Funkcje trygonometryczne kąta rozwartego: definicja i znaki"
     category: trig

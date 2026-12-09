@@ -14,7 +14,7 @@ The texts are public exam materials published by CKE (cke.gov.pl); every exam fi
   criteria, condensed from the CKE scoring rules), `solve_rate` (`null` unless published).
 - `families.yaml`: the family catalog. A family is one way of solving, joining tasks of different years that are
   built slightly differently. Fields: `id` (`<area>.<name>`, stable forever), `title`, `category`, `method`,
-  `main_skills`, `sub_skills`, `sources` (task refs such as `2023-05/7`), `variants`, `status` (`planned` or `done`).
+  `main_skills`, `sub_skills`, `sources` (task refs such as `2023-05/7`), `variants`, `status` (`planned` or `implemented`).
 - `app/cke.py`: typed loader (`load_corpus()`). `tests/test_cke_corpus.py`: consistency checks.
 
 Answer shapes: `choice` is a label (`"B"`), `true_false` a list (`["P", "F"]`), `matching` a list of labels

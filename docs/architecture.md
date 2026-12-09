@@ -82,7 +82,7 @@ Stored in worksheets and attempts as JSON:
 
 ```json
 {
-  "family_id": "real.example_powers",
+  "family_id": "real.powers_roots_laws",
   "variant": "iloraz",
   "seed": 48213,
   "format": "open",

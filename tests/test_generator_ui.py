@@ -8,8 +8,8 @@ from app import content as curriculum
 from app.generator import answers, core
 from app.services import skills, worksheets
 
-POWERS = "real.example_powers"
-ROOTS = "real.example_rationalize"
+POWERS = "real.powers_roots_laws"
+ROOTS = "real.log_value"
 EXTENDED = "real.test_extended"
 HTMX = {"HX-Request": "true"}
 
@@ -60,15 +60,15 @@ def preview(tutor, **fields):
 
 def test_screen_lists_the_families_of_a_category(tutor):
     html = tutor.get("/generator?kategoria=real").text
-    assert "Przykład: działania na potęgach o tej samej podstawie" in html
-    assert "Przykład: usuwanie niewymierności z mianownika" in html
+    assert "Działania na potęgach i pierwiastkach" in html
+    assert "Obliczanie wartości logarytmu" in html
     assert 'name="rodzina"' in html
     # variants, with a random one first, and formats
     assert '<option value="">losowy</option>' in html
-    assert '<option value="iloczyn">iloczyn</option>' in html
-    assert '<option value="jeden_pierwiastek">jeden pierwiastek</option>' in html
+    assert '<option value="potegi_dwojki">potegi dwojki</option>' in html
+    assert '<option value="suma_logarytmow">suma logarytmow</option>' in html
     assert f'name="wariant:{POWERS}"' in html and f'name="format:{POWERS}"' in html
-    assert "Bez zadania CKE" in html  # the examples have no sources
+    assert "2023-05/2" in html  # the CKE sources are listed
 
 
 def test_screen_shows_the_cke_sources_of_a_family(tutor, monkeypatch):
@@ -138,22 +138,22 @@ def test_extended_families_are_hidden(tutor, connection, extended_family):
 
 
 def test_preview_generates_the_requested_problems(tutor):
-    response = preview(tutor, **{f"wariant:{POWERS}": "iloraz", f"format:{POWERS}": "choice"})
+    response = preview(tutor, **{f"wariant:{POWERS}": "pierwiastki_trzeciego_stopnia", f"format:{POWERS}": "choice"})
     assert response.status_code == 200
     keys = keys_of(response.text)
     assert len(keys) == 3 and len(set(keys)) == 3
     for key in keys:
         family_id, variant, _, fmt = key.split("|")
-        assert (family_id, variant, fmt) == (POWERS, "iloraz", "choice")
+        assert (family_id, variant, fmt) == (POWERS, "pierwiastki_trzeciego_stopnia", "choice")
     assert 'class="options"' in response.text
     assert "Zapisz zestaw" in response.text
-    assert "wariant: iloraz" in response.text
+    assert "wariant: pierwiastki trzeciego stopnia" in response.text
 
 
 def test_a_random_variant_is_drawn_per_problem(tutor):
     response = preview(tutor, **{f"count:{POWERS}": "20"})
     variants = {key.split("|")[1] for key in keys_of(response.text)}
-    assert variants == {"iloczyn", "iloraz"}
+    assert variants == {"potegi_dwojki", "pierwiastki_trzeciego_stopnia"}
 
 
 def test_preview_without_a_family_explains_what_to_do(tutor):
@@ -180,7 +180,7 @@ def test_preview_explains_a_wrong_count(tutor, count):
 @pytest.mark.parametrize("fields", [
     {"rodzina": "nope"},
     {f"wariant:{POWERS}": "nope"},
-    {f"wariant:{POWERS}": "sprzezenie"},  # a variant of another family
+    {f"wariant:{POWERS}": "podstawa_niewymierna"},  # a variant of another family
     {f"format:{POWERS}": "true_false"},
     {"uczen": "99"},
 ])
@@ -209,7 +209,7 @@ def test_refresh_avoids_every_previewed_problem(tutor, monkeypatch):
 
 
 def test_refresh_changes_the_seed_only(tutor):
-    old = keys_of(preview(tutor, **{f"wariant:{POWERS}": "iloraz"}).text)[0]
+    old = keys_of(preview(tutor, **{f"wariant:{POWERS}": "pierwiastki_trzeciego_stopnia"}).text)[0]
     response = tutor.post("/generator/podglad/odswiez", data={"current": old}, headers=HTMX)
     assert response.status_code == 200
     (new,) = keys_of(response.text)
@@ -221,12 +221,12 @@ def test_refresh_changes_the_seed_only(tutor):
 
 BAD_KEYS = [
     "",
-    "nope|iloczyn|1|open",
+    "nope|potegi_dwojki|1|open",
     f"{POWERS}|nope|1|open",
-    f"{POWERS}|iloczyn|-1|open",
-    f"{POWERS}|iloczyn|{2**64}|open",
-    f"{POWERS}|iloczyn|1|true_false",
-    f"{POWERS}|iloczyn|1",
+    f"{POWERS}|potegi_dwojki|-1|open",
+    f"{POWERS}|potegi_dwojki|{2**64}|open",
+    f"{POWERS}|potegi_dwojki|1|true_false",
+    f"{POWERS}|potegi_dwojki|1",
     f"{POWERS}||1|open",  # a key always names its variant
     "real.powers.evaluate||1|open",  # the key of a removed template
 ]
@@ -247,7 +247,7 @@ def test_invalid_keys_are_rejected(tutor, connection, key):
 
 def test_save_stores_the_previewed_problems(tutor, connection):
     student = add_student(connection)
-    keys = keys_of(preview(tutor, **{f"wariant:{POWERS}": "iloczyn"}).text)
+    keys = keys_of(preview(tutor, **{f"wariant:{POWERS}": "potegi_dwojki"}).text)
     # One problem was removed from the preview.
     response = tutor.post("/generator/zapisz", data={
         "title": "  Potęgi   przed sprawdzianem ", "uczen": str(student), "key": keys[1:],
@@ -259,13 +259,13 @@ def test_save_stores_the_previewed_problems(tutor, connection):
     assert [worksheets.generation_key(item) for item in worksheet.items] == keys[1:]
     assert worksheet.items == [worksheets.problem_from_key(key) for key in keys[1:]]
     assert worksheet.spec["entries"] == [
-        {"family_id": POWERS, "variant": "iloczyn", "format": "open"}
+        {"family_id": POWERS, "variant": "potegi_dwojki", "format": "open"}
     ] * 2
 
 
 def test_save_needs_problems_and_a_known_student(tutor, connection):
     assert tutor.post("/generator/zapisz", data={"title": "X"}).status_code == 422
-    key = f"{POWERS}|iloczyn|1|open"
+    key = f"{POWERS}|potegi_dwojki|1|open"
     assert tutor.post("/generator/zapisz", data={"key": key, "uczen": "7"}).status_code == 400
     long = tutor.post("/generator/zapisz", data={"key": key, "title": "x" * 121})
     assert long.status_code == 400

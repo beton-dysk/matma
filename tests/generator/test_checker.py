@@ -161,7 +161,7 @@ def test_self_check_is_neutral():
 
 
 def test_check_problem_uses_the_format():
-    family_id = "real.example_rationalize"
+    family_id = "real.log_value"
     open_problem = core.generate(family_id, None, 3, "open")
     assert check_problem(open_problem, open_problem.answer.value).correct
     choice_problem = core.generate(family_id, None, 3, "choice")

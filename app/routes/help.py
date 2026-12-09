@@ -11,12 +11,12 @@ from app.templating import templates
 
 router = APIRouter(dependencies=[Depends(require_tutor)])
 
-EXAMPLE_FAMILY = "real.example_powers"
+EXAMPLE_FAMILY = "real.powers_roots_laws"
 EXAMPLE_SEED = 7
 # The same family in different variants: (variant, Polish caption).
 EXAMPLE_VARIANTS = (
-    ("iloczyn", "Wariant „iloczyn”"),
-    ("iloraz", "Wariant „iloraz”"),
+    ("potegi_dwojki", "Wariant „potęgi dwójki”"),
+    ("pierwiastki_trzeciego_stopnia", "Wariant „pierwiastki trzeciego stopnia”"),
 )
 
 

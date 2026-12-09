@@ -117,7 +117,10 @@ def _check_generation(item: core.Family, variant: str, fmt: str, seed: int) -> N
 
 def test_families_are_registered():
     ids = {item.id for item in core.all_families()}
-    assert {"real.example_powers", "real.example_rationalize"} <= ids
+    assert {
+        "real.powers_roots_laws", "real.log_value", "expr.short_mult_expression",
+        "eq.linear_inequality", "seq.geometric_property", "seq.arithmetic_sum",
+    } <= ids
 
 
 @pytest.mark.parametrize(("family_id", "variant", "fmt"), list(_cases()))

@@ -6,8 +6,8 @@ import pytest
 from app.generator import answers, core
 from app.generator.mistakes import Statement
 
-POWERS = "real.example_powers"
-RATIONALIZE = "real.example_rationalize"
+POWERS = "real.powers_roots_laws"
+RATIONALIZE = "real.log_value"
 
 
 @pytest.fixture
@@ -127,45 +127,45 @@ def test_invalid_requests():
     with pytest.raises(ValueError):
         core.generate(POWERS, "no_such_variant", 1)
     with pytest.raises(ValueError):
-        core.generate(POWERS, "iloczyn", 1, "true_false")
+        core.generate(POWERS, "potegi_dwojki", 1, "true_false")
     for seed in (-1, 1.5, "1", None):
         with pytest.raises(ValueError):
-            core.generate(POWERS, "iloczyn", seed)
+            core.generate(POWERS, "potegi_dwojki", seed)
 
 
 def test_the_first_variant_is_the_default():
-    assert core.generate(POWERS, None, 3) == core.generate(POWERS, "iloczyn", 3)
+    assert core.generate(POWERS, None, 3) == core.generate(POWERS, "potegi_dwojki", 3)
 
 
 def test_snapshot_shape():
-    data = core.generate(RATIONALIZE, "sprzezenie", 48213, "open").to_dict()
+    data = core.generate(RATIONALIZE, "podstawa_niewymierna", 48213, "open").to_dict()
     assert set(data) == {
         "family_id", "variant", "category", "main_skills", "sub_skills", "skills", "sources",
         "seed", "format", "statement", "answer", "choices", "statements", "hints", "solution",
         "difficulty", "engine_version",
     }
     assert set(data["answer"]) == {"kind", "value", "latex", "round_to", "form"}
-    assert data["family_id"] == RATIONALIZE and data["variant"] == "sprzezenie"
+    assert data["family_id"] == RATIONALIZE and data["variant"] == "podstawa_niewymierna"
     assert data["category"] == "real"
-    assert data["main_skills"] == ["real.roots.rationalize"]
-    assert data["sub_skills"] == ["expr.short_mult.square"]  # added by the variant
-    assert data["skills"] == ["real.roots.rationalize", "expr.short_mult.square"]
-    assert data["sources"] == []
+    assert data["main_skills"] == ["real.log.properties", "real.log.definition"]
+    assert data["sub_skills"] == ["real.roots.operations", "real.powers.rational_exponent"]  # the last: the variant
+    assert data["skills"] == [*data["main_skills"], *data["sub_skills"]]
+    assert data["sources"] == ["2023-05/4", "2024-05/4"]
     assert data["difficulty"] == 3
     assert data["engine_version"] == 2
 
 
 def test_a_variant_may_add_sub_skills():
-    plain = core.generate(RATIONALIZE, "jeden_pierwiastek", 1)
-    assert plain.sub_skills == ()
-    assert plain.skills == ("real.roots.rationalize",)
-    assert plain.answer.form == (answers.RATIONAL_DENOMINATOR,)
-    assert core.generate(RATIONALIZE, "sprzezenie", 1).sub_skills == ("expr.short_mult.square",)
+    plain = core.generate(RATIONALIZE, "suma_logarytmow", 1)
+    assert plain.sub_skills == ("real.roots.operations",)
+    assert plain.skills == ("real.log.properties", "real.log.definition", "real.roots.operations")
+    extra = core.generate(RATIONALIZE, "podstawa_niewymierna", 1)
+    assert extra.sub_skills == ("real.roots.operations", "real.powers.rational_exponent")
 
 
 def test_difficulty_may_depend_on_the_variant():
-    assert core.generate(POWERS, "iloczyn", 1).difficulty == 1
-    assert core.generate(POWERS, "iloraz", 1).difficulty == 2
+    assert core.generate(POWERS, "potegi_dwojki", 1).difficulty == 1
+    assert core.generate(POWERS, "pierwiastki_trzeciego_stopnia", 1).difficulty == 2
     assert core.get_family(POWERS).difficulty_of() == 2  # the typical one: the rounded mean
 
 
@@ -196,10 +196,10 @@ def test_phrase_needs_an_option():
 def test_random_problem():
     first = core.random_problem(POWERS, random.Random(4))
     assert first == core.random_problem(POWERS, random.Random(4))
-    fixed = core.random_problem(RATIONALIZE, random.Random(4), variant="sprzezenie", fmt="choice")
-    assert (fixed.variant, fixed.format) == ("sprzezenie", "choice")
+    fixed = core.random_problem(RATIONALIZE, random.Random(4), variant="podstawa_niewymierna", fmt="choice")
+    assert (fixed.variant, fixed.format) == ("podstawa_niewymierna", "choice")
     variants = {core.random_problem(POWERS, random.Random(seed)).variant for seed in range(30)}
-    assert variants == {"iloczyn", "iloraz"}
+    assert variants == {"potegi_dwojki", "pierwiastki_trzeciego_stopnia"}
 
 
 def test_snapshots_of_engine_version_one_still_load():

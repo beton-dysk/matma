@@ -86,7 +86,7 @@ def test_family(family):
     assert family.main_skills
     for skill_id in (*family.main_skills, *family.sub_skills):
         assert skill_id in content.skills, f"{family.id}: unknown skill {skill_id}"
-    assert family.status in {"planned", "done"}
+    assert family.status in {"planned", "implemented"}
 
 
 @pytest.mark.parametrize("family", list(corpus.families.values()), ids=lambda f: f.id)

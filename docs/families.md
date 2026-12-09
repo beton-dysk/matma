@@ -1,6 +1,6 @@
 # Writing task families
 
-A family is a Python function that builds one exercise from a seeded random generator. One family is **one CKE exam task type**: it is solved the way the CKE key solves it, with random values, small layout variants and phrasings drawn from a bank. Exercises cost nothing to generate and are reproducible: `(family_id, variant, seed, format, engine_version)` always gives the same problem. The contract is described in [`architecture.md`](architecture.md); the two families in `app/generator/families/examples.py` are complete examples. Their titles start with `Przykład:` and they have no CKE sources; they keep the app and its tests working until the real families land.
+A family is a Python function that builds one exercise from a seeded random generator. One family is **one CKE exam task type**: it is solved the way the CKE key solves it, with random values, small layout variants and phrasings drawn from a bank. Exercises cost nothing to generate and are reproducible: `(family_id, variant, seed, format, engine_version)` always gives the same problem. The contract is described in [`architecture.md`](architecture.md); the real families in `app/generator/families/` (`real.py`, `expr.py`, `eq.py`, `seq.py`) are complete examples.
 
 The catalog of planned families, with their CKE sources and methods, is `content/cke/families.yaml`.
 
