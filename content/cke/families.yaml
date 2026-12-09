@@ -204,7 +204,7 @@ families:
     sub_skills: [real.numbers.arithmetic]
     sources: ["2023-05/15", "2024-05/15", "diag-2024-12/14"]
     variants: ["jedna wartość a_4 ze wzoru 2^n · (n + 1)", "prawda/fałsz z czynnikiem (-1)^n, porównanie a_1 i a_3 oraz znak wyrazów"]
-    status: planned
+    status: implemented
   - id: seq.geometric_property
     title: "Ciąg geometryczny trzywyrazowy: nieznany wyraz"
     category: seq
@@ -434,7 +434,7 @@ families:
     sub_skills: []
     sources: ["2025-05/14.1", "2025-05/14.2"]
     variants: ["a_1 = 2, a_(n+1) = 2a_n + 1: trzeci wyraz", "prawda/fałsz: ciąg arytmetyczny, ciąg geometryczny"]
-    status: planned
+    status: implemented
   - id: seq.arithmetic_property
     title: "Ciąg arytmetyczny: własność średniej i wyrazy"
     category: seq
@@ -444,7 +444,7 @@ families:
     sub_skills: [eq.quadratic.formula, eq.linear.solutions]
     sources: ["2025-05/15", "2026-05/16", "diag-2023-12/13", "diag-2024-12/15", "trial-2026-03/14"]
     variants: ["parametr m: ciąg (2m + 11, m^2 + 3, 5 - m) arytmetyczny i malejący (zadanie otwarte)", "a_1 = 1 i a_5 = 17, dziewiąty wyraz"]
-    status: planned
+    status: implemented
   - id: trig.right_triangle_ratios
     title: "Funkcje trygonometryczne kąta w trójkącie prostokątnym"
     category: trig
@@ -614,7 +614,7 @@ families:
     sub_skills: [seq.basics.recursive, real.powers.integer_exponent]
     sources: ["diag-2023-12/14"]
     variants: ["S_n = 4 · (2^n - 1), ocena pierwszego i drugiego wyrazu"]
-    status: planned
+    status: implemented
   - id: coord.equilateral_triangle_area
     title: "Pole trójkąta równobocznego o bokach w układzie współrzędnych"
     category: coord
@@ -814,7 +814,7 @@ families:
     sub_skills: [seq.arithmetic.general_term]
     sources: ["trial-2026-03/15"]
     variants: ["a_1 = 5, a_(n+1) = a_n + 2, suma stu wyrazów"]
-    status: planned
+    status: implemented
   - id: plan.triangle_incenter
     title: "Środek okręgu wpisanego w trójkąt: punkt przecięcia dwusiecznych"
     category: plan
@@ -934,7 +934,7 @@ families:
     sub_skills: [seq.arithmetic.general_term]
     sources: ["2019-05/11"]
     variants: ["suma ośmiu wyrazów z a_1 = 7 i a_8 = -49"]
-    status: planned
+    status: implemented
   - id: trig.cos_from_sin_acute
     title: "Cosinus kąta ostrego z danego sinusa"
     category: trig
@@ -1014,7 +1014,7 @@ families:
     sub_skills: [seq.arithmetic.mean, eq.linear.solutions]
     sources: ["2019-05/32"]
     variants: ["średnia sześciu wyrazów i różnica r = -4, potem numer wyrazu -78"]
-    status: planned
+    status: implemented
   - id: coord.point_symmetric_to_line
     title: "Punkt symetryczny względem prostej"
     category: coord
