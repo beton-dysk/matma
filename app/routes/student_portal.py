@@ -214,7 +214,7 @@ def _own_sitting(db: sqlite3.Connection, student: sqlite3.Row,
 
 def _cke_exercise(db: sqlite3.Connection, student: sqlite3.Row, ref: str,
                   sitting_id: str = "") -> Exercise:
-    """An original task: one assigned to the student, or a task of one of their sittings."""
+    """An original task: any in-scope one, or a task of one of the student's sittings."""
     task = cke_practice.find_task(ref)
     if task is None:
         raise PortalNotFound
@@ -225,7 +225,7 @@ def _cke_exercise(db: sqlite3.Connection, student: sqlite3.Row, ref: str,
             raise PortalNotFound
         return Exercise(cke_practice.snapshot(task), cke_ref=ref, sitting=sitting.id,
                         index=exam.tasks.index(task))
-    if not cke_practice.is_assigned(db, student["id"], task):
+    if not (cke_practice.solvable(task) or cke_practice.is_assigned(db, student["id"], task)):
         raise PortalNotFound
     return Exercise(cke_practice.snapshot(task), cke_ref=ref)
 
@@ -736,6 +736,9 @@ def choose(request: Request, db: Db, student: Student):
          "families": [entry(f) for f in worksheets.type_families(content, t.id)]}
         for t in taxonomy.types
     ]
+    counts = cke_practice.category_counts()
+    for item in categories:
+        item["cke_count"] = counts.get(item["id"], 0)
     return _render(request, "choose.html", student, categories=categories, types=types)
 
 
@@ -808,8 +811,39 @@ def assigned_originals(db: sqlite3.Connection, student: sqlite3.Row) -> dict:
 
 
 @router.get("/u/{token}/cke", response_class=HTMLResponse)
-def cke_home(request: Request, db: Db, student: Student):
-    return _render(request, "cke.html", student, **assigned_originals(db, student))
+def cke_home(request: Request, db: Db, student: Student, kategoria: str = ""):
+    context = assigned_originals(db, student)
+    taxonomy = cke.load_taxonomy()
+    results = cke_practice.single_results(db, student["id"])
+    assigned_exams = {item["exam"].exam for item in context["sheets"]}
+    category = taxonomy.category(kategoria) if kategoria else None
+    if kategoria and category is None:
+        raise PortalNotFound
+    names = {c.id: c.title for c in taxonomy.categories}
+
+    def task_entry(task: cke.CkeTask) -> dict:
+        return {"task": task, "category": names.get(task.category, task.category),
+                "done": results.get(task.ref), "title": cke_practice.task_title(task)}
+
+    if category is not None:
+        return _render(request, "cke.html", student, category=category, **context,
+                       category_tasks=[task_entry(t) for t in cke_practice.tasks_of_category(category.id)],
+                       library=[], categories=taxonomy.categories)
+    library = []
+    for exam in cke_practice.library_exams():
+        last = db.execute(
+            "SELECT id FROM cke_sitting WHERE student_id = ? AND exam = ? AND finished_at IS NOT NULL "
+            "ORDER BY id DESC", (student["id"], exam.exam),
+        ).fetchone()
+        sitting = cke_practice.load_sitting(db, last["id"]) if last else None
+        summary = cke_practice.summarize(db, sitting) if sitting else None
+        library.append({
+            "exam": exam, "assigned": exam.exam in assigned_exams, "sitting": sitting,
+            "score": (summary.earned, summary.total) if summary else None,
+            "tasks": [task_entry(t) for t in exam.tasks if cke_practice.solvable(t)],
+        })
+    return _render(request, "cke.html", student, category=None, category_tasks=[],
+                   library=library, categories=taxonomy.categories, **context)
 
 
 @router.get("/u/{token}/cke/zadanie", response_class=HTMLResponse)
@@ -828,7 +862,7 @@ def _first_task_url(student: sqlite3.Row, sitting: cke_practice.Sitting) -> str:
 @router.post("/u/{token}/cke/start/{exam_id}")
 def cke_start(db: Db, student: Student, exam_id: str):
     exam = cke_practice.find_exam(exam_id)
-    if exam is None or not cke_practice.sheet_assigned(db, student["id"], exam_id):
+    if exam is None:
         raise PortalNotFound
     sitting = cke_practice.start_sitting(db, student["id"], exam_id)
     return RedirectResponse(_first_task_url(student, sitting), status_code=303)
