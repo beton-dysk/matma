@@ -23,7 +23,7 @@
 <h2>Warto popracować</h2>
 {% if weak %}
 <ul id="weak">
-  {% for item in weak %}<li>{{ content.skills[item.skill_id].name }}</li>{% endfor %}
+  {% for item in weak %}<li>{{ content.skills[item.skill_id].name }}{% if category_of(item.skill_id) %} · <a href="{{ home }}/trening?kategoria={{ category_of(item.skill_id) }}">ćwicz</a>{% endif %}</li>{% endfor %}
 </ul>
 {% else %}
 <p>Na razie nic nie wymaga szczególnej uwagi.</p>
@@ -33,7 +33,7 @@
 <h2>Kategorie</h2>
 {% for category in categories %}
 <p>
-  {{ category.title }}
+  <a href="{{ home }}/trening?kategoria={{ category.category_id }}">{{ category.title }}</a>
   <progress value="{{ (category.mastery * 100)|round|int }}" max="100" aria-label="{{ category.title }}"></progress>
 </p>
 {% endfor %}

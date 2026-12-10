@@ -1,0 +1,50 @@
+{% extends "base_student.html" %}
+
+{% block title %}Wybierz zadania – matma{% endblock %}
+{% block head %}{% include "portal/_style.html" %}
+<style>
+  .dots { letter-spacing: 0.1em; }
+  .badge { font-size: 0.8em; color: #b36b00; }
+</style>
+{% endblock %}
+
+{% macro dots(n) %}<span class="dots" role="img" aria-label="Trudność {{ n }} z 5">{{ "●" * n }}{{ "○" * (5 - n) }}</span>{% endmacro %}
+
+{% macro group(item, param) %}
+<details>
+  <summary>
+    {{ item.title }}
+    {% if item.to_improve %}<span class="badge">do poprawy</span>{% endif %}
+    {% if item.mastery is not none %}
+    <progress value="{{ (item.mastery * 100)|round|int }}" max="100" aria-label="{{ item.title }}"></progress>
+    {% endif %}
+  </summary>
+  <p><a href="{{ home }}/trening?{{ param }}={{ item.id }}" role="button" class="wide">Ćwicz: {{ item.title }}</a></p>
+  {% if item.families %}
+  <ul>
+    {% for family in item.families %}
+    <li>
+      <a href="{{ home }}/trening?rodzina={{ family.id }}">{{ family.title }}</a>
+      {{ dots(family.difficulty) }}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">Na razie brak zadań.</p>
+  {% endif %}
+</details>
+{% endmacro %}
+
+{% block content %}
+<p><a href="{{ home }}">← Twoje zadania</a></p>
+<h1>Wybierz zadania</h1>
+<p class="muted">Wybierz kategorię albo konkretny rodzaj zadań. Po rozwiązaniu dostaniesz kolejne z tego samego wyboru.</p>
+
+<h2>Kategorie</h2>
+{% for item in categories %}{{ group(item, "kategoria") }}{% endfor %}
+
+<h2>Typy zadań</h2>
+{% for item in types %}{{ group(item, "typ") }}{% endfor %}
+
+<a href="{{ home }}/trening" role="button" class="secondary wide">Trening mieszany</a>
+{% endblock %}
