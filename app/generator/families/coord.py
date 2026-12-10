@@ -142,7 +142,7 @@ def _clip(a: float, b: float, box):
 
 
 def _plane(
-    points=(), segments=(), *, dashed=(), circles=(), lines=(), anchors=(), title: str = "Układ współrzędnych"
+    points=(), segments=(), *, dashed=(), circles=(), lines=(), anchors=(), extra_labels=(), title: str = "Układ współrzędnych"
 ) -> str:
     """A coordinate plane that fits all the given material.
 
@@ -175,7 +175,7 @@ def _plane(
         lines=drawn + [((float(p[0]), float(p[1])), (float(q[0]), float(q[1]))) for p, q in segments],
         dashed_lines=[((float(p[0]), float(p[1])), (float(q[0]), float(q[1]))) for p, q in dashed],
         circles=[(float(cx), float(cy), float(r)) for cx, cy, r in circles],
-        labels=labels,
+        labels=labels + [(float(x), float(y), text) for x, y, text in extra_labels],
         unit=unit,
         title=title,
     )

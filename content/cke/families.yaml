@@ -374,7 +374,7 @@ families:
     sub_skills: [func.graph.reading, prob.stats.mean]
     sources: ["2023-05/29.1", "2023-05/29.2", "2024-05/29", "2025-05/30", "2026-05/31", "diag-2023-12/29.2", "trial-2026-03/31"]
     variants: ["ceny pomidorów w 16 sklepach, mediana i średnia", "oceny w klasie, mediana", "mediana i dominanta z diagramu słupkowego dla 24 uczniów", "porównanie średnich i median z dwóch diagramów (prawda/fałsz)"]
-    status: planned
+    status: implemented
   - id: prob.mean_property
     title: "Własność średniej arytmetycznej"
     category: prob
@@ -384,7 +384,7 @@ families:
     sub_skills: [eq.linear.solutions]
     sources: ["2024-05/28", "2025-05/29", "2026-05/32"]
     variants: ["średnia trzech liczb a, b, c, średnia sześciu liczb a, a, b, b, c, c", "suma dwóch liczb z średniej siedmiu liczb", "średnia z połączonych dwóch grup o danych średnich"]
-    status: planned
+    status: implemented
   - id: prob.classical_two_draws
     title: "Prawdopodobieństwo klasyczne: dwa losowania ze zwracaniem"
     category: prob
@@ -624,7 +624,7 @@ families:
     sub_skills: [plan.area.triangle]
     sources: ["diag-2023-12/21"]
     variants: ["dwa wierzchołki podane współrzędnymi"]
-    status: planned
+    status: implemented
   - id: plan.rhombus_diagonal_angle
     title: "Pole rombu z przekątnej i kąta"
     category: plan
@@ -750,11 +750,11 @@ families:
     category: coord
     types: []
     method: "Z równania okręgu odczytujemy środek (a, b) i promień r. Okrąg ma punkty wspólne z osią Ox, gdy |b| ≤ r, a z osią Oy, gdy |a| ≤ r (styczność, gdy równość)."
-    main_skills: [coord.circle.equation, coord.circle.line]
-    sub_skills: [coord.line.point_distance]
+    main_skills: [coord.circle.equation]
+    sub_skills: [coord.line.point_distance, coord.circle.line]
     sources: ["diag-2024-12/23"]
     variants: ["cztery okręgi, wybór tego bez punktów wspólnych z osiami"]
-    status: planned
+    status: implemented
   - id: stereo.cuboid_volume_expression
     title: "Objętość prostopadłościanu jako wyrażenie z parametrem"
     category: stereo
@@ -854,7 +854,7 @@ families:
     sub_skills: [coord.segment.midpoint, coord.segment.length]
     sources: ["trial-2026-03/24"]
     variants: ["przekątna A = (-3, 0), C = (5, 6), symetria względem osi Oy"]
-    status: planned
+    status: implemented
   - id: stereo.cube_triangle_section
     title: "Trójkąt wyznaczony przez przekątne ścian sześcianu"
     category: stereo
@@ -1024,4 +1024,4 @@ families:
     sub_skills: [coord.line.perpendicular, coord.segment.midpoint, sys.linear.substitution]
     sources: ["2019-05/33"]
     variants: ["A = (-18, 10) i symetralna y = 3x"]
-    status: planned
+    status: implemented
