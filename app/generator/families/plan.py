@@ -116,7 +116,7 @@ def _number_wrong(correct, *items: tuple[object, str]) -> list[Candidate | None]
 def _enough(ctx: Ctx, wrong: list[Candidate | None], answer) -> list[Candidate | None]:
     """The choice format needs three distinct distractors; reject the draw when the values collide."""
     if ctx.fmt == "choice":
-        seen = {sympy.simplify(sympy.sympify(answer))}
+        seen = {sympy.simplify(answer)}
         for item in wrong:
             if item is not None:
                 seen.add(sympy.simplify(item.value))
@@ -149,7 +149,7 @@ def _clean(value):
 
 
 def _coefficient_is_integer(value) -> bool:
-    coefficient, _ = sympy.sympify(value).as_coeff_Mul()
+    coefficient, _ = value.as_coeff_Mul()
     return Rational(coefficient).q == 1
 
 
