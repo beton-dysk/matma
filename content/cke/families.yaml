@@ -394,7 +394,7 @@ families:
     sub_skills: [real.divisibility.remainders, comb.rules.product]
     sources: ["2023-05/30", "2024-05/30", "2025-05/28", "2026-05/30", "diag-2023-12/28", "diag-2024-12/28", "2019-05/30"]
     variants: ["iloczyn podzielny przez 15 (zbiór 8 liczb)", "suma parzysta (zbiór 5 liczb)", "dwukrotny rzut kostką, suma oczek równa 11", "losowanie cyfry ze zbioru nieparzystych i parzystych, liczba dwucyfrowa podzielna przez 6 (zadanie otwarte)"]
-    status: planned
+    status: implemented
   - id: expr.rational_multiply
     title: "Mnożenie i skracanie wyrażeń wymiernych"
     category: expr
@@ -664,7 +664,7 @@ families:
     sub_skills: [real.numbers.arithmetic]
     sources: ["diag-2023-12/29.1"]
     variants: ["norma jakości jabłek: liczba jabłek o masie z przedziału wśród 50"]
-    status: planned
+    status: implemented
   - id: real.abs_equation_sum
     title: "Równanie z wartością bezwzględną i suma rozwiązań"
     category: real
@@ -774,7 +774,7 @@ families:
     sub_skills: [prob.stats.mean]
     sources: ["diag-2024-12/29"]
     variants: ["liczba przeczytanych książek przez 50 uczniów"]
-    status: planned
+    status: implemented
   - id: real.division_remainder_expression
     title: "Iloraz i reszta z dzielenia zapisane jako wyrażenie"
     category: real
@@ -884,7 +884,7 @@ families:
     sub_skills: [real.divisibility.remainders]
     sources: ["trial-2026-03/29"]
     variants: ["wielokrotności liczby 34 (34 i 68)"]
-    status: planned
+    status: implemented
   - id: prob.weighted_mean_grades
     title: "Średnia ważona ocen"
     category: prob
@@ -894,7 +894,7 @@ families:
     sub_skills: [real.numbers.arithmetic]
     sources: ["trial-2026-03/30"]
     variants: ["kartkówki, projekty i aktywność z wagami 2, 3 i 4"]
-    status: planned
+    status: implemented
   - id: func.quadratic_extrema_interval
     title: "Największa i najmniejsza wartość funkcji kwadratowej w przedziale"
     category: func_quadratic
@@ -964,7 +964,7 @@ families:
     sub_skills: [eq.linear.solutions]
     sources: ["2019-05/23"]
     variants: ["sześć liczb, mediana 14, szukana liczba a"]
-    status: planned
+    status: implemented
   - id: prob.classical_colored_balls
     title: "Prawdopodobieństwo wylosowania kuli danego koloru"
     category: prob
@@ -974,7 +974,7 @@ families:
     sub_skills: [sp.fractions.operations]
     sources: ["2019-05/25"]
     variants: ["40 kul, 35 białych, prawdopodobieństwo kuli czerwonej"]
-    status: planned
+    status: implemented
   - id: expr.inequality_proof_squares
     title: "Dowód nierówności przez sumę kwadratów"
     category: expr
