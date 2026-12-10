@@ -224,9 +224,11 @@ def test_similar_task_for_an_implemented_family(client, connection):
     assert url
 
 
-def test_no_similar_task_without_a_generator_family(client, connection):
+def test_no_similar_task_without_a_generator_family(client, connection, monkeypatch):
     student_id, token = add_student(connection)
-    task = next(t for t in cke.load_corpus().tasks() if cke_practice.similar_family(t) is None)
+    task = next(iter(cke.load_corpus().tasks()))
+    # Every catalog family is implemented by now, so simulate a task of a family without a generator.
+    monkeypatch.setattr(cke_practice, "similar_family", lambda _task: None)
     cke_practice.assign(connection, student_id, task.exam, [task.ref])
     response = client.get(f"/u/{token}/podobne", params={"cke": task.ref})
     assert response.status_code == 200 and "nie ma jeszcze podobnych" in response.text
