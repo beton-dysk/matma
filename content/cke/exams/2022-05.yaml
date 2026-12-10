@@ -1,0 +1,659 @@
+# Matura podstawowa z matematyki, termin główny, 5 maja 2022 (formuła 2015, arkusz EMAP-P0-100-2205, wersja A).
+# The 2022 sheet has 45 points (28 closed tasks and 7 open tasks, 1-35) and a reduced scope (COVID-19 requirements),
+# but it is still a formula 2015 sheet. `in_scope: false` marks a task whose topic is outside the 2023 requirements
+# (none on this sheet). Answers are the key of version A. `solve_rate` is null: the CKE keys do not publish it.
+exam: "2022-05"
+formula: 2015
+title: "Matura 2022 (maj), poziom podstawowy, formuła 2015"
+sources:
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2022/Matematyka/poziom_podstawowy/EMAP-P0-100-2205.pdf"
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2022/Zasady_oceniania/EMAP-P0-100-2205-zasady.pdf"
+tasks:
+  - number: "1"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.powers_roots_laws
+    skills: {main: [real.roots.operations], sub: [real.roots.extract_factor]}
+    statement: "Liczba $(2\\sqrt{8}-3\\sqrt{2})^2$ jest równa"
+    choices:
+      - {label: "A", latex: "2"}
+      - {label: "B", latex: "1"}
+      - {label: "C", latex: "26"}
+      - {label: "D", latex: "14"}
+    figure: null
+    answer: "A"
+    key:
+      - "$2\\sqrt{8}=4\\sqrt{2}$, więc $2\\sqrt{8}-3\\sqrt{2}=\\sqrt{2}$."
+      - "$(\\sqrt{2})^2=2$."
+    solve_rate: null
+  - number: "2"
+    points: 1
+    format: choice
+    category: expr
+    types: []
+    family: expr.value_given_ratio
+    skills: {main: [expr.rational.simplify], sub: [expr.formulas.transform]}
+    statement: "Dodatnie liczby $x$ i $y$ spełniają warunek $2x=3y$. Wynika stąd, że wartość wyrażenia $\\dfrac{x^2+y^2}{x\\cdot y}$ jest równa"
+    choices:
+      - {label: "A", latex: "\\dfrac{2}{3}"}
+      - {label: "B", latex: "\\dfrac{13}{6}"}
+      - {label: "C", latex: "\\dfrac{6}{13}"}
+      - {label: "D", latex: "\\dfrac{3}{2}"}
+    figure: null
+    answer: "B"
+    key:
+      - "$x=\\dfrac{3}{2}y$, więc $x^2+y^2=\\dfrac{9}{4}y^2+y^2=\\dfrac{13}{4}y^2$ oraz $x\\cdot y=\\dfrac{3}{2}y^2$."
+      - "Iloraz: $\\dfrac{13}{4}:\\dfrac{3}{2}=\\dfrac{13}{6}$."
+    solve_rate: null
+  - number: "3"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.log_value
+    skills: {main: [real.log.properties], sub: [real.log.definition]}
+    statement: "Liczba $4\\log_4 2+2\\log_4 8$ jest równa"
+    choices:
+      - {label: "A", latex: "6\\log_4 10"}
+      - {label: "B", latex: "16"}
+      - {label: "C", latex: "5"}
+      - {label: "D", latex: "6\\log_4 16"}
+    figure: null
+    answer: "C"
+    key:
+      - "$4\\log_4 2=\\log_4 16$ oraz $2\\log_4 8=\\log_4 64$."
+      - "$\\log_4 16+\\log_4 64=\\log_4 1024=5$ (lub $4\\cdot\\frac12+2\\cdot\\frac32=5$)."
+    solve_rate: null
+  - number: "4"
+    points: 1
+    format: choice
+    category: real
+    types: [word_problem]
+    family: real.compound_interest
+    skills: {main: [real.percent.compound], sub: [real.percent.calculations]}
+    statement: "Cena działki po kolejnych dwóch obniżkach, za każdym razem o $10\\%$ w odniesieniu do ceny obowiązującej w danym momencie, jest równa $78\\,732$ zł. Cena tej działki przed obiema obniżkami była, w zaokrągleniu do $1$ zł, równa"
+    choices:
+      - {label: "A", latex: "98\\,732\\ \\text{zł}"}
+      - {label: "B", latex: "97\\,200\\ \\text{zł}"}
+      - {label: "C", latex: "95\\,266\\ \\text{zł}"}
+      - {label: "D", latex: "94\\,478\\ \\text{zł}"}
+    figure: null
+    answer: "B"
+    key:
+      - "Cena początkowa $c$: $c\\cdot 0{,}9\\cdot 0{,}9=78\\,732$, czyli $0{,}81\\,c=78\\,732$."
+      - "$c=78\\,732:0{,}81=97\\,200$ zł."
+    solve_rate: null
+  - number: "5"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.powers_roots_laws
+    skills: {main: [real.powers.rational_exponent], sub: [real.roots.operations]}
+    statement: "Liczba $3^{2+\\frac{1}{4}}$ jest równa"
+    choices:
+      - {label: "A", latex: "3^2\\cdot\\sqrt[4]{3}"}
+      - {label: "B", latex: "\\sqrt[4]{3^3}"}
+      - {label: "C", latex: "3^2+\\sqrt[4]{3}"}
+      - {label: "D", latex: "3^2+\\sqrt{3^4}"}
+    figure: null
+    answer: "A"
+    key:
+      - "$3^{2+\\frac14}=3^2\\cdot 3^{\\frac14}=3^2\\cdot\\sqrt[4]{3}$."
+    solve_rate: null
+  - number: "6"
+    points: 1
+    format: choice
+    category: sys
+    types: []
+    family: sys.system_solve_pair
+    skills: {main: [sys.linear.elimination], sub: [sys.linear.substitution]}
+    statement: "Rozwiązaniem układu równań $\\begin{cases}11x-11y=1\\\\ 22x+22y=-1\\end{cases}$ jest para liczb: $x=x_0$, $y=y_0$. Wtedy"
+    choices:
+      - {label: "A", latex: "x_0>0\\ \\text{ i }\\ y_0>0"}
+      - {label: "B", latex: "x_0>0\\ \\text{ i }\\ y_0<0"}
+      - {label: "C", latex: "x_0<0\\ \\text{ i }\\ y_0>0"}
+      - {label: "D", latex: "x_0<0\\ \\text{ i }\\ y_0<0"}
+    figure: null
+    answer: "B"
+    key:
+      - "Dzielimy równania: $x-y=\\dfrac{1}{11}$ oraz $x+y=-\\dfrac{1}{22}$."
+      - "Dodajemy: $2x=\\dfrac{1}{22}$, więc $x=\\dfrac{1}{44}>0$, a $y=-\\dfrac{1}{22}-\\dfrac{1}{44}=-\\dfrac{3}{44}<0$."
+    solve_rate: null
+  - number: "7"
+    points: 1
+    format: choice
+    category: eq
+    types: []
+    family: eq.linear_inequality
+    skills: {main: [eq.linear.inequality], sub: [eq.transform.equivalent]}
+    statement: "Zbiorem wszystkich rozwiązań nierówności $\\dfrac{2}{5}-\\dfrac{x}{3}>\\dfrac{x}{5}$ jest przedział"
+    choices:
+      - {label: "A", latex: "(-\\infty,0)"}
+      - {label: "B", latex: "(0,+\\infty)"}
+      - {label: "C", latex: "\\left(-\\infty,\\dfrac{3}{4}\\right)"}
+      - {label: "D", latex: "\\left(\\dfrac{3}{4},+\\infty\\right)"}
+    figure: null
+    answer: "C"
+    key:
+      - "$\\dfrac{2}{5}>\\dfrac{x}{5}+\\dfrac{x}{3}=\\dfrac{8x}{15}$, stąd $x<\\dfrac{2}{5}\\cdot\\dfrac{15}{8}=\\dfrac{3}{4}$."
+    solve_rate: null
+  - number: "8"
+    points: 1
+    format: choice
+    category: eq
+    types: []
+    family: eq.factored_roots
+    skills: {main: [eq.quadratic.zero_product], sub: [eq.polynomial.factored]}
+    statement: "Iloczyn wszystkich rozwiązań równania $2x(x^2-9)(x+1)=0$ jest równy"
+    choices:
+      - {label: "A", latex: "(-3)"}
+      - {label: "B", latex: "3"}
+      - {label: "C", latex: "0"}
+      - {label: "D", latex: "9"}
+    figure: null
+    answer: "C"
+    key:
+      - "Rozwiązania: $x=0$, $x=-3$, $x=3$, $x=-1$."
+      - "Iloczyn zawiera czynnik $0$, więc jest równy $0$."
+    solve_rate: null
+  - number: "9"
+    points: 1
+    format: choice
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.graph.reading], sub: [func.basics.values]}
+    statement: "Na rysunku przedstawiono wykres funkcji $f$. Iloczyn $f(-3)\\cdot f(0)\\cdot f(4)$ jest równy"
+    choices:
+      - {label: "A", latex: "(-12)"}
+      - {label: "B", latex: "(-8)"}
+      - {label: "C", latex: "0"}
+      - {label: "D", latex: "16"}
+    figure: "Wykres funkcji kawałkami liniowej na dziedzinie ⟨-8, 8⟩: stała -3 dla x ∈ ⟨-8, -4⟩, rosnąca prosta y = x + 1 dla x ∈ ⟨-4, 3⟩ (przez punkty (-4,-3), (-1,0), (0,1), (3,4)), stała 4 dla x ∈ ⟨3, 8⟩."
+    answer: "B"
+    key:
+      - "Odczytujemy: $f(-3)=-2$, $f(0)=1$, $f(4)=4$."
+      - "$(-2)\\cdot 1\\cdot 4=-8$."
+    solve_rate: null
+  - number: "10"
+    points: 1
+    format: choice
+    category: func_props
+    types: [graph_reading]
+    family: func.graph_transformations
+    skills: {main: [func.transform.translation], sub: []}
+    statement: "Na rysunku 1. przedstawiono wykres funkcji $f$ określonej na zbiorze $\\langle -4,5\\rangle$. Funkcję $g$ określono za pomocą funkcji $f$. Wykres funkcji $g$ przedstawiono na rysunku 2. Wynika stąd, że"
+    choices:
+      - {label: "A", latex: "g(x)=f(x)-2"}
+      - {label: "B", latex: "g(x)=f(x-2)"}
+      - {label: "C", latex: "g(x)=f(x)+2"}
+      - {label: "D", latex: "g(x)=f(x+2)"}
+    figure: "Rysunek 1: wykres f na ⟨-4, 5⟩ przez punkty (-4,1), (-2,-1), (0,2), (2,0), (5,-3). Rysunek 2: wykres g na ⟨-6, 3⟩ przez punkty (-6,1), (-4,-1), (-2,2), (0,0), (3,-3), czyli ten sam kształt przesunięty o 2 w lewo."
+    answer: "D"
+    key:
+      - "Każdy punkt wykresu $f$ jest przesunięty o $2$ jednostki w lewo, np. $(0,2)\\to(-2,2)$."
+      - "Przesunięcie o $2$ w lewo to $g(x)=f(x+2)$."
+    solve_rate: null
+  - number: "11"
+    points: 1
+    format: choice
+    category: func_linear
+    types: []
+    family: func.linear_zero_and_intercept
+    skills: {main: [func.linear.properties], sub: [eq.linear.solutions]}
+    statement: "Miejscem zerowym funkcji liniowej $f$ określonej wzorem $f(x)=-\\dfrac{1}{3}(x+3)+5$ jest liczba"
+    choices:
+      - {label: "A", latex: "(-3)"}
+      - {label: "B", latex: "\\dfrac{9}{2}"}
+      - {label: "C", latex: "5"}
+      - {label: "D", latex: "12"}
+    figure: null
+    answer: "D"
+    key:
+      - "$-\\dfrac{1}{3}(x+3)+5=0$, więc $x+3=15$."
+      - "$x=12$."
+    solve_rate: null
+  - number: "12"
+    points: 1
+    format: choice
+    category: func_quadratic
+    types: []
+    family: func.quadratic_canonical_from_vertex
+    skills: {main: [func.quadratic.canonical], sub: [func.quadratic.properties]}
+    statement: "Wykresem funkcji kwadratowej $f(x)=3x^2+bx+c$ jest parabola o wierzchołku w punkcie $W=(-3,2)$. Wzór tej funkcji w postaci kanonicznej to"
+    choices:
+      - {label: "A", latex: "f(x)=3(x-3)^2+2"}
+      - {label: "B", latex: "f(x)=3(x+3)^2+2"}
+      - {label: "C", latex: "f(x)=(x-3)^2+2"}
+      - {label: "D", latex: "f(x)=(x+3)^2+2"}
+    figure: null
+    answer: "B"
+    key:
+      - "Postać kanoniczna $f(x)=a(x-p)^2+q$ z $a=3$, $p=-3$, $q=2$."
+      - "$f(x)=3(x+3)^2+2$."
+    solve_rate: null
+  - number: "13"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.general_term_value
+    skills: {main: [seq.basics.general_term], sub: []}
+    statement: "Ciąg $(a_n)$ jest określony wzorem $a_n=\\dfrac{2n^2-30n}{n}$ dla każdej liczby naturalnej $n\\ge 1$. Wtedy $a_7$ jest równy"
+    choices:
+      - {label: "A", latex: "(-196)"}
+      - {label: "B", latex: "(-32)"}
+      - {label: "C", latex: "(-26)"}
+      - {label: "D", latex: "(-16)"}
+    figure: null
+    answer: "D"
+    key:
+      - "$a_7=\\dfrac{2\\cdot 49-30\\cdot 7}{7}=\\dfrac{98-210}{7}=-16$ (lub $a_n=2n-30$)."
+    solve_rate: null
+  - number: "14"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.arithmetic_property
+    skills: {main: [seq.arithmetic.general_term], sub: [eq.linear.solutions]}
+    statement: "W ciągu arytmetycznym $(a_n)$, określonym dla każdej liczby naturalnej $n\\ge 1$, $a_5=-31$ oraz $a_{10}=-66$. Różnica tego ciągu jest równa"
+    choices:
+      - {label: "A", latex: "(-7)"}
+      - {label: "B", latex: "(-19{,}4)"}
+      - {label: "C", latex: "7"}
+      - {label: "D", latex: "19{,}4"}
+    figure: null
+    answer: "A"
+    key:
+      - "$a_{10}=a_5+5r$, więc $-66=-31+5r$."
+      - "$r=-7$."
+    solve_rate: null
+  - number: "15"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.geometric_ratio_from_equation
+    skills: {main: [seq.geometric.general_term], sub: [seq.geometric.recognize]}
+    statement: "Wszystkie wyrazy nieskończonego ciągu geometrycznego $(a_n)$, określonego dla każdej liczby naturalnej $n\\ge 1$, są dodatnie i $9a_5=4a_3$. Wtedy iloraz tego ciągu jest równy"
+    choices:
+      - {label: "A", latex: "\\dfrac{2}{3}"}
+      - {label: "B", latex: "\\dfrac{3}{2}"}
+      - {label: "C", latex: "\\dfrac{2}{9}"}
+      - {label: "D", latex: "\\dfrac{9}{2}"}
+    figure: null
+    answer: "A"
+    key:
+      - "$a_5=a_3q^2$, więc $9a_3q^2=4a_3$ i $q^2=\\dfrac{4}{9}$."
+      - "Wyrazy dodatnie, więc $q>0$ i $q=\\dfrac{2}{3}$."
+    solve_rate: null
+  - number: "16"
+    points: 1
+    format: choice
+    category: trig
+    types: []
+    family: trig.pythagorean_simplify
+    skills: {main: [trig.identities.pythagorean], sub: [trig.right.ratios]}
+    statement: "Liczba $\\cos 12^\\circ\\cdot\\sin 78^\\circ+\\sin 12^\\circ\\cdot\\cos 78^\\circ$ jest równa"
+    choices:
+      - {label: "A", latex: "\\dfrac{1}{2}"}
+      - {label: "B", latex: "\\dfrac{\\sqrt{2}}{2}"}
+      - {label: "C", latex: "\\dfrac{\\sqrt{3}}{2}"}
+      - {label: "D", latex: "1"}
+    figure: null
+    answer: "D"
+    key:
+      - "$\\sin 78^\\circ=\\cos 12^\\circ$ oraz $\\cos 78^\\circ=\\sin 12^\\circ$."
+      - "Wyrażenie to $\\cos^2 12^\\circ+\\sin^2 12^\\circ=1$."
+    solve_rate: null
+  - number: "17"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.inscribed_central_angle
+    skills: {main: [plan.circle.angles], sub: [plan.angles.relations]}
+    statement: "Punkty $A$, $B$, $C$ leżą na okręgu o środku $S$. Punkt $D$ jest punktem przecięcia cięciwy $AC$ i średnicy okręgu poprowadzonej z punktu $B$. Miara kąta $BSC$ jest równa $\\alpha$, a miara kąta $ADB$ jest równa $\\gamma$ (zobacz rysunek). Wtedy kąt $ABD$ ma miarę"
+    choices:
+      - {label: "A", latex: "\\dfrac{\\alpha}{2}+\\gamma-180^\\circ"}
+      - {label: "B", latex: "180^\\circ-\\dfrac{\\alpha}{2}-\\gamma"}
+      - {label: "C", latex: "180^\\circ-\\alpha-\\gamma"}
+      - {label: "D", latex: "\\alpha+\\gamma-180^\\circ"}
+    figure: "Okrąg o środku S; średnica z B przechodzi przez S i D; cięciwa AC przecina ją w D; kąt BSC = α (środkowy), kąt ADB = γ, szukany kąt ABD zaznaczono przy B."
+    answer: "B"
+    key:
+      - "Kąt wpisany $BAC$ oparty na tym samym łuku co kąt środkowy $BSC$ ma miarę $\\dfrac{\\alpha}{2}$."
+      - "W trójkącie $ABD$: $|\\angle ABD|=180^\\circ-\\gamma-\\dfrac{\\alpha}{2}$."
+    solve_rate: null
+  - number: "18"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.sector_from_rhombus_in_circle
+    skills: {main: [plan.circle.arc_sector], sub: [plan.quadrilateral.parallelograms]}
+    statement: "Punkty $A$, $B$, $P$ leżą na okręgu o środku $S$ i promieniu $6$. Czworokąt $ASBP$ jest rombem, w którym kąt ostry $PAS$ ma miarę $60^\\circ$ (zobacz rysunek). Pole zakreskowanej na rysunku figury jest równe"
+    choices:
+      - {label: "A", latex: "6\\pi"}
+      - {label: "B", latex: "9\\pi"}
+      - {label: "C", latex: "10\\pi"}
+      - {label: "D", latex: "12\\pi"}
+    figure: "Koło o środku S i promieniu 6; romb ASBP wpisany tak, że A, B, P leżą na okręgu, a S jest środkiem; zakreskowana figura to romb razem z odcinkami koła nad bokami AP i PB (wycinek ASB)."
+    answer: "D"
+    key:
+      - "Kąt $ASB$ rombu jest rozwarty i ma miarę $180^\\circ-60^\\circ=120^\\circ$."
+      - "Zakreskowana figura to wycinek koła o kącie $120^\\circ$: $P=\\dfrac{120}{360}\\cdot\\pi\\cdot 6^2=12\\pi$."
+    solve_rate: null
+  - number: "19"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.equilateral_triangle_area_from_height
+    skills: {main: [plan.area.triangle], sub: [plan.triangle.special]}
+    statement: "Wysokość trójkąta równobocznego jest równa $6\\sqrt{3}$. Pole tego trójkąta jest równe"
+    choices:
+      - {label: "A", latex: "3\\sqrt{3}"}
+      - {label: "B", latex: "4\\sqrt{3}"}
+      - {label: "C", latex: "27\\sqrt{3}"}
+      - {label: "D", latex: "36\\sqrt{3}"}
+    figure: null
+    answer: "D"
+    key:
+      - "$\\dfrac{a\\sqrt{3}}{2}=6\\sqrt{3}$, więc $a=12$."
+      - "$P=\\dfrac{a^2\\sqrt{3}}{4}=\\dfrac{144\\sqrt{3}}{4}=36\\sqrt{3}$."
+    solve_rate: null
+  - number: "20"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.quadrilateral_area_sine
+    skills: {main: [plan.area.quadrilateral], sub: [plan.quadrilateral.parallelograms]}
+    statement: "Boki równoległoboku mają długości $6$ i $10$, a kąt rozwarty między tymi bokami ma miarę $120^\\circ$. Pole tego równoległoboku jest równe"
+    choices:
+      - {label: "A", latex: "30\\sqrt{3}"}
+      - {label: "B", latex: "30"}
+      - {label: "C", latex: "60\\sqrt{3}"}
+      - {label: "D", latex: "60"}
+    figure: null
+    answer: "A"
+    key:
+      - "$P=6\\cdot 10\\cdot\\sin 120^\\circ=60\\cdot\\dfrac{\\sqrt{3}}{2}=30\\sqrt{3}$."
+    solve_rate: null
+  - number: "21"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.line_through_two_points
+    skills: {main: [coord.line.through_points], sub: [coord.line.equations]}
+    statement: "Punkty $A=(-2,6)$ oraz $B=(3,b)$ leżą na prostej, która przechodzi przez początek układu współrzędnych. Wtedy $b$ jest równe"
+    choices:
+      - {label: "A", latex: "9"}
+      - {label: "B", latex: "(-9)"}
+      - {label: "C", latex: "(-4)"}
+      - {label: "D", latex: "4"}
+    figure: null
+    answer: "B"
+    key:
+      - "Prosta przez $(0,0)$ i $(-2,6)$ ma równanie $y=-3x$."
+      - "$b=-3\\cdot 3=-9$."
+    solve_rate: null
+  - number: "22"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.line_relations
+    skills: {main: [coord.line.perpendicular], sub: [coord.line.equations]}
+    statement: "Dane są cztery proste $k,l,m,n$ o równaniach: $k:\\ y=-x+1$, $l:\\ y=\\dfrac{2}{3}x+1$, $m:\\ y=-\\dfrac{3}{2}x+4$, $n:\\ y=-\\dfrac{2}{3}x-1$. Wśród tych prostych prostopadłe są"
+    choices:
+      - {label: "A", latex: "proste $k$ oraz $l$."}
+      - {label: "B", latex: "proste $k$ oraz $n$."}
+      - {label: "C", latex: "proste $l$ oraz $m$."}
+      - {label: "D", latex: "proste $m$ oraz $n$."}
+    figure: null
+    answer: "C"
+    key:
+      - "Współczynniki kierunkowe: $-1$, $\\dfrac23$, $-\\dfrac32$, $-\\dfrac23$."
+      - "Iloczyn $\\dfrac23\\cdot\\left(-\\dfrac32\\right)=-1$, więc prostopadłe są $l$ i $m$."
+    solve_rate: null
+  - number: "23"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.midpoint_unknown_endpoint
+    skills: {main: [coord.segment.midpoint], sub: [eq.linear.solutions]}
+    statement: "Punkty $K=(4,-10)$ i $L=(b,2)$ są końcami odcinka $KL$. Pierwsza współrzędna środka odcinka $KL$ jest równa $(-12)$. Wynika stąd, że"
+    choices:
+      - {label: "A", latex: "b=-28"}
+      - {label: "B", latex: "b=-14"}
+      - {label: "C", latex: "b=-24"}
+      - {label: "D", latex: "b=-10"}
+    figure: null
+    answer: "A"
+    key:
+      - "$\\dfrac{4+b}{2}=-12$, więc $4+b=-24$."
+      - "$b=-28$."
+    solve_rate: null
+  - number: "24"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.distance_two_points
+    skills: {main: [coord.segment.length], sub: [coord.figures.polygons]}
+    statement: "Punkty $A=(-4,4)$ i $B=(4,0)$ są sąsiednimi wierzchołkami kwadratu $ABCD$. Przekątna tego kwadratu ma długość"
+    choices:
+      - {label: "A", latex: "4\\sqrt{10}"}
+      - {label: "B", latex: "4\\sqrt{2}"}
+      - {label: "C", latex: "4\\sqrt{5}"}
+      - {label: "D", latex: "4\\sqrt{7}"}
+    figure: null
+    answer: "A"
+    key:
+      - "$|AB|=\\sqrt{8^2+4^2}=\\sqrt{80}=4\\sqrt{5}$."
+      - "Przekątna: $|AB|\\sqrt{2}=4\\sqrt{10}$."
+    solve_rate: null
+  - number: "25"
+    points: 1
+    format: choice
+    category: stereo
+    types: []
+    family: stereo.prism_volume_rhombus_base
+    skills: {main: [stereo.prism.volume_area], sub: [plan.area.quadrilateral]}
+    statement: "Podstawą graniastosłupa prostego jest romb o przekątnych długości $7$ cm i $10$ cm. Wysokość tego graniastosłupa jest krótsza od dłuższej przekątnej rombu o $2$ cm. Wtedy objętość graniastosłupa jest równa"
+    choices:
+      - {label: "A", latex: "560\\ \\text{cm}^3"}
+      - {label: "B", latex: "280\\ \\text{cm}^3"}
+      - {label: "C", latex: "\\dfrac{280}{3}\\ \\text{cm}^3"}
+      - {label: "D", latex: "\\dfrac{560}{3}\\ \\text{cm}^3"}
+    figure: null
+    answer: "B"
+    key:
+      - "Pole rombu: $\\dfrac{7\\cdot 10}{2}=35$ cm$^2$; wysokość $H=10-2=8$ cm."
+      - "$V=35\\cdot 8=280$ cm$^3$."
+    solve_rate: null
+  - number: "26"
+    points: 1
+    format: choice
+    category: stereo
+    types: []
+    family: stereo.pyramid_surface_in_cube
+    skills: {main: [stereo.pyramid.volume_area], sub: [stereo.prism.diagonals]}
+    statement: "Dany jest sześcian $ABCDEFGH$ o krawędzi długości $a$. Punkty $E,F,G,B$ są wierzchołkami ostrosłupa $EFGB$ (zobacz rysunek). Pole powierzchni całkowitej ostrosłupa $EFGB$ jest równe"
+    choices:
+      - {label: "A", latex: "a^2"}
+      - {label: "B", latex: "\\dfrac{3\\sqrt{3}}{2}\\cdot a^2"}
+      - {label: "C", latex: "\\dfrac{3}{2}a^2"}
+      - {label: "D", latex: "\\dfrac{3+\\sqrt{3}}{2}\\cdot a^2"}
+    figure: "Sześcian ABCDEFGH w rzucie, z wyróżnionymi krawędziami ostrosłupa EFGB (trójkąt EFG w jednej ścianie sześcianu i wierzchołek B połączony z E, F, G)."
+    answer: "D"
+    key:
+      - "Ściany $EFG$, $EFB$, $FGB$ są trójkątami prostokątnymi o przyprostokątnych $a$: każda ma pole $\\dfrac{a^2}{2}$."
+      - "Ściana $EGB$ jest trójkątem równobocznym o boku $a\\sqrt{2}$: pole $\\dfrac{(a\\sqrt{2})^2\\sqrt{3}}{4}=\\dfrac{\\sqrt{3}}{2}a^2$."
+      - "Suma: $\\dfrac{3}{2}a^2+\\dfrac{\\sqrt{3}}{2}a^2=\\dfrac{3+\\sqrt{3}}{2}a^2$."
+    solve_rate: null
+  - number: "27"
+    points: 1
+    format: choice
+    category: comb
+    types: []
+    family: comb.rule_product_digits
+    skills: {main: [comb.rules.product], sub: [comb.rules.digits]}
+    statement: "Wszystkich różnych liczb naturalnych czterocyfrowych nieparzystych podzielnych przez $5$ jest"
+    choices:
+      - {label: "A", latex: "9\\cdot 8\\cdot 7\\cdot 2"}
+      - {label: "B", latex: "9\\cdot 10\\cdot 10\\cdot 1"}
+      - {label: "C", latex: "9\\cdot 10\\cdot 10\\cdot 2"}
+      - {label: "D", latex: "9\\cdot 9\\cdot 8\\cdot 1"}
+    figure: null
+    answer: "B"
+    key:
+      - "Liczba nieparzysta podzielna przez $5$ kończy się cyfrą $5$ ($1$ możliwość)."
+      - "Cyfra tysięcy: $9$ możliwości, cyfry setek i dziesiątek: po $10$. Razem $9\\cdot 10\\cdot 10\\cdot 1$."
+    solve_rate: null
+  - number: "28"
+    points: 1
+    format: choice
+    category: prob
+    types: []
+    family: prob.mean_property
+    skills: {main: [prob.stats.mean], sub: [eq.linear.solutions]}
+    statement: "Średnia arytmetyczna zestawu sześciu liczb: $2x,4,6,8,11,13$, jest równa $5$. Wynika stąd, że"
+    choices:
+      - {label: "A", latex: "x=-1"}
+      - {label: "B", latex: "x=7"}
+      - {label: "C", latex: "x=-6"}
+      - {label: "D", latex: "x=6"}
+    figure: null
+    answer: "C"
+    key:
+      - "Suma liczb: $6\\cdot 5=30$."
+      - "$2x+4+6+8+11+13=2x+42=30$, więc $x=-6$."
+    solve_rate: null
+  - number: "29"
+    points: 2
+    format: open
+    category: eq
+    types: []
+    family: eq.quadratic_inequality
+    skills: {main: [eq.quadratic.inequality], sub: [eq.quadratic.formula]}
+    statement: "Rozwiąż nierówność: $3x^2-2x-9\\ge 7$."
+    choices: []
+    figure: null
+    answer: "x \\in (-\\infty,-2\\rangle\\cup\\left\\langle\\dfrac{8}{3},+\\infty\\right)"
+    key:
+      - "Przekształcamy do postaci $3x^2-2x-16\\ge 0$; $\\Delta=196$, pierwiastki $x_1=-2$, $x_2=\\dfrac{8}{3}$."
+      - "Parabola ramionami do góry: $x\\in(-\\infty,-2\\rangle\\cup\\left\\langle\\dfrac{8}{3},+\\infty\\right)$."
+      - "Punkty: 1 za pierwiastki trójmianu, 2 za poprawny zbiór rozwiązań (lub rysunek z zaznaczonymi końcami)."
+    solve_rate: null
+  - number: "30"
+    points: 2
+    format: open
+    category: seq
+    types: [word_problem]
+    family: seq.arithmetic_sum
+    skills: {main: [seq.arithmetic.sum], sub: [seq.arithmetic.general_term]}
+    statement: "W ciągu arytmetycznym $(a_n)$, określonym dla każdej liczby naturalnej $n\\ge 1$, $a_1=-1$ i $a_4=8$. Oblicz sumę stu początkowych kolejnych wyrazów tego ciągu."
+    choices: []
+    figure: null
+    answer: "S_100 = 14750"
+    key:
+      - "$a_4=a_1+3r$, więc $8=-1+3r$ i $r=3$."
+      - "$S_{100}=\\dfrac{2a_1+99r}{2}\\cdot 100=\\dfrac{-2+297}{2}\\cdot 100=14\\,750$ (lub $a_{100}=296$, $S_{100}=\\dfrac{-1+296}{2}\\cdot 100$)."
+      - "Punkty: 1 za różnicę r = 3 (lub wzory na a_4 i S_100), 2 za wynik."
+    solve_rate: null
+  - number: "31"
+    points: 2
+    format: proof
+    category: expr
+    types: [proof]
+    family: expr.inequality_proof_squares
+    skills: {main: [expr.short_mult.proofs], sub: [expr.short_mult.square]}
+    statement: "Wykaż, że dla każdej liczby rzeczywistej $a$ i każdej liczby rzeczywistej $b$ takich, że $b\\ne a$, spełniona jest nierówność $\\dfrac{a^2+b^2}{2}>\\left(\\dfrac{a+b}{2}\\right)^2$."
+    choices: []
+    figure: null
+    answer: "Nierówność jest równoważna (a − b)² > 0, co jest prawdą dla a ≠ b."
+    key:
+      - "Przekształcamy równoważnie: $\\dfrac{a^2+b^2}{2}>\\dfrac{a^2+2ab+b^2}{4}$, czyli $2a^2+2b^2>a^2+2ab+b^2$, więc $a^2-2ab+b^2>0$, czyli $(a-b)^2>0$."
+      - "Z założenia $a\\ne b$, więc $(a-b)^2>0$ (kwadrat liczby różnej od zera) — nierówność jest prawdziwa."
+      - "Sposób 3: nierówność między średnią kwadratową i arytmetyczną (ostra dla a ≠ b)."
+      - "Punkty: 1 za sprowadzenie do (a − b)² > 0 (lub a² + b² > 2ab), 2 za wniosek z założenia a ≠ b."
+    solve_rate: null
+  - number: "32"
+    points: 2
+    format: open
+    category: trig
+    types: []
+    family: trig.sin_squared_from_tangent
+    skills: {main: [trig.identities.tangent], sub: [trig.identities.pythagorean]}
+    statement: "Kąt $\\alpha$ jest ostry i $\\operatorname{tg}\\alpha=2$. Oblicz wartość wyrażenia $\\sin^2\\alpha$."
+    choices: []
+    figure: null
+    answer: "\\sin^2\\alpha=\\dfrac{4}{5}"
+    key:
+      - "$\\dfrac{\\sin\\alpha}{\\cos\\alpha}=2$, więc $\\sin\\alpha=2\\cos\\alpha$; z $\\sin^2\\alpha+\\cos^2\\alpha=1$: $5\\cos^2\\alpha=1$, $\\cos^2\\alpha=\\dfrac15$."
+      - "$\\sin^2\\alpha=1-\\dfrac15=\\dfrac45$."
+      - "Sposób 2: trójkąt prostokątny o przyprostokątnych $1$ i $2$, przeciwprostokątna $\\sqrt5$, $\\sin^2\\alpha=\\left(\\dfrac{2}{\\sqrt5}\\right)^2=\\dfrac45$."
+      - "Punkty: 1 za układ równań (lub trójkąt i Pitagoras), 2 za wynik."
+    solve_rate: null
+  - number: "33"
+    points: 2
+    format: open
+    category: plan
+    types: []
+    family: plan.similar_isosceles_angle
+    skills: {main: [plan.similarity.criteria], sub: [plan.triangle.bisector, plan.angles.relations]}
+    statement: "Dany jest trójkąt równoramienny $ABC$, w którym $|AC|=|BC|$. Dwusieczna kąta $BAC$ przecina bok $BC$ w takim punkcie $D$, że trójkąty $ABC$ i $BDA$ są podobne (zobacz rysunek). Oblicz miarę kąta $BAC$."
+    choices: []
+    figure: "Trójkąt równoramienny ABC z podstawą AB; odcinek AD (dwusieczna kąta BAC) łączy A z punktem D na boku BC."
+    answer: "|∠BAC| = 72°"
+    key:
+      - "Niech $|\\angle BAC|=2\\alpha$; wtedy $|\\angle BAD|=|\\angle CAD|=\\alpha$ oraz $|\\angle ABC|=2\\alpha$ (trójkąt równoramienny)."
+      - "Z podobieństwa $ABC\\sim BDA$ kąty przy podstawie są równe, więc $|\\angle ADB|=2\\alpha$ i trójkąt $ABD$ jest równoramienny."
+      - "Suma kątów trójkąta $ABD$: $\\alpha+2\\alpha+2\\alpha=180^\\circ$, więc $\\alpha=36^\\circ$ i $|\\angle BAC|=72^\\circ$."
+      - "Punkty: 1 za zauważenie równości kątów (np. |∠ADB| = |∠BAC|), 2 za wynik 72°."
+    solve_rate: null
+  - number: "34"
+    points: 2
+    format: open
+    category: prob
+    types: []
+    family: prob.classical_two_draws
+    skills: {main: [prob.classical.two_stage], sub: [prob.classical.definition]}
+    statement: "Ze zbioru dziewięcioelementowego $M=\\{1,2,3,4,5,6,7,8,9\\}$ losujemy kolejno ze zwracaniem dwa razy po jednej liczbie. Zdarzenie $A$ polega na wylosowaniu dwóch liczb ze zbioru $M$, których iloczyn jest równy $24$. Oblicz prawdopodobieństwo zdarzenia $A$."
+    choices: []
+    figure: null
+    answer: "P(A)=\\dfrac{4}{81}"
+    key:
+      - "$|\\Omega|=9\\cdot 9=81$."
+      - "Zdarzeniu $A$ sprzyjają pary: $(3,8),(4,6),(6,4),(8,3)$, więc $|A|=4$."
+      - "$P(A)=\\dfrac{4}{81}$."
+      - "Punkty: 1 za |Ω| albo |A|, 2 za wynik."
+    solve_rate: null
+  - number: "35"
+    points: 5
+    format: open
+    category: func_quadratic
+    types: []
+    family: func.quadratic_from_zeros_and_extremum
+    skills: {main: [func.quadratic.formula], sub: [func.quadratic.properties, func.quadratic.factored]}
+    statement: "Wykres funkcji kwadratowej $f$ określonej wzorem $f(x)=ax^2+bx+c$ ma z prostą o równaniu $y=6$ dokładnie jeden punkt wspólny. Punkty $A=(-5,0)$ i $B=(3,0)$ należą do wykresu funkcji $f$. Oblicz wartości współczynników $a$, $b$ oraz $c$."
+    choices: []
+    figure: null
+    answer: "a=-\\dfrac{3}{8},\\ b=-\\dfrac{3}{4},\\ c=\\dfrac{45}{8}"
+    key:
+      - "Miejsca zerowe $-5$ i $3$: $f(x)=a(x+5)(x-3)$, odcięta wierzchołka $p=\\dfrac{-5+3}{2}=-1$."
+      - "Jeden punkt wspólny z prostą $y=6$ oznacza, że wierzchołek leży na tej prostej: $q=6$, więc $W=(-1,6)$."
+      - "$6=a(-1+5)(-1-3)=-16a$, stąd $a=-\\dfrac{3}{8}$."
+      - "$f(x)=-\\dfrac38(x^2+2x-15)$, więc $b=-\\dfrac34$, $c=\\dfrac{45}{8}$."
+      - "Sposób 2: postać kanoniczna f(x) = a(x + 1)² + 6 oraz f(3) = 0; sposób 3: układ trzech równań na a, b, c."
+      - "Punkty: 1 za f(x) = a(x + 5)(x − 3) lub p = −1 lub q = 6; 2 za oba warunki; 3 za równanie z jedną niewiadomą a; 4 za a; 5 za a, b, c."
+    solve_rate: null

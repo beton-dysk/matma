@@ -1,0 +1,628 @@
+# Matura podstawowa z matematyki, arkusz pokazowy z 4 marca 2022 (formuła 2023, arkusz MMAP-P0-100).
+# A show sheet published by CKE under "materiały dodatkowe"; it is not a real matura sheet (46 points, tasks 1-30).
+# Answers are the key of the sheet (one version). Closed answers: a label ("B"); true_false: [first, second] with P/F;
+# matching: a list of labels or a mapping. `solve_rate` is null: the CKE keys do not publish it.
+exam: "pokazowy-2022-03"
+title: "Arkusz pokazowy, marzec 2022, poziom podstawowy, formuła 2023"
+sources:
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/pokazowe/Matematyka_PP/MMAP-P0-100-2203.pdf"
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/pokazowe/Matematyka_PP/MMAP-P0-100-200-300-400-660-700-Q00-2203-zasady.pdf"
+tasks:
+  - number: "1"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.powers_roots_laws
+    skills: {main: [real.powers.integer_exponent], sub: []}
+    statement: "Wartość wyrażenia $6^{100}+6^{100}+6^{100}+6^{100}+6^{100}+6^{100}$ jest równa"
+    choices:
+      - {label: "A", latex: "6^{600}"}
+      - {label: "B", latex: "6^{101}"}
+      - {label: "C", latex: "36^{100}"}
+      - {label: "D", latex: "36^{600}"}
+    figure: null
+    answer: "B"
+    key:
+      - "Suma sześciu jednakowych składników: $6\\cdot 6^{100}=6^{101}$."
+    solve_rate: null
+  - number: "2"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.log_value
+    skills: {main: [real.log.properties], sub: []}
+    statement: "Wartość wyrażenia $\\log_7 98-\\log_7 2$ jest równa"
+    choices:
+      - {label: "A", latex: "7"}
+      - {label: "B", latex: "2"}
+      - {label: "C", latex: "1"}
+      - {label: "D", latex: "(-1)"}
+    figure: null
+    answer: "B"
+    key:
+      - "$\\log_7 98-\\log_7 2=\\log_7\\dfrac{98}{2}=\\log_7 49=2$."
+    solve_rate: null
+  - number: "3"
+    points: 1
+    format: choice
+    category: comb
+    types: []
+    family: comb.rule_product_digits
+    skills: {main: [comb.rules.product], sub: [comb.rules.digits]}
+    statement: "Wszystkich liczb naturalnych trzycyfrowych, w których zapisie dziesiętnym nie występuje cyfra $2$, jest"
+    choices:
+      - {label: "A", latex: "900"}
+      - {label: "B", latex: "729"}
+      - {label: "C", latex: "648"}
+      - {label: "D", latex: "512"}
+    figure: null
+    answer: "C"
+    key:
+      - "Cyfra setek: $9-1=8$ możliwości (bez $0$ i $2$); cyfry dziesiątek i jedności: po $9$ możliwości (bez $2$)."
+      - "Razem $8\\cdot 9\\cdot 9=648$."
+    solve_rate: null
+  - number: "4"
+    points: 1
+    format: choice
+    category: expr
+    types: []
+    family: expr.short_mult_expression
+    skills: {main: [expr.short_mult.square], sub: [expr.short_mult.difference_of_squares]}
+    statement: "Dla każdej liczby rzeczywistej $a$ wartość wyrażenia $(3+4a)^2-(3-4a)^2$ jest równa"
+    choices:
+      - {label: "A", latex: "32a^2"}
+      - {label: "B", latex: "0"}
+      - {label: "C", latex: "48a"}
+      - {label: "D", latex: "8a^2"}
+    figure: null
+    answer: "C"
+    key:
+      - "$(3+4a)^2-(3-4a)^2=[(3+4a)-(3-4a)]\\cdot[(3+4a)+(3-4a)]=8a\\cdot 6=48a$ (lub przez rozwinięcie kwadratów)."
+    solve_rate: null
+  - number: "5"
+    points: 2
+    format: matching
+    category: sys
+    types: []
+    family: sys.system_from_angles
+    skills: {main: [sys.linear.word_problems], sub: [plan.angles.relations]}
+    statement: "Dane są dwie przecinające się proste. Miary kątów utworzonych przez te proste zapisano za pomocą wyrażeń algebraicznych (zobacz rysunek): $\\alpha+\\beta$, $\\beta$, $2\\alpha-\\beta$. Wybierz dwie odpowiedzi, tak aby dla każdej z nich dokończenie zdania było prawdziwe: Układem równań, w którym zapisano prawidłowe zależności między miarami kątów utworzonych przez te proste, jest układ"
+    choices:
+      - {label: "A", latex: "\\begin{cases}(\\alpha+\\beta)+\\beta=90^\\circ\\\\ \\alpha+\\beta=2\\alpha-\\beta\\end{cases}"}
+      - {label: "B", latex: "\\begin{cases}(\\alpha+\\beta)+\\beta=180^\\circ\\\\ \\alpha+\\beta=2\\alpha-\\beta\\end{cases}"}
+      - {label: "C", latex: "\\begin{cases}(\\alpha+\\beta)+\\beta=180^\\circ\\\\ \\beta=2\\alpha-\\beta\\end{cases}"}
+      - {label: "D", latex: "\\begin{cases}\\alpha+\\beta=90^\\circ\\\\ \\beta=2\\alpha-\\beta\\end{cases}"}
+      - {label: "E", latex: "\\begin{cases}\\alpha+\\beta=2\\alpha-\\beta\\\\ 180^\\circ-(2\\alpha-\\beta)=\\beta\\end{cases}"}
+      - {label: "F", latex: "\\begin{cases}3\\alpha+2\\beta=360^\\circ\\\\ 2\\alpha-\\beta=2\\beta\\end{cases}"}
+    figure: "Dwie przecinające się proste tworzą cztery kąty; dwa z nich (wierzchołkowe) opisano wyrażeniami α + β i 2α − β, a kąt przyległy do nich wyrażeniem β."
+    answer: ["B", "E"]
+    key:
+      - "Kąty wierzchołkowe są równe: $\\alpha+\\beta=2\\alpha-\\beta$."
+      - "Kąty przyległe dają sumę $180^\\circ$: $(\\alpha+\\beta)+\\beta=180^\\circ$ (B) lub $180^\\circ-(2\\alpha-\\beta)=\\beta$ (E)."
+      - "Punkty: 2 za B i E; 1 za jedną poprawną odpowiedź (B albo E)."
+    solve_rate: null
+  - number: "6"
+    points: 1
+    format: choice
+    category: expr
+    types: []
+    family: expr.polynomial_parameter_divisible
+    skills: {main: [expr.polynomial.remainder_theorem], sub: [eq.linear.solutions]}
+    statement: "Dany jest wielomian $W(x)=3x^3+kx^2-12x-7k+12$, gdzie $k$ jest pewną liczbą rzeczywistą. Wiadomo, że liczba $(-2)$ jest pierwiastkiem tego wielomianu. Liczba $k$ jest równa"
+    choices:
+      - {label: "A", latex: "2"}
+      - {label: "B", latex: "4"}
+      - {label: "C", latex: "6"}
+      - {label: "D", latex: "8"}
+    figure: null
+    answer: "B"
+    key:
+      - "$W(-2)=3\\cdot(-8)+4k+24-7k+12=-3k+12=0$."
+      - "$k=4$."
+    solve_rate: null
+  - number: "7"
+    points: 1
+    format: choice
+    category: eq
+    types: []
+    family: eq.rational_zero_numerator
+    skills: {main: [eq.polynomial.factored], sub: [expr.rational.domain]}
+    statement: "Równanie $\\dfrac{(4x-6)(x-2)^2}{2x(x-1{,}5)(x+6)}=0$ ma w zbiorze liczb rzeczywistych"
+    choices:
+      - {label: "A", latex: "dokładnie jedno rozwiązanie: $x=2$."}
+      - {label: "B", latex: "dokładnie dwa rozwiązania: $x=1{,}5$, $x=2$."}
+      - {label: "C", latex: "dokładnie trzy rozwiązania: $x=-6$, $x=0$, $x=2$."}
+      - {label: "D", latex: "dokładnie cztery rozwiązania: $x=-6$, $x=0$, $x=1{,}5$, $x=2$."}
+    figure: null
+    answer: "A"
+    key:
+      - "Mianownik zeruje się dla $x=0$, $x=1{,}5$, $x=-6$ (wykluczone z dziedziny)."
+      - "Licznik: $4x-6=0\\Rightarrow x=1{,}5$ (wykluczone) lub $x=2$. Jedyne rozwiązanie: $x=2$."
+    solve_rate: null
+  - number: "8"
+    points: 1
+    format: choice
+    category: real
+    types: [graph_reading]
+    family: real.abs_inequality_axis
+    skills: {main: [real.abs.inequalities], sub: [real.sets.intervals]}
+    statement: "Spośród rysunków A–D wybierz ten, na którym prawidłowo zaznaczono na osi liczbowej zbiór wszystkich liczb rzeczywistych spełniających nierówność $|x+1|\\le 2$."
+    choices:
+      - {label: "A", latex: "\\langle -3,1\\rangle"}
+      - {label: "B", latex: "(-\\infty,-3\\rangle\\cup\\langle 1,+\\infty)"}
+      - {label: "C", latex: "\\langle 1,3\\rangle"}
+      - {label: "D", latex: "(-\\infty,1\\rangle\\cup\\langle 3,+\\infty)"}
+    figure: "Cztery osie liczbowe (od -6 do 4) z zaznaczonym zbiorem: A – przedział ⟨-3, 1⟩; B – dwa półproste (-∞, -3⟩ i ⟨1, +∞); C – przedział ⟨1, 3⟩; D – (-∞, 1⟩ i ⟨3, +∞)."
+    answer: "A"
+    key:
+      - "$|x+1|\\le 2\\iff -2\\le x+1\\le 2\\iff -3\\le x\\le 1$."
+      - "Zbiór to przedział domknięty $\\langle -3,1\\rangle$ (rysunek A)."
+    solve_rate: null
+  - number: "9"
+    points: 2
+    format: proof
+    category: real
+    types: [proof]
+    family: real.divisibility_proof
+    skills: {main: [real.divisibility.proofs], sub: [expr.short_mult.square]}
+    statement: "Wykaż, że dla każdej liczby całkowitej nieparzystej $n$ liczba $n^2+2023$ jest podzielna przez $8$."
+    choices: []
+    figure: null
+    answer: "n = 2k + 1: n² + 2023 = 4k(k + 1) + 2024, gdzie 4k(k + 1) jest podzielne przez 8 (k lub k + 1 jest parzyste), a 2024 = 8·253."
+    key:
+      - "Sposób 1: $n=2k+1$, $n^2+2023=4k^2+4k+1+2023=4k(k+1)+2024$; jedna z liczb $k$, $k+1$ jest parzysta, więc $4k(k+1)$ dzieli się przez $8$, a $2024=8\\cdot 253$."
+      - "Sposób 2: $n^2+2023=(n-1)(n+1)+2024$; $n-1$ i $n+1$ to dwie kolejne liczby parzyste, jedna z nich dzieli się przez $4$, więc iloczyn dzieli się przez $8$; $2024=8\\cdot 253$."
+      - "Punkty: 1 za n = 2k + 1 i przekształcenie wyrażenia; 2 za pełny dowód."
+    solve_rate: null
+  - number: "10.1"
+    points: 1
+    format: choice
+    category: func_props
+    types: [graph_reading]
+    family: func.graph_transformations
+    skills: {main: [func.transform.translation], sub: []}
+    statement: "Dana jest funkcja kwadratowa $f$, której fragment wykresu przedstawiono na rysunku. Wierzchołek paraboli oraz punkty przecięcia paraboli z osiami układu mają współrzędne całkowite. Funkcja $g$ jest określona za pomocą funkcji $f$ następująco: $g(x)=f(x-2)$. Wykres funkcji $g$ przedstawiono na rysunku"
+    choices:
+      - {label: "A", latex: "\\text{rysunek A}"}
+      - {label: "B", latex: "\\text{rysunek B}"}
+      - {label: "C", latex: "\\text{rysunek C}"}
+      - {label: "D", latex: "\\text{rysunek D}"}
+    figure: "Wykres funkcji kwadratowej f (parabola ramionami w dół) z wierzchołkiem w punkcie (1, 8) i miejscami zerowymi -1 oraz 3; punkty o współrzędnych całkowitych. Cztery rysunki A–D z wykresem g: A – parabola o niższym wierzchołku (ok. (1, 6)), B – ta sama co f, C – przesunięta w lewo o 2, D – przesunięta w prawo o 2 (wierzchołek (3, 8))."
+    answer: "D"
+    key:
+      - "$g(x)=f(x-2)$ to wykres $f$ przesunięty o $2$ jednostki w prawo: wierzchołek $(1,8)\\to(3,8)$ (rysunek D)."
+    solve_rate: null
+  - number: "10.2"
+    points: 1
+    format: open
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.graph.reading], sub: [eq.quadratic.inequality]}
+    statement: "Dla funkcji kwadratowej $f$ z zadania 10. wyznacz zbiór wszystkich rozwiązań nierówności $f(x)\\le 0$."
+    choices: []
+    figure: "Wykres funkcji kwadratowej f (parabola ramionami w dół) z wierzchołkiem w punkcie (1, 8) i miejscami zerowymi -1 oraz 3; punkty o współrzędnych całkowitych."
+    answer: "(-\\infty,-1\\rangle\\cup\\langle 3,+\\infty)"
+    key:
+      - "Miejsca zerowe $-1$ i $3$, ramiona paraboli w dół."
+      - "$f(x)\\le 0$ poza przedziałem między miejscami zerowymi: $(-\\infty,-1\\rangle\\cup\\langle 3,+\\infty)$."
+    solve_rate: null
+  - number: "10.3"
+    points: 3
+    format: open
+    category: func_quadratic
+    types: [graph_reading]
+    family: func.quadratic_formula_from_graph
+    skills: {main: [func.quadratic.canonical], sub: [func.quadratic.properties]}
+    statement: "Dla funkcji kwadratowej $f$ z zadania 10. wyznacz wzór funkcji $f$ w postaci kanonicznej."
+    choices: []
+    figure: "Wykres funkcji kwadratowej f (parabola ramionami w dół) z wierzchołkiem w punkcie (1, 8) i miejscami zerowymi -1 oraz 3; punkty o współrzędnych całkowitych."
+    answer: "f(x) = -2(x - 1)^2 + 8"
+    key:
+      - "Wierzchołek $W=(1,8)$, więc $f(x)=a(x-1)^2+8$."
+      - "Miejsce zerowe $x=-1$: $0=a\\cdot(-2)^2+8$, więc $a=-2$."
+      - "$f(x)=-2(x-1)^2+8$."
+      - "Punkty: 1 za odczytanie wierzchołka i zapis a(x − 1)² + 8 (lub f(x) = a(x + 1)(x − 3), albo trzy równania na a, b, c); 2 za równanie z niewiadomą a; 3 za a = −2 i wzór."
+    solve_rate: null
+  - number: "11"
+    points: 1
+    format: choice
+    category: func_linear
+    types: [graph_reading]
+    family: func.linear_coefficients
+    skills: {main: [func.linear.coefficients], sub: [func.linear.graph]}
+    statement: "Dana jest funkcja liniowa $f$ określona wzorem $f(x)=ax+b$, gdzie $a$ i $b$ są liczbami rzeczywistymi. Wykres funkcji $f$ przedstawiono w kartezjańskim układzie współrzędnych na rysunku. Współczynniki $a$ i $b$ we wzorze funkcji $f$ spełniają warunki"
+    choices:
+      - {label: "A", latex: "a>0\\ \\text{ i }\\ b>0"}
+      - {label: "B", latex: "a>0\\ \\text{ i }\\ b<0"}
+      - {label: "C", latex: "a<0\\ \\text{ i }\\ b>0"}
+      - {label: "D", latex: "a<0\\ \\text{ i }\\ b<0"}
+    figure: "Prosta rosnąca w układzie współrzędnych, przecinająca oś Oy poniżej początku układu (dla x = 0 wartość ujemna)."
+    answer: "B"
+    key:
+      - "Prosta jest rosnąca, więc $a>0$."
+      - "Przecina oś $Oy$ w punkcie o ujemnej rzędnej, więc $b=f(0)<0$."
+    solve_rate: null
+  - number: "12"
+    points: 1
+    format: choice
+    category: func_linear
+    types: []
+    family: func.linear_formula_from_difference
+    skills: {main: [func.linear.formula], sub: [func.linear.applications]}
+    statement: "Firma przeprowadziła badania rynkowe dotyczące wpływu zmiany ceny $P$ swojego produktu na liczbę $Q$ kupujących ten produkt. Z badań wynika, że każdorazowe zwiększenie ceny o $1$ jednostkę powoduje spadek liczby kupujących o $3$ jednostki. Ponadto przy cenie równej $5$ jednostek liczba kupujących jest równa $12$ jednostek. Funkcja, która opisuje zależność liczby kupujących ten produkt od jego ceny, ma wzór"
+    choices:
+      - {label: "A", latex: "Q=-0{,}9P^2+6{,}9"}
+      - {label: "B", latex: "Q=-3P+27"}
+      - {label: "C", latex: "P=-0{,}9Q^2+6{,}9"}
+      - {label: "D", latex: "P=-3Q+27"}
+    figure: null
+    answer: "B"
+    key:
+      - "Zależność jest liniowa o współczynniku kierunkowym $-3$: $Q=-3P+b$."
+      - "Dla $P=5$: $12=-15+b$, więc $b=27$ i $Q=-3P+27$ ($Q$ jest funkcją $P$)."
+    solve_rate: null
+  - number: "13.1"
+    points: 1
+    format: choice
+    category: func_other
+    types: [word_problem]
+    family: func.exponential_decay_dosing
+    skills: {main: [func.exponential.applications], sub: [func.exponential.graph]}
+    statement: "Czas $T$ półtrwania leku w organizmie to czas, po którym masa leku w organizmie zmniejsza się o połowę po przyjęciu jednorazowej dawki. Masa $m$ leku zmienia się w czasie zgodnie z zależnością $m(t)=m_0\\cdot\\left(\\dfrac{1}{2}\\right)^{\\frac{t}{T}}$, a przy kilku dawkach masy z poszczególnych dawek sumują się. Pacjent otrzymuje co $4$ dni tę samą dawkę $m_0=100$ mg leku $L$; czas półtrwania $T=4$ doby. Wykres zależności masy $M$ leku $L$ w organizmie pacjenta od czasu $t$ (od przyjęcia pierwszej dawki) przedstawiono na rysunku"
+    choices:
+      - {label: "A", latex: "\\text{rysunek A}"}
+      - {label: "B", latex: "\\text{rysunek B}"}
+      - {label: "C", latex: "\\text{rysunek C}"}
+      - {label: "D", latex: "\\text{rysunek D}"}
+    figure: "Cztery wykresy M(t) (M w mg, t w dobach, oś t: 0, 4, 8, 12). Poprawny (A) ma przebieg piłokształtny: po każdej dawce (t = 0, 4, 8, ...) masa rośnie skokowo o 100 mg, a w ciągu 4 dób maleje wykładniczo o połowę; maksima to 100, 150, 175, ... mg."
+    answer: "A"
+    key:
+      - "Tuż po pierwszej dawce $M=100$ mg, po $4$ dobach zostaje $50$ mg, po drugiej dawce $150$ mg, po kolejnych $4$ dobach $75$ mg itd."
+      - "Maksima rosną ($100,150,175,\\dots$) i zbliżają się do $200$ mg, między dawkami masa maleje wykładniczo (rysunek A)."
+    solve_rate: null
+  - number: "13.2"
+    points: 3
+    format: open
+    category: func_other
+    types: [word_problem]
+    family: func.exponential_decay_dosing
+    skills: {main: [func.exponential.applications], sub: [seq.geometric.sum]}
+    statement: "W warunkach zadania 13. oblicz masę leku $L$ w organizmie pacjenta tuż przed przyjęciem jedenastej dawki tego leku. Wynik podaj w zaokrągleniu do $0{,}1$ mg."
+    choices: []
+    figure: null
+    answer: "99,9 mg"
+    key:
+      - "Jedenasta dawka jest przyjęta po $40$ dniach. Z dawek $1,2,\\dots,10$ pozostaje odpowiednio $100\\cdot\\left(\\dfrac12\\right)^{10},\\dots,100\\cdot\\left(\\dfrac12\\right)^{1}$ mg."
+      - "Suma ciągu geometrycznego o $a_1=50$, $q=\\dfrac12$, $n=10$: $100\\cdot\\dfrac12\\cdot\\dfrac{1-\\left(\\frac12\\right)^{10}}{1-\\frac12}=100\\left(1-\\left(\\dfrac12\\right)^{10}\\right)\\approx 99{,}9$ mg."
+      - "Sposób 2: tabela mas po kolejnych dawkach ($100,150,175,\\dots$) i przed dawkami ($50,75,87{,}5,\\dots,99{,}9$)."
+      - "Punkty: 1 za masy z poszczególnych dawek (lub ich sumę zapisaną wzorem), 2 za wzór na sumę ciągu geometrycznego, 3 za wynik 99,9 mg."
+    solve_rate: null
+  - number: "14"
+    points: 1
+    format: choice
+    category: real
+    types: [word_problem]
+    family: real.compound_interest
+    skills: {main: [real.percent.compound], sub: []}
+    statement: "Klient wpłacił do banku $20\\,000$ zł na lokatę dwuletnią. Po każdym rocznym okresie oszczędzania bank dolicza odsetki w wysokości $3\\%$ od kwoty bieżącego kapitału znajdującego się na lokacie. Po $2$ latach oszczędzania w tym banku kwota na lokacie (bez uwzględniania podatków) jest równa"
+    choices:
+      - {label: "A", latex: "20\\,000\\cdot(1{,}12)^2"}
+      - {label: "B", latex: "20\\,000\\cdot 2\\cdot 1{,}03"}
+      - {label: "C", latex: "20\\,000\\cdot 1{,}06"}
+      - {label: "D", latex: "20\\,000\\cdot(1{,}03)^2"}
+    figure: null
+    answer: "D"
+    key:
+      - "Po każdym roku kapitał rośnie $1{,}03$ razy, więc po dwóch latach $20\\,000\\cdot(1{,}03)^2$."
+    solve_rate: null
+  - number: "15"
+    points: 1
+    format: true_false
+    category: seq
+    types: []
+    family: seq.general_term_value
+    skills: {main: [seq.basics.general_term], sub: [seq.arithmetic.recognize]}
+    statement: "Dany jest ciąg $(a_n)$ określony wzorem $a_n=-3n+5$ dla każdej liczby naturalnej $n\\ge 1$. Oceń prawdziwość stwierdzeń. 1. Liczby $2$, $(-1)$, $(-4)$ są trzema kolejnymi początkowymi wyrazami ciągu $(a_n)$. 2. $(a_n)$ jest ciągiem arytmetycznym o różnicy równej $5$."
+    choices: []
+    figure: null
+    answer: ["P", "F"]
+    key:
+      - "1. Prawda: $a_1=2$, $a_2=-1$, $a_3=-4$."
+      - "2. Fałsz: $a_{n+1}-a_n=-3$, różnica jest równa $-3$, a nie $5$."
+    solve_rate: null
+  - number: "16"
+    points: 1
+    format: true_false
+    category: trig
+    types: []
+    family: trig.cosine_theorem_angle
+    skills: {main: [trig.laws.cosine], sub: [plan.triangle.classification]}
+    statement: "Dany jest trójkąt $ABC$, w którym $|AB|=6$, $|BC|=5$, $|AC|=10$. Oceń prawdziwość stwierdzeń. 1. Cosinus kąta $ABC$ jest równy $(-0{,}65)$. 2. Trójkąt $ABC$ jest rozwartokątny."
+    choices: []
+    figure: null
+    answer: ["P", "P"]
+    key:
+      - "1. Z twierdzenia cosinusów: $10^2=6^2+5^2-2\\cdot 6\\cdot 5\\cdot\\cos\\angle ABC$, więc $100=61-60\\cos\\angle ABC$ i $\\cos\\angle ABC=-\\dfrac{39}{60}=-0{,}65$ (prawda)."
+      - "2. Cosinus jest ujemny, więc kąt $ABC$ jest rozwarty i trójkąt jest rozwartokątny (prawda)."
+    solve_rate: null
+  - number: "17"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.circle_equation
+    skills: {main: [coord.circle.equation], sub: []}
+    statement: "Na płaszczyźnie, w kartezjańskim układzie współrzędnych $(x,y)$, dany jest okrąg o środku $S=(2,-5)$ i promieniu $r=3$. Równanie tego okręgu ma postać"
+    choices:
+      - {label: "A", latex: "(x-2)^2+(y+5)^2=9"}
+      - {label: "B", latex: "(x+2)^2+(y-5)^2=3"}
+      - {label: "C", latex: "(x-2)^2+(y+5)^2=3"}
+      - {label: "D", latex: "(x+2)^2+(y-3)^2=9"}
+    figure: null
+    answer: "A"
+    key:
+      - "$(x-a)^2+(y-b)^2=r^2$ dla $S=(a,b)=(2,-5)$ i $r=3$: $(x-2)^2+(y+5)^2=9$."
+    solve_rate: null
+  - number: "18"
+    points: 1
+    format: open
+    category: plan
+    types: []
+    family: plan.similarity_scale
+    skills: {main: [plan.similarity.criteria], sub: [plan.angles.relations]}
+    statement: "Odcinki $AD$ i $BC$ przecinają się w punkcie $O$. W trójkątach $ABO$ i $ODC$ zachodzą związki: $|AO|=5$, $|BO|=3$, $|OC|=10$, $|\\angle OAB|=|\\angle OCD|$ (zobacz rysunek). Oblicz długość boku $OD$ trójkąta $ODC$."
+    choices: []
+    figure: "Odcinki AD i BC przecinają się w punkcie O; trójkąty ABO i ODC leżą po przeciwnych stronach punktu O (kąty przy O są wierzchołkowe); kąty OAB i OCD zaznaczono jako równe."
+    answer: "|OD| = 6"
+    key:
+      - "$|\\angle OAB|=|\\angle OCD|$ (założenie) i $|\\angle AOB|=|\\angle COD|$ (kąty wierzchołkowe), więc trójkąty $ABO$ i $CDO$ są podobne (cecha kk)."
+      - "Z podobieństwa: $\\dfrac{|CO|}{|AO|}=\\dfrac{|OD|}{|OB|}$, czyli $\\dfrac{10}{5}=\\dfrac{|OD|}{3}$ i $|OD|=6$."
+      - "Punkt: 1 za poprawną metodę i wynik."
+    solve_rate: null
+  - number: "19"
+    points: 2
+    format: matching
+    category: coord
+    types: []
+    family: coord.line_relations
+    skills: {main: [coord.line.parallel, coord.line.perpendicular], sub: [coord.line.equations]}
+    statement: "Na płaszczyźnie, w kartezjańskim układzie współrzędnych $(x,y)$, dana jest prosta $k$ o równaniu $y=-3x+1$. 19.1. Jedną z prostych równoległych do prostej $k$ jest prosta o równaniu (A–D). 19.2. Jedną z prostych prostopadłych do prostej $k$ jest prosta o równaniu (E–H)."
+    choices:
+      - {label: "A", latex: "y=3x+2"}
+      - {label: "B", latex: "y=-3x+2"}
+      - {label: "C", latex: "y=\\dfrac{1}{3}x+1"}
+      - {label: "D", latex: "y=-\\dfrac{1}{3}x+1"}
+      - {label: "E", latex: "y=\\dfrac{1}{3}x+2"}
+      - {label: "F", latex: "y=-\\dfrac{1}{3}x+2"}
+      - {label: "G", latex: "y=3x+1"}
+      - {label: "H", latex: "y=-3x+1"}
+    figure: null
+    answer: {"19.1": "B", "19.2": "E"}
+    key:
+      - "Proste równoległe mają ten sam współczynnik kierunkowy $-3$: $y=-3x+2$ (B)."
+      - "Proste prostopadłe: iloczyn współczynników równy $-1$, więc współczynnik $\\dfrac13$: $y=\\dfrac13x+2$ (E)."
+      - "Punkty: 1 za każde poprawne dokończenie."
+    solve_rate: null
+  - number: "20"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.distance_two_points
+    skills: {main: [coord.segment.length], sub: [coord.figures.polygons]}
+    statement: "W kartezjańskim układzie współrzędnych $(x,y)$ dany jest kwadrat $ABCD$. Wierzchołki $A=(-2,1)$ i $C=(4,5)$ są końcami przekątnej tego kwadratu. Długość przekątnej kwadratu $ABCD$ jest równa"
+    choices:
+      - {label: "A", latex: "10"}
+      - {label: "B", latex: "2\\sqrt{13}"}
+      - {label: "C", latex: "2\\sqrt{10}"}
+      - {label: "D", latex: "8"}
+    figure: null
+    answer: "B"
+    key:
+      - "$|AC|=\\sqrt{(4+2)^2+(5-1)^2}=\\sqrt{36+16}=\\sqrt{52}=2\\sqrt{13}$."
+    solve_rate: null
+  - number: "21"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.thales_chord_angle
+    skills: {main: [plan.circle.angles], sub: [trig.right.ratios]}
+    statement: "Odcinek $AB$ jest średnicą okręgu o środku w punkcie $O$ i promieniu $r=8$ (zobacz rysunek). Cięciwa $AC$ ma długość $8\\sqrt{3}$. Miara kąta $BAC$ jest równa"
+    choices:
+      - {label: "A", latex: "30^\\circ"}
+      - {label: "B", latex: "45^\\circ"}
+      - {label: "C", latex: "15^\\circ"}
+      - {label: "D", latex: "60^\\circ"}
+    figure: "Okrąg o środku O; średnica AB; punkt C na okręgu; cięciwa AC; szukany kąt BAC przy A."
+    answer: "A"
+    key:
+      - "Kąt $ACB$ jest oparty na średnicy, więc jest prosty; $|AB|=16$."
+      - "$\\cos\\angle BAC=\\dfrac{|AC|}{|AB|}=\\dfrac{8\\sqrt3}{16}=\\dfrac{\\sqrt3}{2}$, stąd $\\angle BAC=30^\\circ$."
+    solve_rate: null
+  - number: "22"
+    points: 1
+    format: choice
+    category: trig
+    types: []
+    family: trig.tangent_from_equation
+    skills: {main: [trig.identities.tangent], sub: [trig.identities.pythagorean]}
+    statement: "Kąt $\\alpha$ jest ostry oraz $4\\operatorname{tg}\\alpha=3\\sin^2\\alpha+3\\cos^2\\alpha$. Tangens kąta $\\alpha$ jest równy"
+    choices:
+      - {label: "A", latex: "\\dfrac{3}{4}"}
+      - {label: "B", latex: "\\dfrac{4}{3}"}
+      - {label: "C", latex: "\\dfrac{1}{4}"}
+      - {label: "D", latex: "4"}
+    figure: null
+    answer: "A"
+    key:
+      - "$\\sin^2\\alpha+\\cos^2\\alpha=1$, więc $4\\operatorname{tg}\\alpha=3$."
+      - "$\\operatorname{tg}\\alpha=\\dfrac34$."
+    solve_rate: null
+  - number: "23"
+    points: 1
+    format: matching
+    category: plan
+    types: []
+    family: plan.similarity_scale
+    skills: {main: [plan.similarity.areas], sub: []}
+    statement: "Dane są dwa trójkąty podobne $ABC$ i $KLM$ o polach równych – odpowiednio – $P$ oraz $2P$. Obwód trójkąta $ABC$ jest równy $x$. Obwód trójkąta $KLM$ jest równy (A albo B), ponieważ stosunek obwodów trójkątów podobnych jest równy (1., 2. albo 3.)"
+    choices:
+      - {label: "A", latex: "\\sqrt{2}\\cdot x"}
+      - {label: "B", latex: "2x"}
+      - {label: "1", latex: "kwadratowi stosunku pól tych trójkątów"}
+      - {label: "2", latex: "pierwiastkowi kwadratowemu ze stosunku pól tych trójkątów"}
+      - {label: "3", latex: "stosunkowi pól tych trójkątów"}
+    figure: null
+    answer: ["A", "2"]
+    key:
+      - "Stosunek pól trójkątów podobnych jest kwadratem skali: $k^2=2$, więc $k=\\sqrt2$."
+      - "Stosunek obwodów jest równy skali, czyli pierwiastkowi ze stosunku pól: obwód $KLM$ to $\\sqrt2\\cdot x$ (A2)."
+    solve_rate: null
+  - number: "24"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.tangent_radius_angle
+    skills: {main: [plan.circle.tangent], sub: [plan.angles.relations]}
+    statement: "Punkty $A$ oraz $B$ leżą na okręgu o środku $O$. Proste $k$ i $l$ są styczne do tego okręgu w punktach – odpowiednio – $A$ i $B$. Te proste przecinają się w punkcie $S$ i tworzą kąt o mierze $76^\\circ$ (zobacz rysunek). Miara kąta $OBA$ jest równa"
+    choices:
+      - {label: "A", latex: "52^\\circ"}
+      - {label: "B", latex: "26^\\circ"}
+      - {label: "C", latex: "14^\\circ"}
+      - {label: "D", latex: "38^\\circ"}
+    figure: "Okrąg o środku O, styczne k i l w punktach A i B przecinają się w S pod kątem 76°; szukany kąt OBA to kąt między promieniem OB a cięciwą AB."
+    answer: "D"
+    key:
+      - "Promienie $OA$ i $OB$ są prostopadłe do stycznych, więc w czworokącie $OASB$: $|\\angle AOB|=360^\\circ-90^\\circ-90^\\circ-76^\\circ=104^\\circ$."
+      - "Trójkąt $AOB$ jest równoramienny: $|\\angle OBA|=\\dfrac{180^\\circ-104^\\circ}{2}=38^\\circ$."
+    solve_rate: null
+  - number: "25"
+    points: 1
+    format: choice
+    category: stereo
+    types: []
+    family: stereo.prism_lateral_net
+    skills: {main: [stereo.prism.volume_area], sub: [trig.right.ratios]}
+    statement: "Powierzchnię boczną graniastosłupa prawidłowego czworokątnego rozcięto wzdłuż krawędzi bocznej graniastosłupa i rozłożono na płaszczyźnie. Otrzymano w ten sposób prostokąt $ABCD$, w którym bok $BC$ odpowiada krawędzi rozcięcia (wysokości graniastosłupa). Przekątna $AC$ tego prostokąta ma długość $16$ i tworzy z bokiem $BC$ kąt o mierze $30^\\circ$ (zobacz rysunek). Długość krawędzi podstawy tego graniastosłupa jest równa"
+    choices:
+      - {label: "A", latex: "8"}
+      - {label: "B", latex: "8\\sqrt{3}"}
+      - {label: "C", latex: "2\\sqrt{3}"}
+      - {label: "D", latex: "2"}
+    figure: "Prostokąt ABCD (siatka powierzchni bocznej) z przekątną AC długości 16, tworzącą z bokiem BC kąt 30°; BC to wysokość graniastosłupa, AB to obwód podstawy."
+    answer: "D"
+    key:
+      - "$|AB|=|AC|\\cdot\\sin 30^\\circ=16\\cdot\\dfrac12=8$ jest obwodem podstawy (kwadratu)."
+      - "Krawędź podstawy: $8:4=2$."
+    solve_rate: null
+  - number: "26"
+    points: 1
+    format: choice
+    category: stereo
+    types: []
+    family: stereo.similar_solids
+    skills: {main: [stereo.solids.similar], sub: []}
+    statement: "Dany jest ostrosłup prawidłowy trójkątny $ABCS$ o podstawie $ABC$. Punkty $D$, $E$ i $F$ są środkami – odpowiednio – krawędzi bocznych $AS$, $BS$ i $CS$ (zobacz rysunek). Stosunek objętości ostrosłupa $DEFS$ do objętości ostrosłupa $ABCS$ jest równy"
+    choices:
+      - {label: "A", latex: "3:4"}
+      - {label: "B", latex: "1:4"}
+      - {label: "C", latex: "1:8"}
+      - {label: "D", latex: "3:8"}
+    figure: "Ostrosłup prawidłowy trójkątny ABCS z wierzchołkiem S; punkty D, E, F są środkami krawędzi AS, BS, CS; wyróżniony ostrosłup DEFS."
+    answer: "C"
+    key:
+      - "Ostrosłup $DEFS$ jest podobny do $ABCS$ w skali $\\dfrac12$ (środki krawędzi bocznych)."
+      - "Stosunek objętości to $k^3=\\left(\\dfrac12\\right)^3=\\dfrac18$, czyli $1:8$."
+    solve_rate: null
+  - number: "27"
+    points: 1
+    format: choice
+    category: stereo
+    types: []
+    family: stereo.prism_diagonal_angle
+    skills: {main: [stereo.prism.angles], sub: [stereo.space.line_plane]}
+    statement: "Dany jest graniastosłup prawidłowy trójkątny $ABCDEF$ (zobacz rysunek). Na którym z rysunków prawidłowo narysowano, oznaczono i podpisano kąt $\\alpha$ pomiędzy ścianą boczną $ACFD$ i przekątną $AE$ ściany bocznej $ABED$ tego graniastosłupa?"
+    choices:
+      - {label: "A", latex: "\\alpha=\\angle EAG"}
+      - {label: "B", latex: "\\alpha=\\angle EAD"}
+      - {label: "C", latex: "\\alpha=\\angle EAF"}
+      - {label: "D", latex: "\\alpha=\\angle EAC"}
+    figure: "Graniastosłup prawidłowy trójkątny ABCDEF (podstawy ABC i DEF, krawędzie boczne AD, BE, CF); cztery rysunki A–D z zaznaczonym kątem α między przekątną AE a ścianą ACFD (w odpowiedzi A: punkt G to rzut punktu E na tę ścianę, środek krawędzi DF)."
+    answer: "A"
+    key:
+      - "Kąt między prostą a płaszczyzną to kąt między tą prostą a jej rzutem prostokątnym na płaszczyznę."
+      - "Rzutem punktu $E$ na ścianę $ACFD$ jest spodek wysokości trójkąta równobocznego $DEF$ (punkt $G$), więc kąt to $\\angle EAG$."
+    solve_rate: null
+  - number: "28"
+    points: 3
+    format: open
+    category: prob
+    types: []
+    family: prob.classical_digit_sum
+    skills: {main: [prob.classical.combinatorics], sub: [comb.counting.listing]}
+    statement: "W pojemniku znajdują się losy loterii fantowej ponumerowane kolejnymi liczbami naturalnymi od $1000$ do $9999$. Każdy los, którego numer jest liczbą o sumie cyfr równej $3$, jest wygrywający. Uczestnicy loterii losują z pojemnika po jednym losie. Oblicz prawdopodobieństwo zdarzenia polegającego na tym, że pierwszy los wyciągnięty z pojemnika był wygrywający."
+    choices: []
+    figure: null
+    answer: "P(A)=\\dfrac{10}{9000}=\\dfrac{1}{900}"
+    key:
+      - "$|\\Omega|=9999-999=9000$."
+      - "Liczby o sumie cyfr $3$: $1011,1101,1110,1002,1020,1200,2001,2010,2100,3000$, więc $|A|=10$."
+      - "$P(A)=\\dfrac{10}{9000}=\\dfrac{1}{900}$."
+      - "Punkty: 1 za |Ω| albo |A| (albo samo P = 10/9000), 2 za oba, 3 za wynik."
+    solve_rate: null
+  - number: "29"
+    points: 4
+    format: open
+    category: func_quadratic
+    types: [optimization, word_problem, graph_reading]
+    family: func.quadratic_optimization
+    skills: {main: [func.quadratic.optimization], sub: [plan.area.quadrilateral, func.quadratic.extrema]}
+    statement: "Rozważamy wszystkie równoległoboki o obwodzie równym $200$ i kącie ostrym o mierze $30^\\circ$. Podaj wzór i dziedzinę funkcji opisującej zależność pola takiego równoległoboku od długości $x$ boku równoległoboku. Oblicz wymiary tego z rozważanych równoległoboków, który ma największe pole, i oblicz to największe pole."
+    choices: []
+    figure: "Równoległobok ABCD o bokach x i b oraz kącie ostrym 30°."
+    answer: "P(x)=\\dfrac12 x(100-x),\\ D=(0,100);\\ x=b=50,\\ P_{\\max}=1250"
+    key:
+      - "Obwód: $2x+2b=200$, więc $b=100-x$ oraz $x\\in(0,100)$."
+      - "Pole: $P(x)=x\\cdot b\\cdot\\sin 30^\\circ=\\dfrac12 x(100-x)=-\\dfrac12x^2+50x$."
+      - "Wierzchołek paraboli: $x=-\\dfrac{50}{2\\cdot(-\\frac12)}=50\\in(0,100)$; $b=50$, $P(50)=1250$ (romb o boku $50$)."
+      - "Punkty: 1 za związek boków, wzór na pole z dwoma bokami lub zakres x; 2 za wzór P(x); 3 za wzór, dziedzinę i x = 50; 4 za pełny wynik z wymiarami i polem."
+    solve_rate: null
+  - number: "30.1"
+    points: 1
+    format: true_false
+    category: prob
+    types: [graph_reading]
+    family: prob.mean_median_diagram
+    skills: {main: [prob.stats.median], sub: []}
+    statement: "W pewnej grupie $100$ uczniów przeprowadzono sondaż dotyczący dziennego czasu korzystania z komputera (wyniki na diagramie). Oceń prawdziwość stwierdzeń. 1. Mediana dziennego czasu korzystania przez ucznia z komputera jest równa $2{,}25$ godziny. 2. Połowa z tej grupy uczniów korzysta dziennie z komputera przez mniej niż $2{,}5$ godziny."
+    choices: []
+    figure: "Diagram słupkowy: liczba uczniów dla dziennego czasu korzystania z komputera (godz.): 1 – 5, 1,5 – 21, 2 – 24, 2,5 – 26, 3 – 14, 3,5 – 6, 4 – 3, 4,5 – 1 (razem 100 uczniów)."
+    answer: ["P", "P"]
+    key:
+      - "Liczba uczniów o czasie co najwyżej $2$ godziny: $5+21+24=50$."
+      - "1. Mediana to średnia $50.$ i $51.$ wyniku: $\\dfrac{2+2{,}5}{2}=2{,}25$ (prawda)."
+      - "2. Mniej niż $2{,}5$ godziny korzysta $50$ uczniów, czyli połowa (prawda)."
+    solve_rate: null
+  - number: "30.2"
+    points: 1
+    format: choice
+    category: prob
+    types: [graph_reading]
+    family: prob.mean_median_diagram
+    skills: {main: [prob.stats.mode], sub: []}
+    statement: "Dla diagramu z zadania 30. dominanta dziennego czasu korzystania przez ucznia z komputera jest równa"
+    choices:
+      - {label: "A", latex: "2{,}25\\ \\text{godziny}"}
+      - {label: "B", latex: "2{,}50\\ \\text{godziny}"}
+      - {label: "C", latex: "2{,}75\\ \\text{godziny}"}
+      - {label: "D", latex: "1{,}50\\ \\text{godziny}"}
+    figure: "Diagram słupkowy: liczba uczniów dla dziennego czasu korzystania z komputera (godz.): 1 – 5, 1,5 – 21, 2 – 24, 2,5 – 26, 3 – 14, 3,5 – 6, 4 – 3, 4,5 – 1 (razem 100 uczniów)."
+    answer: "B"
+    key:
+      - "Najczęstszy wynik (słupek $26$ uczniów) to $2{,}5$ godziny."
+    solve_rate: null

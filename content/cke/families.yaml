@@ -12,8 +12,8 @@ families:
     method: "Interpretacja geometryczna |x - a| ≥ r (odległość od a co najmniej r) lub |x - a| ≤ r. Odczytujemy środek a i promień r zbioru z osi albo odwrotnie, rysujemy zbiór rozwiązań."
     main_skills: [real.abs.definition]
     sub_skills: [real.sets.intervals, real.abs.equations]
-    sources: ["2023-05/1", "2024-05/1", "diag-2023-12/4"]
-    variants: ["z osi do nierówności (4 nierówności do wyboru)", "z nierówności do osi (4 rysunki do wyboru)"]
+    sources: ["2023-05/1", "2024-05/1", "diag-2023-12/4", "diag-2022-09/8", "pokazowy-2022-03/8"]
+    variants: ["z osi do nierówności (4 nierówności do wyboru)", "z nierówności do osi (4 rysunki do wyboru)", "nierówność ≥ z promieniem 2 wokół -2", "nierówność ≤ z wyborem rysunku osi liczbowej"]
     status: implemented
   - id: real.powers_roots_laws
     title: "Działania na potęgach i pierwiastkach"
@@ -22,8 +22,8 @@ families:
     method: "Sprowadzamy czynniki do wspólnej podstawy lub wspólnego stopnia pierwiastka i stosujemy prawa działań na potęgach i pierwiastkach."
     main_skills: [real.powers.integer_exponent, real.powers.rational_exponent, real.roots.operations]
     sub_skills: [real.roots.odd_degree, sp.fractions.multiply_divide]
-    sources: ["2023-05/2", "2024-05/2", "2025-05/1", "2025-05/2", "2026-05/1", "2026-05/3", "diag-2023-12/1", "diag-2024-12/2", "trial-2026-03/2", "trial-2026-03/3", "2021-05/1", "2020-05/2"]
-    variants: ["iloczyn pierwiastków trzeciego stopnia z ułamków", "iloczyn potęg o różnych podstawach będących potęgami 2", "kwadrat różnicy pierwiastków (włączanie czynnika przed pierwiastek)", "suma potęg o tej samej podstawie podzielona przez potęgę (wyłączanie wspólnej potęgi)", "pierwiastek z ułamka razy liczba plus potęga o wykładniku ujemnym", "pierwiastek z iloczynu liczby i pierwiastka, zapis jako potęga o wykładniku wymiernym", "iloczyn potęgi liczby 100 i potęgi liczby 0,1 o wykładniku ujemnym (sprowadzenie do potęg 10; układ CKE 2021, generator do rozszerzenia)", "iloraz iloczynu potęg przez potęgę podstawy złożonej, 36^10 = 2^20 · 3^20 (układ CKE 2020, generator do rozszerzenia)"]
+    sources: ["2023-05/2", "2024-05/2", "2025-05/1", "2025-05/2", "2026-05/1", "2026-05/3", "diag-2023-12/1", "diag-2024-12/2", "trial-2026-03/2", "trial-2026-03/3", "2021-05/1", "2020-05/2", "2022-05/1", "2022-05/5", "diag-2022-09/1", "pokazowy-2022-03/1"]
+    variants: ["iloczyn pierwiastków trzeciego stopnia z ułamków", "iloczyn potęg o różnych podstawach będących potęgami 2", "kwadrat różnicy pierwiastków (włączanie czynnika przed pierwiastek)", "suma potęg o tej samej podstawie podzielona przez potęgę (wyłączanie wspólnej potęgi)", "pierwiastek z ułamka razy liczba plus potęga o wykładniku ujemnym", "pierwiastek z iloczynu liczby i pierwiastka, zapis jako potęga o wykładniku wymiernym", "iloczyn potęgi liczby 100 i potęgi liczby 0,1 o wykładniku ujemnym (sprowadzenie do potęg 10; układ CKE 2021, generator do rozszerzenia)", "iloraz iloczynu potęg przez potęgę podstawy złożonej, 36^10 = 2^20 · 3^20 (układ CKE 2020, generator do rozszerzenia)", "kwadrat różnicy pierwiastków", "wykładnik będący sumą liczby całkowitej i ułamka", "potęga o wykładniku ujemnym z sumą w nawiasie", "suma jednakowych potęg jako iloczyn"]
     status: implemented
   - id: real.divisibility_proof
     title: "Dowód podzielności lub reszty z dzielenia"
@@ -32,8 +32,8 @@ families:
     method: "Przekształcamy wyrażenie (wzór skróconego mnożenia, wyłączenie przed nawias) do postaci, z której widać dzielnik lub resztę, i uzasadniamy własność czynnika (np. n(n + 1) jest parzyste). Sprawdzenie dla wybranych n nie jest dowodem."
     main_skills: [real.divisibility.proofs]
     sub_skills: [expr.short_mult.square, expr.expand.polynomials, expr.factor.common_factor]
-    sources: ["2023-05/3", "2024-05/3", "2025-05/5", "2026-05/7", "diag-2023-12/5", "diag-2024-12/3", "trial-2026-03/5"]
-    variants: ["podzielność przez 8 wyrażenia (2n + 1)^2 - 1", "reszta 2 z dzielenia przez 3 sumy trzech kwadratów kolejnych liczb", "kwadrat nieparzystej liczby, wyrażenie 3n^2 + 2n + 7 i podzielność przez 4", "wyrażenie 7n^2 + 21n i podzielność przez 14 (podzielność przez 2 i przez 7)"]
+    sources: ["2023-05/3", "2024-05/3", "2025-05/5", "2026-05/7", "diag-2023-12/5", "diag-2024-12/3", "trial-2026-03/5", "diag-2022-09/26", "pokazowy-2022-03/9"]
+    variants: ["podzielność przez 8 wyrażenia (2n + 1)^2 - 1", "reszta 2 z dzielenia przez 3 sumy trzech kwadratów kolejnych liczb", "kwadrat nieparzystej liczby, wyrażenie 3n^2 + 2n + 7 i podzielność przez 4", "wyrażenie 7n^2 + 21n i podzielność przez 14 (podzielność przez 2 i przez 7)", "reszta 3 z dzielenia przez 5 (dowód)", "n² + 2023 dla n nieparzystego, podzielność przez 8"]
     status: implemented
   - id: real.log_value
     title: "Obliczanie wartości logarytmu"
@@ -42,8 +42,8 @@ families:
     method: "Z własności logarytmów (suma logarytmów o tej samej podstawie) lub z definicji logarytmu sprowadzamy równanie do porównania wykładników."
     main_skills: [real.log.properties, real.log.definition]
     sub_skills: [real.roots.operations]
-    sources: ["2023-05/4", "2024-05/4", "2025-05/3", "2026-05/4", "diag-2023-12/2", "trial-2026-03/4", "2019-05/1", "2021-05/4", "2020-05/3"]
-    variants: ["suma dwóch logarytmów o podstawie 9", "logarytm o podstawie niewymiernej (√3) z liczby 9", "różnica logarytmów o podstawie 3 z liczbą 2 przed logarytmem", "różnica logarytmów o podstawie 8", "suma 2 log √10 + log 10^3 (logarytmy dziesiętne, układ CKE 2021, generator do rozszerzenia)", "log_5 √125 (pierwiastek jako wykładnik ułamkowy, układ CKE 2020, generator do rozszerzenia)"]
+    sources: ["2023-05/4", "2024-05/4", "2025-05/3", "2026-05/4", "diag-2023-12/2", "trial-2026-03/4", "2019-05/1", "2021-05/4", "2020-05/3", "2022-05/3", "diag-2022-09/2", "pokazowy-2022-03/2"]
+    variants: ["suma dwóch logarytmów o podstawie 9", "logarytm o podstawie niewymiernej (√3) z liczby 9", "różnica logarytmów o podstawie 3 z liczbą 2 przed logarytmem", "różnica logarytmów o podstawie 8", "suma 2 log √10 + log 10^3 (logarytmy dziesiętne, układ CKE 2021, generator do rozszerzenia)", "log_5 √125 (pierwiastek jako wykładnik ułamkowy, układ CKE 2020, generator do rozszerzenia)", "suma logarytmów o podstawie 4", "logarytm o podstawie 5 ze składnikiem 1/2 log 625", "różnica logarytmów o podstawie 7"]
     status: implemented
   - id: expr.short_mult_expression
     title: "Wartość wyrażenia ze wzorów skróconego mnożenia"
@@ -52,8 +52,8 @@ families:
     method: "Rozwijamy kwadraty sumy i różnicy lub stosujemy wzór na różnicę kwadratów, po czym redukujemy wyrazy podobne."
     main_skills: [expr.short_mult.square, expr.short_mult.difference_of_squares]
     sub_skills: [expr.expand.polynomials]
-    sources: ["2023-05/5", "2024-05/5", "2025-05/4", "2026-05/6", "2020-05/1"]
-    variants: ["jedna zmienna, różnica kwadratów dwumianów (2a - 3) i (2a + 3)", "dwie zmienne, (2a + b) i (2a - b)", "różnica kwadratów dwumianów liniowych, wybór postaci", "wartość trójmianu będącego kwadratem dla x niewymiernego", "x^2 - 6x + 9 dla x = √3 + 3 (wzór na kwadrat różnicy z niewymiernym argumentem, układ CKE 2020)"]
+    sources: ["2023-05/5", "2024-05/5", "2025-05/4", "2026-05/6", "2020-05/1", "diag-2022-09/5", "pokazowy-2022-03/4"]
+    variants: ["jedna zmienna, różnica kwadratów dwumianów (2a - 3) i (2a + 3)", "dwie zmienne, (2a + b) i (2a - b)", "różnica kwadratów dwumianów liniowych, wybór postaci", "wartość trójmianu będącego kwadratem dla x niewymiernego", "x^2 - 6x + 9 dla x = √3 + 3 (wzór na kwadrat różnicy z niewymiernym argumentem, układ CKE 2020)", "dwie równoważne postaci iloczynowe wyrażenia 9 − (x − y)²", "różnica kwadratów dwóch dwumianów"]
     status: implemented
   - id: eq.linear_inequality
     title: "Nierówność liniowa z ułamkami"
@@ -62,7 +62,7 @@ families:
     method: "Usuwamy ułamki mnożąc przez wspólny mianownik, porządkujemy do postaci ax < b i dzielimy, zmieniając zwrot nierówności przy dzieleniu przez liczbę ujemną. Zapisujemy przedział."
     main_skills: [eq.linear.inequality]
     sub_skills: [sp.fractions.operations, real.sets.intervals]
-    sources: ["2023-05/6", "2024-05/6", "2025-05/6", "2021-05/6", "2020-05/5"]
+    sources: ["2023-05/6", "2024-05/6", "2025-05/6", "2021-05/6", "2020-05/5", "2022-05/7"]
     variants: ["nawias i jeden ułamek po prawej stronie", "ułamki po obu stronach", "nierówność z nawiasem i wyborem rysunku na osi liczbowej", "(2 - x)/2 - 2x ≥ 1 (ułamek, wybór przedziału)", "3(1 - x) > 2(3x - 1) - 12x (nawiasy po obu stronach, wybór przedziału)"]
     status: implemented
   - id: eq.factored_roots
@@ -72,8 +72,8 @@ families:
     method: "Iloczyn jest równy zero, gdy któryś z czynników jest zerem. Rozwiązujemy każdy czynnik osobno (czynnik stały pomijamy) i wybieramy podaną liczbę."
     main_skills: [eq.quadratic.zero_product]
     sub_skills: [eq.polynomial.factored]
-    sources: ["2023-05/7", "2025-05/7", "2026-05/8", "trial-2026-03/7", "2020-05/6", "2020-05/27"]
-    variants: ["czynnik stały √3, czynnik kwadratowy x^2 - 2 i liniowy", "czynnik x^2 + 25 bez rozwiązań rzeczywistych, liczba rozwiązań", "parametr m z warunku na sumę rozwiązań równania iloczynowego", "suma rozwiązań x(x - 3)(x + 2) = 0 (zadanie zamknięte)", "(x^2 - 1)(x^2 - 2x) = 0 (zadanie otwarte, cztery rozwiązania)"]
+    sources: ["2023-05/7", "2025-05/7", "2026-05/8", "trial-2026-03/7", "2020-05/6", "2020-05/27", "2022-05/8"]
+    variants: ["czynnik stały √3, czynnik kwadratowy x^2 - 2 i liniowy", "czynnik x^2 + 25 bez rozwiązań rzeczywistych, liczba rozwiązań", "parametr m z warunku na sumę rozwiązań równania iloczynowego", "suma rozwiązań x(x - 3)(x + 2) = 0 (zadanie zamknięte)", "(x^2 - 1)(x^2 - 2x) = 0 (zadanie otwarte, cztery rozwiązania)", "iloczyn rozwiązań (jednym z nich jest 0)"]
     status: implemented
   - id: eq.rational_zero_numerator
     title: "Równanie wymierne: licznik zerem, mianownik różny od zera"
@@ -82,8 +82,8 @@ families:
     method: "Wyznaczamy dziedzinę (mianownik różny od zera), przyrównujemy licznik do zera i odrzucamy rozwiązania spoza dziedziny. Liczymy rozwiązania."
     main_skills: [eq.polynomial.factored]
     sub_skills: [expr.rational.domain]
-    sources: ["2023-05/8", "2024-05/7", "2019-05/6"]
-    variants: ["zera licznika wypadają z dziedziny, brak rozwiązań", "jedno zero licznika należy do dziedziny"]
+    sources: ["2023-05/8", "2024-05/7", "2019-05/6", "diag-2022-09/7", "pokazowy-2022-03/7"]
+    variants: ["zera licznika wypadają z dziedziny, brak rozwiązań", "jedno zero licznika należy do dziedziny", "licznik z czynnikiem x² + x, mianownik x² − 1", "miejsce zerowe licznika równe miejscu zerowemu mianownika"]
     status: implemented
   - id: eq.cubic_by_factoring
     title: "Równanie trzeciego stopnia przez rozkład na czynniki"
@@ -92,8 +92,8 @@ families:
     method: "Grupujemy wyrazy lub wyłączamy wspólny czynnik, otrzymując iloczyn czynników liniowych i kwadratowych (różnica kwadratów), i rozwiązujemy każdy czynnik. Nie dzielimy przez czynnik zawierający niewiadomą bez założenia."
     main_skills: [eq.polynomial.factored, expr.factor.common_factor]
     sub_skills: [expr.factor.grouping, expr.short_mult.difference_of_squares, expr.expand.polynomials]
-    sources: ["2023-05/9", "2024-05/8", "2024-05/9", "diag-2023-12/9", "2019-05/26"]
-    variants: ["grupowanie dające x^2 - 4 (pierwiastki całkowite i ułamek 2/3)", "grupowanie dające x^2 - 3 (pierwiastki niewymierne)", "wyłączenie wspólnego czynnika 3x, test prawda/fałsz"]
+    sources: ["2023-05/9", "2024-05/8", "2024-05/9", "diag-2023-12/9", "2019-05/26", "diag-2022-09/6"]
+    variants: ["grupowanie dające x^2 - 4 (pierwiastki całkowite i ułamek 2/3)", "grupowanie dające x^2 - 3 (pierwiastki niewymierne)", "wyłączenie wspólnego czynnika 3x, test prawda/fałsz", "współczynnik wiodący 3, grupowanie wyrazów"]
     status: implemented
   - id: sys.system_from_graph
     title: "Układ równań a jego interpretacja geometryczna"
@@ -112,8 +112,8 @@ families:
     method: "Wprowadzamy niewiadome, zapisujemy każdy warunek z treści jako równanie (obwód, różnica długości, procenty) i wybieramy poprawny układ. Procent z liczby to mnożenie przez ułamek."
     main_skills: [sys.linear.word_problems, sys.linear.percent_problems]
     sub_skills: [eq.linear.word_problems, real.percent.calculations]
-    sources: ["2023-05/11", "2024-05/10", "2025-05/9", "2026-05/11"]
-    variants: ["geometria: obwód prostokąta i różnica boków, wybór dwóch układów", "procenty: dwa sady, ubytek drzew i stosunek pozostałych", "procenty: dwa zespoły, łączna kwota i łączne wykorzystanie (zadanie otwarte)", "bilety normalny i ulgowy, koszty jako procent wpływów (zadanie otwarte)"]
+    sources: ["2023-05/11", "2024-05/10", "2025-05/9", "2026-05/11", "diag-2022-09/9"]
+    variants: ["geometria: obwód prostokąta i różnica boków, wybór dwóch układów", "procenty: dwa sady, ubytek drzew i stosunek pozostałych", "procenty: dwa zespoły, łączna kwota i łączne wykorzystanie (zadanie otwarte)", "bilety normalny i ulgowy, koszty jako procent wpływów (zadanie otwarte)", "wybór modelu: trzy nominały banknotów"]
     status: implemented
   - id: func.read_graph_properties
     title: "Odczytywanie własności funkcji z wykresu"
@@ -122,8 +122,8 @@ families:
     method: "Z wykresu odczytujemy: dziedzinę (rzut na oś Ox), największą wartość w przedziale, przedziały monotoniczności, zbiór rozwiązań nierówności f(x) ≥ 0 (część wykresu nad osią Ox)."
     main_skills: [func.graph.reading, func.graph.properties, func.basics.domain]
     sub_skills: [real.sets.intervals]
-    sources: ["2023-05/12.1", "2023-05/12.2", "2023-05/12.3", "2024-05/14.1", "2025-05/11", "2026-05/12.1", "2026-05/12.2", "diag-2023-12/11.1", "diag-2023-12/11.2", "diag-2024-12/10", "trial-2026-03/11.1", "trial-2026-03/11.2", "trial-2026-03/11.3", "2019-05/8", "2019-05/9"]
-    variants: ["dziedzina", "największa wartość w przedziale domkniętym", "przedział monotoniczności", "rozwiązanie nierówności f(x) ≥ 0 jako przedział", "funkcja kawałkami liniowa: dziedzina, zbiór wartości, f(x) > 0 i f(x) = 3 jako przedziały", "równanie f(x) = k i największa wartość w przedziale", "zbiór wartości i rozwiązanie nierówności f(x) > 1"]
+    sources: ["2023-05/12.1", "2023-05/12.2", "2023-05/12.3", "2024-05/14.1", "2025-05/11", "2026-05/12.1", "2026-05/12.2", "diag-2023-12/11.1", "diag-2023-12/11.2", "diag-2024-12/10", "trial-2026-03/11.1", "trial-2026-03/11.2", "trial-2026-03/11.3", "2019-05/8", "2019-05/9", "2022-05/9", "diag-2022-09/10.1", "diag-2022-09/10.2", "diag-2022-09/10.3", "pokazowy-2022-03/10.2"]
+    variants: ["dziedzina", "największa wartość w przedziale domkniętym", "przedział monotoniczności", "rozwiązanie nierówności f(x) ≥ 0 jako przedział", "funkcja kawałkami liniowa: dziedzina, zbiór wartości, f(x) > 0 i f(x) = 3 jako przedziały", "równanie f(x) = k i największa wartość w przedziale", "zbiór wartości i rozwiązanie nierówności f(x) > 1", "iloczyn trzech wartości odczytanych z wykresu", "zbiór wartości z wykresu łamanej", "zbiór rozwiązań f(x) ≤ 0 z wykresu paraboli"]
     status: implemented
   - id: func.linear_coefficients
     title: "Znaki i warunki na współczynniki funkcji liniowej"
@@ -132,8 +132,8 @@ families:
     method: "Współczynnik a decyduje o monotoniczności (a > 0 rosnąca, a < 0 malejąca), współczynnik b to rzędna punktu przecięcia z osią Oy. Z wykresu odczytujemy znaki, z parametru zapisujemy nierówność na a."
     main_skills: [func.linear.coefficients, func.linear.properties]
     sub_skills: [func.linear.graph, eq.linear.inequality]
-    sources: ["2023-05/13", "2024-05/12", "2025-05/13", "2026-05/13.1", "2026-05/13.2", "diag-2024-12/11", "2020-05/11"]
-    variants: ["znaki a i b z wykresu", "warunek na parametr k, dla którego funkcja jest malejąca", "brak miejsca zerowego dla parametru w współczynniku kierunkowym", "znaki a i b z wykresu o całkowitych punktach przecięcia z osiami", "tangens kąta nachylenia prostej do osi Ox jako współczynnik kierunkowy", "znak sumy i iloczynu współczynników a i b z wykresu (układ CKE 2020, generator do rozszerzenia)"]
+    sources: ["2023-05/13", "2024-05/12", "2025-05/13", "2026-05/13.1", "2026-05/13.2", "diag-2024-12/11", "2020-05/11", "pokazowy-2022-03/11"]
+    variants: ["znaki a i b z wykresu", "warunek na parametr k, dla którego funkcja jest malejąca", "brak miejsca zerowego dla parametru w współczynniku kierunkowym", "znaki a i b z wykresu o całkowitych punktach przecięcia z osiami", "tangens kąta nachylenia prostej do osi Ox jako współczynnik kierunkowy", "znak sumy i iloczynu współczynników a i b z wykresu (układ CKE 2020, generator do rozszerzenia)", "znaki a i b z wykresu prostej"]
     status: implemented
   - id: func.linear_formula_conditions
     title: "Wzór funkcji liniowej z warunku na miejsce zerowe"
@@ -162,8 +162,8 @@ families:
     method: "Odczytujemy wierzchołek (p, q) i kierunek ramion, zapisujemy postać kanoniczną f(x) = a(x - p)^2 + q i sprawdzamy współczynnik a na dodatkowym punkcie."
     main_skills: [func.quadratic.canonical]
     sub_skills: [func.quadratic.graph, func.graph.reading]
-    sources: ["2024-05/14.2", "2025-05/12.1", "2026-05/14", "diag-2023-12/11.3", "2020-05/7"]
-    variants: ["wybór wzoru w postaci kanonicznej spośród czterech", "postać kanoniczna z wierzchołka i punktu przecięcia z osią Oy", "postać ogólna z wierzchołka i miejsca zerowego przesuniętej funkcji g(x) = f(x + 1)", "współczynnik a z postaci iloczynowej i wierzchołka (układ CKE 2020, generator do rozszerzenia)"]
+    sources: ["2024-05/14.2", "2025-05/12.1", "2026-05/14", "diag-2023-12/11.3", "2020-05/7", "pokazowy-2022-03/10.3"]
+    variants: ["wybór wzoru w postaci kanonicznej spośród czterech", "postać kanoniczna z wierzchołka i punktu przecięcia z osią Oy", "postać ogólna z wierzchołka i miejsca zerowego przesuniętej funkcji g(x) = f(x + 1)", "współczynnik a z postaci iloczynowej i wierzchołka (układ CKE 2020, generator do rozszerzenia)", "wierzchołek i miejsce zerowe odczytane z wykresu"]
     status: implemented
   - id: func.graph_transformations
     title: "Wykresy funkcji f(x + a) i f(-x)"
@@ -172,8 +172,8 @@ families:
     method: "Wykres f(x + a) to wykres f przesunięty o a w lewo; wykres f(-x) to symetria względem osi Oy. Śledzimy wierzchołek i miejsca zerowe, dobierając rysunki."
     main_skills: [func.transform.translation]
     sub_skills: [func.graph.reading, func.transform.reflection]
-    sources: ["2024-05/14.4", "2025-05/12.3", "diag-2023-12/11.4", "2019-05/19", "2021-05/7"]
-    variants: ["dobór dwóch wykresów z sześciu: przesunięcie i odbicie", "przesunięcie pionowe o 3 w dół i suma miejsc zerowych", "g(x) = f(x) - 2 dla wykresu odcinkowego: wartości, zbiór wartości, miejsca zerowe (układ CKE 2021, generator do rozszerzenia)"]
+    sources: ["2024-05/14.4", "2025-05/12.3", "diag-2023-12/11.4", "2019-05/19", "2021-05/7", "2022-05/10", "pokazowy-2022-03/10.1"]
+    variants: ["dobór dwóch wykresów z sześciu: przesunięcie i odbicie", "przesunięcie pionowe o 3 w dół i suma miejsc zerowych", "g(x) = f(x) - 2 dla wykresu odcinkowego: wartości, zbiór wartości, miejsca zerowe (układ CKE 2021, generator do rozszerzenia)", "przesunięcie wykresu o 2 w lewo", "g(x) = f(x − 2), wybór wykresu"]
     status: implemented
   - id: func.quadratic_optimization
     title: "Zadanie optymalizacyjne z funkcją kwadratową"
@@ -182,8 +182,8 @@ families:
     method: "Zapisujemy wielkość do optymalizacji jako funkcję kwadratową jednej zmiennej (z warunku zadania eliminujemy drugą), ustalamy dziedzinę i znajdujemy wierzchołek paraboli (największa wartość przy ramionach w dół). Sprawdzamy, że p należy do dziedziny."
     main_skills: [func.quadratic.optimization, func.quadratic.extrema]
     sub_skills: [func.quadratic.canonical, eq.linear.solutions]
-    sources: ["2023-05/31.2", "2024-05/31", "2025-05/31", "diag-2023-12/30", "diag-2024-12/30"]
-    variants: ["funkcja kwadratowa dana wzorem (liczba klientów w n-tym dniu)", "funkcję pola trzeba zbudować samodzielnie z warunku na długość siatki", "prostopadłościan o danej krawędzi i sumie trzech krawędzi z wierzchołka, największe pole powierzchni"]
+    sources: ["2023-05/31.2", "2024-05/31", "2025-05/31", "diag-2023-12/30", "diag-2024-12/30", "diag-2022-09/23", "pokazowy-2022-03/29"]
+    variants: ["funkcja kwadratowa dana wzorem (liczba klientów w n-tym dniu)", "funkcję pola trzeba zbudować samodzielnie z warunku na długość siatki", "prostopadłościan o danej krawędzi i sumie trzech krawędzi z wierzchołka, największe pole powierzchni", "zysk = przychód − koszt, dziedzina ograniczona do 150", "pole równoległoboku o danym obwodzie i kącie 30°"]
     status: implemented
   - id: func.value_from_formula
     title: "Wartość funkcji danej wzorem w kontekście"
@@ -202,8 +202,8 @@ families:
     method: "Podstawiamy kolejne numery do wzoru ogólnego i porównujemy lub oceniamy otrzymane wartości (w tym znaki)."
     main_skills: [seq.basics.general_term, seq.basics.monotonicity]
     sub_skills: [real.numbers.arithmetic]
-    sources: ["2023-05/15", "2024-05/15", "diag-2024-12/14", "2020-05/14"]
-    variants: ["jedna wartość a_4 ze wzoru 2^n · (n + 1)", "prawda/fałsz z czynnikiem (-1)^n, porównanie a_1 i a_3 oraz znak wyrazów", "różnica a_5 - a_4 dla a_n = 2n^2 (układ CKE 2020, generator do rozszerzenia)"]
+    sources: ["2023-05/15", "2024-05/15", "diag-2024-12/14", "2020-05/14", "2022-05/13", "diag-2022-09/14.1", "diag-2022-09/14.2", "diag-2022-09/16.1", "diag-2022-09/16.2", "pokazowy-2022-03/15"]
+    variants: ["jedna wartość a_4 ze wzoru 2^n · (n + 1)", "prawda/fałsz z czynnikiem (-1)^n, porównanie a_1 i a_3 oraz znak wyrazów", "różnica a_5 - a_4 dla a_n = 2n^2 (układ CKE 2020, generator do rozszerzenia)", "wyraz ułamkowy do skrócenia przez n", "wyraz z potęgą n w liczniku, ułamek do skrócenia", "monotoniczność przez różnicę kolejnych wyrazów", "najmniejszy n, dla którego a_n przekracza liczbę", "początkowe wyrazy i różnica ciągu o wzorze liniowym"]
     status: implemented
   - id: seq.geometric_property
     title: "Ciąg geometryczny trzywyrazowy: nieznany wyraz"
@@ -222,8 +222,8 @@ families:
     method: "Zapisujemy wzór na n-ty wyraz i sumę S_n = (2a_1 + (n - 1)r)/2 · n i rozwiązujemy równanie lub układ równań na a_1 lub r."
     main_skills: [seq.arithmetic.sum, seq.arithmetic.general_term]
     sub_skills: [seq.mixed.applications, sys.linear.substitution, eq.linear.solutions]
-    sources: ["2023-05/17", "2024-05/17", "2020-05/15"]
-    variants: ["raty malejące co 30 zł, szukana pierwsza rata", "dany a_3 i S_15, szukana różnica", "suma czterech początkowych wyrazów z a_4 i różnicy (układ CKE 2020, generator do rozszerzenia)"]
+    sources: ["2023-05/17", "2024-05/17", "2020-05/15", "2022-05/30", "diag-2022-09/16.3"]
+    variants: ["raty malejące co 30 zł, szukana pierwsza rata", "dany a_3 i S_15, szukana różnica", "suma czterech początkowych wyrazów z a_4 i różnicy (układ CKE 2020, generator do rozszerzenia)", "suma 100 wyrazów z a₁ i a₄", "n, dla którego suma wyrazów równa danej liczbie"]
     status: implemented
   - id: trig.definition_from_point
     title: "Funkcje trygonometryczne kąta rozwartego: definicja i znaki"
@@ -242,8 +242,8 @@ families:
     method: "Wyłączamy wspólny czynnik (sin^2 α lub sin α) przed nawias, wykorzystując sin^2 α + cos^2 α = 1."
     main_skills: [trig.identities.pythagorean, trig.identities.simplify]
     sub_skills: [expr.factor.common_factor]
-    sources: ["2023-05/19", "2024-05/19", "2025-05/17", "2026-05/23", "2021-05/16"]
-    variants: ["kąt ogólny α, wyrażenie sin^4 α + sin^2 α cos^2 α", "kąt 20°, wyrażenie sin^3 + cos^2 · sin", "tg α = sin α / cos α i skrócenie sin α, szukany cos α", "równanie z sin α i cos α, szukany tg α"]
+    sources: ["2023-05/19", "2024-05/19", "2025-05/17", "2026-05/23", "2021-05/16", "2022-05/16", "diag-2022-09/18"]
+    variants: ["kąt ogólny α, wyrażenie sin^4 α + sin^2 α cos^2 α", "kąt 20°, wyrażenie sin^3 + cos^2 · sin", "tg α = sin α / cos α i skrócenie sin α, szukany cos α", "równanie z sin α i cos α, szukany tg α", "sin(90° − α) = cos α w sumie iloczynów", "iloczyn (1 − cos α)(1 + cos α)"]
     status: implemented
   - id: plan.quadrilateral_area_sine
     title: "Pole czworokąta z bokami i kątem (wzór z sinusem)"
@@ -252,8 +252,8 @@ families:
     method: "Pole równoległoboku i rombu P = a · b · sin α, gdzie α jest kątem między bokami (sin α = sin(180° - α)). Dla rombu P = (1/2) d1 d2 daje iloczyn przekątnych."
     main_skills: [plan.area.quadrilateral, plan.quadrilateral.parallelograms]
     sub_skills: [trig.right.special_angles, trig.angles.obtuse, real.roots.operations]
-    sources: ["2023-05/20", "2024-05/21"]
-    variants: ["romb z kątem 150°, szukany iloczyn przekątnych", "równoległobok o bokach 3 i 4 z kątem 120°, szukane pole"]
+    sources: ["2023-05/20", "2024-05/21", "2022-05/20"]
+    variants: ["romb z kątem 150°, szukany iloczyn przekątnych", "równoległobok o bokach 3 i 4 z kątem 120°, szukane pole", "równoległobok z kątem rozwartym 120°"]
     status: implemented
   - id: plan.inscribed_central_angle
     title: "Kąt wpisany i środkowy w okręgu"
@@ -262,8 +262,8 @@ families:
     method: "Kąt środkowy ma miarę dwa razy większą niż kąt wpisany oparty na tym samym łuku. Trójkąt o dwóch bokach będących promieniami jest równoramienny."
     main_skills: [plan.circle.angles]
     sub_skills: [plan.triangle.classification, plan.angles.relations]
-    sources: ["2023-05/21", "2024-05/22", "2025-05/19", "2026-05/19", "diag-2023-12/22", "trial-2026-03/20", "2019-05/14"]
-    variants: ["dany kąt ACO między cięciwą a promieniem, szukany kąt wpisany ABC", "dany kąt wpisany ACB, szukany kąt BAS przy podstawie trójkąta ASB", "kąt wpisany 50° i trójkąt równoramienny AOB, szukany kąt ABO", "kąt wpisany 50°, kąt środkowy 30°, szukany kąt BOA"]
+    sources: ["2023-05/21", "2024-05/22", "2025-05/19", "2026-05/19", "diag-2023-12/22", "trial-2026-03/20", "2019-05/14", "2022-05/17"]
+    variants: ["dany kąt ACO między cięciwą a promieniem, szukany kąt wpisany ABC", "dany kąt wpisany ACB, szukany kąt BAS przy podstawie trójkąta ASB", "kąt wpisany 50° i trójkąt równoramienny AOB, szukany kąt ABO", "kąt wpisany 50°, kąt środkowy 30°, szukany kąt BOA", "kąty wpisany i środkowy z wielkościami symbolicznymi"]
     status: implemented
   - id: plan.similarity_scale
     title: "Podobieństwo figur płaskich: skala i stosunek pól"
@@ -272,8 +272,8 @@ families:
     method: "Wyznaczamy skalę podobieństwa k z odpowiadających sobie wielkości. Stosunek pól jest równy k^2."
     main_skills: [plan.similarity.areas, plan.similarity.criteria]
     sub_skills: [sp.geometry.pythagoras]
-    sources: ["2023-05/22", "2025-05/20", "2026-05/20", "2019-05/15", "2021-05/33"]
-    variants: ["trójkąty prostokątne podobne, skala z przeciwprostokątnych, pole", "trójkąty ABC i BDA podobne (cecha kk), proporcja boków", "proste równoległe przecięte dwiema prostymi, trójkąty OAD i OCB podobne", "trójkąty równoboczne podobne, dane pole większego i skala 3/2, długość boku mniejszego (układ CKE 2021, generator do rozszerzenia)"]
+    sources: ["2023-05/22", "2025-05/20", "2026-05/20", "2019-05/15", "2021-05/33", "pokazowy-2022-03/18", "pokazowy-2022-03/23"]
+    variants: ["trójkąty prostokątne podobne, skala z przeciwprostokątnych, pole", "trójkąty ABC i BDA podobne (cecha kk), proporcja boków", "proste równoległe przecięte dwiema prostymi, trójkąty OAD i OCB podobne", "trójkąty równoboczne podobne, dane pole większego i skala 3/2, długość boku mniejszego (układ CKE 2021, generator do rozszerzenia)", "podobieństwo trójkątów z kątów wierzchołkowych", "obwód z pola figur podobnych"]
     status: implemented
   - id: stereo.similar_solids
     title: "Bryły podobne: skala, stosunek pól i objętości"
@@ -282,8 +282,8 @@ families:
     method: "Wyznaczamy skalę podobieństwa k z odpowiadających sobie wielkości. Stosunek pól powierzchni jest równy k^2, stosunek objętości k^3."
     main_skills: [stereo.solids.similar]
     sub_skills: [plan.similarity.areas, real.powers.rational_exponent]
-    sources: ["2024-05/26", "trial-2026-03/27"]
-    variants: ["ostrosłupy podobne, skala z objętości, stosunek pól powierzchni"]
+    sources: ["2024-05/26", "trial-2026-03/27", "pokazowy-2022-03/26"]
+    variants: ["ostrosłupy podobne, skala z objętości, stosunek pól powierzchni", "ostrosłup wycięty płaszczyzną przez środki krawędzi bocznych"]
     status: implemented
   - id: plan.angle_bisector_theorem
     title: "Twierdzenie o dwusiecznej kąta w trójkącie"
@@ -302,8 +302,8 @@ families:
     method: "Proste y = a1 x + b1 i y = a2 x + b2 są równoległe, gdy a1 = a2, i prostopadłe, gdy a1 · a2 = -1. Punkt przecięcia z układu równań, a równanie prostej przez punkt z podstawienia współrzędnych."
     main_skills: [coord.line.perpendicular, coord.line.parallel, coord.line.intersection]
     sub_skills: [eq.linear.solutions, func.linear.coefficients, coord.line.through_points]
-    sources: ["2023-05/23", "2023-05/24", "2024-05/23", "2025-05/23", "2026-05/26", "diag-2023-12/18", "diag-2023-12/19", "diag-2024-12/22", "trial-2026-03/23", "2019-05/17", "2019-05/18", "2021-05/9", "2020-05/13"]
-    variants: ["prostopadłość i punkt przecięcia, odpowiedź dwuczęściowa", "prosta równoległa przechodząca przez punkt", "parametr m z warunku prostopadłości", "parametr m z warunku równoległości prostych", "prosta równoległa przez punkt, punkt przecięcia z osią Oy"]
+    sources: ["2023-05/23", "2023-05/24", "2024-05/23", "2025-05/23", "2026-05/26", "diag-2023-12/18", "diag-2023-12/19", "diag-2024-12/22", "trial-2026-03/23", "2019-05/17", "2019-05/18", "2021-05/9", "2020-05/13", "2022-05/22", "diag-2022-09/17", "pokazowy-2022-03/19"]
+    variants: ["prostopadłość i punkt przecięcia, odpowiedź dwuczęściowa", "prosta równoległa przechodząca przez punkt", "parametr m z warunku prostopadłości", "parametr m z warunku równoległości prostych", "prosta równoległa przez punkt, punkt przecięcia z osią Oy", "wybór pary prostopadłej spośród czterech prostych", "równanie prostej l w postaci y − 1 = −2x", "równoległa i prostopadła do danej prostej (wybór z listy)"]
     status: implemented
   - id: coord.parallelogram_vertices
     title: "Równoległobok w układzie współrzędnych: środek przekątnych"
@@ -322,8 +322,8 @@ families:
     method: "Kąt między przekątną graniastosłupa a płaszczyzną podstawy to kąt między przekątną a jej rzutem na podstawę (przekątną podstawy). Rozwiązujemy trójkąt prostokątny z funkcją trygonometryczną."
     main_skills: [stereo.prism.diagonals, stereo.prism.angles]
     sub_skills: [trig.right.ratios, real.roots.operations, plan.polygon.regular]
-    sources: ["2023-05/25", "2024-05/25.2"]
-    variants: ["graniastosłup czworokątny, dany cos α, szukana przekątna", "graniastosłup sześciokątny, wskazanie kąta na rysunku"]
+    sources: ["2023-05/25", "2024-05/25.2", "pokazowy-2022-03/27"]
+    variants: ["graniastosłup czworokątny, dany cos α, szukana przekątna", "graniastosłup sześciokątny, wskazanie kąta na rysunku", "kąt między przekątną ściany bocznej a sąsiednią ścianą (wybór rysunku)"]
     status: implemented
   - id: stereo.prism_face_area
     title: "Graniastosłup prawidłowy: pole ściany bocznej z pola podstawy"
@@ -362,8 +362,8 @@ families:
     method: "Liczymy możliwości dla kolejnych pozycji (pierwsza cyfra nie może być zerem; przy braku powtórzeń liczba możliwości maleje) i mnożymy."
     main_skills: [comb.rules.product, comb.rules.digits, comb.counting.listing]
     sub_skills: [comb.factorial.operations]
-    sources: ["2023-05/28", "2024-05/27", "2025-05/27", "2026-05/29", "diag-2023-12/27", "diag-2024-12/27", "2019-05/24", "2021-05/27", "2020-05/21"]
-    variants: ["liczby pięciocyfrowe z cyfr 0, 5, 7 z powtórzeniami", "kody czterocyfrowe z czterech cyfr bez powtórzeń (permutacje)", "liczby trzycyfrowe nieparzyste z dokładnie jedną cyfrą 0", "liczby trzycyfrowe nieparzyste z cyfr 0–6, wybór iloczynu", "liczby trzycyfrowe większe od 700 z cyfr ze zbioru sześciu cyfr bez powtórzeń (układ CKE 2021, generator do rozszerzenia)", "liczby dwucyfrowe z pięciu cyfr nieparzystych bez powtórzeń (układ CKE 2020, generator do rozszerzenia)"]
+    sources: ["2023-05/28", "2024-05/27", "2025-05/27", "2026-05/29", "diag-2023-12/27", "diag-2024-12/27", "2019-05/24", "2021-05/27", "2020-05/21", "2022-05/27", "diag-2022-09/3", "pokazowy-2022-03/3"]
+    variants: ["liczby pięciocyfrowe z cyfr 0, 5, 7 z powtórzeniami", "kody czterocyfrowe z czterech cyfr bez powtórzeń (permutacje)", "liczby trzycyfrowe nieparzyste z dokładnie jedną cyfrą 0", "liczby trzycyfrowe nieparzyste z cyfr 0–6, wybór iloczynu", "liczby trzycyfrowe większe od 700 z cyfr ze zbioru sześciu cyfr bez powtórzeń (układ CKE 2021, generator do rozszerzenia)", "liczby dwucyfrowe z pięciu cyfr nieparzystych bez powtórzeń (układ CKE 2020, generator do rozszerzenia)", "nieparzyste podzielne przez 5", "nieparzyste podzielne przez 25", "liczby bez ustalonej cyfry"]
     status: implemented
   - id: prob.mean_median_diagram
     title: "Mediana i średnia z diagramu"
@@ -372,8 +372,8 @@ families:
     method: "Z diagramu odczytujemy liczebności kolejnych wartości. Mediana to wyraz środkowy (lub średnia dwóch środkowych) uporządkowanych danych, a średnia to suma iloczynów wartości i liczebności podzielona przez liczbę danych."
     main_skills: [prob.stats.median, prob.stats.weighted_mean]
     sub_skills: [func.graph.reading, prob.stats.mean]
-    sources: ["2023-05/29.1", "2023-05/29.2", "2024-05/29", "2025-05/30", "2026-05/31", "diag-2023-12/29.2", "trial-2026-03/31"]
-    variants: ["ceny pomidorów w 16 sklepach, mediana i średnia", "oceny w klasie, mediana", "mediana i dominanta z diagramu słupkowego dla 24 uczniów", "porównanie średnich i median z dwóch diagramów (prawda/fałsz)"]
+    sources: ["2023-05/29.1", "2023-05/29.2", "2024-05/29", "2025-05/30", "2026-05/31", "diag-2023-12/29.2", "trial-2026-03/31", "diag-2022-09/24.1", "diag-2022-09/24.2", "diag-2022-09/24.3", "pokazowy-2022-03/30.1", "pokazowy-2022-03/30.2"]
+    variants: ["ceny pomidorów w 16 sklepach, mediana i średnia", "oceny w klasie, mediana", "mediana i dominanta z diagramu słupkowego dla 24 uczniów", "porównanie średnich i median z dwóch diagramów (prawda/fałsz)", "średnia ważona z diagramu płac", "mediana z diagramu płac", "udział procentowy pracowników z diagramu", "mediana i połowa grupy z diagramu liczebności", "dominanta z diagramu liczebności"]
     status: implemented
   - id: prob.mean_property
     title: "Własność średniej arytmetycznej"
@@ -382,7 +382,7 @@ families:
     method: "Z danej średniej wyznaczamy sumę liczb (średnia · liczba danych) i liczymy średnią nowego zbioru bez wyznaczania poszczególnych liczb."
     main_skills: [prob.stats.mean]
     sub_skills: [eq.linear.solutions]
-    sources: ["2024-05/28", "2025-05/29", "2026-05/32"]
+    sources: ["2024-05/28", "2025-05/29", "2026-05/32", "2022-05/28"]
     variants: ["średnia trzech liczb a, b, c, średnia sześciu liczb a, a, b, b, c, c", "suma dwóch liczb z średniej siedmiu liczb", "średnia z połączonych dwóch grup o danych średnich"]
     status: implemented
   - id: prob.classical_two_draws
@@ -392,8 +392,8 @@ families:
     method: "Model klasyczny: |Ω| = n · n. Wypisujemy lub zliczamy zdarzenia sprzyjające (tabela n × n lub drzewo) i dzielimy |A| przez |Ω|."
     main_skills: [prob.classical.two_stage, prob.classical.definition]
     sub_skills: [real.divisibility.remainders, comb.rules.product]
-    sources: ["2023-05/30", "2024-05/30", "2025-05/28", "2026-05/30", "diag-2023-12/28", "diag-2024-12/28", "2019-05/30", "2021-05/34", "2020-05/30"]
-    variants: ["iloczyn podzielny przez 15 (zbiór 8 liczb)", "suma parzysta (zbiór 5 liczb)", "dwukrotny rzut kostką, suma oczek równa 11", "losowanie cyfry ze zbioru nieparzystych i parzystych, liczba dwucyfrowa podzielna przez 6 (zadanie otwarte)", "dwa rzuty kostką, suma oczek równa 4, 5 lub 6 (układ CKE 2021)", "dwa rzuty kostką, co najmniej raz wypadnie piątka (układ CKE 2020)"]
+    sources: ["2023-05/30", "2024-05/30", "2025-05/28", "2026-05/30", "diag-2023-12/28", "diag-2024-12/28", "2019-05/30", "2021-05/34", "2020-05/30", "2022-05/34"]
+    variants: ["iloczyn podzielny przez 15 (zbiór 8 liczb)", "suma parzysta (zbiór 5 liczb)", "dwukrotny rzut kostką, suma oczek równa 11", "losowanie cyfry ze zbioru nieparzystych i parzystych, liczba dwucyfrowa podzielna przez 6 (zadanie otwarte)", "dwa rzuty kostką, suma oczek równa 4, 5 lub 6 (układ CKE 2021)", "dwa rzuty kostką, co najmniej raz wypadnie piątka (układ CKE 2020)", "iloczyn dwóch wylosowanych liczb równy 24"]
     status: implemented
   - id: expr.rational_multiply
     title: "Mnożenie i skracanie wyrażeń wymiernych"
@@ -412,8 +412,8 @@ families:
     method: "Przenosimy wszystko na jedną stronę, obliczamy pierwiastki trójmianu (wyróżnik lub rozkład na czynniki), szkicujemy parabolę i odczytujemy przedział (między pierwiastkami albo na zewnątrz zależnie od znaku nierówności i ramion)."
     main_skills: [eq.quadratic.inequality]
     sub_skills: [eq.quadratic.formula, real.sets.intervals]
-    sources: ["2025-05/10", "2026-05/10", "diag-2024-12/9", "trial-2026-03/8", "2019-05/27", "2021-05/29", "2020-05/26"]
-    variants: ["3(2x^2 + 1) < 11x, wynik przedział otwarty", "3x^2 + 4x ≥ 6x + 8, wynik suma dwóch promieni domkniętych", "x^2 - 5x ≤ 14 (przeniesienie na lewą stronę)", "2(x - 1)(x + 3) > x - 1 (nawiasy, wspólny czynnik x - 1)"]
+    sources: ["2025-05/10", "2026-05/10", "diag-2024-12/9", "trial-2026-03/8", "2019-05/27", "2021-05/29", "2020-05/26", "2022-05/29"]
+    variants: ["3(2x^2 + 1) < 11x, wynik przedział otwarty", "3x^2 + 4x ≥ 6x + 8, wynik suma dwóch promieni domkniętych", "x^2 - 5x ≤ 14 (przeniesienie na lewą stronę)", "2(x - 1)(x + 3) > x - 1 (nawiasy, wspólny czynnik x - 1)", "nierówność przenoszona na jedną stronę (≥ 7)"]
     status: implemented
   - id: eq.rational_proportion
     title: "Równanie wymierne jako proporcja"
@@ -442,8 +442,8 @@ families:
     method: "Dla trzech kolejnych wyrazów środkowy jest średnią arytmetyczną sąsiednich (2b = a + c); z a_1 i a_k wyznaczamy różnicę r i wyraz ogólny a_n = a_1 + (n - 1) r. Przy parametrze sprawdzamy dodatkowe warunki (malejący, czyli r < 0)."
     main_skills: [seq.arithmetic.mean, seq.arithmetic.general_term, seq.basics.monotonicity]
     sub_skills: [eq.quadratic.formula, eq.linear.solutions]
-    sources: ["2025-05/15", "2026-05/16", "diag-2023-12/13", "diag-2024-12/15", "trial-2026-03/14", "2021-05/15"]
-    variants: ["parametr m: ciąg (2m + 11, m^2 + 3, 5 - m) arytmetyczny i malejący (zadanie otwarte)", "a_1 = 1 i a_5 = 17, dziewiąty wyraz", "a_3 + a_5 = 58, szukany a_4 (układ CKE 2021, generator do rozszerzenia)"]
+    sources: ["2025-05/15", "2026-05/16", "diag-2023-12/13", "diag-2024-12/15", "trial-2026-03/14", "2021-05/15", "2022-05/14"]
+    variants: ["parametr m: ciąg (2m + 11, m^2 + 3, 5 - m) arytmetyczny i malejący (zadanie otwarte)", "a_1 = 1 i a_5 = 17, dziewiąty wyraz", "a_3 + a_5 = 58, szukany a_4 (układ CKE 2021, generator do rozszerzenia)", "różnica z dwóch wyrazów"]
     status: implemented
   - id: trig.right_triangle_ratios
     title: "Funkcje trygonometryczne kąta w trójkącie prostokątnym"
@@ -472,8 +472,8 @@ families:
     method: "Odległość |AB| = √((x_B - x_A)^2 + (y_B - y_A)^2); przekątna kwadratu to podwojona odległość wierzchołka od środka przecięcia przekątnych."
     main_skills: [coord.segment.length]
     sub_skills: [coord.figures.polygons]
-    sources: ["2025-05/22", "diag-2024-12/21", "2019-05/20", "2021-05/25"]
-    variants: ["kwadrat ABCD z wierzchołkiem A i środkiem S, długość przekątnej", "wierzchołek kwadratu i środek przekątnych, pole kwadratu (układ CKE 2021, generator do rozszerzenia)"]
+    sources: ["2025-05/22", "diag-2024-12/21", "2019-05/20", "2021-05/25", "2022-05/24", "pokazowy-2022-03/20"]
+    variants: ["kwadrat ABCD z wierzchołkiem A i środkiem S, długość przekątnej", "wierzchołek kwadratu i środek przekątnych, pole kwadratu (układ CKE 2021, generator do rozszerzenia)", "przekątna kwadratu z sąsiednich wierzchołków", "przekątna kwadratu z końców przekątnej"]
     status: implemented
   - id: coord.circle_equation
     title: "Równanie okręgu i położenie punktu"
@@ -482,8 +482,8 @@ families:
     method: "Okrąg o środku (a, b) i promieniu r ma równanie (x - a)^2 + (y - b)^2 = r^2. Promień wyznaczamy jako odległość środka od punktu okręgu; punkt leży na okręgu, gdy jego współrzędne spełniają równanie."
     main_skills: [coord.circle.equation]
     sub_skills: [coord.segment.length]
-    sources: ["2025-05/24", "2026-05/25", "diag-2023-12/20"]
-    variants: ["środek (2, 4) i punkt (0, 0) na okręgu, wybór równania (r^2 = 20)", "środek (1, -3), r = 5: czy punkt leży na okręgu i czy równanie jest poprawne (prawda/fałsz)"]
+    sources: ["2025-05/24", "2026-05/25", "diag-2023-12/20", "diag-2022-09/11", "pokazowy-2022-03/17"]
+    variants: ["środek (2, 4) i punkt (0, 0) na okręgu, wybór równania (r^2 = 20)", "środek (1, -3), r = 5: czy punkt leży na okręgu i czy równanie jest poprawne (prawda/fałsz)", "odległość punktu od środka okręgu danego równaniem", "równanie okręgu ze środka i promienia"]
     status: implemented
   - id: coord.right_triangle_properties
     title: "Trójkąt prostokątny w układzie współrzędnych: pole i okrąg opisany"
@@ -532,8 +532,8 @@ families:
     method: "Kapitał po n okresach K_n = K_0 · (1 + p)^n; odsetki to różnica K_n - K_0."
     main_skills: [real.percent.compound]
     sub_skills: [real.percent.calculations]
-    sources: ["2026-05/2", "diag-2023-12/3", "diag-2024-12/5"]
-    variants: ["10 000 zł, 6% rocznie przez 2 lata, łączne odsetki"]
+    sources: ["2026-05/2", "diag-2023-12/3", "diag-2024-12/5", "2022-05/4", "pokazowy-2022-03/14"]
+    variants: ["10 000 zł, 6% rocznie przez 2 lata, łączne odsetki", "cena przed dwiema obniżkami o 10%", "wybór wzoru na kapitał po 2 latach"]
     status: implemented
   - id: real.powers_divisibility_digits
     title: "Potęgi: podzielność i liczba cyfr"
@@ -572,8 +572,8 @@ families:
     method: "Rozwiązujemy układ metodą podstawiania lub przeciwnych współczynników albo sprawdzamy, która z podanych par spełnia oba równania."
     main_skills: [sys.linear.elimination, sys.linear.substitution]
     sub_skills: []
-    sources: ["diag-2023-12/6", "trial-2026-03/9"]
-    variants: ["układ w postaci ogólnej, wybór pary spośród czterech"]
+    sources: ["diag-2023-12/6", "trial-2026-03/9", "2022-05/6"]
+    variants: ["układ w postaci ogólnej, wybór pary spośród czterech", "znaki rozwiązania układu"]
     status: implemented
   - id: expr.polynomial_parameter_divisible
     title: "Parametr wielomianu z warunku podzielności przez dwumian"
@@ -582,8 +582,8 @@ families:
     method: "Jeśli W(x) = (x - a) · Q(x), to W(a) = 0 (twierdzenie Bézouta). Podstawiamy a do wzoru wielomianu i wyznaczamy parametr z równania liniowego."
     main_skills: [eq.linear.solutions]
     sub_skills: [expr.polynomial.remainder_theorem, expr.polynomial.factorization]
-    sources: ["diag-2023-12/8"]
-    variants: ["wielomian trzeciego stopnia z parametrem k i czynnikiem (x + 1)"]
+    sources: ["diag-2023-12/8", "pokazowy-2022-03/6"]
+    variants: ["wielomian trzeciego stopnia z parametrem k i czynnikiem (x + 1)", "pierwiastek wielomianu zamiast podzielności przez dwumian"]
     status: implemented
   - id: func.linear_zero_and_intercept
     title: "Miejsce zerowe i punkt przecięcia z osią Oy funkcji liniowej"
@@ -592,8 +592,8 @@ families:
     method: "Miejsce zerowe wyznaczamy z równania f(x) = 0, a punkt przecięcia z osią Oy to (0, f(0)) = (0, b)."
     main_skills: [func.linear.properties, func.linear.graph]
     sub_skills: [eq.linear.solutions]
-    sources: ["diag-2023-12/10", "2019-05/7"]
-    variants: ["wzór z ułamkami, dwa stwierdzenia prawda/fałsz"]
+    sources: ["diag-2023-12/10", "2019-05/7", "2022-05/11"]
+    variants: ["wzór z ułamkami, dwa stwierdzenia prawda/fałsz", "wzór w postaci a(x + p) + q"]
     status: implemented
   - id: func.exponential_value
     title: "Wartość funkcji wykładniczej w kontekście"
@@ -972,8 +972,8 @@ families:
     method: "Model klasyczny: liczba kul szukanego koloru podzielona przez liczbę wszystkich kul."
     main_skills: [prob.classical.definition]
     sub_skills: [sp.fractions.operations]
-    sources: ["2019-05/25"]
-    variants: ["40 kul, 35 białych, prawdopodobieństwo kuli czerwonej"]
+    sources: ["2019-05/25", "diag-2022-09/19"]
+    variants: ["40 kul, 35 białych, prawdopodobieństwo kuli czerwonej", "liczba kul dana stosunkiem"]
     status: implemented
   - id: expr.inequality_proof_squares
     title: "Dowód nierówności przez sumę kwadratów"
@@ -982,8 +982,8 @@ families:
     method: "Przekształcamy wyrażenie do sumy kwadratów, np. 3a^2 - 2ab + 3b^2 = (a - b)^2 + 2a^2 + 2b^2, albo badamy trójmian (delta mniejsza lub równa 0). Suma kwadratów jest nieujemna."
     main_skills: [expr.short_mult.proofs]
     sub_skills: [expr.short_mult.square]
-    sources: ["2019-05/28", "2020-05/28"]
-    variants: ["3a^2 - 2ab + 3b^2 >= 0 dla dowolnych a, b", "a(a - 2b) + 2b^2 > 0 dla a ≠ b (suma (a - b)^2 + b^2, układ CKE 2020, generator do rozszerzenia)"]
+    sources: ["2019-05/28", "2020-05/28", "2022-05/31"]
+    variants: ["3a^2 - 2ab + 3b^2 >= 0 dla dowolnych a, b", "a(a - 2b) + 2b^2 > 0 dla a ≠ b (suma (a - b)^2 + b^2, układ CKE 2020, generator do rozszerzenia)", "nierówność między średnimi (kwadratowa i arytmetyczna)"]
     status: implemented
   - id: plan.isosceles_angles_proof
     title: "Dowód o kątach z trójkątów równoramiennych i kąta zewnętrznego"
@@ -1112,8 +1112,8 @@ families:
     method: "Promień poprowadzony do punktu styczności jest prostopadły do stycznej; trójkąt o dwóch bokach będących promieniami jest równoramienny."
     main_skills: [plan.circle.tangent]
     sub_skills: [plan.circle.angles, plan.triangle.classification]
-    sources: ["2021-05/17"]
-    variants: ["kąt AOB = 80°, szukany kąt BAC między cięciwą AB a styczną"]
+    sources: ["2021-05/17", "pokazowy-2022-03/24"]
+    variants: ["kąt AOB = 80°, szukany kąt BAC między cięciwą AB a styczną", "styczne z jednego punktu: kąt OBA z kąta między stycznymi"]
     status: planned
   - id: plan.equilateral_triangle_from_area
     title: "Obwód trójkąta równobocznego z pola"
@@ -1142,8 +1142,8 @@ families:
     method: "Kąt wpisany oparty na średnicy jest prosty; trójkąty o dwóch bokach będących promieniami są równoramienne, więc przenosimy kąty z jednego trójkąta na następny."
     main_skills: [plan.circle.angles]
     sub_skills: [plan.angles.relations, plan.triangle.classification]
-    sources: ["2021-05/21"]
-    variants: ["kąty SBC = 60°, BCD = 110°, CDA = 90°, szukany kąt DAS"]
+    sources: ["2021-05/21", "diag-2022-09/20"]
+    variants: ["kąty SBC = 60°, BCD = 110°, CDA = 90°, szukany kąt DAS", "trzy trójkąty równoramienne o wierzchołku w środku"]
     status: planned
   - id: plan.parallelogram_diagonal_height_angle
     title: "Kąty w równoległoboku z przekątną i wysokością"
@@ -1202,8 +1202,8 @@ families:
     method: "Wyraz wolny b to wartość w zerze; współczynnik a to iloraz różnicowy (f(x₁) - f(x₂))/(x₁ - x₂)."
     main_skills: [func.linear.formula]
     sub_skills: [func.linear.coefficients, eq.linear.solutions]
-    sources: ["2021-05/31"]
-    variants: ["f(0) = 2 oraz f(4) - f(2) = 6"]
+    sources: ["2021-05/31", "pokazowy-2022-03/12"]
+    variants: ["f(0) = 2 oraz f(4) - f(2) = 6", "zależność liczby kupujących od ceny"]
     status: planned
   - id: coord.isosceles_vertex_on_axis
     title: "Trójkąt równoramienny z wierzchołkiem na osi układu"
@@ -1232,8 +1232,8 @@ families:
     method: "Podstawiamy współrzędne punktu do wzoru f(x) = ax + b i rozwiązujemy równanie z jedną niewiadomą."
     main_skills: [func.linear.formula]
     sub_skills: [func.basics.values, eq.linear.solutions]
-    sources: ["2020-05/16"]
-    variants: ["A = (1/3, -1) należy do wykresu f(x) = 3x + b"]
+    sources: ["2020-05/16", "diag-2022-09/15"]
+    variants: ["A = (1/3, -1) należy do wykresu f(x) = 3x + b", "prosta y = 3x + b przez punkt"]
     status: planned
   - id: plan.diameters_vertical_angles
     title: "Kąt w okręgu z dwóch przecinających się średnic"
@@ -1252,8 +1252,8 @@ families:
     method: "Obliczamy współczynnik kierunkowy a = (y₂ - y₁)/(x₂ - x₁), a wyraz wolny z podstawienia jednego z punktów."
     main_skills: [coord.line.through_points]
     sub_skills: [func.linear.formula]
-    sources: ["2020-05/18"]
-    variants: ["A = (3, -2), B = (-1, 6), wybór równania"]
+    sources: ["2020-05/18", "2022-05/21"]
+    variants: ["A = (3, -2), B = (-1, 6), wybór równania", "prosta przez początek układu i punkt A"]
     status: planned
   - id: trig.complementary_angles_expression
     title: "Wyrażenie z funkcjami kątów ostrych trójkąta prostokątnego"
@@ -1312,8 +1312,8 @@ families:
     method: "Dzielimy równanie przez cos α ≠ 0 (kąt ostry) i korzystamy z tg α = sin α / cos α."
     main_skills: [trig.identities.tangent]
     sub_skills: [trig.right.ratios, eq.linear.solutions]
-    sources: ["2020-05/31"]
-    variants: ["(2 sin α + 3 cos α)/cos α = 4"]
+    sources: ["2020-05/31", "pokazowy-2022-03/22"]
+    variants: ["(2 sin α + 3 cos α)/cos α = 4", "równanie 4 tg α = 3(sin²α + cos²α)"]
     status: planned
   - id: coord.square_center_from_vertex_and_diagonal
     title: "Kwadrat: środek i pole z wierzchołka i prostej przekątnej"
@@ -1332,6 +1332,216 @@ families:
     method: "Wyrażamy wyrazy przez a₁ i q, dzielimy przez a₁ > 0, rozwiązujemy równanie kwadratowe na q i wybieramy rozwiązanie spełniające warunek z treści."
     main_skills: [seq.geometric.general_term]
     sub_skills: [eq.quadratic.formula, real.sets.intervals]
-    sources: ["2020-05/33"]
+    sources: ["2020-05/33", "2022-05/15"]
     variants: ["6a₁ - 5a₂ + a₃ = 0, q w przedziale ⟨2√2, 3√2⟩"]
+    status: planned
+  - id: expr.value_given_ratio
+    title: "Wartość wyrażenia wymiernego przy zadanym stosunku zmiennych"
+    category: expr
+    types: []
+    method: "Z warunku (np. 2x = 3y) wyrażamy jedną zmienną przez drugą (lub przyjmujemy x = 3t, y = 2t) i podstawiamy do wyrażenia; zmienna się skraca."
+    main_skills: [expr.rational.simplify]
+    sub_skills: [expr.formulas.transform]
+    sources: ["2022-05/2"]
+    variants: ["2x = 3y, wartość (x²+y²)/(x·y)"]
+    status: planned
+  - id: func.quadratic_canonical_from_vertex
+    title: "Postać kanoniczna funkcji kwadratowej z wierzchołka i współczynnika a"
+    category: func_quadratic
+    types: []
+    method: "Wierzchołek W = (p, q) daje postać kanoniczną f(x) = a(x − p)² + q; współczynnik a jest dany we wzorze ogólnym."
+    main_skills: [func.quadratic.canonical]
+    sub_skills: [func.quadratic.properties]
+    sources: ["2022-05/12"]
+    variants: ["f(x) = 3x² + bx + c, W = (−3, 2)"]
+    status: planned
+  - id: plan.sector_from_rhombus_in_circle
+    title: "Pole figury złożonej z rombu wpisanego w koło (wycinek koła)"
+    category: plan
+    types: []
+    method: "Z kąta rombu wyznaczamy kąt środkowy (120°); zakreskowana figura jest wycinkiem koła o tym kącie: P = (120/360)·πr²."
+    main_skills: [plan.circle.arc_sector]
+    sub_skills: [plan.quadrilateral.parallelograms]
+    sources: ["2022-05/18"]
+    variants: ["romb ASBP, kąt PAS = 60°, r = 6"]
+    status: planned
+  - id: plan.equilateral_triangle_area_from_height
+    title: "Pole trójkąta równobocznego z wysokości"
+    category: plan
+    types: []
+    method: "Z h = a√3/2 wyznaczamy bok a, potem P = a²√3/4 (lub P = h²/√3)."
+    main_skills: [plan.area.triangle]
+    sub_skills: [plan.triangle.special]
+    sources: ["2022-05/19"]
+    variants: ["h = 6√3"]
+    status: planned
+  - id: coord.midpoint_unknown_endpoint
+    title: "Środek odcinka z nieznaną współrzędną końca"
+    category: coord
+    types: []
+    method: "Zapisujemy współrzędną środka (x₁ + x₂)/2 i przyrównujemy do danej wartości, rozwiązując równanie liniowe."
+    main_skills: [coord.segment.midpoint]
+    sub_skills: [eq.linear.solutions]
+    sources: ["2022-05/23"]
+    variants: ["K = (4, −10), L = (b, 2), pierwsza współrzędna środka −12"]
+    status: planned
+  - id: stereo.prism_volume_rhombus_base
+    title: "Objętość graniastosłupa prostego o podstawie rombu"
+    category: stereo
+    types: []
+    method: "Pole rombu P = e·f/2 razy wysokość graniastosłupa; wysokość wyznaczamy z warunku zadania."
+    main_skills: [stereo.prism.volume_area]
+    sub_skills: [plan.area.quadrilateral]
+    sources: ["2022-05/25"]
+    variants: ["romb o przekątnych 7 i 10, H = 10 − 2"]
+    status: planned
+  - id: stereo.pyramid_surface_in_cube
+    title: "Pole powierzchni ostrosłupa wyznaczonego przez wierzchołki sześcianu"
+    category: stereo
+    types: []
+    method: "Trzy ściany boczne są trójkątami prostokątnymi o polu a²/2, czwarta ściana jest trójkątem równobocznym o boku a√2; sumujemy pola."
+    main_skills: [stereo.pyramid.volume_area]
+    sub_skills: [stereo.prism.diagonals]
+    sources: ["2022-05/26"]
+    variants: ["ostrosłup EFGB w sześcianie o krawędzi a"]
+    status: planned
+  - id: trig.sin_squared_from_tangent
+    title: "Sinus (kwadrat) z danego tangensa kąta ostrego"
+    category: trig
+    types: []
+    method: "Z tg α = sin α / cos α oraz sin²α + cos²α = 1 (lub z trójkąta prostokątnego o przyprostokątnych 1 i tg α) wyznaczamy sin²α."
+    main_skills: [trig.identities.tangent]
+    sub_skills: [trig.identities.pythagorean]
+    sources: ["2022-05/32"]
+    variants: ["tg α = 2, sin²α"]
+    status: planned
+  - id: plan.similar_isosceles_angle
+    title: "Kąt w trójkącie równoramiennym z podobieństwa trójkątów i dwusiecznej"
+    category: plan
+    types: []
+    method: "Z podobieństwa trójkątów i własności trójkąta równoramiennego zapisujemy równość kątów, oznaczamy je przez α i z sumy kątów w trójkącie obliczamy α."
+    main_skills: [plan.similarity.criteria]
+    sub_skills: [plan.triangle.bisector, plan.angles.relations]
+    sources: ["2022-05/33"]
+    variants: ["ABC ~ BDA, AD dwusieczna, |AC| = |BC|, kąt BAC = 72°"]
+    status: planned
+  - id: func.quadratic_from_zeros_and_extremum
+    title: "Wzór funkcji kwadratowej z miejsc zerowych i prostej stycznej do wykresu"
+    category: func_quadratic
+    types: []
+    method: "Z miejsc zerowych: f(x) = a(x − x₁)(x − x₂), p = średnia miejsc zerowych; z jednego punktu wspólnego z prostą y = q wynika, że to wierzchołek (q = 6); obliczamy a, potem b i c."
+    main_skills: [func.quadratic.formula]
+    sub_skills: [func.quadratic.properties, func.quadratic.factored]
+    sources: ["2022-05/35"]
+    variants: ["A = (−5, 0), B = (3, 0), prosta y = 6 ma jeden punkt wspólny z wykresem"]
+    status: planned
+  - id: expr.rational_subtract_whole
+    title: "Różnica ułamka algebraicznego i liczby zapisana jako jeden ułamek"
+    category: expr
+    types: []
+    method: "Sprowadzamy liczbę do wspólnego mianownika (5 = 5(x − 1)/(x − 1)) i odejmujemy liczniki, pamiętając o dziedzinie."
+    main_skills: [expr.rational.add_subtract]
+    sub_skills: [expr.rational.domain]
+    sources: ["diag-2022-09/4"]
+    variants: ["2/(x−1) − 5"]
+    status: planned
+  - id: func.piecewise_linear_context
+    title: "Funkcja kawałkami liniowa w kontekście (głębokość basenu)"
+    category: func_linear
+    types: [word_problem]
+    method: "Odczytujemy z opisu funkcji kawałkami liniowej wartości w punktach połączenia (ciągłość) i wyznaczamy współczynniki a i b z warunków f(0) i f(15)."
+    main_skills: [func.linear.formula]
+    sub_skills: [func.basics.piecewise, func.basics.values]
+    sources: ["diag-2022-09/12.1", "diag-2022-09/12.2"]
+    variants: ["głębokość basenu y = ax + b dla 0 ≤ x ≤ 15 i 0,18x − 0,9 dla 15 ≤ x ≤ 25"]
+    status: planned
+  - id: func.quadratic_canonical_properties
+    title: "Własności funkcji kwadratowej danej w postaci kanonicznej: wierzchołek i zbiór wartości"
+    category: func_quadratic
+    types: []
+    method: "Z postaci f(x) = a(x − p)² + q odczytujemy wierzchołek (p, q); dla a < 0 zbiór wartości to (−∞, q⟩, dla a > 0 ⟨q, +∞)."
+    main_skills: [func.quadratic.canonical, func.quadratic.properties]
+    sub_skills: [func.basics.domain]
+    sources: ["diag-2022-09/13.1", "diag-2022-09/13.2"]
+    variants: ["f(x) = −(x − 1)² + 2"]
+    status: planned
+  - id: trig.cosine_theorem_angle
+    title: "Cosinus kąta trójkąta z twierdzenia cosinusów"
+    category: trig
+    types: []
+    method: "Z trzech boków zapisujemy twierdzenie cosinusów dla kąta naprzeciw wybranego boku (największy kąt leży naprzeciw najdłuższego boku); znak cosinusa rozstrzyga o rodzaju trójkąta."
+    main_skills: [trig.laws.cosine]
+    sub_skills: [plan.triangle.inequality]
+    sources: ["diag-2022-09/21", "pokazowy-2022-03/16"]
+    variants: ["boki 6, 7, 8: cosinus największego kąta", "boki 6, 5, 10: cosinus kąta ABC i trójkąt rozwartokątny"]
+    status: planned
+  - id: plan.angle_bisector_length
+    title: "Długość odcinka wyznaczonego przez dwusieczną kąta trójkąta (obliczenie)"
+    category: plan
+    types: []
+    method: "Twierdzenie o dwusiecznej: dwusieczna dzieli przeciwległy bok w stosunku długości boków przyległych; zapisujemy proporcję i obliczamy szukany odcinek."
+    main_skills: [plan.triangle.bisector]
+    sub_skills: [eq.transform.proportion]
+    sources: ["diag-2022-09/22"]
+    variants: ["|AB| = 4, |BC| = 4,6, |AD| = 3,2, szukane |CD|"]
+    status: planned
+  - id: stereo.pyramid_height_from_edges
+    title: "Wysokość ostrosłupa prawidłowego z długości krawędzi"
+    category: stereo
+    types: []
+    method: "Spodek wysokości jest środkiem okręgu opisanego na podstawie; z promienia R (dla trójkąta równobocznego R = a√3/3) i krawędzi bocznej k z twierdzenia Pitagorasa H² = k² − R²."
+    main_skills: [stereo.pyramid.segments]
+    sub_skills: [plan.polygon.regular, plan.circle.incircle_circumcircle]
+    sources: ["diag-2022-09/25"]
+    variants: ["podstawa: trójkąt równoboczny o boku 10√3, krawędź boczna 15"]
+    status: planned
+  - id: sys.system_from_angles
+    title: "Układ równań z zależności między miarami kątów przecinających się prostych"
+    category: sys
+    types: []
+    method: "Kąty przyległe dają sumę 180°, kąty wierzchołkowe są równe; zapisujemy te zależności jako układ równań z niewiadomymi α i β i wybieramy poprawny układ."
+    main_skills: [sys.linear.word_problems]
+    sub_skills: [plan.angles.relations]
+    sources: ["pokazowy-2022-03/5"]
+    variants: ["kąty α + β, β, 2α − β przy dwóch przecinających się prostych"]
+    status: planned
+  - id: func.exponential_decay_dosing
+    title: "Dawkowanie leku: wykładniczy zanik masy i suma dawek"
+    category: func_other
+    types: [word_problem]
+    method: "Z masy po czasie t: m(t) = m₀·(1/2)^(t/T); przy dawkach co T dób masy z kolejnych dawek tworzą ciąg geometryczny, który sumujemy wzorem na sumę n wyrazów; wykres jest piłokształtny."
+    main_skills: [func.exponential.applications]
+    sub_skills: [func.exponential.graph, seq.geometric.sum]
+    sources: ["pokazowy-2022-03/13.1", "pokazowy-2022-03/13.2"]
+    variants: ["dawka 100 mg co 4 doby, T = 4 doby: wykres M(t) i masa przed 11. dawką"]
+    status: planned
+  - id: plan.thales_chord_angle
+    title: "Kąt w trójkącie opartym na średnicy okręgu (twierdzenie Talesa i trygonometria)"
+    category: plan
+    types: []
+    method: "Kąt wpisany oparty na średnicy jest prosty; w trójkącie prostokątnym ABC z przeciwprostokątną AB = 2r obliczamy cos(BAC) = |AC| / |AB| i odczytujemy kąt."
+    main_skills: [plan.circle.angles]
+    sub_skills: [trig.right.ratios]
+    sources: ["pokazowy-2022-03/21"]
+    variants: ["średnica AB, r = 8, cięciwa AC = 8√3, kąt BAC"]
+    status: planned
+  - id: stereo.prism_lateral_net
+    title: "Siatka powierzchni bocznej graniastosłupa prawidłowego: krawędź podstawy"
+    category: stereo
+    types: []
+    method: "Rozcięta powierzchnia boczna jest prostokątem o wysokości H i szerokości równej obwodowi podstawy; z przekątnej i kąta obliczamy boki prostokąta, a krawędź podstawy to obwód podzielony przez liczbę boków."
+    main_skills: [stereo.prism.volume_area]
+    sub_skills: [trig.right.ratios]
+    sources: ["pokazowy-2022-03/25"]
+    variants: ["prostokąt ABCD z przekątną 16 i kątem 30°, graniastosłup czworokątny"]
+    status: planned
+  - id: prob.classical_digit_sum
+    title: "Prawdopodobieństwo: liczby czterocyfrowe o danej sumie cyfr"
+    category: prob
+    types: []
+    method: "Zliczamy wszystkie liczby z zakresu (np. 9999 − 999) i wypisujemy liczby o zadanej sumie cyfr (cyfra tysięcy ≥ 1); prawdopodobieństwo to iloraz |A|/|Ω|."
+    main_skills: [prob.classical.combinatorics]
+    sub_skills: [comb.counting.listing]
+    sources: ["pokazowy-2022-03/28"]
+    variants: ["losy 1000–9999 o sumie cyfr równej 3"]
     status: planned
