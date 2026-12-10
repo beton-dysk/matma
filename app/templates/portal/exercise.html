@@ -10,6 +10,9 @@
 {% for name, value in exercise.fields.items() %}
 <input type="hidden" name="{{ name }}" value="{{ value }}">
 {% endfor %}
+{% for name, value in focus.items() %}
+<input type="hidden" name="{{ name }}" value="{{ value }}">
+{% endfor %}
 {% endmacro %}
 
 {% macro solution() %}
@@ -71,6 +74,13 @@
   <a href="{{ home }}{{ '/cke' if cke_task else '' }}">← {{ "Arkusze CKE" if cke_task else "Start" }}</a>
   <span class="muted">{{ worksheet.title if worksheet else ("Arkusz CKE" if cke_task else "Trening") }}</span>
 </div>
+
+{% if not worksheet and not cke_task %}
+<p class="muted" id="focus-banner">
+  {% if focus %}Trening: {{ focus_title }}{% if focus.poziom %} (poziom {{ focus.poziom }}){% endif %}{% else %}Trening mieszany{% endif %}
+  · <a href="{{ home }}/wybierz">zmień</a>{% if focus %} · <a href="{{ home }}/trening">trening mieszany</a>{% endif %}
+</p>
+{% endif %}
 
 {% if sitting %}
 <div class="timer" role="timer" data-seconds="{{ seconds_left }}">
@@ -164,7 +174,7 @@
   {% if cke_task %}
   <a href="{{ home }}/cke" role="button" class="wide">Wróć do arkuszy CKE</a>
   {% elif not worksheet %}
-  <a href="{{ home }}/trening" role="button" class="wide">Następne zadanie</a>
+  <a href="{{ home }}/trening{{ '?' ~ focus|urlencode if focus else '' }}" role="button" class="wide">Następne zadanie</a>
   {% endif %}
 </article>
 {% endif %}
