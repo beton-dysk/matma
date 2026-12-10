@@ -304,7 +304,7 @@ families:
     sub_skills: [eq.linear.solutions, func.linear.coefficients, coord.line.through_points]
     sources: ["2023-05/23", "2023-05/24", "2024-05/23", "2025-05/23", "2026-05/26", "diag-2023-12/18", "diag-2023-12/19", "diag-2024-12/22", "trial-2026-03/23", "2019-05/17", "2019-05/18"]
     variants: ["prostopadłość i punkt przecięcia, odpowiedź dwuczęściowa", "prosta równoległa przechodząca przez punkt", "parametr m z warunku prostopadłości", "parametr m z warunku równoległości prostych", "prosta równoległa przez punkt, punkt przecięcia z osią Oy"]
-    status: planned
+    status: implemented
   - id: coord.parallelogram_vertices
     title: "Równoległobok w układzie współrzędnych: środek przekątnych"
     category: coord
@@ -314,7 +314,7 @@ families:
     sub_skills: [coord.figures.polygons, real.roots.extract_factor]
     sources: ["2024-05/24"]
     variants: ["dane A, B i środek P, szukana długość BC"]
-    status: planned
+    status: implemented
   - id: stereo.prism_diagonal_angle
     title: "Graniastosłup: przekątna i kąt nachylenia do podstawy"
     category: stereo
@@ -474,7 +474,7 @@ families:
     sub_skills: [coord.figures.polygons]
     sources: ["2025-05/22", "diag-2024-12/21", "2019-05/20"]
     variants: ["kwadrat ABCD z wierzchołkiem A i środkiem S, długość przekątnej"]
-    status: planned
+    status: implemented
   - id: coord.circle_equation
     title: "Równanie okręgu i położenie punktu"
     category: coord
@@ -484,7 +484,7 @@ families:
     sub_skills: [coord.segment.length]
     sources: ["2025-05/24", "2026-05/25", "diag-2023-12/20"]
     variants: ["środek (2, 4) i punkt (0, 0) na okręgu, wybór równania (r^2 = 20)", "środek (1, -3), r = 5: czy punkt leży na okręgu i czy równanie jest poprawne (prawda/fałsz)"]
-    status: planned
+    status: implemented
   - id: coord.right_triangle_properties
     title: "Trójkąt prostokątny w układzie współrzędnych: pole i okrąg opisany"
     category: coord
@@ -494,7 +494,7 @@ families:
     sub_skills: [plan.area.triangle, plan.circle.incircle_circumcircle]
     sources: ["2026-05/24.1", "2026-05/24.2"]
     variants: ["A = (0, -3), B = (2, 1), C = (0, 2): pole trójkąta", "ten sam trójkąt: współrzędne środka okręgu opisanego"]
-    status: planned
+    status: implemented
   - id: stereo.cone_axial_section
     title: "Stożek: przekrój osiowy, kąt rozwarcia i objętość"
     category: stereo
