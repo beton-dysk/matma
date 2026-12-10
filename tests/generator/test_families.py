@@ -31,6 +31,8 @@ def test_every_seed_generates_a_checked_problem(family_id, variant, fmt):
         # the stored answer parses back and is accepted by the checker (claims were verified by the engine)
         if fmt == "choice":
             raw = next(c.label for c in problem.choices if c.correct)
+        elif fmt == "true_false":
+            raw = ";".join("P" if item.value else "F" for item in problem.statements)
         elif problem.answer.kind == "proof":
             raw = checker.proof_raw(list(range(len(problem.answer.criteria))))
         elif problem.answer.kind == "parts":
