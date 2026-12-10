@@ -110,7 +110,7 @@ tasks:
     types: []
     family: sys.system_solve_pair
     skills: {main: [sys.linear.elimination], sub: [sys.linear.substitution]}
-    statement: "Rozwiązaniem układu równań $\\begin{cases}11x-11y=1\\\\22x+22y=-1\\end{cases}$ jest para liczb: $x=x_0$, $y=y_0$. Wtedy"
+    statement: "Rozwiązaniem układu równań $\\begin{cases}11x-11y=1\\\\ 22x+22y=-1\\end{cases}$ jest para liczb: $x=x_0$, $y=y_0$. Wtedy"
     choices:
       - {label: "A", latex: "x_0>0\\ \\text{ i }\\ y_0>0"}
       - {label: "B", latex: "x_0>0\\ \\text{ i }\\ y_0<0"}
