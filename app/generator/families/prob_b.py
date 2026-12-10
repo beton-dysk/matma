@@ -408,8 +408,8 @@ def classical_from_diagram(ctx: Ctx) -> Draft:
         first = rng.randint(1, 3)
         chosen = [first, first + 1, first + 2]
         lo, hi = values[chosen[0]], values[chosen[-1]]
-        interval = f"\\langle {lo}\\ \\text{{{context['unit']}}},\\ {hi}\\ \\text{{{context['unit']}}}\\rangle"
-        cond_text = f"mieści się w przedziale ${interval}$"
+        interval = f"\\langle {lo};\\ {hi}\\rangle"
+        cond_text = f"mieści się w przedziale ${interval}$ {context['unit']}"
         if ctx.variant == "poza_norma":
             event = f"wylosowana sztuka nie spełnia {norm.replace('normę', 'normy')}"
             favourable_is_event = False
@@ -502,7 +502,7 @@ def _table_tex(label1: str, label2: str, values, counts) -> str:
     cols = "|l|" + "c|" * len(values)
     row1 = f"\\text{{{label1}}} & " + " & ".join(str(v) for v in values)
     row2 = f"\\text{{{label2}}} & " + " & ".join(str(c) for c in counts)
-    return f"$$\\begin{{array}}{{{cols}}}\\hline {row1} \\\\ \\hline {row2} \\\\ \\hline \\end{{array}}$$"
+    return f"$\\begin{{array}}{{{cols}}}\\hline {row1} \\\\ \\hline {row2} \\\\ \\hline \\end{{array}}$"
 
 
 @family(
