@@ -225,7 +225,7 @@ def _cke_exercise(db: sqlite3.Connection, student: sqlite3.Row, ref: str,
             raise PortalNotFound
         return Exercise(cke_practice.snapshot(task), cke_ref=ref, sitting=sitting.id,
                         index=exam.tasks.index(task))
-    if not cke_practice.solvable(task):
+    if not (cke_practice.solvable(task) or cke_practice.is_assigned(db, student["id"], task)):
         raise PortalNotFound
     return Exercise(cke_practice.snapshot(task), cke_ref=ref)
 
