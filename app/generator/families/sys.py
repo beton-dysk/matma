@@ -182,11 +182,19 @@ def _read_line(function) -> tuple[Rational, Rational]:
     return Rational(function(1)).limit_denominator(4) - intercept, intercept
 
 
+def _label_at(function, name: str, shift: float) -> tuple[float, float, str]:
+    """A label near the right end of the visible part of the line (never outside the view)."""
+    x = 4.3
+    while x > -4.3 and abs(function(x) + shift) > 4.4:
+        x -= 0.1
+    return (x, function(x) + shift, name)
+
+
 def _graph_figure(drawn: list, point: tuple[int, int] | None) -> str:
     return figures.coordinate_plane(
         (-5, 5), (-5, 5), graphs=drawn,
         points=[(point[0], point[1], "")] if point else [],
-        labels=[(4.3, drawn[0](4.3) + 0.4, "k"), (4.3, drawn[1](4.3) - 0.9, "l")],
+        labels=[_label_at(drawn[0], "k", 0.4), _label_at(drawn[1], "l", -0.9)],
     )
 
 
