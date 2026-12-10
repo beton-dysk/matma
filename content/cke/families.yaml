@@ -750,8 +750,8 @@ families:
     category: coord
     types: []
     method: "Z równania okręgu odczytujemy środek (a, b) i promień r. Okrąg ma punkty wspólne z osią Ox, gdy |b| ≤ r, a z osią Oy, gdy |a| ≤ r (styczność, gdy równość)."
-    main_skills: [coord.circle.equation, coord.circle.line]
-    sub_skills: [coord.line.point_distance]
+    main_skills: [coord.circle.equation]
+    sub_skills: [coord.line.point_distance, coord.circle.line]
     sources: ["diag-2024-12/23"]
     variants: ["cztery okręgi, wybór tego bez punktów wspólnych z osiami"]
     status: implemented
