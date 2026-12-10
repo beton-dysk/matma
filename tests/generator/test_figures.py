@@ -10,6 +10,7 @@ ALL = {
     "plane": lambda: figures.coordinate_plane(
         (-4, 4), (-3, 5), points=[(1, 2, "A")], lines=[((-3, -2), (3, 4))], graphs=[lambda x: x * x - 2, [(-1, 0), (0, 1)]]
     ),
+    "bar_chart": lambda: figures.bar_chart([1, 2, 3, 4], [2, 0, 5, 3], y_max=6, x_label="ocena", y_label="liczba uczniów"),
     "polygon": lambda: figures.polygon(
         [(0, 0, "A"), (6, 0, "B"), (2, 4, "C")], angles=[(0, "α")], right_angles=[1], sides=[(0, "6")]
     ),
@@ -54,3 +55,12 @@ def test_snapshot_figure_round_trip():
     assert Problem.from_dict(data).figure == data["figure"]
     del data["figure"]
     assert Problem.from_dict(data).figure is None
+
+
+def test_bar_chart_draws_one_bar_per_nonzero_count_and_validates():
+    svg = figures.bar_chart([1, 2, 3], [4, 0, 2])
+    assert svg.count("<rect") == 2
+    with pytest.raises(ValueError):
+        figures.bar_chart([1, 2], [1])
+    with pytest.raises(ValueError):
+        figures.bar_chart([1, 2], [1, 7], y_max=5)

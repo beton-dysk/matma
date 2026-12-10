@@ -223,6 +223,62 @@ def coordinate_plane(
     return svg.render()
 
 
+# --- bar chart -----------------------------------------------------------------------------
+
+
+def bar_chart(
+    categories: Sequence[object],
+    values: Sequence[int],
+    *,
+    y_max: int | None = None,
+    x_label: str = "",
+    y_label: str = "",
+    bar_width: float = 34,
+    height: float = 170,
+    title: str = "Diagram słupkowy",
+) -> str:
+    """Bar chart of whole-number counts: one grey bar per category with horizontal grid lines.
+
+    `categories` are the labels under the bars (short text or numbers) and `values` the heights.
+    The vertical axis shows every whole number up to `y_max` (default: the highest bar).
+    """
+    if len(categories) != len(values) or not values:
+        raise ValueError("one value per category")
+    if any(v < 0 or int(v) != v for v in values):
+        raise ValueError("counts must be non-negative integers")
+    top = int(y_max if y_max is not None else max(values))
+    top = max(top, 1)
+    if max(values) > top:
+        raise ValueError("y_max is below the highest bar")
+    left, right, up, down = 44, 14, 24, 40
+    slot = bar_width + 14
+    width = left + right + slot * len(values)
+    unit = height / top
+    svg = _Svg(width, up + height + down, title)
+
+    def py(y: float) -> float:
+        return up + height - y * unit
+
+    for tick in range(top + 1):
+        svg.line((left, py(tick)), (width - right, py(tick)), width=0.5, color="#bbb")
+        svg.text((left - 8, py(tick)), tick, anchor="end")
+    for index, (category, value) in enumerate(zip(categories, values, strict=True)):
+        x0 = left + 7 + index * slot
+        if value:
+            svg.add(
+                f'<rect x="{_n(x0)}" y="{_n(py(value))}" width="{_n(bar_width)}" height="{_n(value * unit)}" '
+                f'fill="{_SHADE}" stroke="{_STROKE}" stroke-width="1.5"/>'
+            )
+        svg.text((x0 + bar_width / 2, up + height + 14), category)
+    svg.line((left, py(0)), (width - right, py(0)), width=1.5)
+    svg.line((left, py(0)), (left, py(top)), width=1.5)
+    if x_label:
+        svg.text(((left + width - right) / 2, up + height + 31), x_label)
+    if y_label:
+        svg.text((left, 10), y_label, anchor="middle")
+    return svg.render()
+
+
 # --- polygons ------------------------------------------------------------------------------
 
 
