@@ -12,6 +12,7 @@ to SVG space themselves. Labels are plain text (Greek letters and `°` are fine)
 from __future__ import annotations
 
 import math
+import re
 from collections.abc import Callable, Sequence
 from xml.sax.saxutils import escape
 
@@ -249,6 +250,8 @@ def polygon(
     sides: Sequence[tuple[int, str]] = (),
     segments: Sequence[tuple[int, int]] = (),
     angle_marks: Sequence[tuple[int, int, int, str | None]] = (),
+    points: Sequence[tuple[float, float, str]] = (),
+    segment_labels: Sequence[tuple[int, int, str]] = (),
     unit: float = 24,
     title: str = "Wielokąt",
 ) -> str:
@@ -258,7 +261,9 @@ def polygon(
     `right_angles` draws the square mark, `sides` labels side i (from vertex i to i+1).
     `segments` are extra segments between vertex indices (a median, a diagonal) and
     `angle_marks` are `(vertex, from, to, label)` arcs between two chosen rays, e.g. for an
-    angle cut off by a segment.
+    angle cut off by a segment. `points` are extra labelled dots `(x, y, name)` (an intersection of
+    two segments) and `segment_labels` are `(i, j, text)` labels placed beside the segment between
+    vertices i and j (a bisector, a diagonal). A vertex with an empty name is not labelled.
     """
     n = len(vertices)
     if n < 3:
@@ -281,8 +286,18 @@ def polygon(
         _arc(svg, pts[v % n], pts[i % n], pts[j % n], 18, label, right=False)
     for i in right_angles:
         _arc(svg, pts[i], pts[(i + 1) % n], pts[(i - 1) % n], 0, None, right=True)
+    for i, j, label in segment_labels:
+        a, b = pts[i % n], pts[j % n]
+        length = math.hypot(b[0] - a[0], b[1] - a[1]) or 1.0
+        normal = ((b[1] - a[1]) / length, -(b[0] - a[0]) / length)
+        svg.text(((a[0] + b[0]) / 2 + normal[0] * 12, (a[1] + b[1]) / 2 + normal[1] * 12), label)
+    for x, y, name in points:
+        spot = (pad + (x - min(xs)) * unit, pad + (max(ys) - y) * unit)
+        svg.dot(spot, 3)
+        svg.text((spot[0] + 11, spot[1] - 11), name, bold=True)
     for p, (_, _, name) in zip(pts, vertices, strict=True):
-        svg.text(_outward(p, center, 14), name, bold=True)
+        if name:
+            svg.text(_outward(p, center, 14), name, bold=True)
     return svg.render()
 
 
@@ -317,13 +332,16 @@ def circle(
     center_label: str | None = "O",
     radii: Sequence[int] = (),
     arcs: Sequence[tuple[int, int, str]] = (),
+    angle_marks: Sequence[tuple[int, int, int, str | None]] = (),
     radius: float = 85,
     title: str = "Okrąg",
 ) -> str:
     """Circle with labelled points given by their angle in degrees (counter-clockwise from the
     positive x axis). `chords` and `radii` refer to point indices (a radius goes from the centre;
     drawing two radii and a chord shows a central angle, two chords from one point an inscribed
-    one). `arcs` are `(i, j, label)`: an arc label placed beside the arc from point i to j."""
+    one). `arcs` are `(i, j, label)`: an arc label placed beside the arc from point i to j.
+    `angle_marks` are `(vertex, from, to, label)`: the angle at `vertex` between the rays towards
+    `from` and `to`; any of the three may be `-1`, the centre."""
     pad = 34
     size = 2 * (radius + pad)
     svg = _Svg(size, size, title)
@@ -341,6 +359,9 @@ def circle(
     if center_label is not None:
         svg.dot(c, 3)
         svg.text((c[0] + 4, c[1] + 14), center_label, anchor="start")
+    for v, i, j, label in angle_marks:
+        spot = lambda k: c if k < 0 else pts[k]  # noqa: E731
+        _arc(svg, spot(v), spot(i), spot(j), 18, label, right=False)
     for i, j, label in arcs:
         a, b = points[i][0], points[j][0]
         mid = a + ((b - a) % 360) / 2
@@ -348,6 +369,34 @@ def circle(
     for (deg, name), p in zip(points, pts, strict=True):
         svg.dot(p, 3)
         svg.text(at(deg, radius + 15), name, bold=True)
+    return svg.render()
+
+
+def side_by_side(
+    *figures: str, captions: Sequence[str] = (), gap: float = 28, title: str = "Dwie figury"
+) -> str:
+    """Place finished figures next to each other (e.g. two similar triangles), optionally with a
+    caption above each. Every figure keeps its own scale."""
+    if len(figures) < 2:
+        raise ValueError("side_by_side needs at least two figures")
+    if captions and len(captions) != len(figures):
+        raise ValueError("one caption per figure")
+    sizes = []
+    for figure in figures:
+        found = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', figure)
+        if not figure.startswith("<svg") or found is None:
+            raise ValueError("not a figure built by this module")
+        sizes.append((float(found.group(1)), float(found.group(2))))
+    caption_height = 22 if captions else 0
+    height = max(h for _, h in sizes)
+    svg = _Svg(sum(w for w, _ in sizes) + gap * (len(figures) - 1), height + caption_height, title)
+    x = 0.0
+    for index, (figure, (w, h)) in enumerate(zip(figures, sizes, strict=True)):
+        y = caption_height + (height - h) / 2
+        svg.add(figure.replace("<svg ", f'<svg x="{_n(x)}" y="{_n(y)}" ', 1))
+        if captions:
+            svg.text((x + w / 2, 11), captions[index], bold=True)
+        x += w + gap
     return svg.render()
 
 

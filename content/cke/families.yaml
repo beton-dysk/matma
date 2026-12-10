@@ -254,7 +254,7 @@ families:
     sub_skills: [trig.right.special_angles, trig.angles.obtuse, real.roots.operations]
     sources: ["2023-05/20", "2024-05/21"]
     variants: ["romb z kątem 150°, szukany iloczyn przekątnych", "równoległobok o bokach 3 i 4 z kątem 120°, szukane pole"]
-    status: planned
+    status: implemented
   - id: plan.inscribed_central_angle
     title: "Kąt wpisany i środkowy w okręgu"
     category: plan
@@ -264,7 +264,7 @@ families:
     sub_skills: [plan.triangle.classification, plan.angles.relations]
     sources: ["2023-05/21", "2024-05/22", "2025-05/19", "2026-05/19", "diag-2023-12/22", "trial-2026-03/20", "2019-05/14"]
     variants: ["dany kąt ACO między cięciwą a promieniem, szukany kąt wpisany ABC", "dany kąt wpisany ACB, szukany kąt BAS przy podstawie trójkąta ASB", "kąt wpisany 50° i trójkąt równoramienny AOB, szukany kąt ABO", "kąt wpisany 50°, kąt środkowy 30°, szukany kąt BOA"]
-    status: planned
+    status: implemented
   - id: plan.similarity_scale
     title: "Podobieństwo figur płaskich: skala i stosunek pól"
     category: plan
@@ -274,7 +274,7 @@ families:
     sub_skills: [sp.geometry.pythagoras]
     sources: ["2023-05/22", "2025-05/20", "2026-05/20", "2019-05/15"]
     variants: ["trójkąty prostokątne podobne, skala z przeciwprostokątnych, pole", "trójkąty ABC i BDA podobne (cecha kk), proporcja boków", "proste równoległe przecięte dwiema prostymi, trójkąty OAD i OCB podobne"]
-    status: planned
+    status: implemented
   - id: stereo.similar_solids
     title: "Bryły podobne: skala, stosunek pól i objętości"
     category: stereo
@@ -294,7 +294,7 @@ families:
     sub_skills: [eq.transform.proportion]
     sources: ["2024-05/20", "2026-05/21"]
     variants: ["wybór równości między czterema odcinkami (a, b, c, d)", "dowód: stosunek pól trójkątów na dwusiecznej jest równy a/b"]
-    status: planned
+    status: implemented
   - id: coord.line_relations
     title: "Proste prostopadłe i równoległe w układzie współrzędnych"
     category: coord
@@ -464,7 +464,7 @@ families:
     sub_skills: [plan.triangle.classification]
     sources: ["2025-05/21"]
     variants: ["boki 11 i 12 z kątem 60°: prawda/fałsz o równoramienności i polu"]
-    status: planned
+    status: implemented
   - id: coord.distance_two_points
     title: "Odległość punktów i przekątna figury w układzie współrzędnych"
     category: coord
