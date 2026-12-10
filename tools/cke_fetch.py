@@ -22,6 +22,8 @@ _BASE = "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Arkusze_egzaminacy
 _MD = "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe"
 _PR = "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Probny/2024/Matematyka/poziom_podstawowy"
 
+_F15 = "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne"
+
 # name -> list of (file name, url). The May main sessions 2023-2026 and the diagnostic/trial sheets below are curated
 # (2024-06 etc.: CKE does not publish June/August sheets of formula 2023; see content/cke/README.md).
 SOURCES: dict[str, list[tuple[str, str]]] = {
@@ -40,6 +42,25 @@ SOURCES: dict[str, list[tuple[str, str]]] = {
     "2026-05": [
         ("arkusz.pdf", f"{_BASE}/2026/Matematyka/poziom_podstawowy/MMAP-P0-100-A-2605-arkusz.pdf"),
         ("zasady.pdf", f"{_BASE}/2026/Matematyka/poziom_podstawowy/MMAP-P0-100-2605-zasady.pdf"),
+    ],
+    "2020-05": [
+        ("arkusz.pdf", f"{_F15}/2020/formula_od_2015/matematyka/MMA-P1_1P-202.pdf"),
+        ("zasady.pdf", f"{_F15}/2020/formula_od_2015/Zasady_oceniania/MMA-PP-202_zasady.pdf"),
+    ],
+    "2021-05": [
+        ("arkusz.pdf", f"{_F15}/2021/Matematyka/poziom_podstawowy/EMAP-P0-100-2105.pdf"),
+        ("zasady.pdf", f"{_F15}/2021/Zasady_Oceniania/EMAP-P0-100-2105-zasady.pdf"),
+    ],
+    "2022-05": [
+        ("arkusz.pdf", f"{_F15}/2022/Matematyka/poziom_podstawowy/EMAP-P0-100-2205.pdf"),
+        ("zasady.pdf", f"{_F15}/2022/Zasady_oceniania/EMAP-P0-100-2205-zasady.pdf"),
+    ],
+    "pokazowy-2022-03": [
+        ("arkusz.pdf", f"{_MD}/pokazowe/Matematyka_PP/MMAP-P0-100-2203.pdf"),
+        (
+            "zasady.pdf",
+            f"{_MD}/pokazowe/Matematyka_PP/MMAP-P0-100-200-300-400-660-700-Q00-2203-zasady.pdf",
+        ),
     ],
     "diag-2022-09": [
         ("arkusz.pdf", f"{_MD}/diagnostyczne/matematyka/MMAP-P0-100-2209.pdf"),

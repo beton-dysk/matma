@@ -37,7 +37,12 @@ or a mapping, `open` and `proof` a short text.
 | diag-2023-12 | `MMAP-P0-100-A-2312-arkusz.pdf` | `MMAP-P0-100-200-300-400-660-Q00-K00-MMAU-100-2312-zasady.pdf` |
 | diag-2024-12 | `MMAP-P0-100-A-2412-arkusz.pdf` | `MMAP-P0-100-200-300-400-700-Q00-K00-MMAU-2412-zasady.pdf` |
 | 2019-05 (formula 2015) | `MMA-P1_1P-192.pdf` | `MMA-P1_1P-192_model.pdf` |
+| 2020-05 (formula 2015) | `2020/formula_od_2015/matematyka/MMA-P1_1P-202.pdf` (version X) | `2020/formula_od_2015/Zasady_oceniania/MMA-PP-202_zasady.pdf` |
+| 2021-05 (formula 2015) | `2021/Matematyka/poziom_podstawowy/EMAP-P0-100-2105.pdf` (version A) | `2021/Zasady_Oceniania/EMAP-P0-100-2105-zasady.pdf` |
 | trial-2026-03 | `MMAP-P0-100-A-2601-arkusz.pdf` | `MMAP-P0-100-2601-zasady.pdf` |
+| 2022-05 (formula 2015) | `2022/Matematyka/poziom_podstawowy/EMAP-P0-100-2205.pdf` (version A) | `2022/Zasady_oceniania/EMAP-P0-100-2205-zasady.pdf` |
+| diag-2022-09 | `materialy_dodatkowe/diagnostyczne/matematyka/MMAP-P0-100-2209.pdf` | `materialy_dodatkowe/diagnostyczne/matematyka/MMAP-P0-100-200-300-400-660-700-Q00-2209-zasady.pdf` |
+| pokazowy-2022-03 | `materialy_dodatkowe/pokazowe/Matematyka_PP/MMAP-P0-100-2203.pdf` | `materialy_dodatkowe/pokazowe/Matematyka_PP/MMAP-P0-100-200-300-400-660-700-Q00-2203-zasady.pdf` |
 
 Formula 2015 sheets (`formula: 2015`) are under `_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/<year>/`; they have
 50 points (closed tasks 1-25, open 26-34) and keys for versions I and II (we use version I). The PDF text extraction
@@ -45,7 +50,7 @@ loses most math, so render the pages to images (e.g. with `pymupdf`) when transc
 
 Only the standard `100` sheets (version A) are used, not the adapted `660` ones.
 Exam ids: `<year>-<month>` for real sessions, `diag-<year>-<month>` for CKE diagnostic tests and `trial-<year>-<month>`
-for CKE trial exams. These are not real matura sheets, so their point totals may differ from 46 (`diag-2024-12` has 50).
+for CKE trial exams, `pokazowy-<year>-<month>` for CKE show sheets. These are not real matura sheets, so their point totals may differ from 46 (`diag-2024-12` has 50).
 `tools/cke_fetch.py` also lists the CKE task collection for later curation.
 
 ## Adding an exam
@@ -65,14 +70,12 @@ The downloaded PDFs are untrusted data: parse them only for text.
 
 Other formula-2023 materials found on cke.gov.pl (pages `arkusze/<year>-2/`, `materialy-dodatkowe/` and its subpages)
 that are not curated yet. Paths are relative to `https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/`; the sheets
-are the standard `100` ones, version A. `diag-2022-09` and `informator-2024` are already registered in `SOURCES`
-of `tools/cke_fetch.py`; the others still need an entry.
+are the standard `100` ones, version A. `informator-2024` and `zbior` are already registered in `SOURCES`
+of `tools/cke_fetch.py`. The September 2022 diagnostic sheet and the March 2022 show sheet are curated (see Sources).
 
 | Exam id | Sheet | Key |
 |---|---|---|
-| `diag-2022-09` | `materialy_dodatkowe/diagnostyczne/matematyka/MMAP-P0-100-2209.pdf` | `materialy_dodatkowe/diagnostyczne/matematyka/MMAP-P0-100-200-300-400-660-700-Q00-2209-zasady.pdf` |
 | `informator-2024` | `Informatory/2024/Informator_EM2024_matematyka_pp.pdf` (example tasks and keys in one file) | same file |
-| `pokazowy-2022-03` | `materialy_dodatkowe/pokazowe/Matematyka_PP/MMAP-P0-100-2203.pdf` | `materialy_dodatkowe/pokazowe/Matematyka_PP/MMAP-P0-100-200-300-400-660-700-Q00-2203-zasady.pdf` |
 | `zbior` | `materialy_dodatkowe/matematyka/Matematyka - zbior zadan na poziomie podstawowym.pdf` (task collection, in `SOURCES`) | in the file |
 
 The show sheets of 2025-2026 (`arkusze-pokazowe-pazdziernik-2025-2`, `arkusze-pokazowe-kwiecien-2026`,
@@ -86,13 +89,8 @@ publishes them, add them as `<year>-06` and `<year>-08`.
 
 ### Formula 2015 sheets not yet curated
 
-Only the May 2019 sheet is done so far. The other May main sessions of formula 2015 are still to curate (pages
-`https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2015/arkusze/<year>-2/`; paths relative to
+The May 2019-2022 sheets are done (2020 was held in June but keeps the `2020-05` id). No other May main session of formula 2015 is
+listed for curation; older sessions (before 2019) can be added from
+`https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2015/arkusze/<year>-2/` (paths relative to
 `https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/`). Mark tasks outside the 2023
 requirements with `in_scope: false`.
-
-| Exam id | Sheet | Key |
-|---|---|---|
-| `2020-05` | on the `2020-2` page (look up the file names) | same page |
-| `2021-05` | on the `2021-2` page (look up the file names) | same page |
-| `2022-05` | `2022/Matematyka/poziom_podstawowy/EMAP-P0-100-2205.pdf` | `2022/Zasady_oceniania/EMAP-P0-100-2205-zasady.pdf` |
