@@ -143,6 +143,8 @@ def coordinate_plane(
     lines: Sequence[tuple[Point, Point]] = (),
     graphs: Sequence[Callable[[float], float] | Sequence[Point]] = (),
     labels: Sequence[tuple[float, float, str]] = (),
+    circles: Sequence[tuple[float, float, float]] = (),
+    dashed_lines: Sequence[tuple[Point, Point]] = (),
     grid: bool = True,
     unit: float = 28,
     title: str = "Układ współrzędnych",
@@ -151,6 +153,7 @@ def coordinate_plane(
 
     `lines` are segments `(p, q)` (extend them yourself if you need a full line). A graph is
     either a callable `f(x)` (sampled; values outside the view are cut) or a list of points.
+    `circles` are `(x, y, radius)` circles in mathematical units and `dashed_lines` are dashed segments.
     """
     (x0, x1), (y0, y1) = x_range, y_range
     if not (x0 < x1 and y0 < y1):
@@ -188,6 +191,12 @@ def coordinate_plane(
 
     for p, q in lines:
         svg.line(px(*p), px(*q), width=2)
+    for p, q in dashed_lines:
+        svg.line(px(*p), px(*q), width=1.5, dashed=True)
+    for cx, cy, cr in circles:
+        spot = px(cx, cy)
+        svg.add(f'<circle cx="{_n(spot[0])}" cy="{_n(spot[1])}" r="{_n(cr * unit)}" fill="none" '
+                f'stroke="{_STROKE}" stroke-width="2"/>')
     for graph in graphs:
         if callable(graph):
             samples = 160
