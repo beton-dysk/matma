@@ -151,12 +151,15 @@ def _plane(
     """
     xs = [float(p[0]) for p in points] + [float(p[0]) for p in anchors] + [0.0]
     ys = [float(p[1]) for p in points] + [float(p[1]) for p in anchors] + [0.0]
-    for item in segments:
+    for item in (*segments, *dashed):
         xs += [float(item[0][0]), float(item[1][0])]
         ys += [float(item[0][1]), float(item[1][1])]
     for cx, cy, r in circles:
         xs += [float(cx - r), float(cx + r)]
         ys += [float(cy - r), float(cy + r)]
+    for x, y, _ in extra_labels:
+        xs.append(float(x))
+        ys.append(float(y))
     for a, b, _ in lines:
         ys.append(float(b))
     x0, x1, y0, y1 = _box(xs, ys, 2 if lines else 1)
