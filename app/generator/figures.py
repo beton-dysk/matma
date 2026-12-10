@@ -19,6 +19,7 @@ from xml.sax.saxutils import escape
 Point = tuple[float, float]
 
 _STROKE = "#111"
+_SHADE = "#d9d9d9"
 _FONT = "font-family:sans-serif;font-size:14px"
 
 
@@ -252,6 +253,8 @@ def polygon(
     angle_marks: Sequence[tuple[int, int, int, str | None]] = (),
     points: Sequence[tuple[float, float, str]] = (),
     segment_labels: Sequence[tuple[int, int, str]] = (),
+    circles: Sequence[tuple[float, float, float]] = (),
+    shaded: bool = False,
     unit: float = 24,
     title: str = "Wielokąt",
 ) -> str:
@@ -264,6 +267,8 @@ def polygon(
     angle cut off by a segment. `points` are extra labelled dots `(x, y, name)` (an intersection of
     two segments) and `segment_labels` are `(i, j, text)` labels placed beside the segment between
     vertices i and j (a bisector, a diagonal). A vertex with an empty name is not labelled.
+    `circles` are `(x, y, radius)` circles in mathematical units (an inscribed circle); with
+    `shaded` the polygon is filled grey and the circles are cut out of it (polygon minus circles).
     """
     n = len(vertices)
     if n < 3:
@@ -274,6 +279,17 @@ def polygon(
     svg = _Svg(width + 2 * pad, height + 2 * pad, title)
     pts = [(pad + (x - min(xs)) * unit, pad + (max(ys) - y) * unit) for x, y, _ in vertices]
     center = _centroid(pts)
+    if shaded:
+        path = "M " + " L ".join(f"{_n(x)} {_n(y)}" for x, y in pts) + " Z"
+        for cx, cy, cr in circles:
+            px, py, pr = pad + (cx - min(xs)) * unit, pad + (max(ys) - cy) * unit, cr * unit
+            path += (f" M {_n(px - pr)} {_n(py)} a {_n(pr)} {_n(pr)} 0 1 0 {_n(2 * pr)} 0"
+                     f" a {_n(pr)} {_n(pr)} 0 1 0 {_n(-2 * pr)} 0 Z")
+        svg.add(f'<path d="{path}" fill="{_SHADE}" fill-rule="evenodd" stroke="none"/>')
+    for cx, cy, cr in circles:
+        spot = (pad + (cx - min(xs)) * unit, pad + (max(ys) - cy) * unit)
+        svg.add(f'<circle cx="{_n(spot[0])}" cy="{_n(spot[1])}" r="{_n(cr * unit)}" fill="none" '
+                f'stroke="{_STROKE}" stroke-width="1.5"/>')
     svg.poly(pts)
     for i, j in segments:
         svg.line(pts[i % n], pts[j % n], width=1.5)
@@ -334,6 +350,8 @@ def circle(
     arcs: Sequence[tuple[int, int, str]] = (),
     angle_marks: Sequence[tuple[int, int, int, str | None]] = (),
     extra_points: Sequence[tuple[float, float, str]] = (),
+    lines: Sequence[tuple[tuple[float, float], tuple[float, float]]] = (),
+    shaded: Sequence[tuple[int, int]] = (),
     radius: float = 85,
     title: str = "Okrąg",
 ) -> str:
@@ -342,28 +360,54 @@ def circle(
     drawing two radii and a chord shows a central angle, two chords from one point an inscribed
     one). `arcs` are `(i, j, label)`: an arc label placed beside the arc from point i to j.
     `angle_marks` are `(vertex, from, to, label)`: the angle at `vertex` between the rays towards
-    `from` and `to`; any of the three may be `-1`, the centre. `extra_points` are `(x, y, name)`
-    labelled dots inside the circle (an intersection of two chords), in units of the radius with
-    the centre at the origin and y pointing up."""
+    `from` and `to`; any of the three may be `-1`, the centre, or `len(points) + k`, the k-th
+    extra point. `extra_points` are `(x, y, name)` labelled dots (an intersection of two chords, a
+    point outside the circle), in units of the radius with the centre at the origin and y pointing
+    up; the drawing grows to hold the ones outside. `lines` are segments `((x1, y1), (x2, y2))` in
+    the same units (a secant going out of the circle). `shaded` are `(i, j)` circular segments
+    filled grey: the part of the disc between the chord i-j and the arc counter-clockwise from i to j."""
     pad = 34
-    size = 2 * (radius + pad)
-    svg = _Svg(size, size, title)
-    c = (size / 2, size / 2)
+    reach = [(-1.0, 1.0), (-1.0, 1.0)]  # extent in units of the radius: x then y
+    for x, y, _ in extra_points:
+        reach[0] = (min(reach[0][0], x), max(reach[0][1], x))
+        reach[1] = (min(reach[1][0], y), max(reach[1][1], y))
+    for a, b in lines:
+        for x, y in (a, b):
+            reach[0] = (min(reach[0][0], x), max(reach[0][1], x))
+            reach[1] = (min(reach[1][0], y), max(reach[1][1], y))
+    svg = _Svg((reach[0][1] - reach[0][0]) * radius + 2 * pad, (reach[1][1] - reach[1][0]) * radius + 2 * pad, title)
+    c = (pad - reach[0][0] * radius, pad + reach[1][1] * radius)
 
     def at(deg: float, r: float = radius) -> Point:
         return (c[0] + r * math.cos(math.radians(deg)), c[1] - r * math.sin(math.radians(deg)))
 
+    def unit_point(x: float, y: float) -> Point:
+        return (c[0] + x * radius, c[1] - y * radius)
+
+    for i, j in shaded:
+        span = (points[j][0] - points[i][0]) % 360
+        a, b = at(points[i][0]), at(points[j][0])
+        svg.add(
+            f'<path d="M {_n(a[0])} {_n(a[1])} A {_n(radius)} {_n(radius)} 0 {1 if span > 180 else 0} 0 '
+            f'{_n(b[0])} {_n(b[1])} Z" fill="{_SHADE}" stroke="none"/>'
+        )
     svg.add(f'<circle cx="{_n(c[0])}" cy="{_n(c[1])}" r="{_n(radius)}" fill="none" stroke="{_STROKE}" stroke-width="1.5"/>')
     pts = [at(deg) for deg, _ in points]
+    extras = [unit_point(x, y) for x, y, _ in extra_points]
     for i, j in chords:
         svg.line(pts[i], pts[j])
     for i in radii:
         svg.line(c, pts[i])
+    for a, b in lines:
+        svg.line(unit_point(*a), unit_point(*b))
     if center_label is not None:
         svg.dot(c, 3)
         svg.text((c[0] + 4, c[1] + 14), center_label, anchor="start")
+
+    def spot(k: int) -> Point:
+        return c if k < 0 else pts[k] if k < len(pts) else extras[k - len(pts)]
+
     for v, i, j, label in angle_marks:
-        spot = lambda k: c if k < 0 else pts[k]  # noqa: E731
         _arc(svg, spot(v), spot(i), spot(j), 18, label, right=False)
     for i, j, label in arcs:
         a, b = points[i][0], points[j][0]
@@ -372,10 +416,9 @@ def circle(
     for (deg, name), p in zip(points, pts, strict=True):
         svg.dot(p, 3)
         svg.text(at(deg, radius + 15), name, bold=True)
-    for x, y, name in extra_points:
-        spot = (c[0] + x * radius, c[1] - y * radius)
-        svg.dot(spot, 3)
-        svg.text((spot[0] + 8, spot[1] - 8), name, anchor="start", bold=True)
+    for (_, _, name), p in zip(extra_points, extras, strict=True):
+        svg.dot(p, 3)
+        svg.text((p[0] + 8, p[1] - 8), name, anchor="start", bold=True)
     return svg.render()
 
 
