@@ -51,6 +51,17 @@ SOURCES: dict[str, list[tuple[str, str]]] = {
         ("arkusz.pdf", f"{_F15}/2021/Matematyka/poziom_podstawowy/EMAP-P0-100-2105.pdf"),
         ("zasady.pdf", f"{_F15}/2021/Zasady_Oceniania/EMAP-P0-100-2105-zasady.pdf"),
     ],
+    "2022-05": [
+        ("arkusz.pdf", f"{_F15}/2022/Matematyka/poziom_podstawowy/EMAP-P0-100-2205.pdf"),
+        ("zasady.pdf", f"{_F15}/2022/Zasady_oceniania/EMAP-P0-100-2205-zasady.pdf"),
+    ],
+    "pokazowy-2022-03": [
+        ("arkusz.pdf", f"{_MD}/pokazowe/Matematyka_PP/MMAP-P0-100-2203.pdf"),
+        (
+            "zasady.pdf",
+            f"{_MD}/pokazowe/Matematyka_PP/MMAP-P0-100-200-300-400-660-700-Q00-2203-zasady.pdf",
+        ),
+    ],
     "diag-2022-09": [
         ("arkusz.pdf", f"{_MD}/diagnostyczne/matematyka/MMAP-P0-100-2209.pdf"),
         ("zasady.pdf", f"{_MD}/diagnostyczne/matematyka/MMAP-P0-100-200-300-400-660-700-Q00-2209-zasady.pdf"),

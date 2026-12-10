@@ -1,0 +1,642 @@
+# Matura podstawowa z matematyki, test diagnostyczny z września 2022 (formuła 2023, arkusz MMAP-P0-100, wersja A).
+# A diagnostic sheet published by CKE under "materiały dodatkowe"; it is not a real matura sheet (46 points, tasks 1-26).
+# Answers are the key of the sheet (one version). Closed answers: a label ("B"); true_false: [first, second] with P/F;
+# matching: a list of labels. `solve_rate` is null: the CKE keys do not publish it.
+exam: "diag-2022-09"
+title: "Test diagnostyczny, wrzesień 2022, poziom podstawowy, formuła 2023"
+sources:
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/diagnostyczne/matematyka/MMAP-P0-100-2209.pdf"
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/materialy_dodatkowe/diagnostyczne/matematyka/MMAP-P0-100-200-300-400-660-700-Q00-2209-zasady.pdf"
+tasks:
+  - number: "1"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.powers_roots_laws
+    skills: {main: [real.powers.integer_exponent], sub: [real.numbers.arithmetic]}
+    statement: "Wartość wyrażenia $(1+3\\cdot 2^{-1})^{-2}$ jest równa"
+    choices:
+      - {label: "A", latex: "\\dfrac{25}{4}"}
+      - {label: "B", latex: "\\dfrac{4}{25}"}
+      - {label: "C", latex: "\\dfrac{36}{49}"}
+      - {label: "D", latex: "\\dfrac{40}{9}"}
+    figure: null
+    answer: "B"
+    key:
+      - "$(1+3\\cdot 2^{-1})^{-2}=\\left(1+\\dfrac32\\right)^{-2}=\\left(\\dfrac52\\right)^{-2}=\\left(\\dfrac25\\right)^2=\\dfrac{4}{25}$."
+    solve_rate: null
+  - number: "2"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.log_value
+    skills: {main: [real.log.properties], sub: [real.log.definition]}
+    statement: "Wartość wyrażenia $2\\log_5 5+1-\\dfrac{1}{2}\\log_5 625$ jest równa"
+    choices:
+      - {label: "A", latex: "1"}
+      - {label: "B", latex: "5"}
+      - {label: "C", latex: "10"}
+      - {label: "D", latex: "25"}
+    figure: null
+    answer: "A"
+    key:
+      - "$2\\log_5 5=2$ oraz $\\dfrac12\\log_5 625=\\dfrac12\\cdot 4=2$."
+      - "$2+1-2=1$."
+    solve_rate: null
+  - number: "3"
+    points: 1
+    format: choice
+    category: comb
+    types: []
+    family: comb.rule_product_digits
+    skills: {main: [comb.rules.product], sub: [comb.rules.digits]}
+    statement: "Wszystkich różnych liczb naturalnych czterocyfrowych, które są nieparzyste i podzielne przez $25$, jest"
+    choices:
+      - {label: "A", latex: "9\\cdot 9\\cdot 2"}
+      - {label: "B", latex: "9\\cdot 10\\cdot 2"}
+      - {label: "C", latex: "9\\cdot 9\\cdot 4"}
+      - {label: "D", latex: "9\\cdot 10\\cdot 4"}
+    figure: null
+    answer: "B"
+    key:
+      - "Nieparzyste wielokrotności $25$ kończą się na $25$ lub $75$: $2$ możliwości."
+      - "Cyfra setek: $10$ sposobów, cyfra tysięcy: $9$ sposobów. Razem $9\\cdot 10\\cdot 2$."
+    solve_rate: null
+  - number: "4"
+    points: 1
+    format: choice
+    category: expr
+    types: []
+    family: expr.rational_subtract_whole
+    skills: {main: [expr.rational.add_subtract], sub: [expr.rational.domain]}
+    statement: "Dla każdej liczby rzeczywistej $x\\ne 1$ wyrażenie $\\dfrac{2}{x-1}-5$ jest równe"
+    choices:
+      - {label: "A", latex: "\\dfrac{-5x+1}{x-1}"}
+      - {label: "B", latex: "\\dfrac{-5x+7}{x-1}"}
+      - {label: "C", latex: "\\dfrac{-5x+3}{x-1}"}
+      - {label: "D", latex: "\\dfrac{-5x-3}{x-1}"}
+    figure: null
+    answer: "B"
+    key:
+      - "$\\dfrac{2}{x-1}-5=\\dfrac{2-5(x-1)}{x-1}=\\dfrac{2-5x+5}{x-1}=\\dfrac{-5x+7}{x-1}$."
+    solve_rate: null
+  - number: "5"
+    points: 2
+    format: matching
+    category: expr
+    types: []
+    family: expr.short_mult_expression
+    skills: {main: [expr.short_mult.difference_of_squares], sub: [expr.short_mult.square]}
+    statement: "Dla każdej liczby rzeczywistej $x$ i dla każdej liczby rzeczywistej $y$ wyrażenie $9-(x^2-2xy+y^2)$ jest równe (wybierz dwie właściwe odpowiedzi)"
+    choices:
+      - {label: "A", latex: "[3-(x-2y)]^2"}
+      - {label: "B", latex: "[3+(x-2y)]^2"}
+      - {label: "C", latex: "[3-(x+2y)]^2"}
+      - {label: "D", latex: "[3-(x-y)]\\cdot[3+(x-y)]"}
+      - {label: "E", latex: "[3-(x+2y)]\\cdot[3+(x+2y)]"}
+      - {label: "F", latex: "-[(x-y)-3]\\cdot[(x-y)+3]"}
+    figure: null
+    answer: ["D", "F"]
+    key:
+      - "$x^2-2xy+y^2=(x-y)^2$, więc $9-(x-y)^2=[3-(x-y)]\\cdot[3+(x-y)]$ (odpowiedź D)."
+      - "$9-(x-y)^2=-[(x-y)^2-9]=-[(x-y)-3]\\cdot[(x-y)+3]$ (odpowiedź F)."
+      - "Punkty: 2 za D i F; 1 za jedną poprawną odpowiedź (D albo F) z dowolnym drugim wyborem."
+    solve_rate: null
+  - number: "6"
+    points: 3
+    format: open
+    category: eq
+    types: []
+    family: eq.cubic_by_factoring
+    skills: {main: [eq.polynomial.factored], sub: [expr.factor.grouping, expr.factor.common_factor]}
+    statement: "Rozwiąż równanie $3x^3-6x^2-27x+54=0$."
+    choices: []
+    figure: null
+    answer: "x ∈ {-3, 2, 3}"
+    key:
+      - "Grupujemy: $3x^2(x-2)-27(x-2)=0$, czyli $3(x-2)(x^2-9)=0$."
+      - "$x-2=0$ lub $(x-3)(x+3)=0$, więc $x=2$, $x=3$ lub $x=-3$."
+      - "Punkty: 1 za rozkład do iloczynu wielomianów stopnia co najwyżej 2; 2 za rozwiązanie jednego z równań x² − 9 = 0 albo x − 2 = 0; 3 za wszystkie rozwiązania."
+    solve_rate: null
+  - number: "7"
+    points: 1
+    format: choice
+    category: eq
+    types: []
+    family: eq.rational_zero_numerator
+    skills: {main: [eq.polynomial.factored], sub: [expr.rational.domain]}
+    statement: "Równanie $\\dfrac{(x^2+x)(x+3)(x-1)}{x^2-1}=0$ ma w zbiorze liczb rzeczywistych dokładnie"
+    choices:
+      - {label: "A", latex: "jedno rozwiązanie: $x=-3$."}
+      - {label: "B", latex: "dwa rozwiązania: $x=-3$, $x=0$."}
+      - {label: "C", latex: "trzy rozwiązania: $x=-3$, $x=-1$, $x=0$."}
+      - {label: "D", latex: "cztery rozwiązania: $x=-3$, $x=-1$, $x=0$, $x=1$."}
+    figure: null
+    answer: "B"
+    key:
+      - "Dziedzina: $x\\ne -1$ i $x\\ne 1$."
+      - "Licznik się zeruje dla $x=0$, $x=-1$, $x=-3$, $x=1$; do dziedziny należą tylko $x=-3$ i $x=0$."
+    solve_rate: null
+  - number: "8"
+    points: 1
+    format: choice
+    category: real
+    types: [graph_reading]
+    family: real.abs_inequality_axis
+    skills: {main: [real.abs.inequalities], sub: [real.sets.intervals]}
+    statement: "Spośród nierówności A–D wybierz tę, której zbiór wszystkich rozwiązań zaznaczono na osi liczbowej."
+    choices:
+      - {label: "A", latex: "|x+2|\\le 2"}
+      - {label: "B", latex: "|x-2|\\le 2"}
+      - {label: "C", latex: "|x+2|\\ge 2"}
+      - {label: "D", latex: "|x-2|\\ge 2"}
+    figure: "Oś liczbowa od -7 do 3: zaznaczony zbiór x ≤ -4 lub x ≥ 0 (dwa przedziały z domkniętymi końcami -4 i 0, równo odległe od -2)."
+    answer: "C"
+    key:
+      - "Końce $-4$ i $0$ są równo odległe od $-2$ (o $2$), a zaznaczone są przedziały na zewnątrz."
+      - "Zbiór opisuje $|x-(-2)|\\ge 2$, czyli $|x+2|\\ge 2$."
+    solve_rate: null
+  - number: "9"
+    points: 1
+    format: choice
+    category: sys
+    types: [word_problem]
+    family: sys.system_from_text
+    skills: {main: [sys.linear.word_problems], sub: [sys.linear.substitution]}
+    statement: "Klient banku wypłacił z bankomatu kwotę $1040$ zł. Bankomat wydał kwotę w banknotach o nominałach $20$ zł, $50$ zł oraz $100$ zł. Banknotów $100$-złotowych było dwa razy więcej niż $50$-złotowych, a banknotów $20$-złotowych było o $2$ mniej niż $50$-złotowych. Niech $x$ oznacza liczbę banknotów $50$-złotowych, a $y$ – liczbę banknotów $20$-złotowych, które otrzymał ten klient. Poprawny układ równań prowadzący do obliczenia liczb $x$ i $y$ to"
+    choices:
+      - {label: "A", latex: "\\begin{cases}20y+50x+100\\cdot 2x=1040\\\\ y=x-2\\end{cases}"}
+      - {label: "B", latex: "\\begin{cases}20y+50x+50x\\cdot 2=1040\\\\ y=x-2\\end{cases}"}
+      - {label: "C", latex: "\\begin{cases}20y+50x+100\\cdot 2x=1040\\\\ x=y-2\\end{cases}"}
+      - {label: "D", latex: "\\begin{cases}20y+50x+50x\\cdot 2=1040\\\\ x=y-2\\end{cases}"}
+    figure: null
+    answer: "A"
+    key:
+      - "Banknotów $100$-złotowych jest $2x$, a $20$-złotowych $y=x-2$."
+      - "Łączna kwota: $20y+50x+100\\cdot 2x=1040$."
+    solve_rate: null
+  - number: "10.1"
+    points: 1
+    format: open
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.graph.reading, func.basics.domain], sub: []}
+    statement: "Na rysunku przedstawiono wykres funkcji $f$ określonej dla każdego $x\\in\\langle -5,4)$. Na tym wykresie zaznaczono punkty o współrzędnych całkowitych. Zapisz zbiór wartości funkcji $f$."
+    choices: []
+    figure: "Wykres funkcji f na dziedzinie ⟨-5, 4) (łamana przez punkty o współrzędnych całkowitych): (-5,2), (-4,0), (-3,-2), (-2,1), (-1,4), (0,0), (1,-4), (4,0) (ostatni punkt nieoznaczony jako należący do wykresu)."
+    answer: "\\langle -4,4\\rangle"
+    key:
+      - "Najmniejsza wartość to $-4$ (dla $x=1$), największa to $4$ (dla $x=-1$); funkcja jest ciągła na dziedzinie, więc zbiór wartości to $\\langle -4,4\\rangle$."
+    solve_rate: null
+  - number: "10.2"
+    points: 1
+    format: true_false
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.graph.reading], sub: [func.graph.properties]}
+    statement: "Dla funkcji $f$ z zadania 10. oceń prawdziwość stwierdzeń. 1. Dla każdego argumentu z przedziału $(-4,-2)$ funkcja $f$ przyjmuje wartości ujemne. 2. Funkcja $f$ ma trzy miejsca zerowe."
+    choices: []
+    figure: "Wykres funkcji f na dziedzinie ⟨-5, 4) (łamana przez punkty o współrzędnych całkowitych): (-5,2), (-4,0), (-3,-2), (-2,1), (-1,4), (0,0), (1,-4), (4,0) (ostatni punkt nieoznaczony jako należący do wykresu)."
+    answer: ["F", "P"]
+    key:
+      - "1. Fałsz: $f(-3)=-2<0$, ale $f(-2)=1>0$, więc tuż przy $-2$ wartości są dodatnie (miejsce zerowe leży między $-3$ a $-2$)."
+      - "2. Prawda: miejsca zerowe to $x=-4$, jedno z przedziału $(-3,-2)$ oraz $x=0$."
+    solve_rate: null
+  - number: "10.3"
+    points: 1
+    format: choice
+    category: func_props
+    types: [graph_reading]
+    family: func.read_graph_properties
+    skills: {main: [func.graph.reading, func.graph.properties], sub: []}
+    statement: "Dla funkcji $f$ z zadania 10. najmniejsza wartość funkcji $f$ w przedziale $\\langle -4,0\\rangle$ jest równa"
+    choices:
+      - {label: "A", latex: "(-4)"}
+      - {label: "B", latex: "(-3)"}
+      - {label: "C", latex: "(-2)"}
+      - {label: "D", latex: "0"}
+    figure: "Wykres funkcji f na dziedzinie ⟨-5, 4) (łamana przez punkty o współrzędnych całkowitych): (-5,2), (-4,0), (-3,-2), (-2,1), (-1,4), (0,0), (1,-4), (4,0) (ostatni punkt nieoznaczony jako należący do wykresu)."
+    answer: "C"
+    key:
+      - "W przedziale $\\langle -4,0\\rangle$ funkcja osiąga najmniejszą wartość $f(-3)=-2$ (wartość $-4$ przyjmuje dla $x=1$, poza przedziałem)."
+    solve_rate: null
+  - number: "11"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.circle_equation
+    skills: {main: [coord.circle.equation], sub: [coord.segment.length]}
+    statement: "W kartezjańskim układzie współrzędnych $(x,y)$ dane są: punkt $A=(8,11)$ oraz okrąg o równaniu $(x-3)^2+(y+1)^2=25$. Odległość punktu $A$ od środka tego okręgu jest równa"
+    choices:
+      - {label: "A", latex: "25"}
+      - {label: "B", latex: "13"}
+      - {label: "C", latex: "\\sqrt{125}"}
+      - {label: "D", latex: "\\sqrt{265}"}
+    figure: null
+    answer: "B"
+    key:
+      - "Środek okręgu: $S=(3,-1)$."
+      - "$|AS|=\\sqrt{(3-8)^2+(-1-11)^2}=\\sqrt{25+144}=13$."
+    solve_rate: null
+  - number: "12.1"
+    points: 1
+    format: choice
+    category: func_linear
+    types: [word_problem]
+    family: func.piecewise_linear_context
+    skills: {main: [func.basics.values], sub: [func.basics.piecewise]}
+    statement: "Basen ma długość $25$ m. W najpłytszym miejscu jego głębokość jest równa $1{,}2$ m. Głębokość $y$ basenu zmienia się wraz z odległością $x$ od brzegu w sposób opisany funkcją $y=\\begin{cases}ax+b & \\text{dla } 0\\le x\\le 15\\text{ m}\\\\ 0{,}18x-0{,}9 & \\text{dla } 15\\text{ m}\\le x\\le 25\\text{ m}\\end{cases}$ (wielkości w metrach, $x$ mierzone od płytszego brzegu w poziomie na powierzchni wody). Największa głębokość basenu jest równa"
+    choices:
+      - {label: "A", latex: "5{,}4\\ \\text{m}"}
+      - {label: "B", latex: "3{,}6\\ \\text{m}"}
+      - {label: "C", latex: "2{,}2\\ \\text{m}"}
+      - {label: "D", latex: "1{,}8\\ \\text{m}"}
+    figure: "Przekrój podłużny basenu o długości 25 m: dno składa się z dwóch odcinków (łamana), głębokość przy płytszym brzegu wynosi 1,2 m; oś x poziomo od płytszego brzegu."
+    answer: "B"
+    key:
+      - "Największa głębokość jest przy $x=25$: $y(25)=0{,}18\\cdot 25-0{,}9=3{,}6$ m."
+    solve_rate: null
+  - number: "12.2"
+    points: 2
+    format: open
+    category: func_linear
+    types: [word_problem]
+    family: func.piecewise_linear_context
+    skills: {main: [func.linear.formula], sub: [func.basics.piecewise, eq.linear.solutions]}
+    statement: "Basen ma długość $25$ m. W najpłytszym miejscu jego głębokość jest równa $1{,}2$ m. Głębokość $y$ basenu zmienia się wraz z odległością $x$ od brzegu w sposób opisany funkcją $y=\\begin{cases}ax+b & \\text{dla } 0\\le x\\le 15\\text{ m}\\\\ 0{,}18x-0{,}9 & \\text{dla } 15\\text{ m}\\le x\\le 25\\text{ m}\\end{cases}$ (wielkości w metrach, $x$ mierzone od płytszego brzegu w poziomie na powierzchni wody). Oblicz wartość współczynnika $a$ oraz wartość współczynnika $b$."
+    choices: []
+    figure: "Przekrój podłużny basenu o długości 25 m: dno składa się z dwóch odcinków (łamana), głębokość przy płytszym brzegu wynosi 1,2 m; oś x poziomo od płytszego brzegu."
+    answer: "a = 0,04, b = 1,2"
+    key:
+      - "$b=y(0)=1{,}2$ (głębokość w najpłytszym miejscu)."
+      - "Dla $x=15$: $y(15)=0{,}18\\cdot 15-0{,}9=1{,}8$, więc $15a+1{,}2=1{,}8$ i $a=0{,}04$."
+      - "Punkty: 1 za b, 2 za a i b (poprawna metoda dla a)."
+    solve_rate: null
+  - number: "13.1"
+    points: 1
+    format: choice
+    category: func_quadratic
+    types: []
+    family: func.quadratic_canonical_properties
+    skills: {main: [func.quadratic.canonical], sub: [func.quadratic.properties]}
+    statement: "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=-(x-1)^2+2$. Wykresem funkcji $f$ jest parabola, której wierzchołek ma współrzędne"
+    choices:
+      - {label: "A", latex: "(1,2)"}
+      - {label: "B", latex: "(-1,2)"}
+      - {label: "C", latex: "(1,-2)"}
+      - {label: "D", latex: "(-1,-2)"}
+    figure: null
+    answer: "A"
+    key:
+      - "Wzór jest w postaci kanonicznej $f(x)=a(x-p)^2+q$, więc $W=(p,q)=(1,2)$."
+    solve_rate: null
+  - number: "13.2"
+    points: 1
+    format: choice
+    category: func_quadratic
+    types: []
+    family: func.quadratic_canonical_properties
+    skills: {main: [func.quadratic.canonical], sub: [func.basics.domain]}
+    statement: "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=-(x-1)^2+2$. Zbiorem wartości funkcji $f$ jest przedział"
+    choices:
+      - {label: "A", latex: "(-\\infty,2\\rangle"}
+      - {label: "B", latex: "(-\\infty,2)"}
+      - {label: "C", latex: "(2,+\\infty)"}
+      - {label: "D", latex: "\\langle 2,+\\infty)"}
+    figure: null
+    answer: "A"
+    key:
+      - "Współczynnik $a=-1<0$, ramiona paraboli skierowane w dół, największa wartość to $q=2$: zbiór wartości $(-\\infty,2\\rangle$."
+    solve_rate: null
+  - number: "14.1"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.general_term_value
+    skills: {main: [seq.basics.general_term], sub: [real.powers.integer_exponent]}
+    statement: "Dany jest ciąg $(a_n)$ określony wzorem $a_n=\\dfrac{7^n}{21}$ dla każdej liczby naturalnej $n\\ge 1$. Pięćdziesiątym wyrazem ciągu $(a_n)$ jest"
+    choices:
+      - {label: "A", latex: "\\dfrac{7^{49}}{3}"}
+      - {label: "B", latex: "\\dfrac{7^{50}}{3}"}
+      - {label: "C", latex: "\\dfrac{7^{51}}{3}"}
+      - {label: "D", latex: "\\dfrac{7^{52}}{3}"}
+    figure: null
+    answer: "A"
+    key:
+      - "$a_{50}=\\dfrac{7^{50}}{21}=\\dfrac{7^{50}}{7\\cdot 3}=\\dfrac{7^{49}}{3}$."
+    solve_rate: null
+  - number: "14.2"
+    points: 1
+    format: true_false
+    category: seq
+    types: []
+    family: seq.general_term_value
+    skills: {main: [seq.basics.general_term, seq.geometric.recognize], sub: [seq.arithmetic.sum]}
+    statement: "Dany jest ciąg $(a_n)$ określony wzorem $a_n=\\dfrac{7^n}{21}$ dla każdej liczby naturalnej $n\\ge 1$. Oceń prawdziwość stwierdzeń. 1. Ciąg $(a_n)$ jest geometryczny. 2. Suma trzech początkowych wyrazów ciągu $(a_n)$ jest równa $20$."
+    choices: []
+    figure: null
+    answer: ["P", "F"]
+    key:
+      - "1. Prawda: $\\dfrac{a_{n+1}}{a_n}=\\dfrac{7^{n+1}}{7^n}=7$ jest stałe."
+      - "2. Fałsz: $a_1+a_2+a_3=\\dfrac13+\\dfrac73+\\dfrac{49}{3}=\\dfrac{57}{3}=19\\neq 20$."
+    solve_rate: null
+  - number: "15"
+    points: 1
+    format: choice
+    category: func_linear
+    types: []
+    family: func.linear_coefficient_from_point
+    skills: {main: [func.linear.formula], sub: [eq.linear.solutions]}
+    statement: "Na płaszczyźnie, w kartezjańskim układzie współrzędnych $(x,y)$, dana jest prosta $k$ o równaniu $y=3x+b$, przechodząca przez punkt $A=(-1,3)$. Współczynnik $b$ w równaniu tej prostej jest równy"
+    choices:
+      - {label: "A", latex: "0"}
+      - {label: "B", latex: "6"}
+      - {label: "C", latex: "(-10)"}
+      - {label: "D", latex: "8"}
+    figure: null
+    answer: "B"
+    key:
+      - "$3=3\\cdot(-1)+b$, więc $b=6$."
+    solve_rate: null
+  - number: "16.1"
+    points: 1
+    format: matching
+    category: seq
+    types: []
+    family: seq.general_term_value
+    skills: {main: [seq.basics.monotonicity], sub: [seq.arithmetic.recognize]}
+    statement: "Dany jest ciąg $(a_n)$ określony wzorem $a_n=3n-1$ dla każdej liczby naturalnej $n\\ge 1$. Dokończ zdanie: Ciąg $(a_n)$ jest (A. rosnący, B. malejący, C. stały), ponieważ dla każdej liczby naturalnej $n\\ge 1$ (1. $a_{n+1}-a_n=-1$, 2. $a_{n+1}-a_n=0$, 3. $a_{n+1}-a_n=3$)."
+    choices:
+      - {label: "A", latex: "rosnący"}
+      - {label: "B", latex: "malejący"}
+      - {label: "C", latex: "stały"}
+      - {label: "1", latex: "a_{n+1}-a_n=-1"}
+      - {label: "2", latex: "a_{n+1}-a_n=0"}
+      - {label: "3", latex: "a_{n+1}-a_n=3"}
+    figure: null
+    answer: ["A", "3"]
+    key:
+      - "$a_{n+1}-a_n=[3(n+1)-1]-[3n-1]=3>0$, więc ciąg jest rosnący (A3)."
+    solve_rate: null
+  - number: "16.2"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.general_term_value
+    skills: {main: [seq.basics.general_term], sub: [eq.linear.inequality]}
+    statement: "Dany jest ciąg $(a_n)$ określony wzorem $a_n=3n-1$ dla każdej liczby naturalnej $n\\ge 1$. Najmniejszą wartością $n$, dla której wyraz $a_n$ jest większy od $25$, jest"
+    choices:
+      - {label: "A", latex: "8"}
+      - {label: "B", latex: "9"}
+      - {label: "C", latex: "7"}
+      - {label: "D", latex: "26"}
+    figure: null
+    answer: "B"
+    key:
+      - "$3n-1>25$, więc $n>\\dfrac{26}{3}=8\\dfrac23$."
+      - "Najmniejsza liczba naturalna: $n=9$."
+    solve_rate: null
+  - number: "16.3"
+    points: 1
+    format: choice
+    category: seq
+    types: [word_problem]
+    family: seq.arithmetic_sum
+    skills: {main: [seq.arithmetic.sum], sub: [seq.basics.general_term]}
+    statement: "Dany jest ciąg $(a_n)$ określony wzorem $a_n=3n-1$ dla każdej liczby naturalnej $n\\ge 1$. Suma $n$ początkowych wyrazów ciągu $(a_n)$ jest równa $57$ dla $n$ równego"
+    choices:
+      - {label: "A", latex: "6"}
+      - {label: "B", latex: "23"}
+      - {label: "C", latex: "5"}
+      - {label: "D", latex: "11"}
+    figure: null
+    answer: "A"
+    key:
+      - "Wyrazy: $2,5,8,11,14,17,\\dots$; sumy kolejne: $2,7,15,26,40,57$."
+      - "Suma sześciu początkowych wyrazów to $57$, więc $n=6$ (lub $S_n=\\dfrac{3n^2+n}{2}=57$)."
+    solve_rate: null
+  - number: "17"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.line_relations
+    skills: {main: [coord.line.perpendicular], sub: [coord.line.equations]}
+    statement: "Na płaszczyźnie, w kartezjańskim układzie współrzędnych $(x,y)$, dane są: prosta $k$ o równaniu $y=\\dfrac{1}{2}x+5$ oraz prosta $l$ o równaniu $y-1=-2x$. Proste $k$ i $l$"
+    choices:
+      - {label: "A", latex: "się pokrywają."}
+      - {label: "B", latex: "nie mają punktów wspólnych."}
+      - {label: "C", latex: "są prostopadłe."}
+      - {label: "D", latex: "przecinają się pod kątem $30^\\circ$."}
+    figure: null
+    answer: "C"
+    key:
+      - "Prosta $l$: $y=-2x+1$; współczynniki kierunkowe $\\dfrac12$ i $-2$."
+      - "Iloczyn $\\dfrac12\\cdot(-2)=-1$, więc proste są prostopadłe."
+    solve_rate: null
+  - number: "18"
+    points: 1
+    format: choice
+    category: trig
+    types: []
+    family: trig.pythagorean_simplify
+    skills: {main: [trig.identities.pythagorean], sub: [expr.short_mult.difference_of_squares]}
+    statement: "Wartość wyrażenia $(1-\\cos 20^\\circ)\\cdot(1+\\cos 20^\\circ)-\\sin^2 20^\\circ$ jest równa"
+    choices:
+      - {label: "A", latex: "(-1)"}
+      - {label: "B", latex: "0"}
+      - {label: "C", latex: "1"}
+      - {label: "D", latex: "20"}
+    figure: null
+    answer: "B"
+    key:
+      - "$(1-\\cos 20^\\circ)(1+\\cos 20^\\circ)=1-\\cos^2 20^\\circ=\\sin^2 20^\\circ$."
+      - "$\\sin^2 20^\\circ-\\sin^2 20^\\circ=0$."
+    solve_rate: null
+  - number: "19"
+    points: 1
+    format: choice
+    category: prob
+    types: []
+    family: prob.classical_colored_balls
+    skills: {main: [prob.classical.definition], sub: []}
+    statement: "W pojemniku są wyłącznie kule białe i czerwone. Stosunek liczby kul białych do liczby kul czerwonych jest równy $4:5$. Z pojemnika losujemy jedną kulę. Prawdopodobieństwo wylosowania kuli białej jest równe"
+    choices:
+      - {label: "A", latex: "\\dfrac{4}{9}"}
+      - {label: "B", latex: "\\dfrac{4}{5}"}
+      - {label: "C", latex: "\\dfrac{1}{9}"}
+      - {label: "D", latex: "\\dfrac{1}{4}"}
+    figure: null
+    answer: "A"
+    key:
+      - "W pojemniku jest $4n$ kul białych i $5n$ czerwonych, razem $9n$."
+      - "$P=\\dfrac{4n}{9n}=\\dfrac49$."
+    solve_rate: null
+  - number: "20"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.circle_polygon_angles
+    skills: {main: [plan.circle.angles], sub: [plan.angles.relations]}
+    statement: "Punkty $A$, $B$ oraz $C$ leżą na okręgu o środku w punkcie $O$. Kąt $ABO$ ma miarę $40^\\circ$, a kąt $OBC$ ma miarę $10^\\circ$ (zobacz rysunek). Miara kąta $ACO$ jest równa"
+    choices:
+      - {label: "A", latex: "30^\\circ"}
+      - {label: "B", latex: "40^\\circ"}
+      - {label: "C", latex: "50^\\circ"}
+      - {label: "D", latex: "60^\\circ"}
+    figure: "Okrąg o środku O z punktami A, B, C; promienie OA, OB, OC; kąt ABO = 40° i kąt OBC = 10° przy wierzchołku B; szukany kąt ACO przy C."
+    answer: "B"
+    key:
+      - "Trójkąty $ABO$, $BCO$, $ACO$ są równoramienne (ramiona to promienie)."
+      - "$|\\angle AOB|=180^\\circ-80^\\circ=100^\\circ$, $|\\angle BOC|=180^\\circ-20^\\circ=160^\\circ$."
+      - "$|\\angle AOC|=360^\\circ-(100^\\circ+160^\\circ)=100^\\circ$, więc $|\\angle ACO|=\\dfrac{180^\\circ-100^\\circ}{2}=40^\\circ$."
+    solve_rate: null
+  - number: "21"
+    points: 2
+    format: open
+    category: trig
+    types: []
+    family: trig.cosine_theorem_angle
+    skills: {main: [trig.laws.cosine], sub: [plan.triangle.inequality]}
+    statement: "Dany jest trójkąt $ABC$ o bokach długości $6$, $7$ oraz $8$. Oblicz cosinus największego kąta tego trójkąta."
+    choices: []
+    figure: null
+    answer: "\\cos\\alpha=\\dfrac{1}{4}"
+    key:
+      - "Największy kąt $\\alpha$ leży naprzeciw najdłuższego boku (długości $8$)."
+      - "Twierdzenie cosinusów: $8^2=6^2+7^2-2\\cdot 6\\cdot 7\\cdot\\cos\\alpha$, czyli $64=85-84\\cos\\alpha$, więc $\\cos\\alpha=\\dfrac14$."
+      - "Punkty: 1 za równanie z twierdzenia cosinusów, 2 za wynik."
+    solve_rate: null
+  - number: "22"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.angle_bisector_length
+    skills: {main: [plan.triangle.bisector], sub: [eq.transform.proportion]}
+    statement: "W trójkącie $ABC$ bok $AB$ ma długość $4$, a bok $BC$ ma długość $4{,}6$. Dwusieczna kąta $ABC$ przecina bok $AC$ w punkcie $D$ takim, że $|AD|=3{,}2$ (zobacz rysunek). Odcinek $CD$ ma długość"
+    choices:
+      - {label: "A", latex: "\\dfrac{64}{23}"}
+      - {label: "B", latex: "\\dfrac{16}{5}"}
+      - {label: "C", latex: "\\dfrac{23}{4}"}
+      - {label: "D", latex: "\\dfrac{92}{25}"}
+    figure: "Trójkąt ABC z dwusieczną BD kąta ABC, D leży na boku AC; |AB| = 4, |BC| = 4,6, |AD| = 3,2."
+    answer: "D"
+    key:
+      - "Twierdzenie o dwusiecznej: $\\dfrac{|AD|}{|CD|}=\\dfrac{|AB|}{|CB|}$, czyli $\\dfrac{3{,}2}{|CD|}=\\dfrac{4}{4{,}6}$."
+      - "$|CD|=\\dfrac{3{,}2\\cdot 4{,}6}{4}=\\dfrac{92}{25}$."
+    solve_rate: null
+  - number: "23"
+    points: 4
+    format: open
+    category: func_quadratic
+    types: [optimization, word_problem, graph_reading]
+    family: func.quadratic_optimization
+    skills: {main: [func.quadratic.optimization], sub: [func.quadratic.extrema, func.quadratic.formula]}
+    statement: "Rodzinna firma stolarska produkuje małe wiatraki ogrodowe. Przychód $P$ (w złotych) z tygodniowej sprzedaży $x$ wiatraków opisuje funkcja $P(x)=251x$, a koszt $K$ (w złotych) produkcji $x$ wiatraków w ciągu tygodnia funkcja $K(x)=x^2+21x+170$. Tygodniowo w zakładzie można wyprodukować co najwyżej $150$ wiatraków. Oblicz, ile tygodniowo wiatraków należy sprzedać, aby zysk zakładu w ciągu jednego tygodnia był największy. Oblicz ten największy zysk. Wskazówka: przyjmij, że zysk jest różnicą przychodu i kosztów."
+    choices: []
+    figure: null
+    answer: "115 wiatraków, zysk 13 055 zł"
+    key:
+      - "Zysk: $Z(x)=P(x)-K(x)=-x^2+230x-170$ dla $x\\in\\{0,1,\\dots,150\\}$."
+      - "Wierzchołek paraboli: $x=-\\dfrac{230}{2\\cdot(-1)}=115$ należy do dziedziny."
+      - "$Z(115)=-115^2+230\\cdot 115-170=13\\,055$ zł."
+      - "Punkty: 1 za Z = P − K, 2 za wzór Z(x) = −x² + 230x − 170, 3 za dziedzinę i x = 115, 4 za zysk 13 055 zł."
+    solve_rate: null
+  - number: "24.1"
+    points: 1
+    format: choice
+    category: prob
+    types: [graph_reading]
+    family: prob.mean_median_diagram
+    skills: {main: [prob.stats.weighted_mean], sub: []}
+    statement: "Firma $\\mathcal{F}$ zatrudnia $160$ osób. Rozkład płac brutto pracowników przedstawia diagram. Średnia miesięczna płaca brutto w firmie $\\mathcal{F}$ jest równa"
+    choices:
+      - {label: "A", latex: "4\\,593{,}75\\ \\text{zł}"}
+      - {label: "B", latex: "4\\,800{,}00\\ \\text{zł}"}
+      - {label: "C", latex: "5\\,360{,}00\\ \\text{zł}"}
+      - {label: "D", latex: "2\\,399{,}33\\ \\text{zł}"}
+    figure: "Diagram słupkowy płac brutto w firmie ℱ (160 osób): 75 osób zarabia 4000 zł, 50 osób 4800 zł, 20 osób 5000 zł, 10 osób 6000 zł, 5 osób 7000 zł (oś pozioma: płaca w zł, oś pionowa: liczba pracowników)."
+    answer: "A"
+    key:
+      - "Suma płac: $75\\cdot 4000+50\\cdot 4800+20\\cdot 5000+10\\cdot 6000+5\\cdot 7000=735\\,000$."
+      - "Średnia: $735\\,000:160=4\\,593{,}75$ zł."
+    solve_rate: null
+  - number: "24.2"
+    points: 1
+    format: choice
+    category: prob
+    types: [graph_reading]
+    family: prob.mean_median_diagram
+    skills: {main: [prob.stats.median], sub: []}
+    statement: "Dla diagramu płac z zadania 24. mediana miesięcznej płacy pracowników firmy $\\mathcal{F}$ jest równa"
+    choices:
+      - {label: "A", latex: "4\\,000\\ \\text{zł}"}
+      - {label: "B", latex: "4\\,800\\ \\text{zł}"}
+      - {label: "C", latex: "5\\,000\\ \\text{zł}"}
+      - {label: "D", latex: "5\\,500\\ \\text{zł}"}
+    figure: "Diagram słupkowy płac brutto w firmie ℱ (160 osób): 75 osób zarabia 4000 zł, 50 osób 4800 zł, 20 osób 5000 zł, 10 osób 6000 zł, 5 osób 7000 zł (oś pozioma: płaca w zł, oś pionowa: liczba pracowników)."
+    answer: "B"
+    key:
+      - "Przy $160$ pracownikach mediana to średnia płac pracowników nr $80$ i $81$ w porządku niemalejącym."
+      - "Pierwsze $75$ osób ma $4000$ zł, kolejne $50$ ma $4800$ zł, więc obie płace to $4800$ zł."
+    solve_rate: null
+  - number: "24.3"
+    points: 1
+    format: choice
+    category: prob
+    types: [graph_reading]
+    family: prob.mean_median_diagram
+    skills: {main: [prob.stats.problems], sub: [real.percent.calculations]}
+    statement: "Dla diagramu płac z zadania 24. liczba pracowników firmy $\\mathcal{F}$, których miesięczna płaca brutto nie przewyższa $5\\,000$ zł, stanowi (w zaokrągleniu do $1\\%$)"
+    choices:
+      - {label: "A", latex: "$91\\%$ liczby wszystkich pracowników tej firmy."}
+      - {label: "B", latex: "$78\\%$ liczby wszystkich pracowników tej firmy."}
+      - {label: "C", latex: "$53\\%$ liczby wszystkich pracowników tej firmy."}
+      - {label: "D", latex: "$22\\%$ liczby wszystkich pracowników tej firmy."}
+    figure: "Diagram słupkowy płac brutto w firmie ℱ (160 osób): 75 osób zarabia 4000 zł, 50 osób 4800 zł, 20 osób 5000 zł, 10 osób 6000 zł, 5 osób 7000 zł (oś pozioma: płaca w zł, oś pionowa: liczba pracowników)."
+    answer: "A"
+    key:
+      - "Płaca nie przekracza $5000$ zł dla $75+50+20=145$ pracowników."
+      - "$\\dfrac{145}{160}\\cdot 100\\%=90{,}625\\%\\approx 91\\%$."
+    solve_rate: null
+  - number: "25"
+    points: 3
+    format: open
+    category: stereo
+    types: []
+    family: stereo.pyramid_height_from_edges
+    skills: {main: [stereo.pyramid.segments], sub: [plan.polygon.regular, plan.circle.incircle_circumcircle]}
+    statement: "Każda z krawędzi podstawy trójkątnej ostrosłupa ma długość $10\\sqrt{3}$, a każda jego krawędź boczna ma długość $15$. Oblicz wysokość tego ostrosłupa."
+    choices: []
+    figure: null
+    answer: "H=5\\sqrt{5}"
+    key:
+      - "Krawędzie boczne są równe, więc spodek wysokości jest środkiem okręgu opisanego na podstawie (trójkącie równobocznym o boku $10\\sqrt3$): $R=\\dfrac{10\\sqrt3\\cdot\\sqrt3}{3}=10$."
+      - "Z twierdzenia Pitagorasa: $R^2+H^2=15^2$, więc $H^2=225-100=125$ i $H=5\\sqrt5$."
+      - "Punkty: 1 za promień R = 10, 2 za zastosowanie twierdzenia Pitagorasa, 3 za wynik."
+    solve_rate: null
+  - number: "26"
+    points: 2
+    format: proof
+    category: real
+    types: [proof]
+    family: real.divisibility_proof
+    skills: {main: [real.divisibility.remainders], sub: [expr.factor.common_factor]}
+    statement: "Wykaż, że dla każdej liczby naturalnej $n$ liczba $10n^2+30n+8$ przy dzieleniu przez $5$ daje resztę $3$."
+    choices: []
+    figure: null
+    answer: "10n² + 30n + 8 = 5·(2n² + 6n + 1) + 3, a 2n² + 6n + 1 jest liczbą całkowitą."
+    key:
+      - "$10n^2+30n+8=10n^2+30n+5+3=5\\cdot(2n^2+6n+1)+3$."
+      - "Wyrażenie $2n^2+6n+1$ jest liczbą całkowitą, więc $5\\cdot(2n^2+6n+1)$ jest wielokrotnością $5$, a cała liczba daje resztę $3$."
+      - "Punkty: 1 za zapis 5·(2n² + 6n + 1) + 3, 2 za uzasadnienie, że 2n² + 6n + 1 jest całkowita."
+    solve_rate: null

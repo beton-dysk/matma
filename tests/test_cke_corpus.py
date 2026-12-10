@@ -32,7 +32,10 @@ def test_numbering_is_unique_per_exam(exam):
     assert not duplicates
 
 
-@pytest.mark.parametrize("exam, total", [("2023-05", 46), ("2024-05", 46)])
+@pytest.mark.parametrize(
+    "exam, total",
+    [("2023-05", 46), ("2024-05", 46), ("2022-05", 45), ("diag-2022-09", 46), ("pokazowy-2022-03", 46)],
+)
 def test_points_add_up_to_the_sheet_total(exam, total):
     assert sum(task.points for task in corpus.exams[exam].tasks) == total
 
