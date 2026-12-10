@@ -625,3 +625,64 @@ def solid(
         svg.dot((cx, cy), 2.5)
         lab("r", (cx + r / 2, cy - 12))
     return svg.render()
+
+
+# --- wireframe solids from 3D points -------------------------------------------------------
+
+_VIEWS = {"oblique": (0.4, 0.25), "elevated": (0.0, 0.35)}  # screen shift per unit of depth (x, up)
+
+
+def spatial(
+    points: dict[str, tuple[float, float, float]],
+    edges: Sequence[tuple[str, str]],
+    *,
+    hidden: Sequence[tuple[str, str]] = (),
+    auxiliary: Sequence[tuple[str, str]] = (),
+    names: Sequence[str] | None = None,
+    right_angles: Sequence[tuple[str, str, str]] = (),
+    angle_marks: Sequence[tuple[str, str, str, str | None]] = (),
+    edge_labels: Sequence[tuple[str, str, str]] = (),
+    offsets: dict[str, tuple[float, float]] | None = None,
+    view: str = "oblique",
+    title: str = "Bryła",
+) -> str:
+    """A solid drawn from named 3D points `(x, y, z)`: x to the right, y away from the viewer, z up.
+
+    `edges` are visible edges, `hidden` are dashed hidden edges and `auxiliary` are dashed helper
+    segments (a height, a projection). `names` lists the points to label (default: all). `angle_marks`
+    are `(vertex, from, to, label)` arcs, `right_angles` are `(vertex, from, to)` square marks and
+    `edge_labels` are `(a, b, text)` labels beside a segment and `offsets` moves the label of a
+    point by `(dx, dy)` pixels instead of pushing it away from the centre. `view` is `oblique` (cabinet projection,
+    for solids with a rectangular base) or `elevated` (looking from above, for round or hexagonal bases).
+    """
+    if view not in _VIEWS:
+        raise ValueError(f"unknown view {view!r}; expected one of {tuple(_VIEWS)}")
+    kx, ky = _VIEWS[view]
+    flat = {k: (x + kx * y, z + ky * y) for k, (x, y, z) in points.items()}
+    xs, ys = [p[0] for p in flat.values()], [p[1] for p in flat.values()]
+    span_x, span_y = (max(xs) - min(xs)) or 1.0, (max(ys) - min(ys)) or 1.0
+    unit = min(250 / span_x, 190 / span_y)
+    pad = 36
+    svg = _Svg(span_x * unit + 2 * pad, span_y * unit + 2 * pad, title)
+    scr = {k: (pad + (x - min(xs)) * unit, pad + (max(ys) - y) * unit) for k, (x, y) in flat.items()}
+    center = _centroid(list(scr.values()))
+    for a, b in edges:
+        svg.line(scr[a], scr[b])
+    for a, b in hidden:
+        svg.line(scr[a], scr[b], dashed=True)
+    for a, b in auxiliary:
+        svg.line(scr[a], scr[b], dashed=True, width=1.2)
+    for v, a, b, label in angle_marks:
+        _arc(svg, scr[v], scr[a], scr[b], 22, label, right=False)
+    for v, a, b in right_angles:
+        _arc(svg, scr[v], scr[a], scr[b], 0, None, right=True)
+    for a, b, text in edge_labels:
+        p, q = scr[a], scr[b]
+        svg.text(_outward(((p[0] + q[0]) / 2, (p[1] + q[1]) / 2), center, 13), text)
+    offsets = offsets or {}
+    for name in (names if names is not None else tuple(points)):
+        if name in offsets:
+            svg.text((scr[name][0] + offsets[name][0], scr[name][1] + offsets[name][1]), name, bold=True)
+        else:
+            svg.text(_outward(scr[name], center, 14), name, bold=True)
+    return svg.render()
