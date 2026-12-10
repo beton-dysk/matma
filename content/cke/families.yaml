@@ -234,7 +234,7 @@ families:
     sub_skills: [coord.segment.length]
     sources: ["2023-05/18", "2024-05/18", "diag-2023-12/16"]
     variants: ["tangens z punktu P = (-3, 1)", "znaki i zależności przy danym tg α = -3, wybór dwóch twierdzeń"]
-    status: planned
+    status: implemented
   - id: trig.pythagorean_simplify
     title: "Upraszczanie wyrażenia z jedynką trygonometryczną"
     category: trig
@@ -244,7 +244,7 @@ families:
     sub_skills: [expr.factor.common_factor]
     sources: ["2023-05/19", "2024-05/19", "2025-05/17", "2026-05/23"]
     variants: ["kąt ogólny α, wyrażenie sin^4 α + sin^2 α cos^2 α", "kąt 20°, wyrażenie sin^3 + cos^2 · sin", "tg α = sin α / cos α i skrócenie sin α, szukany cos α", "równanie z sin α i cos α, szukany tg α"]
-    status: planned
+    status: implemented
   - id: plan.quadrilateral_area_sine
     title: "Pole czworokąta z bokami i kątem (wzór z sinusem)"
     category: plan
@@ -364,7 +364,7 @@ families:
     sub_skills: [comb.factorial.operations]
     sources: ["2023-05/28", "2024-05/27", "2025-05/27", "2026-05/29", "diag-2023-12/27", "diag-2024-12/27", "2019-05/24"]
     variants: ["liczby pięciocyfrowe z cyfr 0, 5, 7 z powtórzeniami", "kody czterocyfrowe z czterech cyfr bez powtórzeń (permutacje)", "liczby trzycyfrowe nieparzyste z dokładnie jedną cyfrą 0", "liczby trzycyfrowe nieparzyste z cyfr 0–6, wybór iloczynu"]
-    status: planned
+    status: implemented
   - id: prob.mean_median_diagram
     title: "Mediana i średnia z diagramu"
     category: prob
@@ -454,7 +454,7 @@ families:
     sub_skills: [sp.geometry.pythagoras]
     sources: ["2025-05/18.1", "2025-05/18.2", "2026-05/18", "diag-2023-12/17", "diag-2024-12/17.1", "diag-2024-12/17.2", "trial-2026-03/18"]
     variants: ["środkowa do przyprostokątnej: tangens kąta przy środku i sinus kąta ostrego trójkąta", "przyprostokątna 2 i przeciwprostokątna 2√10: sinus kąta γ"]
-    status: planned
+    status: implemented
   - id: plan.triangle_area_sine
     title: "Pole trójkąta wzorem z sinusem i twierdzenie cosinusów"
     category: plan
@@ -724,7 +724,7 @@ families:
     sub_skills: [trig.general.any_angle]
     sources: ["diag-2024-12/18", "trial-2026-03/17"]
     variants: ["sin α = √3/4, kąt rozwarty"]
-    status: planned
+    status: implemented
   - id: plan.right_trapezoid_area
     title: "Pole trapezu prostokątnego podzielonego przekątną"
     category: plan
@@ -870,11 +870,11 @@ families:
     category: comb
     types: []
     method: "Kolorujemy kolejno obszary: pierwszy na k sposobów, a każdy następny graniczący z już pokolorowanym na (k - 1) sposobów (graf sąsiedztwa jest drzewem), mnożymy liczby możliwości."
-    main_skills: [comb.rules.product, comb.problems.mixed]
+    main_skills: [comb.rules.product, comb.rules.combined]
     sub_skills: []
     sources: ["trial-2026-03/28"]
     variants: ["rysunek drwala, sześć obszarów, siedem kolorów"]
-    status: planned
+    status: implemented
   - id: prob.classical_multiples
     title: "Prawdopodobieństwo: wielokrotności liczby wśród liczb dwucyfrowych"
     category: prob
@@ -944,7 +944,7 @@ families:
     sub_skills: [trig.right.ratios]
     sources: ["2019-05/13"]
     variants: ["sin = 4/5, cos = 3/5"]
-    status: planned
+    status: implemented
   - id: stereo.cone_sphere_surface
     title: "Pola powierzchni kuli i stożka"
     category: stereo
