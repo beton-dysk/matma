@@ -284,7 +284,7 @@ families:
     sub_skills: [plan.similarity.areas, real.powers.rational_exponent]
     sources: ["2024-05/26", "trial-2026-03/27"]
     variants: ["ostrosłupy podobne, skala z objętości, stosunek pól powierzchni"]
-    status: planned
+    status: implemented
   - id: plan.angle_bisector_theorem
     title: "Twierdzenie o dwusiecznej kąta w trójkącie"
     category: plan
@@ -324,7 +324,7 @@ families:
     sub_skills: [trig.right.ratios, real.roots.operations, plan.polygon.regular]
     sources: ["2023-05/25", "2024-05/25.2"]
     variants: ["graniastosłup czworokątny, dany cos α, szukana przekątna", "graniastosłup sześciokątny, wskazanie kąta na rysunku"]
-    status: planned
+    status: implemented
   - id: stereo.prism_face_area
     title: "Graniastosłup prawidłowy: pole ściany bocznej z pola podstawy"
     category: stereo
@@ -334,7 +334,7 @@ families:
     sub_skills: [real.roots.operations, plan.polygon.regular]
     sources: ["2024-05/25.1"]
     variants: ["sześciokąt foremny o polu 15√3 i wysokość 6"]
-    status: planned
+    status: implemented
   - id: stereo.pyramid_regular_trig
     title: "Ostrosłup prawidłowy: objętość i pole z kąta i wysokości ściany"
     category: stereo
@@ -344,7 +344,7 @@ families:
     sub_skills: [trig.right.special_angles, real.roots.operations]
     sources: ["2023-05/26", "2026-05/27", "diag-2023-12/26", "diag-2024-12/24", "trial-2026-03/26", "2019-05/34"]
     variants: ["ostrosłup czworokątny, wysokość ściany 6 pod kątem 30°", "ostrosłup prawidłowy czworokątny: przekątna podstawy i kąt krawędzi bocznej z podstawą"]
-    status: planned
+    status: implemented
   - id: stereo.pyramid_vertices_edges
     title: "Ostrosłup: liczby wierzchołków i krawędzi"
     category: stereo
@@ -354,7 +354,7 @@ families:
     sub_skills: [eq.transform.proportion]
     sources: ["2023-05/27"]
     variants: ["W : K = 3 : 5, szukany rodzaj podstawy"]
-    status: planned
+    status: implemented
   - id: comb.rule_product_digits
     title: "Reguła mnożenia: liczby i kody z cyfr"
     category: comb
@@ -504,7 +504,7 @@ families:
     sub_skills: [trig.right.special_angles]
     sources: ["2025-05/25", "diag-2024-12/26"]
     variants: ["tworząca 8 i kąt rozwarcia 120° (zadanie otwarte), V = 64π"]
-    status: planned
+    status: implemented
   - id: stereo.cube_diagonal
     title: "Sześcian: przekątna z objętości"
     category: stereo
