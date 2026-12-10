@@ -77,7 +77,8 @@ def test_long_training_session_over_http(tutor, student, connection, monkeypatch
         assert response.status_code in (303, 422), (key, response.status_code, response.text[:200])
         if response.status_code == 303:
             ok(tutor.get(response.headers["location"].split("#")[0]))
-    assert len(seen) > 10
+    # Training draws randomly from the current chapter, so the distinct count is random and bounded by its size.
+    assert len(seen) >= 5, seen
     for suffix in ("/profil", "/trening"):
         ok(tutor.get(base + suffix), allowed=(200, 303))
     for suffix in ("", "/profil", "/luki", "/historia", "/wyniki"):
