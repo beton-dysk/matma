@@ -20,6 +20,9 @@
     {% endif %}
   </summary>
   <p><a href="{{ home }}/trening?{{ param }}={{ item.id }}" role="button" class="wide">Ćwicz: {{ item.title }}</a></p>
+  {% if param == "kategoria" and item.cke_count %}
+  <p><a href="{{ home }}/cke?kategoria={{ item.id }}">Zadania z matur: {{ item.cke_count }}</a></p>
+  {% endif %}
   {% if item.families %}
   <ul>
     {% for family in item.families %}

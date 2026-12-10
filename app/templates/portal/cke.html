@@ -3,11 +3,34 @@
 {% block title %}Arkusze CKE – matma{% endblock %}
 {% block head %}{% include "portal/_style.html" %}{% endblock %}
 
+{% macro mark(done) %}<span role="img" aria-label="{{ 'dobrze' if done else ('błąd' if done == 0 else 'nie rozwiązane') }}">{{ "✅" if done else ("❌" if done == 0 else "⬜") }}</span>{% endmacro %}
+
+{% macro start_form(exam, resume) %}
+<form method="post" action="{{ home }}/cke/start/{{ exam.exam }}">
+  <button type="submit">{% if resume %}Wróć do arkusza{% else %}Rozwiąż cały arkusz (180 min){% endif %}</button>
+</form>
+{% endmacro %}
+
 {% block content %}
 <div class="topbar"><a href="{{ home }}">← Start</a></div>
 <h1>Arkusze i zadania CKE</h1>
 
-<h2>Arkusze na czas</h2>
+{% if category %}
+<p><a href="{{ home }}/cke">← Wszystkie arkusze</a></p>
+<h2>Zadania z matur: {{ category.title }}</h2>
+{% for item in category_tasks %}
+<p>
+  {{ mark(item.done) }}
+  <a href="{{ home }}/cke/zadanie?cke={{ item.task.ref|urlencode }}">{{ item.title }}</a>
+  <span class="muted">({{ item.task.points }} pkt)</span>
+</p>
+{% else %}
+<p>Brak zadań z tej kategorii.</p>
+{% endfor %}
+{% else %}
+
+<h2>Przydzielone</h2>
+<h3>Arkusze na czas</h3>
 {% for item in sheets %}
 <article>
   <h3>{{ item.exam.title }}</h3>
@@ -15,24 +38,53 @@
   {% if item.sitting and item.sitting.finished_at %}
   <p><a href="{{ home }}/cke/arkusz/{{ item.sitting.id }}/wynik">Zobacz ostatni wynik</a></p>
   {% endif %}
-  <form method="post" action="{{ home }}/cke/start/{{ item.exam.exam }}">
-    <button type="submit">
-      {% if item.sitting and not item.sitting.finished_at %}Wróć do arkusza{% else %}Rozpocznij arkusz (180 minut){% endif %}
-    </button>
-  </form>
+  {{ start_form(item.exam, item.sitting and not item.sitting.finished_at) }}
 </article>
 {% else %}
 <p>Nie masz przypisanych arkuszy.</p>
 {% endfor %}
 
-<h2>Pojedyncze zadania</h2>
+<h3>Pojedyncze zadania</h3>
 {% for item in singles %}
 <p>
-  <span role="img" aria-label="{{ 'dobrze' if item.done else ('błąd' if item.done == 0 else 'nie rozwiązane') }}">{{ "✅" if item.done else ("❌" if item.done == 0 else "⬜") }}</span>
+  {{ mark(item.done) }}
   <a href="{{ home }}/cke/zadanie?cke={{ item.task.ref|urlencode }}">{{ item.title }}</a>
   <span class="muted">({{ item.task.points }} pkt)</span>
 </p>
 {% else %}
 <p>Nie masz przypisanych pojedynczych zadań.</p>
 {% endfor %}
+
+<h2>Zadania według kategorii</h2>
+<p>
+  {% for c in categories %}<a href="{{ home }}/cke?kategoria={{ c.id }}">{{ c.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+</p>
+
+<h2>Wszystkie arkusze</h2>
+{% for item in library %}
+<article>
+  <h3>{{ item.exam.title }}{% if item.assigned %} <span class="muted">(przydzielony)</span>{% endif %}</h3>
+  {% if item.exam.formula == 2015 %}
+  <p class="muted">Arkusz w formule 2015 – zadania spoza obecnych wymagań są ukryte.</p>
+  {% endif %}
+  {% if item.score %}
+  <p>Ostatni wynik: {{ item.score[0] }}/{{ item.score[1] }} pkt
+    · <a href="{{ home }}/cke/arkusz/{{ item.sitting.id }}/wynik">szczegóły</a></p>
+  {% endif %}
+  {{ start_form(item.exam, false) }}
+  <details>
+    <summary>Zadania ({{ item.tasks|length }})</summary>
+    <ul>
+      {% for t in item.tasks %}
+      <li>
+        {{ mark(t.done) }}
+        <a href="{{ home }}/cke/zadanie?cke={{ t.task.ref|urlencode }}">Zadanie {{ t.task.number }}</a>
+        <span class="muted">· {{ t.category }} · {{ t.task.points }} pkt</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+</article>
+{% endfor %}
+{% endif %}
 {% endblock %}

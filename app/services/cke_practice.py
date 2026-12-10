@@ -397,3 +397,46 @@ def store_attempt(db: sqlite3.Connection, student_id: int, problem: Mapping, raw
             (student_id, json.dumps(problem, ensure_ascii=False), raw, int(correct), mistake_id,
              hints, skills.utc_now(), problem["cke_ref"], sitting_id),
         ).lastrowid
+
+
+# --- the student's library of originals --------------------------------------------------------
+
+_EXAM_DATE = re.compile(r"(\d{4})-(\d{2})")
+
+
+def _exam_sort_key(exam: cke.Exam) -> tuple[str, str]:
+    found = _EXAM_DATE.search(exam.exam)
+    return (found.group(1), found.group(2)) if found else ("0000", "00")
+
+
+def library_exams() -> list[cke.Exam]:
+    """Every exam of the corpus, newest first."""
+    return sorted(cke.load_corpus().exams.values(), key=_exam_sort_key, reverse=True)
+
+
+def solvable(task: cke.CkeTask) -> bool:
+    """Tasks a student may open on their own (topics outside the 2023 requirements stay hidden)."""
+    return task.in_scope
+
+
+def tasks_of_category(category_id: str) -> list[cke.CkeTask]:
+    """In-scope originals of one category across all sheets, newest sheet first."""
+    return [task for exam in library_exams() for task in exam.tasks
+            if task.category == category_id and solvable(task)]
+
+
+def category_counts() -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for task in cke.load_corpus().tasks():
+        if solvable(task):
+            counts[task.category] = counts.get(task.category, 0) + 1
+    return counts
+
+
+def single_results(db: sqlite3.Connection, student_id: int) -> dict[str, int]:
+    """Best result of each single original (outside sittings): ref -> 1 (correct) or 0."""
+    rows = db.execute(
+        "SELECT cke_ref, MAX(correct) AS best FROM attempt WHERE student_id = ? "
+        "AND cke_ref IS NOT NULL AND sitting_id IS NULL GROUP BY cke_ref", (student_id,),
+    ).fetchall()
+    return {row["cke_ref"]: row["best"] for row in rows}
