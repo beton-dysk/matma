@@ -37,6 +37,8 @@ or a mapping, `open` and `proof` a short text.
 | diag-2023-12 | `MMAP-P0-100-A-2312-arkusz.pdf` | `MMAP-P0-100-200-300-400-660-Q00-K00-MMAU-100-2312-zasady.pdf` |
 | diag-2024-12 | `MMAP-P0-100-A-2412-arkusz.pdf` | `MMAP-P0-100-200-300-400-700-Q00-K00-MMAU-2412-zasady.pdf` |
 | 2019-05 (formula 2015) | `MMA-P1_1P-192.pdf` | `MMA-P1_1P-192_model.pdf` |
+| 2020-05 (formula 2015) | `2020/formula_od_2015/matematyka/MMA-P1_1P-202.pdf` (version X) | `2020/formula_od_2015/Zasady_oceniania/MMA-PP-202_zasady.pdf` |
+| 2021-05 (formula 2015) | `2021/Matematyka/poziom_podstawowy/EMAP-P0-100-2105.pdf` (version A) | `2021/Zasady_Oceniania/EMAP-P0-100-2105-zasady.pdf` |
 | trial-2026-03 | `MMAP-P0-100-A-2601-arkusz.pdf` | `MMAP-P0-100-2601-zasady.pdf` |
 
 Formula 2015 sheets (`formula: 2015`) are under `_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/<year>/`; they have
@@ -86,13 +88,11 @@ publishes them, add them as `<year>-06` and `<year>-08`.
 
 ### Formula 2015 sheets not yet curated
 
-Only the May 2019 sheet is done so far. The other May main sessions of formula 2015 are still to curate (pages
+The May 2019, 2020 and 2021 sheets are done (2020 was held in June but keeps the `2020-05` id). The other May main sessions of formula 2015 are still to curate (pages
 `https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2015/arkusze/<year>-2/`; paths relative to
 `https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/`). Mark tasks outside the 2023
 requirements with `in_scope: false`.
 
 | Exam id | Sheet | Key |
 |---|---|---|
-| `2020-05` | on the `2020-2` page (look up the file names) | same page |
-| `2021-05` | on the `2021-2` page (look up the file names) | same page |
 | `2022-05` | `2022/Matematyka/poziom_podstawowy/EMAP-P0-100-2205.pdf` | `2022/Zasady_oceniania/EMAP-P0-100-2205-zasady.pdf` |

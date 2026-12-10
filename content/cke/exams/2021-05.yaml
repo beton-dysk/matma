@@ -1,0 +1,662 @@
+# Matura podstawowa z matematyki, termin główny, 5 maja 2021 (formuła 2015, arkusz EMAP-P0-100-2105, wersja A).
+# The 2021 sheet has 45 points (28 closed tasks and 7 open tasks, 1-35) and a reduced scope (COVID-19 requirements),
+# but it is still a formula 2015 sheet. `in_scope: false` marks a task whose topic is outside the 2023 requirements.
+# Answers are the key of version A. `solve_rate` is null: the CKE keys do not publish it.
+exam: "2021-05"
+formula: 2015
+title: "Matura 2021 (maj), poziom podstawowy, formuła 2015"
+sources:
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2021/Matematyka/poziom_podstawowy/EMAP-P0-100-2105.pdf"
+  - "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2015/Arkusze_egzaminacyjne/2021/Zasady_Oceniania/EMAP-P0-100-2105-zasady.pdf"
+tasks:
+  - number: "1"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.powers_roots_laws
+    skills: {main: [real.powers.integer_exponent], sub: [real.powers.rational_exponent]}
+    statement: 'Liczba $100^5\cdot(0{,}1)^{-6}$ jest równa'
+    choices:
+      - {label: "A", latex: '10^{13}'}
+      - {label: "B", latex: '10^{16}'}
+      - {label: "C", latex: '10^{-1}'}
+      - {label: "D", latex: '10^{-30}'}
+    figure: null
+    answer: "B"
+    key:
+      - "$100^5 = 10^{10}$ oraz $(0{,}1)^{-6} = (10^{-1})^{-6} = 10^6$."
+      - "$10^{10}\\cdot 10^6 = 10^{16}$."
+    solve_rate: null
+  - number: "2"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.percent_find_whole
+    skills: {main: [real.percent.calculations], sub: [eq.linear.solutions]}
+    statement: 'Liczba $78$ stanowi $150\%$ liczby $c$. Wtedy liczba $c$ jest równa'
+    choices:
+      - {label: "A", latex: '60'}
+      - {label: "B", latex: '52'}
+      - {label: "C", latex: '48'}
+      - {label: "D", latex: '39'}
+    figure: null
+    answer: "B"
+    key:
+      - "$1{,}5\\cdot c = 78$, stąd $c = 78 : 1{,}5 = 52$."
+    solve_rate: null
+  - number: "3"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.interval_intersection_integers
+    skills: {main: [real.sets.interval_operations], sub: [real.sets.intervals]}
+    statement: 'Rozważamy przedziały liczbowe $(-\infty, 5)$ i $\langle -1, +\infty)$. Ile jest wszystkich liczb całkowitych, które należą jednocześnie do obu rozważanych przedziałów?'
+    choices:
+      - {label: "A", latex: '6'}
+      - {label: "B", latex: '5'}
+      - {label: "C", latex: '4'}
+      - {label: "D", latex: '7'}
+    figure: null
+    answer: "A"
+    key:
+      - "Część wspólna przedziałów to $\\langle -1, 5)$."
+      - "Liczby całkowite: $-1, 0, 1, 2, 3, 4$, czyli 6 liczb (liczba 5 nie należy do przedziału)."
+    solve_rate: null
+  - number: "4"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.log_value
+    skills: {main: [real.log.properties], sub: [real.log.definition]}
+    statement: 'Suma $2\log\sqrt{10}+\log 10^3$ jest równa'
+    choices:
+      - {label: "A", latex: '2'}
+      - {label: "B", latex: '3'}
+      - {label: "C", latex: '4'}
+      - {label: "D", latex: '5'}
+    figure: null
+    answer: "C"
+    key:
+      - "$2\\log\\sqrt{10} = \\log(\\sqrt{10})^2 = \\log 10 = 1$ oraz $\\log 10^3 = 3$."
+      - "Suma jest równa $1+3 = 4$."
+    solve_rate: null
+  - number: "5"
+    points: 1
+    format: choice
+    category: real
+    types: []
+    family: real.periodic_decimal_fraction
+    skills: {main: [real.numbers.periodic_decimal], sub: [sp.fractions.add_subtract]}
+    statement: 'Różnica $0{,}(3)-\dfrac{23}{33}$ jest równa'
+    choices:
+      - {label: "A", latex: '-0{,}(39)'}
+      - {label: "B", latex: '-\dfrac{39}{100}'}
+      - {label: "C", latex: '-0{,}36'}
+      - {label: "D", latex: '-\dfrac{4}{11}'}
+    figure: null
+    answer: "D"
+    key:
+      - "$0{,}(3) = \\dfrac{1}{3} = \\dfrac{11}{33}$."
+      - "$\\dfrac{11}{33}-\\dfrac{23}{33} = -\\dfrac{12}{33} = -\\dfrac{4}{11}$."
+    solve_rate: null
+  - number: "6"
+    points: 1
+    format: choice
+    category: eq
+    types: []
+    family: eq.linear_inequality
+    skills: {main: [eq.linear.inequality], sub: [sp.fractions.operations]}
+    statement: 'Zbiorem wszystkich rozwiązań nierówności $\dfrac{2-x}{2}-2x\ge 1$ jest przedział'
+    choices:
+      - {label: "A", latex: '\langle 0,+\infty)'}
+      - {label: "B", latex: '(-\infty, 0\rangle'}
+      - {label: "C", latex: '(-\infty, 5\rangle'}
+      - {label: "D", latex: '\left(-\infty,\dfrac{1}{3}\right\rangle'}
+    figure: null
+    answer: "B"
+    key:
+      - "Mnożymy przez 2: $2-x-4x\\ge 2$, stąd $-5x\\ge 0$."
+      - "Dzielimy przez $-5$ i zmieniamy zwrot nierówności: $x\\le 0$, czyli $x\\in(-\\infty, 0\\rangle$."
+    solve_rate: null
+  - number: "7"
+    points: 1
+    format: choice
+    category: func_props
+    types: [graph_reading]
+    family: func.graph_transformations
+    skills: {main: [func.transform.translation], sub: [func.graph.reading, func.basics.values]}
+    statement: 'Na rysunku przedstawiono wykres funkcji $f$ określonej w zbiorze $\langle -6, 5\rangle$. Funkcja $g$ jest określona wzorem $g(x)=f(x)-2$ dla $x\in\langle -6, 5\rangle$. Wskaż zdanie prawdziwe.'
+    choices:
+      - {label: "A", latex: '\text{Liczba } f(2)+g(2) \text{ jest równa } (-2).'}
+      - {label: "B", latex: '\text{Zbiory wartości funkcji } f \text{ i } g \text{ są równe.}'}
+      - {label: "C", latex: '\text{Funkcje } f \text{ i } g \text{ mają te same miejsca zerowe.}'}
+      - {label: "D", latex: '\text{Punkt } P=(0,-2) \text{ należy do wykresów funkcji } f \text{ i } g.'}
+    figure: 'Wykres funkcji $f$ w układzie współrzędnych: odcinek poziomy na wysokości 3 od $x=-6$ (punkt zamalowany) do $x=-3$ (punkt niezamalowany); od punktu $(-3,1)$ (zamalowany) odcinek w dół do $(0,-2)$, potem w górę przez $(2,0)$ do $(3,1)$; od $(3,1)$ odcinek poziomy do $(5,1)$ (punkt zamalowany).'
+    answer: "A"
+    key:
+      - "Z wykresu: $f(2)=0$, więc $g(2)=f(2)-2=-2$ i $f(2)+g(2)=-2$ (A prawdziwe)."
+      - "Wykres $g$ jest wykresem $f$ przesuniętym o 2 w dół, więc zbiory wartości i miejsca zerowe są różne (B, C fałszywe)."
+      - "$f(0)=-2$, ale $g(0)=-4$, więc punkt $P$ nie należy do wykresu $g$ (D fałszywe)."
+    solve_rate: null
+  - number: "8"
+    points: 1
+    format: choice
+    category: sys
+    types: [graph_reading]
+    family: sys.system_from_graph
+    skills: {main: [sys.linear.geometric], sub: [func.linear.graph, func.linear.formula]}
+    statement: 'Na rysunku przedstawiono geometryczną interpretację jednego z niżej zapisanych układów równań. Wskaż ten układ, którego geometryczną interpretację przedstawiono na rysunku.'
+    choices:
+      - {label: "A", latex: '\begin{cases} y=x+1\\ y=-2x+4 \end{cases}'}
+      - {label: "B", latex: '\begin{cases} y=x-1\\ y=2x+4 \end{cases}'}
+      - {label: "C", latex: '\begin{cases} y=x-1\\ y=-2x+4 \end{cases}'}
+      - {label: "D", latex: '\begin{cases} y=x+1\\ y=2x+4 \end{cases}'}
+    figure: 'Dwie proste w układzie współrzędnych: rosnąca przechodząca przez punkty $(-1,0)$ i $(0,1)$ oraz malejąca przechodząca przez $(0,4)$ i $(2,0)$; przecinają się w punkcie $(1,2)$.'
+    answer: "A"
+    key:
+      - "Prosta rosnąca przecina oś $Oy$ w $(0,1)$ i ma współczynnik kierunkowy $1$: $y=x+1$."
+      - "Prosta malejąca przechodzi przez $(0,4)$ i $(2,0)$: $y=-2x+4$. Układ A."
+    solve_rate: null
+  - number: "9"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.line_relations
+    skills: {main: [coord.line.parallel], sub: [func.linear.coefficients, eq.linear.solutions]}
+    statement: 'Proste o równaniach $y=3x-5$ oraz $y=\dfrac{m-3}{2}x+\dfrac{9}{2}$ są równoległe, gdy'
+    choices:
+      - {label: "A", latex: 'm=1'}
+      - {label: "B", latex: 'm=3'}
+      - {label: "C", latex: 'm=6'}
+      - {label: "D", latex: 'm=9'}
+    figure: null
+    answer: "D"
+    key:
+      - "Proste są równoległe, gdy mają równe współczynniki kierunkowe: $\\dfrac{m-3}{2}=3$."
+      - "Stąd $m-3=6$, czyli $m=9$."
+    solve_rate: null
+  - number: "10"
+    points: 1
+    format: choice
+    category: func_props
+    types: []
+    family: func.value_at_irrational_argument
+    skills: {main: [func.basics.values], sub: [expr.short_mult.square, real.roots.operations]}
+    statement: 'Funkcja $f$ jest określona wzorem $f(x)=\dfrac{x^2}{2x-2}$ dla każdej liczby rzeczywistej $x\ne 1$. Wtedy dla argumentu $x=\sqrt{3}-1$ wartość funkcji $f$ jest równa'
+    choices:
+      - {label: "A", latex: '\dfrac{1}{\sqrt{3}-1}'}
+      - {label: "B", latex: '-1'}
+      - {label: "C", latex: '1'}
+      - {label: "D", latex: '\dfrac{1}{\sqrt{3}-2}'}
+    figure: null
+    answer: "B"
+    key:
+      - "Licznik: $(\\sqrt{3}-1)^2 = 3-2\\sqrt{3}+1 = 4-2\\sqrt{3}$."
+      - "Mianownik: $2(\\sqrt{3}-1)-2 = 2\\sqrt{3}-4$."
+      - "$f(\\sqrt{3}-1) = \\dfrac{4-2\\sqrt{3}}{2\\sqrt{3}-4} = -1$."
+    solve_rate: null
+  - number: "11"
+    points: 1
+    format: choice
+    category: func_other
+    types: []
+    family: func.exponential_formula_value
+    skills: {main: [func.exponential.graph], sub: [func.basics.values]}
+    statement: 'Do wykresu funkcji $f$ określonej dla każdej liczby rzeczywistej $x$ wzorem $f(x)=3^x-2$ należy punkt o współrzędnych'
+    choices:
+      - {label: "A", latex: '(-1,-5)'}
+      - {label: "B", latex: '(0,-2)'}
+      - {label: "C", latex: '(0,-1)'}
+      - {label: "D", latex: '(2,4)'}
+    figure: null
+    answer: "C"
+    key:
+      - "Sprawdzamy współrzędne: $f(0)=3^0-2=-1$, więc punkt $(0,-1)$ należy do wykresu."
+      - "$f(-1)=\\dfrac{1}{3}-2\\neq -5$ oraz $f(2)=9-2=7\\neq 4$."
+    solve_rate: null
+  - number: "12"
+    points: 1
+    format: choice
+    category: func_quadratic
+    types: []
+    family: func.quadratic_monotonicity
+    skills: {main: [func.quadratic.properties], sub: [func.quadratic.factored]}
+    statement: 'Funkcja kwadratowa $f$ określona wzorem $f(x)=-2(x+1)(x-3)$ jest malejąca w przedziale'
+    choices:
+      - {label: "A", latex: '\langle 1,+\infty)'}
+      - {label: "B", latex: '(-\infty, 1\rangle'}
+      - {label: "C", latex: '(-\infty,-8\rangle'}
+      - {label: "D", latex: '\langle -8,+\infty)'}
+    figure: null
+    answer: "A"
+    key:
+      - "Miejsca zerowe: $-1$ i $3$, więc pierwsza współrzędna wierzchołka to $\\dfrac{-1+3}{2}=1$."
+      - "Współczynnik przy $x^2$ jest ujemny ($-2$), więc ramiona skierowane w dół: funkcja maleje w $\\langle 1,+\\infty)$."
+    solve_rate: null
+  - number: "13"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.geometric_property
+    skills: {main: [seq.geometric.mean], sub: [eq.linear.solutions]}
+    statement: 'Trzywyrazowy ciąg $\left(15, 3x, \dfrac{5}{3}\right)$ jest geometryczny i wszystkie jego wyrazy są dodatnie. Stąd wynika, że'
+    choices:
+      - {label: "A", latex: 'x=\dfrac{3}{5}'}
+      - {label: "B", latex: 'x=\dfrac{4}{5}'}
+      - {label: "C", latex: 'x=1'}
+      - {label: "D", latex: 'x=\dfrac{5}{3}'}
+    figure: null
+    answer: "D"
+    key:
+      - "W ciągu geometrycznym środkowy wyraz spełnia $(3x)^2 = 15\\cdot\\dfrac{5}{3} = 25$."
+      - "Wyrazy dodatnie, więc $3x = 5$, czyli $x=\\dfrac{5}{3}$."
+    solve_rate: null
+  - number: "14"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.nonpositive_terms_quadratic
+    skills: {main: [seq.basics.general_term], sub: [eq.quadratic.inequality]}
+    statement: 'Ciąg $(b_n)$ jest określony wzorem $b_n=3n^2-25n$ dla każdej liczby naturalnej $n\ge 1$. Liczba niedodatnich wyrazów ciągu $(b_n)$ jest równa'
+    choices:
+      - {label: "A", latex: '14'}
+      - {label: "B", latex: '13'}
+      - {label: "C", latex: '9'}
+      - {label: "D", latex: '8'}
+    figure: null
+    answer: "D"
+    key:
+      - "Rozwiązujemy $3n^2-25n\\le 0$, czyli $n(3n-25)\\le 0$, stąd $0\\le n\\le \\dfrac{25}{3}=8\\tfrac{1}{3}$."
+      - "Liczby naturalne $n\\ge 1$ spełniające warunek: $1,2,\\dots,8$, czyli 8 wyrazów."
+    solve_rate: null
+  - number: "15"
+    points: 1
+    format: choice
+    category: seq
+    types: []
+    family: seq.arithmetic_property
+    skills: {main: [seq.arithmetic.mean], sub: [seq.arithmetic.general_term]}
+    statement: 'Ciąg arytmetyczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\ge 1$. Trzeci i piąty wyraz ciągu spełniają warunek $a_3+a_5=58$. Wtedy czwarty wyraz tego ciągu jest równy'
+    choices:
+      - {label: "A", latex: '28'}
+      - {label: "B", latex: '29'}
+      - {label: "C", latex: '33'}
+      - {label: "D", latex: '40'}
+    figure: null
+    answer: "B"
+    key:
+      - "W ciągu arytmetycznym $a_4=\\dfrac{a_3+a_5}{2}$, więc $a_4=\\dfrac{58}{2}=29$."
+    solve_rate: null
+  - number: "16"
+    points: 1
+    format: choice
+    category: trig
+    types: []
+    family: trig.pythagorean_simplify
+    skills: {main: [trig.identities.simplify], sub: [trig.identities.pythagorean]}
+    statement: 'Dla każdego kąta ostrego $\alpha$ iloczyn $\dfrac{\cos\alpha}{1-\sin^2\alpha}\cdot\dfrac{1-\cos^2\alpha}{\sin\alpha}$ jest równy'
+    choices:
+      - {label: "A", latex: '\sin\alpha'}
+      - {label: "B", latex: '\operatorname{tg}\alpha'}
+      - {label: "C", latex: '\cos\alpha'}
+      - {label: "D", latex: '\sin^2\alpha'}
+    figure: null
+    answer: "B"
+    key:
+      - "Z jedynki trygonometrycznej $1-\\sin^2\\alpha=\\cos^2\\alpha$ oraz $1-\\cos^2\\alpha=\\sin^2\\alpha$."
+      - "$\\dfrac{\\cos\\alpha}{\\cos^2\\alpha}\\cdot\\dfrac{\\sin^2\\alpha}{\\sin\\alpha}=\\dfrac{\\sin\\alpha}{\\cos\\alpha}=\\operatorname{tg}\\alpha$."
+    solve_rate: null
+  - number: "17"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.tangent_radius_angle
+    skills: {main: [plan.circle.tangent], sub: [plan.circle.angles, plan.triangle.classification]}
+    statement: 'Prosta $k$ jest styczna w punkcie $A$ do okręgu o środku $O$. Punkt $B$ leży na tym okręgu i miara kąta $AOB$ jest równa $80^\circ$. Przez punkty $O$ i $B$ poprowadzono prostą, która przecina prostą $k$ w punkcie $C$ (zobacz rysunek). Miara kąta $BAC$ jest równa'
+    choices:
+      - {label: "A", latex: '10^\circ'}
+      - {label: "B", latex: '30^\circ'}
+      - {label: "C", latex: '40^\circ'}
+      - {label: "D", latex: '50^\circ'}
+    figure: 'Okrąg o środku $O$ i styczna $k$ w punkcie $A$ (na dole okręgu). Punkt $B$ na okręgu po lewej stronie, kąt $AOB = 80^\circ$. Prosta przez $O$ i $B$ przecina prostą $k$ w punkcie $C$ na lewo od $A$.'
+    answer: "C"
+    key:
+      - "Promień $OA$ jest prostopadły do stycznej $k$, więc $\\angle OAC=90^\\circ$."
+      - "Trójkąt $AOB$ jest równoramienny ($OA=OB$), więc $\\angle OAB=\\dfrac{180^\\circ-80^\\circ}{2}=50^\\circ$."
+      - "$\\angle BAC = 90^\\circ-50^\\circ = 40^\\circ$."
+    solve_rate: null
+  - number: "18"
+    points: 1
+    format: choice
+    category: trig
+    types: []
+    family: trig.right_triangle_ratios
+    skills: {main: [trig.right.ratios], sub: [plan.area.triangle]}
+    statement: 'Przyprostokątna $AC$ trójkąta prostokątnego $ABC$ ma długość $8$ oraz $\operatorname{tg}\alpha=\dfrac{2}{5}$ (zobacz rysunek). Pole tego trójkąta jest równe'
+    choices:
+      - {label: "A", latex: '12'}
+      - {label: "B", latex: '\dfrac{37}{3}'}
+      - {label: "C", latex: '\dfrac{62}{5}'}
+      - {label: "D", latex: '\dfrac{64}{5}'}
+    figure: 'Trójkąt prostokątny $ABC$ z kątem prostym przy wierzchołku $C$ (lewy dolny), przyprostokątna $CA$ pozioma o długości $8$, kąt ostry $\alpha$ przy wierzchołku $A$ (prawy dolny), wierzchołek $B$ nad $C$.'
+    answer: "D"
+    key:
+      - "$\\operatorname{tg}\\alpha=\\dfrac{|BC|}{|AC|}=\\dfrac{2}{5}$, więc $|BC|=\\dfrac{2}{5}\\cdot 8=\\dfrac{16}{5}$."
+      - "Pole $=\\dfrac{1}{2}\\cdot 8\\cdot\\dfrac{16}{5}=\\dfrac{64}{5}$."
+    solve_rate: null
+  - number: "19"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.equilateral_triangle_from_area
+    skills: {main: [plan.area.triangle], sub: [plan.triangle.special, real.roots.operations]}
+    statement: 'Pole pewnego trójkąta równobocznego jest równe $\dfrac{4\sqrt{3}}{9}$. Obwód tego trójkąta jest równy'
+    choices:
+      - {label: "A", latex: '4'}
+      - {label: "B", latex: '2'}
+      - {label: "C", latex: '\dfrac{4}{3}'}
+      - {label: "D", latex: '\dfrac{2}{3}'}
+    figure: null
+    answer: "A"
+    key:
+      - "Ze wzoru $\\dfrac{a^2\\sqrt{3}}{4}=\\dfrac{4\\sqrt{3}}{9}$ dostajemy $a^2=\\dfrac{16}{9}$, czyli $a=\\dfrac{4}{3}$."
+      - "Obwód $=3a=4$."
+    solve_rate: null
+  - number: "20"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.pythagoras_altitude_segments
+    skills: {main: [sp.geometry.pythagoras], sub: [plan.triangle.special]}
+    statement: 'W trójkącie $ABC$ bok $BC$ ma długość $13$, a wysokość $CD$ tego trójkąta dzieli bok $AB$ na odcinki o długościach $|AD|=3$ i $|BD|=12$ (zobacz rysunek). Długość boku $AC$ jest równa'
+    choices:
+      - {label: "A", latex: '\sqrt{34}'}
+      - {label: "B", latex: '\dfrac{13}{4}'}
+      - {label: "C", latex: '2\sqrt{14}'}
+      - {label: "D", latex: '3\sqrt{45}'}
+    figure: 'Trójkąt $ABC$ z wysokością $CD$ opuszczoną na bok $AB$ (kąt prosty przy $D$); punkt $D$ leży między $A$ i $B$, $|AD|=3$, $|DB|=12$, $|BC|=13$.'
+    answer: "A"
+    key:
+      - "Z trójkąta prostokątnego $BCD$: $|CD|^2=13^2-12^2=25$, więc $|CD|=5$."
+      - "Z trójkąta prostokątnego $ACD$: $|AC|^2=3^2+5^2=34$, więc $|AC|=\\sqrt{34}$."
+    solve_rate: null
+  - number: "21"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.circle_polygon_angles
+    skills: {main: [plan.circle.angles], sub: [plan.angles.relations, plan.triangle.classification]}
+    statement: 'Punkty $A, B, C$ i $D$ leżą na okręgu o środku $S$. Miary kątów $SBC$, $BCD$, $CDA$ są równe odpowiednio: $|\angle SBC|=60^\circ$, $|\angle BCD|=110^\circ$, $|\angle CDA|=90^\circ$ (zobacz rysunek). Wynika stąd, że miara $\alpha$ kąta $DAS$ jest równa'
+    choices:
+      - {label: "A", latex: '25^\circ'}
+      - {label: "B", latex: '30^\circ'}
+      - {label: "C", latex: '35^\circ'}
+      - {label: "D", latex: '40^\circ'}
+    figure: 'Okrąg o środku $S$ z punktami $A$ (dół), $B$ (prawo), $C$ (góra), $D$ (lewo); odcinki $SB$, $SA$ oraz cięciwy $BC$, $CD$, $DA$. Zaznaczone kąty: $60^\circ$ przy $B$ (między $BS$ i $BC$), $110^\circ$ przy $C$, kąt prosty przy $D$ i $\alpha$ przy $A$ (między $AD$ i $AS$).'
+    answer: "D"
+    key:
+      - "Kąt wpisany $CDA=90^\\circ$ jest oparty na średnicy, więc odcinek $AC$ przechodzi przez środek $S$ i $|SA|=|SC|=|SD|=|SB|=r$."
+      - "Trójkąt $SBC$ jest równoramienny z kątem $60^\\circ$ przy podstawie, więc $\\angle SCB=60^\\circ$ i $\\angle SCD=110^\\circ-60^\\circ=50^\\circ$."
+      - "Trójkąt $SCD$ jest równoramienny ($|SC|=|SD|$), więc $\\angle SDC=50^\\circ$ i $\\angle SDA=90^\\circ-50^\\circ=40^\\circ$."
+      - "Trójkąt $SDA$ jest równoramienny ($|SD|=|SA|$), więc $\\alpha=\\angle DAS=\\angle SDA=40^\\circ$."
+    solve_rate: null
+  - number: "22"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.parallelogram_diagonal_height_angle
+    skills: {main: [plan.quadrilateral.parallelograms], sub: [plan.angles.relations]}
+    statement: 'W równoległoboku $ABCD$, przedstawionym na rysunku, kąt $\alpha$ ma miarę $70^\circ$. Wtedy kąt $\beta$ ma miarę'
+    choices:
+      - {label: "A", latex: '80^\circ'}
+      - {label: "B", latex: '70^\circ'}
+      - {label: "C", latex: '60^\circ'}
+      - {label: "D", latex: '50^\circ'}
+    figure: 'Równoległobok $ABCD$ (wierzchołki: $A$ lewy dolny, $B$ prawy dolny, $C$ prawy górny, $D$ lewy górny), $\alpha$ to kąt przy $A$. Przekątna $BD$ jest prostopadła do boku $AD$ (kąt prosty przy $D$). Z wierzchołka $B$ poprowadzono wysokość na prostą $CD$ (kąt prosty u góry); $\beta$ to kąt między przekątną $BD$ a tą wysokością.'
+    answer: "B"
+    key:
+      - "Trójkąt $ABD$ jest prostokątny przy $D$ i $\\angle DAB=70^\\circ$, więc $\\angle ABD=20^\\circ$."
+      - "Z równoległości $AB\\parallel CD$ (kąty naprzemianległe) $\\angle BDC=20^\\circ$."
+      - "W trójkącie prostokątnym o kącie ostrym $20^\\circ$ (wierzchołki $D$, $B$ i spodek wysokości) drugi kąt ostry to $\\beta=90^\\circ-20^\\circ=70^\\circ$."
+    solve_rate: null
+  - number: "23"
+    points: 1
+    format: choice
+    category: eq
+    types: [word_problem]
+    family: eq.polygon_diagonals_equation
+    skills: {main: [eq.quadratic.word_problems], sub: [eq.quadratic.formula]}
+    statement: 'W każdym $n$-kącie wypukłym ($n\ge 3$) liczba przekątnych jest równa $\dfrac{n(n-3)}{2}$. Wielokątem wypukłym, w którym liczba przekątnych jest o $25$ większa od liczby boków, jest'
+    choices:
+      - {label: "A", latex: '\text{siedmiokąt.}'}
+      - {label: "B", latex: '\text{dziesięciokąt.}'}
+      - {label: "C", latex: '\text{dwunastokąt.}'}
+      - {label: "D", latex: '\text{piętnastokąt.}'}
+    figure: null
+    answer: "B"
+    key:
+      - "Równanie: $\\dfrac{n(n-3)}{2}=n+25$, czyli $n^2-5n-50=0$."
+      - "$\\Delta=225$, $n=10$ lub $n=-5$ (odpada). To dziesięciokąt."
+    solve_rate: null
+  - number: "24"
+    points: 1
+    format: choice
+    category: plan
+    types: []
+    family: plan.circles_area_equation
+    skills: {main: [sp.geometry.circle], sub: [sp.geometry.area_perimeter, real.roots.operations]}
+    statement: 'Pole figury $F_1$ złożonej z dwóch stycznych zewnętrznie kół o promieniach $1$ i $3$ jest równe polu figury $F_2$ złożonej z dwóch stycznych zewnętrznie kół o promieniach długości $r$ (zobacz rysunek). Długość $r$ promienia jest równa'
+    choices:
+      - {label: "A", latex: '\sqrt{3}'}
+      - {label: "B", latex: '2'}
+      - {label: "C", latex: '\sqrt{5}'}
+      - {label: "D", latex: '3'}
+    figure: 'Dwie figury: $F_1$ to dwa styczne zewnętrznie koła o promieniach $1$ i $3$, $F_2$ to dwa styczne zewnętrznie koła o równych promieniach $r$.'
+    answer: "C"
+    key:
+      - "Pole $F_1$: $\\pi\\cdot 1^2+\\pi\\cdot 3^2=10\\pi$. Pole $F_2$: $2\\pi r^2$."
+      - "$2\\pi r^2=10\\pi$, więc $r^2=5$ i $r=\\sqrt{5}$."
+    solve_rate: null
+  - number: "25"
+    points: 1
+    format: choice
+    category: coord
+    types: []
+    family: coord.distance_two_points
+    skills: {main: [coord.segment.length], sub: [coord.figures.properties, plan.area.quadrilateral]}
+    statement: 'Punkt $A=(3,-5)$ jest wierzchołkiem kwadratu $ABCD$, a punkt $M=(1,3)$ jest punktem przecięcia się przekątnych tego kwadratu. Wynika stąd, że pole kwadratu $ABCD$ jest równe'
+    choices:
+      - {label: "A", latex: '68'}
+      - {label: "B", latex: '136'}
+      - {label: "C", latex: '2\sqrt{34}'}
+      - {label: "D", latex: '8\sqrt{34}'}
+    figure: null
+    answer: "B"
+    key:
+      - "$|AM|^2=(1-3)^2+(3-(-5))^2=4+64=68$."
+      - "Przekątna $d=2|AM|$, więc $d^2=4\\cdot 68=272$ i pole kwadratu $P=\\dfrac{d^2}{2}=136$."
+    solve_rate: null
+  - number: "26"
+    points: 1
+    format: choice
+    category: prob
+    types: []
+    family: prob.classical_cube_vertices
+    skills: {main: [prob.classical.combinatorics], sub: [comb.selection.combinations, stereo.prism.diagonals]}
+    statement: 'Z wierzchołków sześcianu $ABCDEFGH$ losujemy jednocześnie dwa różne wierzchołki. Prawdopodobieństwo tego, że wierzchołki te będą końcami przekątnej sześcianu $ABCDEFGH$, jest równe'
+    choices:
+      - {label: "A", latex: '\dfrac{1}{7}'}
+      - {label: "B", latex: '\dfrac{4}{7}'}
+      - {label: "C", latex: '\dfrac{1}{14}'}
+      - {label: "D", latex: '\dfrac{3}{7}'}
+    figure: null
+    answer: "A"
+    key:
+      - "Liczba wszystkich par wierzchołków: $|\\Omega|=\\binom{8}{2}=28$."
+      - "Sześcian ma 4 przekątne, więc $|A|=4$ i $P(A)=\\dfrac{4}{28}=\\dfrac{1}{7}$."
+    solve_rate: null
+  - number: "27"
+    points: 1
+    format: choice
+    category: comb
+    types: []
+    family: comb.rule_product_digits
+    skills: {main: [comb.rules.digits], sub: [comb.rules.product, comb.rules.sum]}
+    statement: 'Wszystkich liczb naturalnych trzycyfrowych, większych od $700$, w których każda cyfra należy do zbioru $\{1,2,3,7,8,9\}$ i żadna cyfra się nie powtarza, jest'
+    choices:
+      - {label: "A", latex: '108'}
+      - {label: "B", latex: '60'}
+      - {label: "C", latex: '40'}
+      - {label: "D", latex: '299'}
+    figure: null
+    answer: "B"
+    key:
+      - "Cyfra setek: $7$, $8$ lub $9$ (3 możliwości)."
+      - "Cyfra dziesiątek: 5 możliwości (bez powtórzeń), cyfra jedności: 4 możliwości."
+      - "Razem $3\\cdot 5\\cdot 4=60$."
+    solve_rate: null
+  - number: "28"
+    points: 1
+    format: choice
+    category: prob
+    types: []
+    family: prob.median_unknown_value
+    skills: {main: [prob.stats.median], sub: [eq.linear.solutions]}
+    statement: 'Sześciowyrazowy ciąg liczbowy $(1, 2, 2x, x+2, 5, 6)$ jest niemalejący. Mediana wyrazów tego ciągu jest równa $4$. Wynika stąd, że'
+    choices:
+      - {label: "A", latex: 'x=1'}
+      - {label: "B", latex: 'x=\dfrac{3}{2}'}
+      - {label: "C", latex: 'x=2'}
+      - {label: "D", latex: 'x=\dfrac{8}{3}'}
+    figure: null
+    answer: "C"
+    key:
+      - "Dla sześciu wyrazów mediana to średnia trzeciego i czwartego wyrazu: $\\dfrac{2x+(x+2)}{2}=4$."
+      - "$3x+2=8$, stąd $x=2$ (ciąg $1,2,4,4,5,6$ jest niemalejący)."
+    solve_rate: null
+  - number: "29"
+    points: 2
+    format: open
+    category: eq
+    types: []
+    family: eq.quadratic_inequality
+    skills: {main: [eq.quadratic.inequality], sub: [eq.quadratic.formula]}
+    statement: 'Rozwiąż nierówność: $x^2-5x\le 14$.'
+    choices: []
+    figure: null
+    answer: "x ∈ ⟨-2, 7⟩"
+    key:
+      - "1 p.: pierwiastki trójmianu $x^2-5x-14$: $\\Delta=81$, $x_1=-2$, $x_2=7$ (albo ze wzorów Viète'a lub z wykresu)."
+      - "2 p.: zbiór rozwiązań $x\\in\\langle -2,7\\rangle$ (lub zaznaczony na osi z poprawnymi końcami)."
+      - "Błąd w obliczeniu pierwiastków (ale dwa różne) i konsekwentny zbiór rozwiązań: 1 p.; ujemny wyróżnik błędnie obliczony: 0 p."
+    solve_rate: null
+  - number: "30"
+    points: 2
+    format: proof
+    category: expr
+    types: [proof]
+    family: expr.fraction_inequality_proof
+    skills: {main: [expr.rational.add_subtract], sub: [expr.short_mult.proofs, eq.rational.inequalities]}
+    statement: 'Wykaż, że dla każdych trzech dodatnich liczb $a$, $b$ i $c$ takich, że $a<b$, spełniona jest nierówność $\dfrac{a}{b}<\dfrac{a+c}{b+c}$.'
+    choices: []
+    figure: null
+    answer: "Dowód: nierówność jest równoważna c(a - b) < 0, co jest prawdą."
+    key:
+      - "1 p.: przekształcenie do postaci równoważnej, z której widać tezę, np. $\\dfrac{c(a-b)}{b(b+c)}<0$ albo $a(b+c)<b(a+c)$, czyli $ac<bc$ (albo dowód nie wprost z zaprzeczeniem tezy)."
+      - "2 p.: pełne rozumowanie z wykorzystaniem założenia $a<b$ i $c>0$ oraz dodatniości $b(b+c)$."
+      - "Sposób 1: $\\dfrac{a}{b}-\\dfrac{a+c}{b+c}=\\dfrac{c(a-b)}{b(b+c)}<0$, bo $c>0$, $a-b<0$, $b(b+c)>0$."
+      - "Sprawdzenie tezy dla wybranych liczb: 0 p."
+    solve_rate: null
+  - number: "31"
+    points: 2
+    format: open
+    category: func_linear
+    types: []
+    family: func.linear_formula_from_difference
+    skills: {main: [func.linear.formula], sub: [func.linear.coefficients, eq.linear.solutions]}
+    statement: 'Funkcja liniowa $f$ przyjmuje wartość $2$ dla argumentu $0$, a ponadto $f(4)-f(2)=6$. Wyznacz wzór funkcji $f$.'
+    choices: []
+    figure: null
+    answer: "f(x) = 3x + 2"
+    key:
+      - "1 p.: $b=f(0)=2$, albo równanie na $a$ z warunku $4a+b-(2a+b)=6$, albo poprawne $a=3$ (np. ilorazem różnicowym $\\dfrac{f(4)-f(2)}{4-2}=3$)."
+      - "2 p.: poprawna metoda, $a=3$ i $b=2$, wzór $f(x)=3x+2$."
+    solve_rate: null
+  - number: "32"
+    points: 2
+    format: open
+    category: eq
+    types: []
+    family: eq.rational_proportion
+    skills: {main: [eq.transform.proportion], sub: [expr.rational.domain, eq.quadratic.formula]}
+    statement: 'Rozwiąż równanie: $\dfrac{3x+2}{3x-2}=4-x$.'
+    choices: []
+    figure: null
+    answer: "x = 5/3 lub x = 2"
+    key:
+      - "Dziedzina: $x\\ne\\dfrac{2}{3}$."
+      - "1 p.: przekształcenie do równania kwadratowego, np. $3x+2=(3x-2)(4-x)$, czyli $3x^2-11x+10=0$."
+      - "2 p.: $\\Delta=1$, $x=\\dfrac{5}{3}$ lub $x=2$; oba należą do dziedziny."
+      - "Brak zastrzeżenia $x\\ne\\dfrac{2}{3}$ nie obniża oceny; błędne mnożenie na krzyż (np. $(3x+2)(3x-2)=(4-x)(3x-2)$): 0 p."
+    solve_rate: null
+  - number: "33"
+    points: 2
+    format: open
+    category: plan
+    types: []
+    family: plan.similarity_scale
+    skills: {main: [plan.similarity.areas], sub: [plan.similarity.criteria, plan.triangle.special]}
+    statement: 'Trójkąt równoboczny $ABC$ ma pole równe $9\sqrt{3}$. Prosta równoległa do boku $BC$ przecina boki $AB$ i $AC$ – odpowiednio – w punktach $K$ i $L$. Trójkąty $ABC$ i $AKL$ są podobne, a stosunek długości boków tych trójkątów jest równy $\dfrac{3}{2}$. Oblicz długość boku trójkąta $AKL$.'
+    choices: []
+    figure: null
+    answer: "4"
+    key:
+      - "1 p.: pole $\\triangle AKL$ ze stosunku pól $\\left(\\dfrac{3}{2}\\right)^2$: $P_{AKL}=9\\sqrt{3}:\\dfrac{9}{4}=4\\sqrt{3}$, albo bok $\\triangle ABC$: $\\dfrac{a^2\\sqrt{3}}{4}=9\\sqrt{3}$, $a=6$."
+      - "2 p.: długość boku $|AK|=4$ (z $\\dfrac{b^2\\sqrt{3}}{4}=4\\sqrt{3}$ albo $6\\cdot\\dfrac{2}{3}$)."
+    solve_rate: null
+  - number: "34"
+    points: 2
+    format: open
+    category: prob
+    types: []
+    family: prob.classical_two_draws
+    skills: {main: [prob.classical.two_stage, prob.classical.definition], sub: [comb.rules.product]}
+    statement: 'Gracz rzuca dwukrotnie symetryczną sześcienną kostką do gry i oblicza sumę liczb wyrzuconych oczek. Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na tym, że suma liczb wyrzuconych oczek jest równa $4$ lub $5$, lub $6$.'
+    choices: []
+    figure: null
+    answer: "P(A) = 12/36 = 1/3"
+    key:
+      - "Model klasyczny: $|\\Omega|=6\\cdot 6=36$."
+      - "Zdarzenia sprzyjające: suma 4: $(1,3),(2,2),(3,1)$; suma 5: $(1,4),(2,3),(3,2),(4,1)$; suma 6: $(1,5),(2,4),(3,3),(4,2),(5,1)$, czyli $|A|=12$."
+      - "$P(A)=\\dfrac{12}{36}=\\dfrac{1}{3}$ (1 p. za $|\\Omega|$ lub $|A|$, 2 p. za wynik)."
+    solve_rate: null
+  - number: "35"
+    points: 5
+    format: open
+    category: coord
+    types: []
+    family: coord.isosceles_vertex_on_axis
+    skills: {main: [coord.segment.length], sub: [coord.figures.polygons, eq.linear.solutions, real.roots.extract_factor]}
+    statement: 'Punkty $A=(-20,12)$ i $B=(7,3)$ są wierzchołkami trójkąta równoramiennego $ABC$, w którym $|AC|=|BC|$. Wierzchołek $C$ leży na osi $Oy$ układu współrzędnych. Oblicz współrzędne wierzchołka $C$ oraz obwód tego trójkąta.'
+    choices: []
+    figure: null
+    answer: "C = (0, 27), obwód 50 + 9√10"
+    key:
+      - "$C=(0,y)$. Warunek $|AC|^2=|BC|^2$: $400+(y-12)^2=49+(y-3)^2$ (alternatywnie: $C$ leży na symetralnej odcinka $AB$ i na osi $Oy$)."
+      - "Po przekształceniu $544-24y=58-6y$, stąd $y=27$, czyli $C=(0,27)$."
+      - "$|AC|=|BC|=\\sqrt{400+225}=25$ oraz $|AB|=\\sqrt{27^2+9^2}=\\sqrt{810}=9\\sqrt{10}$."
+      - "Obwód $L=50+9\\sqrt{10}$."
+      - "Punktacja (0-5 p.): kolejne punkty za poprawną metodę wyznaczenia $C$ (równanie $|AC|=|BC|$ lub symetralna odcinka $AB$), za równanie z jedną niewiadomą, za współrzędne $C$, za poprawną metodę obliczenia obwodu i za pełny wynik."
+    solve_rate: null
