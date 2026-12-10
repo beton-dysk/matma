@@ -554,7 +554,7 @@ families:
     sub_skills: [trig.laws.sine]
     sources: ["2026-05/22"]
     variants: ["promień 9√3, bok 27"]
-    status: planned
+    status: implemented
   - id: func.quadratic_in_context
     title: "Funkcja kwadratowa w kontekście: zero i wierzchołek"
     category: func_quadratic
@@ -634,7 +634,7 @@ families:
     sub_skills: [trig.right.special_angles]
     sources: ["diag-2023-12/23", "2019-05/16"]
     variants: ["dłuższa przekątna 12 i kąt 30° z bokiem"]
-    status: planned
+    status: implemented
   - id: plan.intersecting_chords
     title: "Cięciwy przecinające się wewnątrz okręgu"
     category: plan
@@ -644,7 +644,7 @@ families:
     sub_skills: [eq.linear.solutions]
     sources: ["diag-2023-12/24"]
     variants: ["średnica i cięciwa, trzy odcinki dane, promień"]
-    status: planned
+    status: implemented
   - id: stereo.cube_distance_sum
     title: "Suma odległości punktu wewnątrz sześcianu od ścian"
     category: stereo
@@ -734,7 +734,7 @@ families:
     sub_skills: [sp.geometry.pythagoras, plan.similarity.criteria]
     sources: ["diag-2024-12/19"]
     variants: ["dłuższa podstawa 7,5 i przekątna 6 dzieląca trapez na dwa trójkąty prostokątne"]
-    status: planned
+    status: implemented
   - id: plan.arc_length_inscribed_angle
     title: "Długość łuku z kąta wpisanego"
     category: plan
@@ -744,7 +744,7 @@ families:
     sub_skills: []
     sources: ["diag-2024-12/20"]
     variants: ["promień 6 i kąt wpisany 60°"]
-    status: planned
+    status: implemented
   - id: coord.circle_axes_common_points
     title: "Okręgi i osie układu współrzędnych: punkty wspólne"
     category: coord

@@ -333,6 +333,7 @@ def circle(
     radii: Sequence[int] = (),
     arcs: Sequence[tuple[int, int, str]] = (),
     angle_marks: Sequence[tuple[int, int, int, str | None]] = (),
+    extra_points: Sequence[tuple[float, float, str]] = (),
     radius: float = 85,
     title: str = "Okrąg",
 ) -> str:
@@ -341,7 +342,9 @@ def circle(
     drawing two radii and a chord shows a central angle, two chords from one point an inscribed
     one). `arcs` are `(i, j, label)`: an arc label placed beside the arc from point i to j.
     `angle_marks` are `(vertex, from, to, label)`: the angle at `vertex` between the rays towards
-    `from` and `to`; any of the three may be `-1`, the centre."""
+    `from` and `to`; any of the three may be `-1`, the centre. `extra_points` are `(x, y, name)`
+    labelled dots inside the circle (an intersection of two chords), in units of the radius with
+    the centre at the origin and y pointing up."""
     pad = 34
     size = 2 * (radius + pad)
     svg = _Svg(size, size, title)
@@ -369,6 +372,10 @@ def circle(
     for (deg, name), p in zip(points, pts, strict=True):
         svg.dot(p, 3)
         svg.text(at(deg, radius + 15), name, bold=True)
+    for x, y, name in extra_points:
+        spot = (c[0] + x * radius, c[1] - y * radius)
+        svg.dot(spot, 3)
+        svg.text((spot[0] + 8, spot[1] - 8), name, anchor="start", bold=True)
     return svg.render()
 
 
