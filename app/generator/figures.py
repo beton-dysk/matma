@@ -247,6 +247,8 @@ def polygon(
     angles: Sequence[tuple[int, str | None]] = (),
     right_angles: Sequence[int] = (),
     sides: Sequence[tuple[int, str]] = (),
+    segments: Sequence[tuple[int, int]] = (),
+    angle_marks: Sequence[tuple[int, int, int, str | None]] = (),
     unit: float = 24,
     title: str = "Wielokąt",
 ) -> str:
@@ -254,6 +256,9 @@ def polygon(
 
     `angles` marks the interior angle at vertex index i with an arc and an optional label,
     `right_angles` draws the square mark, `sides` labels side i (from vertex i to i+1).
+    `segments` are extra segments between vertex indices (a median, a diagonal) and
+    `angle_marks` are `(vertex, from, to, label)` arcs between two chosen rays, e.g. for an
+    angle cut off by a segment.
     """
     n = len(vertices)
     if n < 3:
@@ -265,15 +270,40 @@ def polygon(
     pts = [(pad + (x - min(xs)) * unit, pad + (max(ys) - y) * unit) for x, y, _ in vertices]
     center = _centroid(pts)
     svg.poly(pts)
+    for i, j in segments:
+        svg.line(pts[i % n], pts[j % n], width=1.5)
     for i, label in sides:
         a, b = pts[i % n], pts[(i + 1) % n]
         svg.text(_outward(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), center, 13), label)
     for i, label in angles:
         _arc(svg, pts[i], pts[(i + 1) % n], pts[(i - 1) % n], 18, label, right=False)
+    for v, i, j, label in angle_marks:
+        _arc(svg, pts[v % n], pts[i % n], pts[j % n], 18, label, right=False)
     for i in right_angles:
         _arc(svg, pts[i], pts[(i + 1) % n], pts[(i - 1) % n], 0, None, right=True)
     for p, (_, _, name) in zip(pts, vertices, strict=True):
         svg.text(_outward(p, center, 14), name, bold=True)
+    return svg.render()
+
+
+def regions(
+    cells: Sequence[tuple[float, float, float, float, str]],
+    *,
+    unit: float = 30,
+    title: str = "Rysunek podzielony na obszary",
+) -> str:
+    """A drawing made of labelled rectangles `(x, y, width, height, label)` in mathematical
+    coordinates (y up); the rectangles that share a piece of border are neighbours."""
+    if not cells:
+        raise ValueError("regions needs at least one cell")
+    pad = 12
+    x0, x1 = min(c[0] for c in cells), max(c[0] + c[2] for c in cells)
+    y0, y1 = min(c[1] for c in cells), max(c[1] + c[3] for c in cells)
+    svg = _Svg((x1 - x0) * unit + 2 * pad, (y1 - y0) * unit + 2 * pad, title)
+    for x, y, w, h, label in cells:
+        left, top = pad + (x - x0) * unit, pad + (y1 - y - h) * unit
+        svg.poly([(left, top), (left + w * unit, top), (left + w * unit, top + h * unit), (left, top + h * unit)])
+        svg.text((left + w * unit / 2, top + h * unit / 2), label, bold=True)
     return svg.render()
 
 

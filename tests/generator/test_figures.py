@@ -47,7 +47,7 @@ def test_unknown_solid():
 
 
 def test_snapshot_figure_round_trip():
-    problem = generate(core.all_families()[0].id, None, 1)
+    problem = generate("trig.cos_from_sin_acute", None, 1)
     data = problem.to_dict()
     assert data["figure"] is None
     data["figure"] = figures.solid("sphere")
