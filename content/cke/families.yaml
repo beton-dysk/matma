@@ -824,7 +824,7 @@ families:
     sub_skills: [plan.triangle.bisector]
     sources: ["trial-2026-03/19"]
     variants: ["pytanie teoretyczne: dwusieczne, symetralne, środkowe lub wysokości"]
-    status: planned
+    status: implemented
   - id: plan.trapezoid_angle_proof
     title: "Dowód miary kąta w trapezie równoramiennym"
     category: plan
@@ -834,7 +834,7 @@ families:
     sub_skills: [plan.proofs.geometric, trig.right.special_angles]
     sources: ["trial-2026-03/21"]
     variants: ["|AB| = 2|CD| i przekątna zawarta w dwusiecznej, kąt DAB = 60°"]
-    status: planned
+    status: implemented
   - id: plan.regular_hexagon_in_circle
     title: "Sześciokąt foremny wpisany w koło: pole odcinków koła"
     category: plan
@@ -844,7 +844,7 @@ families:
     sub_skills: [plan.area.triangle]
     sources: ["trial-2026-03/22"]
     variants: ["promień 1, pole sześciu odcinków koła"]
-    status: planned
+    status: implemented
   - id: coord.square_circumcircle_symmetry
     title: "Okrąg opisany na kwadracie i symetria osiowa"
     category: coord
@@ -994,7 +994,7 @@ families:
     sub_skills: [plan.triangle.special, plan.circle.angles]
     sources: ["2019-05/29"]
     variants: ["kąt ASD = 3 · kąt ACS dla odcinka BC równego promieniowi okręgu"]
-    status: planned
+    status: implemented
   - id: plan.right_trapezoid_diagonal
     title: "Przekątna trapezu prostokątnego"
     category: plan
@@ -1004,7 +1004,7 @@ families:
     sub_skills: [trig.right.special_angles, sp.geometry.pythagoras]
     sources: ["2019-05/31"]
     variants: ["przekątna AC = 4 pod kątem 30 stopni do krótszej podstawy, dłuższa podstawa 8, szukana BD"]
-    status: planned
+    status: implemented
   - id: seq.arithmetic_mean_of_terms
     title: "Średnia początkowych wyrazów ciągu arytmetycznego"
     category: seq
