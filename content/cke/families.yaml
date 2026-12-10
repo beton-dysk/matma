@@ -514,7 +514,7 @@ families:
     sub_skills: [stereo.prism.volume_area, real.roots.operations]
     sources: ["2025-05/26", "2019-05/21"]
     variants: ["objętość 729, przekątna 9√3"]
-    status: planned
+    status: implemented
   - id: stereo.solid_volume_ratio
     title: "Stosunek objętości stożka i walca"
     category: stereo
@@ -524,7 +524,7 @@ families:
     sub_skills: []
     sources: ["2026-05/28"]
     variants: ["równe wysokości, promień stożka dwa razy większy od promienia walca"]
-    status: planned
+    status: implemented
   - id: real.compound_interest
     title: "Procent składany: lokata"
     category: real
@@ -654,7 +654,7 @@ families:
     sub_skills: [stereo.space.perpendicular]
     sources: ["diag-2023-12/25"]
     variants: ["sześcian o krawędzi 5 i punkt wewnątrz"]
-    status: planned
+    status: implemented
   - id: prob.classical_from_diagram
     title: "Prawdopodobieństwo klasyczne z wykresu słupkowego"
     category: prob
@@ -764,7 +764,7 @@ families:
     sub_skills: [expr.expand.polynomials]
     sources: ["diag-2024-12/25"]
     variants: ["trzy kolejne parzyste krawędzie, najdłuższa ma długość p"]
-    status: planned
+    status: implemented
   - id: prob.mean_median_table
     title: "Średnia i mediana z tabeli liczebności"
     category: prob
@@ -860,11 +860,11 @@ families:
     category: stereo
     types: []
     method: "Boki trójkąta ACH to przekątne ścian o długości a√2, więc trójkąt jest równoboczny o polu (a√2)^2 √3 / 4 = a^2 √3 / 2; z podanego pola wyznaczamy krawędź a."
-    main_skills: [stereo.prism.diagonals, stereo.section.cube]
-    sub_skills: [plan.area.triangle]
+    main_skills: [stereo.prism.diagonals]
+    sub_skills: [stereo.section.cube, plan.area.triangle]
     sources: ["trial-2026-03/25"]
     variants: ["pole trójkąta ACH równe 4√3, długość krawędzi"]
-    status: planned
+    status: implemented
   - id: comb.coloring_regions
     title: "Kolorowanie obszarów rysunku"
     category: comb
@@ -954,7 +954,7 @@ families:
     sub_skills: [eq.linear.solutions]
     sources: ["2019-05/22"]
     variants: ["kula i stożek o tych samych promieniach i równych polach, szukana tworząca"]
-    status: planned
+    status: implemented
   - id: prob.median_unknown_value
     title: "Mediana zestawu z niewiadomą liczbą"
     category: prob
