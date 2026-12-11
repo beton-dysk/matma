@@ -5,6 +5,7 @@ import json
 import random
 import sqlite3
 from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
 
 from app.content import Chapter, Content, CurriculumPath
 from app.generator import core
@@ -61,6 +62,35 @@ def chapter_pool(content: Content, student: sqlite3.Row) -> list[core.Family]:
     return []
 
 
+@dataclass(frozen=True)
+class Focus:
+    """What the student chose to train: a category, a task type and/or one family.
+
+    ``level`` (1-5) replaces the adaptive difficulty level of the student when set.
+    """
+
+    category: str | None = None
+    task_type: str | None = None
+    family: str | None = None
+    level: int | None = None
+
+    def __bool__(self) -> bool:
+        return any((self.category, self.task_type, self.family))
+
+
+def focus_pool(content: Content, focus: Focus) -> list[core.Family]:
+    """The basic families that match every part of the focus, by title."""
+    found = (
+        worksheets.category_families(content, focus.category)
+        if focus.category else worksheets.basic_families(content)
+    )
+    if focus.task_type:
+        found = [f for f in found if focus.task_type in worksheets.family_types(f)]
+    if focus.family:
+        found = [f for f in found if f.id == focus.family]
+    return found
+
+
 def family_success(item: core.Family, mastery: Mapping[str, float]) -> float:
     """The expected success probability of a family, averaged over its formats."""
     required = (*item.main_skills, *item.sub_skills)
@@ -99,15 +129,16 @@ def _recent_signatures(db: sqlite3.Connection, student_id: int) -> set[tuple]:
 
 
 def next_exercise(db: sqlite3.Connection, content: Content, student: sqlite3.Row,
-                  rng: random.Random) -> dict | None:
+                  rng: random.Random, focus: Focus | None = None) -> dict | None:
     """A new problem snapshot for the student, or None when there is nothing to practise.
 
     A task of a random variant of a family of the current chapter; the family comes from the
-    student's Bayesian profile (:func:`pick_family`).
+    student's Bayesian profile (:func:`pick_family`). With a ``focus`` the family is drawn from
+    the families of that focus instead of the current chapter.
     """
-    pool = chapter_pool(content, student)
+    pool = focus_pool(content, focus) if focus else chapter_pool(content, student)
     student_profile = bayes.student_profile(db, content, student["id"])
-    level = current_difficulty(db, student["id"])
+    level = focus.level if focus and focus.level else current_difficulty(db, student["id"])
     avoid = _recent_signatures(db, student["id"])
     for _ in range(FAMILY_TRIES):
         if not pool:

@@ -22,6 +22,7 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Resp
 from fastapi.routing import APIRoute
 from starlette.datastructures import FormData
 
+from app import cke
 from app import content as curriculum
 from app.auth import LoginThrottle, student_by_token
 from app.db import get_db
@@ -213,7 +214,7 @@ def _own_sitting(db: sqlite3.Connection, student: sqlite3.Row,
 
 def _cke_exercise(db: sqlite3.Connection, student: sqlite3.Row, ref: str,
                   sitting_id: str = "") -> Exercise:
-    """An original task: one assigned to the student, or a task of one of their sittings."""
+    """An original task: any in-scope one, or a task of one of the student's sittings."""
     task = cke_practice.find_task(ref)
     if task is None:
         raise PortalNotFound
@@ -224,7 +225,7 @@ def _cke_exercise(db: sqlite3.Connection, student: sqlite3.Row, ref: str,
             raise PortalNotFound
         return Exercise(cke_practice.snapshot(task), cke_ref=ref, sitting=sitting.id,
                         index=exam.tasks.index(task))
-    if not cke_practice.is_assigned(db, student["id"], task):
+    if not (cke_practice.solvable(task) or cke_practice.is_assigned(db, student["id"], task)):
         raise PortalNotFound
     return Exercise(cke_practice.snapshot(task), cke_ref=ref)
 
@@ -533,6 +534,44 @@ def _progress(db: sqlite3.Connection, student_id: int,
 # --- pages -----------------------------------------------------------------------------------
 
 
+FOCUS_KEYS = {"kategoria": "category", "typ": "task_type", "rodzina": "family", "poziom": "level"}
+
+
+def focus_params(source: Mapping) -> dict[str, str]:
+    """The valid focus parameters of a query or form; an unknown id is a 404."""
+    found = {key: str(source[key]) for key in FOCUS_KEYS if source.get(key)}
+    taxonomy = cke.load_taxonomy()
+    if "kategoria" in found and taxonomy.category(found["kategoria"]) is None:
+        raise PortalNotFound
+    if "typ" in found and taxonomy.type(found["typ"]) is None:
+        raise PortalNotFound
+    if "rodzina" in found and found["rodzina"] not in {f.id for f in core.all_families()}:
+        raise PortalNotFound
+    if "poziom" in found and found["poziom"] not in {"1", "2", "3", "4", "5"}:
+        raise PortalNotFound
+    return found
+
+
+def to_focus(params: Mapping[str, str]) -> training.Focus:
+    return training.Focus(**{
+        field: (int(params[key]) if key == "poziom" else params[key])
+        for key, field in FOCUS_KEYS.items() if key in params
+    })
+
+
+def focus_title(params: Mapping[str, str]) -> str:
+    """A short Polish name of the focus for the banner ("" without a focus)."""
+    taxonomy = cke.load_taxonomy()
+    parts = []
+    if "kategoria" in params:
+        parts.append(taxonomy.category(params["kategoria"]).title)
+    if "typ" in params:
+        parts.append(taxonomy.type(params["typ"]).title)
+    if "rodzina" in params:
+        parts.append(next(f.title for f in core.all_families() if f.id == params["rodzina"]))
+    return ", ".join(parts)
+
+
 def _render(request: Request, page: str, student: sqlite3.Row, status_code: int = 200,
             **context) -> HTMLResponse:
     words = student["name"].split()
@@ -550,8 +589,11 @@ def _render(request: Request, page: str, student: sqlite3.Row, status_code: int 
 def _exercise_page(request: Request, db: sqlite3.Connection, student: sqlite3.Row,
                    exercise: Exercise, *, status_code: int = 200, error: str = "",
                    feedback: dict | None = None, saved: str = "",
-                   typed: Mapping[str, str] | None = None, photo_open: bool = False) -> HTMLResponse:
+                   typed: Mapping[str, str] | None = None, photo_open: bool = False,
+                   focus: dict[str, str] | None = None) -> HTMLResponse:
     token = student["link_token"]
+    if focus is None:
+        focus = focus_params(request.query_params)
     problem = exercise.problem
     shown = _state(request).hints_used((student["id"], *exercise.identity))
     context: dict = {"has_similar": True, "cke_task": None, "sitting": None}
@@ -580,7 +622,8 @@ def _exercise_page(request: Request, db: sqlite3.Connection, student: sqlite3.Ro
         self_graded=bool(exercise.cke_ref) and mode in ("self_check", "proof"),
         parser_limit=parser.MAX_LENGTH, photo_open=photo_open,
         photo_enabled=photo_grading.enabled(), photo_missing=photo_grading.MSG_NO_KEY,
-        photo_allowed=context["sitting"] is None, **context,
+        photo_allowed=context["sitting"] is None, focus=focus,
+        focus_title=focus_title(focus), **context,
     )
 
 
@@ -648,20 +691,55 @@ def generated(request: Request, db: Db, student: Student, klucz: str = "", wynik
     return _exercise_page(request, db, student, exercise, feedback=feedback)
 
 
-def _new_exercise(student: sqlite3.Row, problem: dict) -> RedirectResponse:
+def _new_exercise(student: sqlite3.Row, problem: dict,
+                  focus: Mapping[str, str] | None = None) -> RedirectResponse:
     exercise = Exercise(problem, key=worksheets.generation_key(problem))
-    return RedirectResponse(exercise.url(student["link_token"]), status_code=303)
+    return RedirectResponse(exercise.url(student["link_token"], **(focus or {})), status_code=303)
 
 
 @router.get("/u/{token}/trening", response_class=HTMLResponse)
 def train(request: Request, db: Db, student: Student):
+    """The next adaptive task, optionally limited to a category, task type or family."""
+    focus = focus_params(request.query_params)
     problem = training.next_exercise(
-        db, curriculum.load_content(), student, random.SystemRandom()
+        db, curriculum.load_content(), student, random.SystemRandom(),
+        to_focus(focus) if focus else None,
     )
     if problem is None:
         return _render(request, "message.html", student,
                        message="Na razie nie ma zadań do treningu.")
-    return _new_exercise(student, problem)
+    return _new_exercise(student, problem, focus)
+
+
+@router.get("/u/{token}/wybierz", response_class=HTMLResponse)
+def choose(request: Request, db: Db, student: Student):
+    """Let the student pick a category, task type or family to train."""
+    content = curriculum.load_content()
+    taxonomy = cke.load_taxonomy()
+    found = bayes.student_profile(db, content, student["id"])
+    mastery = {c.category_id: c for c in found.categories}
+    type_mastery = {t.type_id: t for t in found.types}
+    improve = {c for item in found.to_improve for c in taxonomy.categories_of_skill(item.skill_id)}
+
+    def entry(item: core.Family) -> dict:
+        return {"id": item.id, "title": item.title, "difficulty": item.difficulty_of()}
+
+    categories = [
+        {"id": c.id, "title": c.title, "to_improve": c.id in improve,
+         "mastery": mastery[c.id].mastery if c.id in mastery and mastery[c.id].enough else None,
+         "families": [entry(f) for f in worksheets.category_families(content, c.id)]}
+        for c in taxonomy.categories
+    ]
+    types = [
+        {"id": t.id, "title": t.title,
+         "mastery": type_mastery[t.id].mastery if t.id in type_mastery and type_mastery[t.id].enough else None,
+         "families": [entry(f) for f in worksheets.type_families(content, t.id)]}
+        for t in taxonomy.types
+    ]
+    counts = cke_practice.category_counts()
+    for item in categories:
+        item["cke_count"] = counts.get(item["id"], 0)
+    return _render(request, "choose.html", student, categories=categories, types=types)
 
 
 @router.get("/u/{token}/profil", response_class=HTMLResponse)
@@ -674,6 +752,7 @@ def strengths(request: Request, db: Db, student: Student):
         strong=found.strengths(), weak=found.to_improve[:WEAK_LIMIT],
         categories=[c for c in found.categories if c.enough],
         types=[t for t in found.types if t.enough], practised=found.attempts,
+        category_of=cke.load_taxonomy().category_of_skill,
     )
 
 
@@ -732,8 +811,39 @@ def assigned_originals(db: sqlite3.Connection, student: sqlite3.Row) -> dict:
 
 
 @router.get("/u/{token}/cke", response_class=HTMLResponse)
-def cke_home(request: Request, db: Db, student: Student):
-    return _render(request, "cke.html", student, **assigned_originals(db, student))
+def cke_home(request: Request, db: Db, student: Student, kategoria: str = ""):
+    context = assigned_originals(db, student)
+    taxonomy = cke.load_taxonomy()
+    results = cke_practice.single_results(db, student["id"])
+    assigned_exams = {item["exam"].exam for item in context["sheets"]}
+    category = taxonomy.category(kategoria) if kategoria else None
+    if kategoria and category is None:
+        raise PortalNotFound
+    names = {c.id: c.title for c in taxonomy.categories}
+
+    def task_entry(task: cke.CkeTask) -> dict:
+        return {"task": task, "category": names.get(task.category, task.category),
+                "done": results.get(task.ref), "title": cke_practice.task_title(task)}
+
+    if category is not None:
+        return _render(request, "cke.html", student, category=category, **context,
+                       category_tasks=[task_entry(t) for t in cke_practice.tasks_of_category(category.id)],
+                       library=[], categories=taxonomy.categories)
+    library = []
+    for exam in cke_practice.library_exams():
+        last = db.execute(
+            "SELECT id FROM cke_sitting WHERE student_id = ? AND exam = ? AND finished_at IS NOT NULL "
+            "ORDER BY id DESC", (student["id"], exam.exam),
+        ).fetchone()
+        sitting = cke_practice.load_sitting(db, last["id"]) if last else None
+        summary = cke_practice.summarize(db, sitting) if sitting else None
+        library.append({
+            "exam": exam, "assigned": exam.exam in assigned_exams, "sitting": sitting,
+            "score": (summary.earned, summary.total) if summary else None,
+            "tasks": [task_entry(t) for t in exam.tasks if cke_practice.solvable(t)],
+        })
+    return _render(request, "cke.html", student, category=None, category_tasks=[],
+                   library=library, categories=taxonomy.categories, **context)
 
 
 @router.get("/u/{token}/cke/zadanie", response_class=HTMLResponse)
@@ -752,7 +862,7 @@ def _first_task_url(student: sqlite3.Row, sitting: cke_practice.Sitting) -> str:
 @router.post("/u/{token}/cke/start/{exam_id}")
 def cke_start(db: Db, student: Student, exam_id: str):
     exam = cke_practice.find_exam(exam_id)
-    if exam is None or not cke_practice.sheet_assigned(db, student["id"], exam_id):
+    if exam is None:
         raise PortalNotFound
     sitting = cke_practice.start_sitting(db, student["id"], exam_id)
     return RedirectResponse(_first_task_url(student, sitting), status_code=303)
@@ -822,12 +932,12 @@ def check(request: Request, db: Db, student: Student, fields: Fields):
     typed = {key: str(value) for key, value in fields.items()}
     if not allowed:
         return _exercise_page(request, db, student, exercise, status_code=429,
-                              error=THROTTLED, typed=typed)
+                              error=THROTTLED, typed=typed, focus=focus_params(fields))
     try:
         outcome = _assess(exercise.problem, fields)
     except Unreadable as problem:
         return _exercise_page(request, db, student, exercise, status_code=422,
-                              error=str(problem), typed=typed)
+                              error=str(problem), typed=typed, focus=focus_params(fields))
     if exercise.cke_ref:
         return _store_original(db, student, exercise, outcome, _state(request))
     is_item = exercise.worksheet is not None
@@ -850,7 +960,7 @@ def check(request: Request, db: Db, student: Student, fields: Fields):
                 skills.utc_now(),
             ),
         ).lastrowid
-    url = exercise.url(student["link_token"], wynik=attempt_id)
+    url = exercise.url(student["link_token"], **focus_params(fields), wynik=attempt_id)
     return RedirectResponse(f"{url}#wynik", status_code=303)
 
 
@@ -863,7 +973,8 @@ def photo(request: Request, db: Db, student: Student, fields: Fields):
 
     def refuse(error: photo_grading.PhotoError) -> HTMLResponse:
         return _exercise_page(request, db, student, exercise, status_code=error.status_code,
-                              error=error.message, photo_open=True)
+                              error=error.message, photo_open=True,
+                              focus=focus_params(fields))
 
     if not _state(request).checks.acquire(student["link_token"]):
         return refuse(photo_grading.PhotoError(THROTTLED, 429))

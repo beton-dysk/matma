@@ -139,10 +139,10 @@ def test_assignment_rejects_bad_input(tutor, connection):
 # --- student: single tasks ---------------------------------------------------------------------
 
 
-def test_student_cannot_open_an_unassigned_original(client, connection):
+def test_student_can_open_an_unassigned_original_but_not_a_missing_one(client, connection):
     _, token = add_student(connection)
     task = first_task("choice")
-    assert client.get(f"/u/{token}/cke/zadanie", params={"cke": task.ref}).status_code == 404
+    assert client.get(f"/u/{token}/cke/zadanie", params={"cke": task.ref}).status_code == 200
     assert client.get(f"/u/{token}/cke/zadanie", params={"cke": "nope/1"}).status_code == 404
 
 
@@ -245,9 +245,9 @@ def start_sheet(client, connection):
     return student_id, token, response.headers["location"]
 
 
-def test_sheet_needs_an_assignment(client, connection):
+def test_unknown_sheet_is_404(client, connection):
     _, token = add_student(connection)
-    assert client.post(f"/u/{token}/cke/start/{EXAM}").status_code == 404
+    assert client.post(f"/u/{token}/cke/start/nope").status_code == 404
 
 
 def test_sheet_sitting_runs_180_minutes_and_scores_by_the_key(client, connection):

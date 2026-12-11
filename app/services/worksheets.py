@@ -142,6 +142,11 @@ def _basic_families(content: Content) -> list[core.Family]:
     )
 
 
+def basic_families(content: Content) -> list[core.Family]:
+    """All the basic families, by title."""
+    return _basic_families(content)
+
+
 def category_families(content: Content, category: str) -> list[core.Family]:
     """The basic families of a category, by title."""
     return [item for item in _basic_families(content) if family_category(item) == category]
