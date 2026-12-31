@@ -6,20 +6,32 @@ A web app for one tutor teaching Polish secondary school students (liceum and te
 
 ## What it does
 
-- Generates exercises from code-based task families: one family is one CKE exam task type, with random values, layout variants and phrasings.
-- Tracks what each student can do on a checklist over a prerequisite skill graph.
-- Gives every student a private link for practice with automatic answer checking.
+- **Exercise generator:** 100+ code-based task families. One family is one CKE exam task type, with random values, layout variants and phrasings. The engine checks the math claims of an exercise with SymPy, and the same key always gives the same exercise.
+- **CKE library:** original tasks from 13 official exam sheets, to browse, assign or solve as a timed sheet.
+- **Worksheets:** saved sets, a second variant (B) and A4 printing.
+- **Student portal:** a private link per student, with worksheets, adaptive training, hints and automatic answer checking.
+- **Photo grading:** a student photographs a handwritten solution and a vision model grades it against the scoring criteria of the task.
+- **Skill profile:** a Bayesian model estimates which skills a student has mastered and which one caused a mistake.
 
-The current version is the skeleton: tutor login, the dashboard, the database schema and placeholder pages.
+## How photo grading works
 
-## Roadmap
+1. The server re-encodes the photo and drops its metadata (EXIF, GPS).
+2. The model gets the task, the solution key and the scoring criteria. Its reply must match a strict JSON schema.
+3. The app validates the reply and recomputes the points from the criteria. An invalid reply stores nothing.
+4. Text on the photo is treated as untrusted data, not as instructions.
+5. The tutor sees the photo and the grading, and can override the points.
 
-- [ ] **Skills**: curriculum content, students, checklist and gap analysis.
-- [ ] **Generator**: exercise engine, task families and the generator screen.
-- [ ] **Worksheets**: saved sets, A/B variants and printing.
-- [ ] **Student portal**: practice behind a private link, answer checking and results.
+Grading accuracy has not been measured yet: an evaluation set is still to be built.
 
-The design and the contracts between the parts are in [`docs/architecture.md`](docs/architecture.md).
+## Status
+
+The app is deployed. 102 of the 154 task families in the catalog are implemented; the rest are planned.
+
+## Documentation
+
+- [`docs/architecture.md`](docs/architecture.md): design and contracts between the parts.
+- [`docs/families.md`](docs/families.md): how to write a task family.
+- [`docs/profile.md`](docs/profile.md): the Bayesian skill profile.
 
 ## Local run
 
@@ -39,6 +51,10 @@ Open <http://localhost:8000> and log in with `dev`. In PowerShell, set the varia
 | `DATA_DIR` | `/data` | Directory for `matma.db` and `secret_key`. |
 | `COOKIE_SECURE` | `1` | Set `0` to log in over plain http (local development only). |
 | `APP_NAME` | `matma` | Instance name; also names containers and routes on the NAS. |
+| `OPENAI_API_KEY` | empty | Key for photo grading. When empty, photo grading is off. |
+| `VISION_MODEL` | `gpt-5.4` | Vision model that grades photos. |
+| `PHOTO_DAILY_LIMIT` | `30` | Graded photos per student per day. |
+| `PHOTO_MONTHLY_LIMIT` | `1000` | Graded photos per month for the whole app. |
 
 ## Tests
 
